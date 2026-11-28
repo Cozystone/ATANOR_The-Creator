@@ -1,0 +1,41 @@
+{
+ "layout": "9104_0",
+ "views": 140,
+ "against_ray_distance": {
+  "corr": 0.054,
+  "slope": 0.271,
+  "rel_err_median": 4.855,
+  "log_corr": 0.266
+ },
+ "against_camera_axis_distance": {
+  "corr": 0.055,
+  "slope": 0.295,
+  "rel_err_median": 5.238,
+  "log_corr": 0.265
+ },
+ "by_distance": [
+  {
+   "dist": "0-2",
+   "views": 50,
+   "true_ray_median": 0.72,
+   "eye_depth_median": 17.52
+  },
+  {
+   "dist": "2-4",
+   "views": 40,
+   "true_ray_median": 3.07,
+   "eye_depth_median": 22.37
+  },
+  {
+   "dist": "4-6",
+   "views": 50,
+   "true_ray_median": 5.5,
+   "eye_depth_median": 14.99
+  }
+ ],
+ "off_axis_ratio": {
+  "at_30deg": 5.864,
+  "at_0deg": 6.117,
+  "cos30": 0.866
+ }
+}

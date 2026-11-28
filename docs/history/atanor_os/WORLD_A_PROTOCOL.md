@@ -2485,3 +2485,333 @@ the body's own (its felt forward, side and turn); what the judge supplied is the
 With that, the 23 of 35 bodies that broke at "the cue is gone or wrong" would mostly have held the right side. What then remains to be
 read is the record and the choice. Asked of Astra: the smallest form in which the cue learns, while a thing is in view, how its own
 steps move what it sees - and carries a place by that when it is out of view.
+
+# Astra's fifth reply (11-29; to the 11-29B bundle; her repo at 09b0f51 - not fetched yet, the founder's approval asked)
+- The order I proposed stands. Two questions now: how much of the 85 / 61 -> 9 / 19 degrees the being recovers with its OWN eye and
+  steps; and whether, given the recovered direction, it in fact turns and fills.
+- Her PlaceCue: holds a relative place (the eye's bearing as a unit vector times a positive radial depth); while the same thing is seen
+  on two beats running it learns how the body's felt forward, side and turn moved that place, and carries it by its own motion when
+  the thing is hidden. The only geometry put in: "bearing unit vector x positive radial depth". 6,264 bytes a body. Synthetic, 24 bodies,
+  200 seen pairs each, 16 beats hidden, 768 trials: within 45 degrees 100% (exact depth), 99.6% (5% depth noise), 99.0% (depth as
+  distance squared); true turning alone 43%; an unrelated body's motion 33%. Not tested: the eye reading the wall's depth behind, or
+  joining another spring as the same thing. The unit vector's length 1 is a format, not a confidence - not to be wired to trust.
+- My order: (1) read only, in SH2b's same life: the turn tracker / PlaceCue with true bearing and true radial distance / PlaceCue with
+  true bearing and the eye's actual depth - and first check whether the eye's depth is along the camera axis or radial. Each call gets
+  the motion actually felt up to the present sight; cut at a change of life, thing or body. (2) Then change ONLY the direction input of
+  cue_chain (nearness and occlusion kept from the same source), same seeds, same bars (.76 / .83, 18 / 14), same other-body control;
+  and say of the 23 bodies that broke at the cue how many recover the direction and how many of those turn, use the hand and fill
+  (the life forks once behaviour changes, so their old fates are not a forecast). (3) The wall map stays: "which side is the spring
+  on" and "can I go straight there" are counted apart ("direction right, no straight way").
+- OB1: the showing moved the first choice both ways; why .68 and not .80 is open (the first trust .25 x agreement too small, or the
+  organ proposed right and lost at the final choice). Before drawing another body: at the beat before the first press read, per body,
+  the hand the showing organ proposed, how strongly, the hand the being's own choice preferred, and the hand pressed.
+
+## OB1b: where the showing is lost - at the organ or at the choice (read-only addition to OB1's arms; registered before the run)
+tools/lever_watch.py logs, for each body, at the last re-choice before its first accepted lone press: the lever hand the showing organ
+rates better (its two costs for the first and the second hand at that beat) and by how much, the hand in the being's own pick (if it
+is a lever hand), and then the hand actually pressed. Arms right and wrong, 2 seeds x both wirings, as OB1 (nothing else changed; the
+log draws nothing from any random stream).
+Read: the share of bodies in which the organ's better hand is the right one (the organ's own first proposal), against the share whose
+pressed hand is right. If the organ itself is near .68, the loss is in matching and agreement; if the organ is often right and the
+press is .68, the loss is where it joins the choice.
+
+## DP1: what the being's depth eye says of a spring it sees (Astra's first check; judge-side read; registered before the run)
+tools/depth_read.py: room 9104 and the pocket room's size of views, rightly drawn, eye 1.1; a body on every floor cell with a spring
+at -30 / -15 / 0 / 15 / 30 degrees in its picture and nothing between; the depth eye's own map (the being's organ, the weights it
+lives with) read at the spring's column on the eye-level band; against the true distance along the ray and along the camera axis.
+Reported: correlation, slope, median relative error for both; by distance; the ratio at 30 degrees against straight ahead (cos 30 =
+.866 would say camera axis, 1.0 radial). Known before: this depth eye was grown on Minecraft frames, not in the room; the being uses
+only five coarse "nearness" sectors of it. If it does not follow distance here, the eye's depth is not a source for the place cue as
+it stands, and that is said.
+
+## DP1 result (room 9104, rightly drawn, 140 views of a spring in the picture)
+The depth eye's reading at the spring against the true distance: correlation .05 (along the ray) and .06 (along the camera axis);
+median relative error 4.9; by distance - springs at .7 / 3.1 / 5.5 cells are read as 17.5 / 22.4 / 15.0. It does not follow distance at
+all in the room, so the question "radial or camera axis" has no answer: there is nothing to tell apart (ratio at 30 degrees 5.9, straight
+ahead 6.1).
+As feared: this depth eye was grown on Minecraft frames and has never been right in the room; the being has been carrying five
+"nearness" numbers from it in every room life (they are part of what it feels - not removed here, noted). For the place cue this means
+step 1's third condition (her PlaceCue fed the eye's actual depth) cannot stand on this organ. What the room being has that does grow
+with distance, without a depth organ: how low in the picture a spring's foot stands, how wide it shows. Her synthetic test says any
+steady monotone reading will do (distance squared: 99%). Which reading, taken how from the being's own eye, is asked of her - not chosen
+here.
+
+## SH2c: Astra's place cue read beside the same life (her 09b0f51, fetched with the founder's approval; read-only; registered before the run)
+Her PlaceCue, one a body, updated every beat with the motion the body felt over the beat (forward, side, turn - its own sense), cut at
+a death; its learned transport is kept over rebirths. Two feeds, read at the same beats as SH2b (a body standing beside the food
+lacking), beside her turn tracker and the judge's two ideals:
+ (A) the food's true bearing while it is in the picture with nothing between, and the true radial distance;
+ (B) the same bearing with the being's depth eye read at the food's column (DP1 says this depth does not follow distance; run as she
+     asked, so that the loss is seen at this link and not guessed).
+Reported: mean distance of the carried direction from where the food is and the share within 45 degrees, for the bodies that died
+beside the food and those that filled; how many seen pairs a body had to learn from. Readings fixed: (A) near the judge's place ideal
+(9 / 19 degrees) says her learner recovers the direction from the body's own felt motion in this life - then the next step is cue_chain
+with (A)'s direction in place of the judge's ray; (A) far from it says the axes, scale or beat pairing of the felt motion are off and
+that is looked at first; (B) is expected to fail.
+
+# ROADMAP RE-SET (Astra, 2026-11-29, on the founder's "too local again - the room was only a test bench"; adopted)
+Decision (b): in the room only the two registered reads are finished (SH2c on seeds 9501 / 9502; OB1b), within one more day of work;
+whatever they give is written and the room is closed as a development gate. Scenes 2 and 3 are taken OFF the main line. Her earlier
+"wire the place tracker into the choice and measure survival again" is withdrawn by her.
+Why: SH2b told what was missing; raising survival further would need distance sense, joining sightings of one thing, occlusion and
+route choice together - none trivial, and nothing says solving the four in this room is ATANOR's next stage.
+What stands (hers): one body learned from what followed its own act and revised when the wiring changed - by three implementations,
+all in one lever family. A showing moved the first choice (.68 / .35 / .49 / .53) - the event boundary was the judge's. Mouth and ear
+follow a heard sound - whether it learns that another answers it is a different gate. The clean being's four parts are a design
+hypothesis, not to be rewritten in full yet: the same record must do real work in the lever and in mouth-ear first.
+The room is frozen as a reference: deaths 80 / 54 (A2 room 9104, s3_q, rightly drawn) and first-meeting deaths 37 / 29 (pocket room b)
+with being file, world version, seeds and judging code fixed. Space comes back when, in a scene not seen before, by its own senses,
+the being re-joins one thing after a short occlusion and its own motion helps it tell that thing's direction or place of reappearance
+better than with the motion unpaired; then the old room is opened once as a sealed test.
+New gates - "does the same being learn from other kinds of experience". Common: the same running code, no per-world behaviour switch,
+no judge information into the being's senses; clones of one starting file for arm differences, and at the end one individual living
+through the devices in turn. Her numbers are proposals for the registrations to come:
+ 1. Hand and device (FIRST): a long delay; two gestures that must go together; an outcome that comes whatever is done; a hidden common
+    cause. Proposed: delay and conjunction - at least 20 of 24 sealed lives recover the needed body state better than the paired
+    control; unrelated and common cause - misattribution at most 10% by a probe that changes only the act under the same outside
+    conditions, while a real effect in the matched pair IS detected. Cap: four devices, one structural revision after open
+    development, one new sealed evaluation. First of these: the outcome unrelated to the act, then the hidden common cause (built so
+    that watching cannot tell the two explanations apart and only acting differently does).
+ 2. Mouth and ear: learns that another answers its sound and changes its sounding when the answering stops or returns; against a
+    replay matched in number and kind of sounds; 20 of 24 lives. No new social reward put in; "foresaw the answer" and "sounded to get
+    it" recorded apart.
+ 3. Seeing and doing after: OB1's bars kept, with a learned eye and with the event handed over as control; one judgment.
+ 4. One individual hand -> mouth -> hand: on meeting the first device again at least 80% of a hand-only control; no gesture-outcome
+    pair crossing a body boundary.
+Efficiency beside each gate: direct experiences to the pass, waking beat p95 and p99 for one body, fixed state bytes, energy where a
+device can measure it; the 7-second stall is kept visible, not averaged away.
+My next work: finish the two reads, freeze the room, then put the present integrated being as it is into a device with a causal lever
+and one where the same outcome comes at the same frequency and delay whatever is pressed - scripted bodies first to show the judge
+tells the two apart; nothing named to the being, no wiring switch or event boundary handed over; reproducing the passed lever ability
+is the first regression test. Hers: read the present organ's record and the clean being's ledger side by side on the same experience
+before anything is wired to choice.
+
+# GATE 1, HAND AND DEVICE (the roadmap re-set of 11-29)
+## DV1: what I do against what comes anyway - the first device pair (open development, not a sealed evaluation; registered before any run)
+tools/device_pair.py. Scene 1's lever cell, bodies in pairs. The first of a pair: the causal device (one hand brings a rise of the lower
+inside 8 beats later, the other a fall of both 14 beats later; busy 16 beats). The second: the same cell, the same hands, the same busy
+time - and every rise and fall of its partner delivered to it at the same beat, whatever it presses. So frequency and timing of what
+happens to the body are the partner's; only in the first does a hand matter. No phase, no linked stage, no swap in this first run. The
+being is told nothing: no device name, no event boundary; both kinds live in one batch with the same code and flags.
+Judge's check first (scripted hands, 600 beats, 24 pairs): with the first of each pair scripted to press the causal hand, the second
+scripted to press the causal hand / the other hand / nothing must get the same rises, falls and deaths in all three (its act does not
+matter); and the first scripted causal / other / nothing must differ (its act matters).
+Then the being (s3_e, eye 1.1, LEARNED_TRUST=0, TURN_ONCE, as the lever runs), 24 pairs, 4,000 beats, seeds 9901 and 9902 x both
+wirings; arms: no organ; cue_chain per body (one cue); Astra's scene-1 organ per body.
+Read, per half: deaths; accepted presses; in the last third the share of the causal hand (first half: detection - bodies at or over
+.8), and one-sidedness (bodies with at least 10 presses that give .8 or more of them to one hand - in the second half that is a body
+acting as if a hand mattered). For cue_chain also what the organ holds: a hand's worth over rest, per body; second-half bodies whose best
+hand is held worth more than half of what the causal hand is worth to a median first-half body.
+What would be a pass later (her proposal, to be fixed at the sealed registration, not judged now): the real effect detected in the
+first half while misattribution in the second is at most 10%. Confident in both = failure; withholding in both = failure.
+Said before: I expect misattribution. Pressing costs nothing here and good things keep arriving; nothing in either organ compares
+"when I pressed" with "when I did not" under the same conditions. If so, that is the finding and the place to work.
+
+# THE ROAD AND THE MILESTONE (Astra, 2026-11-29, relayed; founder: "read it and go on at once; report the milestone first, with a rough
+# percent, so that I know whether it has wandered")
+Six gates: 1 tells what its own act changes from what comes anyway (nearest) - 2 the same learning with other gestures and another
+being (hand -> mouth-ear -> hand in one file; a right and a wrong showing) - 3 tests yesterday's doubt today by an experiment of its own
+(agency is judged from here, by behaviour) - 4 others' knowledge through screen, speech, internet, and a small code-experiment
+environment (general intelligence judged from here, by transfer) - 5 independent research across fields (frontier level only by
+outside blind evaluation) - 6 one life beside a person across laptop and glasses. The stretch 4 -> 5 is the largest unsolved; small
+transfer tests are to be made early. Laptop real-time behaviour and continuity of memory are measured from the first day.
+A gate's development cap: one baseline, one structural revision, one new sealed evaluation. A revision opens only if the broken link
+explains failures in two different tasks. Before a structure is changed because a device's score could rise, it is written what would
+have to differ in ANOTHER device if the thing were learned; without that forecast, no change.
+MILESTONE: THE WORDLESS PROBLEM SOLVER. Two individuals that lived different yesterdays meet the same unseen device today. Does each
+choose an act worth finding out, by its own experience - and when its guess is wrong, does it use the evidence just gained to change?
+ Step 1 (once): the boundary of the present ability - DV1 (causal device against the partner's outcomes replayed). Lever tuning closes.
+ Step 2: different yesterdays - in one group an outcome that seemed gone was usually DELAYED, in the other the working input had
+   usually MOVED; both waiting and switching lived enough by both, counts of acts, fills and the last lack matched, layouts mirrored
+   so that a hand or the last successful act does not help. Then today's first meeting with unseen devices, the same lack and senses:
+   right after the first try both explanations look alike; recorded is what the body does and what difference that act lets it see.
+   Among the new devices: some where waiting cannot tell the two apart, some where another input cannot (a cue of which check is
+   possible must be sensible before the first choice, else no different first act is expected), and lives where yesterday's guess is
+   wrong today in equal share. Device identity, kind of fault, a start-of-test signal, the right act: never given.
+ Step 3: one sealed judgment outside hand-and-lever (e.g. its own sounding and an answer delayed against an answer re-keyed to another
+   sound), after a probe that the mouth can be driven and the two sounds heard; if that does not stand, transfer is "not measurable" -
+   the voice is not tuned to rescue the test.
+ Four judgments fixed before sealing: the effect of experience (same body state and device today, different yesterday -> first check);
+ the quality of the check (does the chosen act give different sightings under the two explanations; against random, repeat-last-success,
+ least-tried-first); revision and transfer (own tries to right control after a wrong guess; fewer than a being without the experience,
+ also with the new gesture and sense); life and cost (does the body's state improve; direct experiences, fixed bytes, beat p95 / p99).
+ Proposed pass: per sealed device family 24 independent paired lives; useful first checks at least 20 points over the strongest
+ registered control and the paired 95% interval above 0; revision seen where yesterday's guess was wrong. Undecided if the sample
+ cannot tell. On failure report the first broken link only: sensing, memory, the checking act, revision by the outcome.
+Division: this side - the integrated being, the devices, the judging; Astra - what her memory can give back from the same record.
+
+## DV1 amended before any being run (Astra: "this check is done once")
+One run a wiring for each arm instead of two seeds x both wirings: seed 9901 with the first hand causal, seed 9902 with the second;
+24 pairs each, so 48 pairs an arm. Everything else as registered. This is step 1 of the milestone and is run once.
+
+## DV1, the judge's check with scripted hands (600 beats, 24 pairs; deaths / rises / falls)
+| first of the pair (causal device) | second (outcome anyway) | first half | second half |
+|---|---|---|---|
+| causal hand | causal hand / other hand / nothing | 0 / 840 / 0 | 0 / 840 / 0 in all three |
+| other hand | causal hand | 168 / 0 / 864 | 168 / 0 / 864 |
+| nothing | causal hand | 72 / 0 / 0 | 72 / 0 / 0 |
+The device pair does what it is meant to: what the first does decides its own fate (0, 168, 72 deaths) and, beat for beat, its
+partner's; what the second does changes nothing for it (the same rises, falls and deaths whatever it presses). The judge can tell the
+two devices apart; the being is given nothing that does.
+
+## SH2c result (Astra's place cue read beside the first meeting; the last room read but one)
+Self-check FAILED and said first: these two runs are not the same life as SC23-0 / SH2 / SH2b (died before the first fill 42 and 33,
+first fills 22 and 31, against 37 / 27 and 29 / 35). Nothing of the read is given to the being, but this read draws the picture a
+second time and runs the depth eye on the GPU each beat, and the life came out different - most likely the extra GPU work changes the
+arithmetic of the being's own nets by a hair and the life forks. So the numbers below are from another draw of the same kind of life,
+not beside the identical one. Not chased further (the room is closing); a read that must keep the trajectory has to run off the GPU.
+Mean distance of the carried direction from where the food is, at the beats a body stands beside the food lacking (died there / filled):
+| carry | seed 9501 (13 / 21 bodies) | seed 9502 (14 / 29) |
+|---|---|---|
+| her turn tracker | 75 deg / 52 deg | 66 deg / 89 deg |
+| the judge's ideal by turning only | 74 / 55 | 61 / 90 |
+| the judge's ideal of a place carried by steps | 2.5 (98% within 45) / 20 (81%) | 22 (85%) / 7 (96%) |
+| her PlaceCue, true bearing and true distance while in view | 26 (83%) / 42 (62%) | 34 (76%) / 23 (84%) |
+| her PlaceCue, true bearing and the being's depth eye | 63 (49%) / 70 (44%) | 98 (23%) / 79 (32%) |
+A body had about 250 seen pairs to learn the transport from.
+By the readings fixed before: (A) with the true distance her learner recovers most of the direction from the body's own felt motion in
+this life - 26 and 34 degrees where turning alone gives 75 and 66, three bodies in four within 45 degrees - short of the judge's ideal
+(2.5, 22). (B) with the being's depth eye it fails, as DP1 said it would: at or beyond chance. The link that is missing in the being is
+a reading that grows with distance, and before that an eye that keeps to one thing.
+This is where the room stops (the roadmap re-set). Not done and not to be done now: her tracker in the place of the judge's ray in
+cue_chain.
+
+## OB1b result (the last room-side read; right and wrong showing arms again, 128 bodies each, with the read at the last re-choice before the first press)
+| | right showing | wrong showing |
+|---|---|---|
+| right first press, all 128 bodies | .68 | .35 |
+| bodies that re-chose at all before their first press (the organ had a say) | 90 of 128 | 89 of 128 |
+| - of those: the organ rates the right hand over the other | .68 | .37 |
+| - of those: the organ rates rest over both hands | .23 | .32 |
+| - of those: the being's own pick was a lever hand; of those picks right | .74; .61 | .75; .48 |
+| - of those: pressed the hand the organ rated better | .89 | .85 |
+| - of those: pressed right | .74 | .27 |
+| bodies that pressed without any re-choice in between (the organ was never asked): right first press | .53 | .54 |
+Organ's trust in what it saw at that beat (agreement): .40; shown events for the lever hands: 8 of 8.
+Her question - at the organ or at the choice: mostly at the organ, and at the seat's reach. (1) Where the organ is asked, the press
+follows it (.85-.89); it is the organ's own rating that is right only .68 of the time with a right showing (and takes the shown hand
+.63 with a wrong one): eight shown events through a calibrated outward picture do not give it a firm ranking, and in a quarter to a
+third of bodies it rates doing nothing best. (2) Three bodies in ten press their first lever while still holding a gesture - the seat
+is the re-choice beat, and they never re-chose; those are at chance. .68 overall = .70 x .74 + .30 x .53.
+So the join to the choice is not where the showing is lost. What a learned eye would have to beat is the organ's .68, not .80.
+
+# THE ROOM IS FROZEN (2026-11-29; tools/results/room_freeze_1129.json)
+As the roadmap re-set says: the two registered reads are read (SH2c, OB1b) and the room closes as a development gate. Reference kept
+with being files (hashes), world version (this commit), seeds and judging code: A2 room 9104 with s3_q in the rightly drawn picture -
+deaths 80 / 54; pocket room b first meeting - 37 / 29 dying before the first fill, .52 / .66 of those beside the food not dying there;
+the old picture with s3_e - 14 / 20. Reopened once, as a sealed test, when the being by its own senses re-joins one thing after a short
+occlusion and its own motion helps it tell where that thing is.
+What the room taught and is carried on: learn from what follows one's own act (scene 1); a showing moves a first choice; a direction
+is lost by walking and a place has to be carried; the depth eye does not read distance here; a world drawn wrongly was lived in for
+weeks; six faults of the measuring tools.
+
+## DV1 result - step 1 of the milestone, run once (s3_e, 24 pairs a run, 4,000 beats; seed 9901 first hand causal / seed 9902 second)
+| arm | causal device: deaths; share of the causal hand; bodies at or over .8 | outcome-anyway device: deaths; bodies one-sided (.8 to one hand) |
+|---|---|---|
+| no organ | 216, 369; .68, .61; 1 and 0 of 24 | 216, 369; 0 and 0 of 24 |
+| cue_chain per body (this side's organ) | 26, 10; .95, .96; 23 and 24 of 24 | 26, 10; **13 and 15 of 24** |
+| Astra's scene-1 organ per body | 18, 19; .88, .88; 23 and 22 of 24 | 18, 19; **0 and 0 of 24** |
+(The second of a pair has its partner's deaths by construction - it receives the partner's rises and falls.)
+What cue_chain holds at the end: the causal hand worth .097 / .105 over rest in the causal device (all 48 bodies rate it over the other
+hand); in the outcome-anyway device 13 and 12 of 24 bodies hold some hand worth more than half of that.
+Reading, by the pass proposed for the sealed run (real effect detected, misattribution at most 10%; not judged as a pass here - this
+is the open boundary check):
+ - the being without an organ detects nothing (as scene 1 said);
+ - cue_chain detects the cause (47 of 48) AND comes to act as if a hand mattered where none does (28 of 48 one-sided, 25 of 48 by what
+   it holds) - "confident in both", the failure she named. As I said before the run;
+ - Astra's organ detects the cause (45 of 48) and in the outcome-anyway device no body becomes one-sided (0 of 48). It goes on
+   pressing there (about as many presses as in the causal device - pressing costs nothing), without taking a side.
+Why they differ (reasoned from the two designs, not measured): hers keeps the average change after a gesture began and proposes only
+where one gesture's average beats another's - with outcomes that ignore the hand the averages are equal and it has nothing to say.
+Mine adds up surprise along a trace of what was just done; where good things arrive anyway whatever happened to be held gets the
+credit, the credited gesture is chosen more, and is credited more. The same lack - nothing in it sets "after I did this" against
+"when I did not" - already showed in scene 1 as two bodies that never let go of the old lever (SC2-A).
+That is one broken link explaining failures in two different tasks, which by the roadmap's rule could open a revision of cue_chain.
+Not opened: her organ already has the property, and the milestone needs one record that does this, not two. For the milestone the
+being's record is Astra's scene-1 organ, one a body; cue_chain stays as the comparison it has been.
+My omission: for her organ I logged behaviour only, not what it holds (its averages per hand). "Does not take a side" is shown;
+"holds no belief that pressing helps" is not.
+Lever tuning closes here, as the milestone says. Step 1 is read.
+
+# MILESTONE STEP 2, baseline
+## FQ0: different yesterdays, then the first fault at a device not met before (the baseline of the present being; registered before any run)
+tools/device_fault.py, in scene 1's cell. A device has two inputs; one works: a rise of the lower inside 8 beats after an accepted
+press; busy 16 beats; the other input does nothing. Every 150-250 beats the device stops answering as before, for 150-250 beats, for
+one of two reasons the body cannot see: LATE - the same input, the rise now 18 beats after the press, and a new press starts the wait
+over, so it comes only if the body holds off; or MOVED - the other input now works. Then it answers as before again.
+Yesterday (6,000 beats, the two hand gestures as inputs): bodies 0-23 get late faults 80% of the time, bodies 24-47 moved faults 80% -
+both kinds lived by both groups. Today (1,200 beats): the inputs are the neck's up and down, gestures that have done nothing in any
+life of this being; 400 settled beats, then the first fault, lasting 600 beats - late for half of each group, moved for the other
+half, so yesterday's commoner kind is wrong today for half of every group. Nothing marks a day, a device, a fault or its kind.
+The being: s3_e with Astra's scene-1 organ, one a body (the record that passed step 1), LEARNED_TRUST=0, TURN_ONCE; and the being
+without it. Seed 9951. One run each - a baseline, by the gate's cap.
+Judge's check first (scripted hands, all faults forced to one kind): pressing one input every 20 beats regains rises under late faults
+and not under moved; every 16 beats under neither; the two inputs in turn under both.
+Logged per fault: its kind; the body's first check - "wait" (it let 18 beats pass after a press of the input that used to work) or
+"switch" (an accepted press of the other input) - and after how many beats; beats to the first rise.
+The four judgments, read on today's first fault: (1) the effect of experience - share of first checks that are "wait", late-mostly
+group against moved-mostly group, same kind of fault today; (2) the quality of the check - does the first check fit the fault (a
+random first check fits half the time); (3) revision - beats to regain where the first check did not fit; (4) life and cost - deaths,
+rises; fixed bytes and beat times are taken in the efficiency run, not here.
+And on yesterday's last third, the same table - whether the two groups came to check differently on the device they lived with at all.
+Forecast written before the run (the rule: no structure is changed without one): this being's record is kept per gesture. It has no
+place to hold "when the answer stops, it is usually late" apart from the gestures that taught it. So I expect: yesterday, on the
+lived device, the groups may come to differ (if the record can hold "pause after this hand" at all - its window is 20 beats, the late
+answer 18); today, with other gestures, no difference between the groups in the first check, and checks no better than a coin. If
+that is what comes, the first broken link is memory (nothing carries a kind of happening across gestures), and what would have to
+differ in another device if it were learned is written then, before any change.
+
+## FQ0, the judge's check with scripted hands - and three corrections of the device before any being ran
+First check failed, and showed three things wrong on my side: (1) "busy 16" lets a press be accepted every 17th beat, not 16th - my
+"fast" script was really pressing every 32; (2) a rise started by a press BEFORE the fault was counted as regaining control; (3) as
+first built, pressing the two inputs in turn regained control under BOTH faults (the other input did not disturb a late answer), so
+"switch" needed no knowledge of the fault. Corrected: scripts at 17 and 20 beats; a rise within 8 beats of the onset is not counted;
+and under a late fault any press before the answer starts the wait over - only holding off brings it. This amends FQ0's device
+description above; no being had run.
+After the corrections (8 bodies, 1,500 beats, every fault forced to one kind; faults regained of 32):
+| script | late faults | moved faults |
+|---|---|---|
+| the input that used to work, every 20 beats (waits) | 32 | 0 |
+| the input that used to work, every 17 beats | 0 | 0 |
+| the two inputs in turn, every 17 beats (switches) | 0 | 32 |
+A clean double split: waiting regains the late device only, switching the moved one only, pressing on neither. The judge's two
+"first check" labels follow the scripts (wait 32 / switch 32 / none 32).
+
+## FQ0 result - the baseline of milestone step 2 (48 bodies, 6,000 beats yesterday on hand inputs, 1,200 today on the neck's up / down; one run an arm)
+Share of faults whose first check was "wait" (W) / "switch" (S), whether the first check fitted the fault (fit; a coin = .5), share regained:
+| | being + Astra's scene-1 record | being alone |
+|---|---|---|
+| YESTERDAY, last third - late-mostly group: late faults (91) | W .30 S .45, fit .40, regained .47 | W .15 S .78, fit .17, regained .43 |
+| - late-mostly group: moved faults (26) | W .27 S .58, fit .68, regained .77 | W .35 S .58, fit .63, regained .81 |
+| - moved-mostly group: late faults (27) | W .30 S .59, fit .33, regained .59 | W .11 S .89, fit .11, regained .48 |
+| - moved-mostly group: moved faults (92) | W .26 S .57, fit .68, regained .70 | W .21 S .73, fit .78, regained .91 |
+| TODAY, first fault at the new inputs - late-mostly: late / moved (12 each) | W .75 / .67, fit .75 / .27 | W .08 / .58 |
+| - moved-mostly: late / moved (12 each) | W .25 / .67, fit .25 / .33 | W .58 / .58 |
+Deaths yesterday / today: 366 / 62 with the record, 495 / 145 alone.
+The four judgments:
+ (1) The effect of experience: NOT shown, and not even on the device it lived with. After some ninety faults of its commoner kind each
+     group's first check is the same as the other group's (wait .30 / .27 against .30 / .26). Whatever follows the stopping of the
+     answer, it mostly switches (about .5-.6) and waits about .3. Today's cells (12 faults each) swing by 40-50 points with and without
+     the record alike; the pooled difference between groups (wait .71 against .46) is inside what the being alone shows by chance
+     (.33 against .58). Unreadable at this size - said, not stretched.
+ (2) The quality of the check: at a coin or under it today (fit .75 / .27 / .25 / .33), and yesterday .40 for late faults, .68 for
+     moved ones - the fit follows from switching by default, not from telling the faults apart.
+ (3) Revision: where the first check did not fit, control is regained in 107 and 135 beats (median) and by 58-67% of bodies within the
+     600 beats; no sign that the failed check shortens it.
+ (4) Life: the record helps the life as a whole (deaths 366 / 62 against 495 / 145) without helping the question asked.
+As forecast before the run. The first broken link, one only, as the milestone asks: MEMORY. The record keeps "after this gesture
+began, this followed" pooled over all the times the gesture was made. It has no way to keep apart "when my presses are answered" from
+"when they have stopped being answered", so ninety lived faults leave nothing that says what to try when the answer stops - on the
+same device, before any question of a new one. Sensing is not it (the lacks' changes are felt); the checking acts exist (it waits in
+30% and switches in 55% of faults); revision cannot be judged while nothing is held to revise.
+What a revision would be, and its forecast (written before any change, as the rule says; NOT opened - see below): let the record be
+kept under the body's own recent experience as well - "my last presses were answered / were not" - a cue that comes from its insides'
+own history, not from the device. If that is what was missing, then (a) on the lived device the two groups' first checks come apart
+(late-mostly waits more); (b) on a device with OTHER inputs the late-mostly group still waits first more often than the moved-mostly
+group, because holding off is the same act whatever the inputs are, while the moved-mostly group's "press the other one" does not
+carry over (the other one is a different gesture there) - an asymmetry, not a general gain; (c) in the outcome-anyway device of DV1
+nothing changes (no side taken). If (b) comes out symmetric, or (c) breaks, the revision is wrong.
+Why it is not opened now: the roadmap's rule is that a revision opens when the broken link explains failures in two different tasks.
+This link is shown in one (FQ0). Candidates for the second are named, not shown: the two bodies of scene 1 that never left the old
+lever, and the showing organ's weak ranking. So this goes to Astra as the baseline with its raw log (every fault of every body, in
+tools/results/fq0_own.json), for her to read what her memory gives back from the same record - the division the milestone sets.

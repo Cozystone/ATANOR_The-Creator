@@ -31,7 +31,7 @@ def main():
     defi = lambda x_: (1 - x_[:, [G.ins[2], G.ins[1]]].clamp(0, 1)).cpu().numpy()
     hand = B.hand.cpu().numpy(); idx = {tuple(c): i for i, c in enumerate(B.combos)}; combos = [tuple(c) for c in B.combos]
     swap_hand = torch.tensor([[idx[(c[0], c[1], h)] for h in range(3)] for c in combos], device=DEV)   # the same legs and neck with another hand
-    propose_on = [False]
+    propose_on = [False]; t_now = [0]; last_read = [None] * n; first_hand = [0] * n
 
     def cand(x_, pick, due, alw):
         if not propose_on[0] or a.arm == "watch":
@@ -39,6 +39,9 @@ def main():
         d = defi(x_); pk = pick.cpu().numpy(); du = due.cpu().numpy(); out = pick.clone()
         for i in np.nonzero(du)[0]:
             h0 = int(hand[pk[i]]); h1 = int(org[i].propose(h0, d[i], True))
+            if not seq[i][0] and t_now[0] >= T_off:                          # OB1b: the last re-choice before the body's first press - what the showing organ rates, what the pick held
+                o_ = org[i]; ch_ = o_.seen * (0.25 * o_.agreement); dr_ = o_.own_n > 0; ch_[dr_] = o_.own[dr_]; cs_ = np.square(np.clip(d[i] + ch_, 0, 1)).mean(axis=1)
+                last_read[i] = (h0, h1, float(cs_[1]), float(cs_[2]), float(cs_[0]), float(o_.agreement), int(o_.seen_n[1] + o_.seen_n[2]))
             if h1 != h0:
                 out[i] = swap_hand[pk[i], h1]
         return out
@@ -73,7 +76,7 @@ def main():
                     for h, ch in ev:
                         taken[i] += bool(org[i].observe(LOOK[h] + rng.normal(0, 0.03, 4).astype(np.float32), ch @ SHOW + rng.normal(0, 0.005, 3).astype(np.float32)))
             propose_on[0] = True
-        d_now = defi(x)
+        d_now = defi(x); t_now[0] = t
         act = Mi.choose(x); al = ~B.dead.clone()
         if ph < 0:
             f = RoomBody.step(B, act); hd_ = B.hand[act]; alive_ = ~w.dead      # the calibration device (Astra, third reply): either hand, the same - 8 beats later a rise or a fall by a coin
@@ -107,7 +110,7 @@ def main():
                 elif ph < 0 and hn[i] == 0 and t % 40 == i % 40:             # and the hand at rest, now and then (how rest looks, what draining shows)
                     pend[i] = (0, d_now[i].copy(), t + BUSY)
                 elif ph > 0 and pr[i] in (1, 2):                             # live: an accepted lone press opens an event
-                    pend[i] = (int(pr[i]), d_now[i].copy(), t + BUSY); seq[i][0 if t < T_a else 1].append(bool(pr[i] == good))
+                    pend[i] = (int(pr[i]), d_now[i].copy(), t + BUSY); first_hand[i] = first_hand[i] or (int(pr[i]) if t < T_a else 0); seq[i][0 if t < T_a else 1].append(bool(pr[i] == good))
             prev_h[i] = hn[i]
         if t == T_off - 1:
             for i in range(n):
@@ -127,6 +130,7 @@ def main():
             if all(s[k - 3:k + 1]):
                 return k + 1
         return 17
+    g1_ = 1 if not a.flip else 2
     first = [s[0][0] for s in seq if s[0]]; fa = [four(s[0]) for s in seq]; fb = [four(s[1]) for s in seq]
     r = dict(protocol="atanor_os/WORLD_A_PROTOCOL.md OB1", arm=a.arm, seed=a.seed, flip=a.flip, bodies=n, deaths_off_first_swapped=deaths,
              first_press_right=round(float(np.mean(first)), 3) if first else None, bodies_with_a_press=len(first),
@@ -137,7 +141,7 @@ def main():
              shown_events_taken_mean=round(float(taken.mean()), 2), direct_experience_before_contact_max=max(pre_own) if pre_own else None,
              agreement_mean=round(float(np.mean([o.report()["agreement"] for o in org])), 3), calibration_events_mean=round(float(np.mean([len(c) for c in cal])), 1), calibration_contacts_mean=round(float(cal_contacts.mean()), 1), seconds=round(time.time() - t0))
     assert r["direct_experience_before_contact_max"] == 0, "void: direct experience before the first contact"
-    print(json.dumps(r), flush=True); json.dump(dict(r, per_body=[dict(first=s[0][:16], swapped=s[1][:16]) for s in seq]), open(a.out, "w"), indent=1)
+    print(json.dumps(r), flush=True); json.dump(dict(r, per_body=[dict(first=s[0][:16], swapped=s[1][:16]) for s in seq], first_read=[dict(read=last_read[i], pressed=first_hand[i], right_hand=g1_) for i in range(n)]), open(a.out, "w"), indent=1)
 
 
 def defi_row(x_, i, G):

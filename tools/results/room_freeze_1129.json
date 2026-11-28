@@ -1,0 +1,65 @@
+{
+ "frozen": "2026-11-29",
+ "commit": "c549f4fe8d44b50fa9475e10bdea1cab43c0db89",
+ "being_files_sha256": {
+  "s3_q/mind.pt": "b309038f25190e6dc55b9e5407ea5d3ad71d648b487bfaa8fad0124ec3c19f1a",
+  "s3_q/going.pt": "f0d2354eb113d42bb7a62dcb187f5da02b4604848ab1632d8fc02f331d39bb35",
+  "s3_e/mind.pt": "4e626ef8b40922415c5ea1e91acc9d5175b5165a7601fb08d64c669da85555de",
+  "s3_e/going.pt": "22357edeade7221a29c60902fe7d3109f07e72a79aac734944857f56d91ade33",
+  "mc/mc_depth.pt": "ffa0e3cbbbfdcd25271ae0baaef563ef43fb08aec031d842528df76be1b49b0e"
+ },
+ "world": "atanor_os/emerge/room_body.py + room3d_gpu.py at this commit; ATANOR_RENDER_FIX=1 (wall tint behind springs); eye 1.1",
+ "recipe": "ATANOR_MISMATCH=1 ATANOR_LEARNED_TRUST=1 ATANOR_TURN_ONCE=1; re-read of reborn rows only (default)",
+ "references": [
+  {
+   "name": "A2 room 9104, s3_q, 64 bodies, 3,000 beats",
+   "command": "python -m tools.a2_moving_food OUT --lay 9104_0 --being s3_q --eye 1.1 --beats 3000 --circ 1 --rep {0,1}",
+   "deaths": [
+    80,
+    54
+   ],
+   "fills": [
+    [
+     394,
+     406
+    ],
+    [
+     538,
+     483
+    ]
+   ],
+   "results": [
+    "tools/results/rg2_q_on_r0.json",
+    "tools/results/rg2_q_on_r1.json"
+   ]
+  },
+  {
+   "name": "pocket room b first meeting, s3_q, 64 bodies, 2,000 + 2,000 beats",
+   "command": "python -m tools.s5_space OUT --being s3_q --eye 1.1 --test strong --cond b --learn 2000 --after 2000 --chain 1 --seed {9501,9502}",
+   "died_before_first_fill": [
+    37,
+    29
+   ],
+   "beside_and_did_not_die_there": [
+    "22/42",
+    "29/44"
+   ],
+   "results": [
+    "tools/results/sc23_base_9501.json",
+    "tools/results/sc23_base_9502.json"
+   ]
+  },
+  {
+   "name": "old picture reference (sky column over springs), s3_e",
+   "deaths": [
+    14,
+    20
+   ],
+   "results": [
+    "tools/results/rg2_e_off_r0.json",
+    "tools/results/rg2_e_off_r1.json"
+   ]
+  }
+ ],
+ "reopen_condition": "in a scene not seen before, by its own senses, the being re-joins one thing after a short occlusion and its own motion helps it tell that thing's direction or place of reappearance better than with the motion unpaired; then the room is opened once as a sealed test"
+}

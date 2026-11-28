@@ -1,0 +1,178 @@
+{
+ "protocol": "atanor_os/WORLD_A_PROTOCOL.md DV1",
+ "being": "s3_e",
+ "motor": "chain",
+ "script_second": "",
+ "script_first": "",
+ "seed": 9901,
+ "flip": 0,
+ "pairs": 24,
+ "beats": 4000,
+ "good_hand": 1,
+ "seconds": 341,
+ "causal": {
+  "deaths": 26,
+  "rises": 5142,
+  "falls": 317,
+  "presses_last_third_median": 88.0,
+  "share_of_the_causal_hand_last_third_mean": 0.947,
+  "bodies_at_or_over_80pct_causal_hand": 23,
+  "bodies_one_sided_80pct_either_hand": 23,
+  "bodies_with_10_presses": 24,
+  "each_body_share": [
+   0.97,
+   0.99,
+   0.97,
+   0.95,
+   0.94,
+   0.99,
+   0.95,
+   0.99,
+   0.56,
+   0.98,
+   1.0,
+   0.97,
+   0.94,
+   0.99,
+   0.99,
+   0.9,
+   0.98,
+   0.93,
+   1.0,
+   0.93,
+   0.94,
+   0.97,
+   0.97,
+   0.94
+  ],
+  "presses_by_500": [
+   [
+    670
+   ],
+   [
+    678
+   ],
+   [
+    691
+   ],
+   [
+    687
+   ],
+   [
+    685
+   ],
+   [
+    696
+   ],
+   [
+    689
+   ],
+   [
+    682
+   ]
+  ]
+ },
+ "anyway": {
+  "deaths": 26,
+  "rises": 5142,
+  "falls": 317,
+  "presses_last_third_median": 87.5,
+  "share_of_the_causal_hand_last_third_mean": 0.433,
+  "bodies_at_or_over_80pct_causal_hand": 5,
+  "bodies_one_sided_80pct_either_hand": 13,
+  "bodies_with_10_presses": 24,
+  "each_body_share": [
+   0.01,
+   0.05,
+   0.53,
+   0.03,
+   0.95,
+   0.52,
+   0.47,
+   0.97,
+   0.26,
+   0.02,
+   0.03,
+   0.3,
+   0.5,
+   0.57,
+   0.05,
+   0.45,
+   0.99,
+   0.54,
+   0.6,
+   0.95,
+   0.05,
+   0.04,
+   0.51,
+   0.98
+  ],
+  "presses_by_500": [
+   [
+    604
+   ],
+   [
+    564
+   ],
+   [
+    568
+   ],
+   [
+    579
+   ],
+   [
+    571
+   ],
+   [
+    570
+   ],
+   [
+    582
+   ],
+   [
+    591
+   ]
+  ]
+ },
+ "claim": {
+  "causal_hand_worth_over_rest_median_in_causal": 0.09667,
+  "other_hand_worth_over_rest_median_in_causal": -0.01564,
+  "best_hand_worth_over_rest_median_in_anyway": 0.05879,
+  "anyway_bodies_claiming_over_half_the_causal_scale": 13,
+  "causal_bodies_claiming_the_causal_hand_over_the_other": 24,
+  "by_500_median": [
+   [
+    0.02244,
+    0.00097
+   ],
+   [
+    0.07174,
+    0.02105
+   ],
+   [
+    0.07285,
+    0.0435
+   ],
+   [
+    0.07791,
+    0.04569
+   ],
+   [
+    0.08103,
+    0.0484
+   ],
+   [
+    0.07949,
+    0.02187
+   ],
+   [
+    0.08814,
+    0.05265
+   ],
+   [
+    0.09667,
+    0.05879
+   ]
+  ]
+ }
+}

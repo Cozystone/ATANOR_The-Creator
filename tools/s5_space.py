@@ -58,7 +58,7 @@ def set_cells(w, cells, kind):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("--being", required=True); ap.add_argument("--eye", type=float, default=0.0)
     ap.add_argument("--test", choices=["shortcut", "detour", "strong"], required=True); ap.add_argument("--learn", type=int, default=3000); ap.add_argument("--after", type=int, default=2000)
-    ap.add_argument("--chain", type=int, default=0); ap.add_argument("--organ", default="", choices=["", "own", "other"]); ap.add_argument("--shadow", default="")
+    ap.add_argument("--chain", type=int, default=0); ap.add_argument("--organ", default="", choices=["", "own", "other"]); ap.add_argument("--shadow", default=""); ap.add_argument("--place", default="")
     ap.add_argument("--cond", default="c", choices=["a", "b", "c"]); ap.add_argument("--seed", type=int, default=9501); ap.add_argument("--bodies", type=int, default=64)
     a = ap.parse_args(); V2["on"] = True
     if a.eye:
@@ -123,12 +123,12 @@ def main():
         if a.shadow:                                                       # SH2: Astra's cue and record, read beside the life (nothing returns to the being)
             if SHD is None:
                 from tools.shadow_cue import Shadow
-                SHD = Shadow(a.shadow, B, n, Mi.going, DEV)
+                SHD = Shadow(a.shadow, B, n, Mi.going, DEV, place_src=a.place)
             if PRE is not None and CH is not None:
                 SHD.read((PRE["beside"] & CH["live"]).cpu().numpy(), w, act.cpu().numpy(), SHD.defi(x))
         al = ~B.dead.clone(); f = B.step(act); x2 = O(B.raw()); died = al & B.dead
         if a.shadow:
-            SHD.update(w, act.cpu().numpy(), B.felt[:, 2].cpu().numpy(), SHD.defi(x), SHD.defi(x2), died.cpu().numpy(), felt=B.felt.cpu().numpy())
+            SHD.update(w, act.cpu().numpy(), B.felt[:, 2].cpu().numpy(), SHD.defi(x), SHD.defi(x2), died.cpu().numpy(), felt=B.felt.cpu().numpy(), body=(B if a.place else None))
         if a.organ:
             ORG.record(cue_now[0], act, whole_(x2) - whole_(x), cue_of_(), died)
         P[k]["deaths"] += int(died.sum()); P[k]["beats"] += 1

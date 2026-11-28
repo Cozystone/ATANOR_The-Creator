@@ -1495,3 +1495,19 @@
 - 2026-11-29 `86e241e1` SH2b: the direction is lost by walking, not by the turn gain (turn-only ideal 85 / 61 deg like her tracker; a place carried by steps 9 / 19 deg); Astra bundle 11-29B complete
 - 2026-11-29 `20cc05fa` Roadmap and state updated to 11-29; export list extended
 - 2026-11-29 `a3bc4efe` Public notes: name Astra's voice repository generically
+- 2026-11-29 `9a9dff91` Astra's fifth reply recorded; OB1b registered
+- 2026-11-29 `0d2131af` DP1: the being's depth eye does not follow distance in the room (corr .05) - grown on Minecraft frames; not a source for the place cue
+- 2026-11-29 `701f9ef4` lever_watch: first-press read (OB1b)
+- 2026-11-29 `94db3879` Request to Astra: re-set the roadmap from outside (the founder: too local again; the room was only a test bench); SH2c registered and wired
+- 2026-11-29 `b6916ffb` Roadmap re-set by Astra adopted: the room closes as a gate after two reads; new gates - the same being learning from other kinds of experience (hand and device first)
+- 2026-11-29 `42dd7931` DV1 registered: what I do against what comes anyway (gate 1, first device pair); tools/device_pair.py
+- 2026-11-29 `1c669176` The road (six gates) and the milestone 'the wordless problem solver' recorded
+- 2026-11-29 `8270df83` DV1 amended: one run a wiring
+- 2026-11-29 `779e63c9` DV1: scripted-hand check passes - the first body's act decides, the second's changes nothing
+- 2026-11-29 `c549f4fe` SH2c: her place cue recovers most of the direction with true distance (26, 34 deg), fails with the being's depth eye; the read forked the life (self-check failed, said)
+- 2026-11-29 `c74786d2` OB1b: the showing is lost at the organ's own rating (.68) and at the seat's reach (30% never re-chose), not at the join; THE ROOM IS FROZEN
+- 2026-11-29 `81422811` DV1 (milestone step 1): cue_chain detects the cause and misattributes where none is (28/48); Astra's organ detects it and takes no side (0/48); the being alone detects nothing
+- 2026-11-29 `f56047d0` FQ0 registered: different yesterdays, the first fault at a device not met before (milestone step 2, baseline); tools/device_fault.py
+- 2026-11-29 `8404aad4` FQ0: device corrected by the scripted check (17-beat press period, pre-fault rises, any press restarts a late answer); clean double split
+- 2026-11-29 `9aa000dc` FQ0 (milestone step 2 baseline): ninety lived faults leave no difference in what the being tries when the answer stops; first broken link = memory; revision forecast written, not opened
+- 2026-11-29 `ff3e42a8` Astra bundle 11-29C (milestone steps 1 and 2 baseline); roadmap rewritten to the six gates and the milestone; export list extended

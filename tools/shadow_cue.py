@@ -10,7 +10,15 @@ from atanor_os.emerge.room3d_gpu import FOOD
 
 
 class Shadow:
-    def __init__(self, src, B, n, G, dev):
+    def __init__(self, src, B, n, G, dev, place_src=""):
+        self.pcA = self.pcB = None
+        if place_src:                                                    # SH2c: Astra's place cue, fed true bearing + true distance (A) and true bearing + the being's depth eye (B)
+            sp2 = importlib.util.spec_from_file_location("place_src", place_src); m2 = importlib.util.module_from_spec(sp2); sp2.loader.exec_module(m2)
+            from atanor_os.emerge.mc_depth import DepthEye, PH, PW, H0, CROP
+            from tools.need_fork import DEPTH
+            from atanor_os.emerge.room_body import FY, W
+            self.pcA = [m2.PlaceCue() for _ in range(n)]; self.pcB = [m2.PlaceCue() for _ in range(n)]; self.DE = DepthEye(DEPTH, dev); self.geom = (PH, PW, int(H0 / 2 * PH / (H0 - CROP)), FY, W)
+            self.dA = np.zeros((n, 2)); self.dB = np.zeros((n, 2)); self.pairs = np.zeros(n); self.was_in = np.zeros(n, bool)
         sp = importlib.util.spec_from_file_location("clean_src", src); mm = importlib.util.module_from_spec(sp); sp.loader.exec_module(mm)
         self.n, self.dev, self.G = n, dev, G; codes = np.array(B.combos); M = len(codes)
         self.comps = np.zeros((M, 14), np.float32); self.comps[np.arange(M), codes[:, 0]] = 1; self.comps[np.arange(M), 6 + codes[:, 1]] = 1; self.comps[np.arange(M), 11 + codes[:, 2]] = 1
@@ -18,7 +26,7 @@ class Shadow:
         self.trk = [mm.TurningCue() for _ in range(n)]; self.fld = [mm.OutcomeField(2, 14, 2) for _ in range(n)]
         self.cue = np.zeros((n, 2)); self.prev = -np.ones(n, int); self.saw = np.zeros(n, bool); self.fovh = float(B.cols.abs().max())
         self.rot = np.full(n, np.nan); self.vec = np.full((n, 2), np.nan)       # SH2b: the judge's two ideal carries (bearing by turning alone; a place by steps and turning)
-        z = lambda: np.zeros(n); self.a = dict(i_n=z(), i_rot=z(), i_rot_ok=z(), i_vec=z(), i_vec_ok=z(), beats=z(), saw=z(), alive=z(), err=z(), err_ok=z(), pref=z(), pref_to=z(), t_to=z(), t_aw=z(), hand=z(), lev=z())
+        z = lambda: np.zeros(n); self.a = dict(pA_n=z(), pA=z(), pA_ok=z(), pB_n=z(), pB=z(), pB_ok=z(), i_n=z(), i_rot=z(), i_rot_ok=z(), i_vec=z(), i_vec_ok=z(), beats=z(), saw=z(), alive=z(), err=z(), err_ok=z(), pref=z(), pref_to=z(), t_to=z(), t_aw=z(), hand=z(), lev=z())
 
     def defi(self, x):
         return (1 - x[:, [self.G.ins[2], self.G.ins[1]]].clamp(0, 1)).cpu().numpy()
@@ -42,6 +50,10 @@ class Shadow:
             if not np.isnan(self.rot[i]):
                 wr = lambda q: abs((q - bear[i] + math.pi) % (2 * math.pi) - math.pi); e1 = wr(self.rot[i]); e2 = wr(math.atan2(self.vec[i, 1], self.vec[i, 0]))
                 a["i_n"][i] += 1; a["i_rot"][i] += e1; a["i_rot_ok"][i] += e1 < math.pi / 4; a["i_vec"][i] += e2; a["i_vec_ok"][i] += e2 < math.pi / 4
+            if self.pcA is not None:
+                for nm, dv in (("pA", self.dA[i]), ("pB", self.dB[i])):
+                    if np.linalg.norm(dv) > 0:
+                        e3 = abs((math.atan2(dv[1], dv[0]) - bear[i] + math.pi) % (2 * math.pi) - math.pi); a[nm + "_n"][i] += 1; a[nm][i] += e3; a[nm + "_ok"][i] += e3 < math.pi / 4
             a["beats"][i] += 1; a["saw"][i] += self.saw[i]; a["t_to"][i] += nk == to; a["t_aw"][i] += nk == 3 - to; a["hand"][i] += self.hand[act[i]] == 2
             if rel > 0.05:
                 e = abs((math.atan2(c[1], c[0]) - bear[i] + math.pi) % (2 * math.pi) - math.pi); a["alive"][i] += 1; a["err"][i] += e; a["err_ok"][i] += e < math.pi / 4
@@ -49,9 +61,22 @@ class Shadow:
                 cost = lambda d: float(np.square(np.clip(d_now[i] + d, 0, 1)).mean())
                 a["pref"][i] += 1; a["pref_to"][i] += cost(d_to) < cost(d_aw); a["lev"][i] += lev
 
-    def update(self, w, act, turn, d0, d1, died, felt=None):
+    def update(self, w, act, turn, d0, d1, died, felt=None, body=None):
         """Called once a beat after the world's step, with the executed gesture and the body's own felt turn."""
         bear, inview = self.food_view(w); dist = ((w.src[:, 1].float() + 0.5) - w.pos).norm(dim=1).cpu().numpy()
+        if self.pcA is not None and felt is not None:
+            PH, PW, cy, FY, W = self.geom; edep = None
+            if body is not None:
+                import torch.nn.functional as F_
+                small = F_.interpolate(body.render().float().permute(0, 3, 1, 2) / 255.0, size=(PH, PW), mode="bilinear", align_corners=False); dm = self.DE.depth(small)[:, max(cy - 4, 0):cy + 4].median(1).values.cpu().numpy()
+                cols = np.clip(np.round((W / 2 + FY * np.tan(np.clip(bear, -1.2, 1.2))) * PW / W).astype(int), 0, PW - 1); edep = dm[np.arange(self.n), cols]
+            for i in range(self.n):
+                if died[i]:
+                    self.pcA[i].cut(); self.pcB[i].cut(); self.dA[i] = 0; self.dB[i] = 0; self.was_in[i] = False; continue
+                eye = np.array([math.cos(bear[i]), math.sin(bear[i])]) if inview[i] else None
+                self.dA[i] = self.pcA[i].update(eye, float(dist[i]) if inview[i] else None, felt[i])
+                self.dB[i] = self.pcB[i].update(eye, float(edep[i]) if (inview[i] and edep is not None) else None, felt[i])
+                self.pairs[i] += bool(inview[i] and self.was_in[i]); self.was_in[i] = bool(inview[i])
         for i in range(self.n):
             if died[i]:
                 self.rot[i] = np.nan; self.vec[i] = np.nan
@@ -90,5 +115,8 @@ class Shadow:
                              record_favours_turn_toward_of_live=sh(a["pref_to"][ix], a["pref"][ix]), leverage_mean=round(float(a["lev"][ix].sum() / max(a["pref"][ix].sum(), 1)), 3),
                              ideal_turn_only_error_deg=round(float(np.degrees(a["i_rot"][ix].sum() / max(a["i_n"][ix].sum(), 1))), 1), ideal_turn_only_within_45=sh(a["i_rot_ok"][ix], a["i_n"][ix]),
                              ideal_place_by_steps_error_deg=round(float(np.degrees(a["i_vec"][ix].sum() / max(a["i_n"][ix].sum(), 1))), 1), ideal_place_by_steps_within_45=sh(a["i_vec_ok"][ix], a["i_n"][ix]),
+                             place_cue_true_distance_error_deg=round(float(np.degrees(a["pA"][ix].sum() / max(a["pA_n"][ix].sum(), 1))), 1), place_cue_true_distance_within_45=sh(a["pA_ok"][ix], a["pA_n"][ix]), place_cue_true_distance_beats=sh(a["pA_n"][ix], b),
+                             place_cue_eye_depth_error_deg=round(float(np.degrees(a["pB"][ix].sum() / max(a["pB_n"][ix].sum(), 1))), 1), place_cue_eye_depth_within_45=sh(a["pB_ok"][ix], a["pB_n"][ix]),
+                             seen_pairs_to_learn_from_median=(float(np.median(self.pairs[ix])) if self.pcA is not None else None),
                              turned_toward=sh(a["t_to"][ix], b), turned_away=sh(a["t_aw"][ix], b), hand=sh(a["hand"][ix], b), body_classes=cls)
         return out
