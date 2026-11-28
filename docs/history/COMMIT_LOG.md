@@ -1459,3 +1459,39 @@
 - 2026-11-28 `c91263c0` BC1: the sky column does not make springs visible from farther - same views, 2-3x the contrast; the render fix itself lacks the wall tint; RG1's cause open
 - 2026-11-28 `95b9ee77` MC2: each body re-finds the swapped lever from its own life (.86-.90, deaths 33, 23 vs 347, 545; all 32 bodies >= .75); MC2b unpairing control registered
 - 2026-11-28 `f6a3f0da` Scene 1 passed: one body re-finds the swapped lever from its own life; unpaired it sits at chance (MC2b); plan, roadmap and Astra bundle updated
+- 2026-11-28 `c8078a15` World fix 2b: wall tint behind springs (the fix itself was faulty); RG2 registered
+- 2026-11-28 `c115ccec` Astra bundle: scene 1 passed, the fix corrected, RG2's first start, five more questions
+- 2026-11-28 `863a5f75` RG2: in the rightly drawn room the being grown there dies 80 / 54 (reference 14 / 20) - the old numbers leaned on the drawing fault
+- 2026-11-28 `0c043b51` SC2 registered: the situated gesture candidate (cue_chain) and its ladder
+- 2026-11-28 `eaa0c44b` cue_chain wired into the lever world and the open-room test
+- 2026-11-28 `1df14c9c` Astra's second reply recorded; SC2-B moved to the rightly drawn room with s3_q
+- 2026-11-28 `10b7a437` drive_test: first turn and fills over all trials
+- 2026-11-28 `3e1877db` Astra's scene-2 prototype wired beside cue_chain (open room and lever); arms registered
+- 2026-11-28 `809fc39b` SC2-A: cue_chain re-passes the lever scene per body (.96/.92, .96/.96) with its unpaired control; two bodies of one start do not revise
+- 2026-11-28 `fb22074f` Astra hand-over: independent lines beside the three scenes (watched vs lived, device battery, memory, ear and mouth, eye on real data, self-check and efficiency)
+- 2026-11-28 `5ccafb66` Astra hand-over: the being finding what it wants to see - a first sketch
+- 2026-11-28 `2f215e74` Astra hand-over: video as a learning stage (founder's correction)
+- 2026-11-28 `f4b78f48` Astra hand-over: video stage parked (founder: not the stage for it yet)
+- 2026-11-28 `0f980d8d` Astra hand-over: the mouth - flexible, feeling-carrying, real-time speech as a study task
+- 2026-11-28 `b6ad6790` Astra hand-over: why a limit - capacity is not efficiency (founder's question)
+- 2026-11-28 `50d4eafa` Astra hand-over: the mouth is an organ, not a speech synthesizer
+- 2026-11-28 `92de1756` Astra's third reply recorded: seen-and-lived opens beside the scenes
+- 2026-11-28 `ae362c68` SC2-B: in the rightly drawn open room the being alone reaches 98% by practice; the organ is used (wrong cue .54) but the bars do not separate it - scene 2 as built is too easy
+- 2026-11-28 `536f323c` OB1 registered: a showing before first contact in the scene-1 body (Astra's seen-and-lived organ)
+- 2026-11-28 `2ba9db41` tools/lever_watch.py: a showing before first contact (OB1)
+- 2026-11-28 `8e4d858c` Astra prompt 11-29: results since her third reply, questions, and the commission of ATANOR's vocal organ in its own repo
+- 2026-11-29 `6244ed8f` Astra's scene-2 prototype read (does not re-pass the lever; never proposes in the room - the unit); her fourth reply recorded; OB1 amended with the calibration device
+- 2026-11-29 `4d96fe75` SC23-0 registered: first-meeting baseline in the rightly drawn pocket room (scenes 2 and 3 re-set)
+- 2026-11-29 `6592a489` Plan: when the video-and-sound stage opens - seven measurable gates instead of a level
+- 2026-11-29 `8c99a224` Voice side line: Astra's timbre report recorded
+- 2026-11-29 `aa816b9c` SC23-0: first-meeting baseline in the right room (died before fill 37, 29 of 64; beside the food at 120 degrees, no turn); SC23-B registered and wired
+- 2026-11-29 `562b9c22` One page for Astra: the clean being (Raptor 1 -> 3): four things kept, one principle, what is deleted, what merges, how it is judged
+- 2026-11-29 `5feec368` Voice side line: Astra's vowel report recorded
+- 2026-11-29 `5ca69423` Astra's reply to the clean-being page recorded; the page corrected (known vs wanted, second bedrock, the map stays until judged)
+- 2026-11-29 `89a6c2c5` SH2 registered and wired: Astra's cue and record read beside the first meeting (read-only)
+- 2026-11-29 `76fc6479` SC23-B: with the judge's cue the organ carries the turn at the first meeting (.91, .93; died beside 3 instead of 20, 15); scene 3's bar met in one start of two; a wrong cue is followed
+- 2026-11-29 `263018c0` SH2: every body that dies beside the food had seen it; the carried direction is what is lost (85, 61 degrees off); SH2b registered: turn gain or walking
+- 2026-11-29 `9912bf11` OB1: a showing moves the first press both ways (+17, -16 points) and nothing without the gesture or unpaired; her 80% gate not met (.68)
+- 2026-11-29 `86e241e1` SH2b: the direction is lost by walking, not by the turn gain (turn-only ideal 85 / 61 deg like her tracker; a place carried by steps 9 / 19 deg); Astra bundle 11-29B complete
+- 2026-11-29 `20cc05fa` Roadmap and state updated to 11-29; export list extended
+- 2026-11-29 `a3bc4efe` Public notes: name Astra's voice repository generically

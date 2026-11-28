@@ -1,0 +1,210 @@
+{
+ "chain": {
+  "bodies": 64,
+  "died_before_fill": 13,
+  "died_lower_inside_water_food": [
+   7,
+   6
+  ],
+  "open_at_end": 0,
+  "each": {
+   "sight": {
+    "n": 60,
+    "median_beat": 81.0
+   },
+   "eye_says": {
+    "n": 0,
+    "median_beat": null
+   },
+   "eye_right_place": {
+    "n": 0,
+    "median_beat": null
+   },
+   "candidate": {
+    "n": 0,
+    "median_beat": null
+   },
+   "approach": {
+    "n": 56,
+    "median_beat": 163.5
+   },
+   "beside_lacking": {
+    "n": 42,
+    "median_beat": 203.0
+   },
+   "facing_in_reach_lacking": {
+    "n": 21,
+    "median_beat": 277.0
+   },
+   "fill": {
+    "n": 51,
+    "median_beat": 202.0
+   },
+   "candidate_at_old_place": {
+    "n": 0,
+    "median_beat": null
+   }
+  },
+  "before_fill": {
+   "sight": 60,
+   "eye_says": 0,
+   "eye_right_place": 0,
+   "candidate": 0,
+   "approach": 56,
+   "beside_lacking": 42,
+   "facing_in_reach_lacking": 21
+  },
+  "filled_without": {
+   "sight": 0,
+   "eye_says": 51,
+   "eye_right_place": 51,
+   "candidate": 51,
+   "approach": 0,
+   "beside_lacking": 12,
+   "facing_in_reach_lacking": 30
+  },
+  "died_ever_reached": {
+   "sight": 9,
+   "eye_says": 0,
+   "eye_right_place": 0,
+   "candidate": 0,
+   "approach": 5,
+   "beside_lacking": 3,
+   "facing_in_reach_lacking": 0
+  },
+  "eye_place_to_food_median": null,
+  "false_food_claim_share_of_beats": 0.0,
+  "eye": {
+   "sr_hit": -1.0,
+   "sr_n": 0,
+   "writes": 0
+  },
+  "beside": {
+   "died_beside": {
+    "bodies": 3,
+    "beside_lacking_beats": 113,
+    "beats_per_body_median": 12.0,
+    "hand_share": 0.425,
+    "facing_in_reach_share": 0.0,
+    "in_reach_if_it_faced_share": 0.965,
+    "mean_abs_bearing_deg": 141.7,
+    "within_15deg_share": 0.0,
+    "mean_dist": 0.93,
+    "turn_share": 0.283,
+    "turn_toward_share_of_turns": 0.406,
+    "step_share": 0.929,
+    "fills_as_lived": 0,
+    "fills_if_only_direction_were_right": 47,
+    "fills_if_only_the_hand_were_used": 0,
+    "fills_if_both": 109,
+    "bodies_with_a_beat": {
+     "direction_only": 1,
+     "hand_only": 0,
+     "both": 2
+    }
+   },
+   "filled": {
+    "bodies": 39,
+    "beside_lacking_beats": 1046,
+    "beats_per_body_median": 10.0,
+    "hand_share": 0.358,
+    "facing_in_reach_share": 0.231,
+    "in_reach_if_it_faced_share": 0.931,
+    "mean_abs_bearing_deg": 78.3,
+    "within_15deg_share": 0.057,
+    "mean_dist": 0.99,
+    "turn_share": 0.143,
+    "turn_toward_share_of_turns": 0.64,
+    "step_share": 0.811,
+    "fills_as_lived": 20,
+    "fills_if_only_direction_were_right": 341,
+    "fills_if_only_the_hand_were_used": 242,
+    "fills_if_both": 974,
+    "bodies_with_a_beat": {
+     "direction_only": 36,
+     "hand_only": 21,
+     "both": 36
+    }
+   }
+  }
+ },
+ "cond": "b",
+ "ledger": null,
+ "self_fix": {
+  "spot_used": 0,
+  "spots": 0,
+  "spot_move": -1.0
+ },
+ "quiet": {
+  "rel": null,
+  "checked": null,
+  "turns_not_scored": 0
+ },
+ "rely": {
+  "eye_err": -1.0,
+  "mem_err": -1.0,
+  "eye_led": 0,
+  "memory_led": 0,
+  "seen_led": 0
+ },
+ "gut": {
+  "asked": 0,
+  "known": 0,
+  "differed": 0,
+  "journeys_ended": 0,
+  "usual_len": 0.0
+ },
+ "seen_relief": {
+  "hit": -1.0,
+  "samples": 0,
+  "writes": 0
+ },
+ "seen_map": {
+  "err": -1.0,
+  "stops": 0,
+  "writes": 0
+ },
+ "e1": 0,
+ "w0": {
+  "beats": 0,
+  "spread": 0.0,
+  "picks": null
+ },
+ "test": "strong",
+ "seed": 9502,
+ "being": "s3_q",
+ "learn": 2000,
+ "after": 2000,
+ "blocked_side": null,
+ "first_gap_food_beats_after": -1583,
+ "phases": [
+  {
+   "deaths": 62,
+   "food_fills": 140,
+   "food_wait_median": 254.0,
+   "ways_left_right_gap": [
+    136,
+    1,
+    3
+   ]
+  },
+  {
+   "deaths": 57,
+   "food_fills": 157,
+   "food_wait_median": 188.0,
+   "ways_left_right_gap": [
+    76,
+    40,
+    40
+   ]
+  }
+ ],
+ "strong": {
+  "share_of_hungry_beats_at_pocket_top": 0.194,
+  "exits": 178,
+  "exit_beats_median_first_half": 43.0,
+  "exit_beats_median_second_half": 23.0
+ },
+ "remaps": 0,
+ "seconds": 607
+}

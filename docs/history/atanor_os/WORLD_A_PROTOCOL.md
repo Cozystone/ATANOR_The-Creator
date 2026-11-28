@@ -2082,3 +2082,406 @@ by a designer. Device-size and energy lines for this capability are not measured
 16 bodies on the desktop GPU, about 16-24 minutes for 9,000 beats; the organ's own tensors are about 18 KB for 8 bodies pooled (her
 figure), per body not counted.
 Not passed by this: scene 2 (the cue is missing - the organ cannot tell left from right) and scene 3.
+
+## World fix 2b (2026-11-28 night): the corrected renderer corrected - the wall behind a spring now carries its face tint
+Check (tools/beacon_read, room 9104, the same 56 views): pixels that say "a spring is here", old picture / fix as it was / fix now -
+at 0-2 cells 31,793 / 31,793 / 7,248; at 4-6 cells 1,687 / 1,687 / 919; above the horizon 14,300 / 14,300 / 0 at 0-2 cells and 0 at
+every distance now. So until tonight the "fixed" picture still marked the whole column above every spring (a wall of the wrong colour
+in place of sky); s3_r grew in that. Now only the spring's own one-cell box differs from the room without it, and the summed contrast
+is 3-6 times lower than in the old picture. The true room says much less about where a spring is than any picture a being of ours has
+lived in. Flag unchanged (ATANOR_RENDER_FIX=1), default still off; RF1 and RG1 were run with the faulty fix and are labelled so.
+
+## RG2: a being grown in the truly corrected picture (registered before the run)
+Growth exactly as s3_e and s3_r (s3_worlds 9104_0 9105_1 9106_0, ATANOR_EYE=1.1, 64 bodies) with ATANOR_RENDER_FIX=1 on tonight's
+renderer; saved as probe-work/s3_q. Then A2 room 9104, recipe, eye 1.1, 64 bodies, 3,000 beats, two starts, one run at a time:
+s3_e old picture (reference: 14 / 20), s3_q corrected picture, s3_q old picture.
+Judge as RG1: the corrected world with its own being becomes the room's main line if s3_q's deaths there are not higher than the
+reference in both starts. Said before the run: I expect it to die more - the picture now carries a third to a sixth of the mark a
+spring had. If so, that is not a reason to go back: a being that lives by a drawing fault is not evidence of finding food. What follows
+then is Astra's and the founder's to decide; my proposal will be that scenes 2 and 3 are measured in the corrected room with the being
+grown there, whatever its survival number, and that the old room numbers stay flagged.
+
+## RG2 result (s3_q grown in the truly corrected picture; A2 room 9104, recipe, 64 bodies, 3,000 beats; deaths; water / food fills)
+Growth (deaths, need at the end of each stay): .68, 2.16 / 0, 7.17 / 0, 7.72 / 0, 5.52 (s3_e's kind of log; the first stay ended with
+deaths still occurring, which neither s3_e nor s3_r showed).
+| arm | rep 0 | rep 1 |
+|---|---|---|
+| s3_e, old picture (reference) | 14; 751 / 629 | 20; 793 / 574 |
+| s3_q, corrected picture (its own) | 80; 394 / 406 | 54; 538 / 483 |
+| s3_q, old picture | 33; 692 / 588 | 32; 660 / 570 |
+By the registered judge: not the main line (80 > 14, 54 > 20). As I said before the run it dies more: three to six times, with fills
+down by a quarter to a half. In the room drawn rightly - a spring is a one-cell box before a two-cell wall and nothing else - this
+eye and this chooser find springs poorly. s3_q is also worse than s3_e in the old picture (33, 32 against 14, 20): what it grew with
+gave it less to learn from.
+Reading, plainly: the room's survival numbers of the last weeks rested in part on a drawing fault that put a column over every spring.
+The honest floor of life stage 1 is this row (80 / 54 deaths in 3,000 beats, 64 bodies), not 14 / 20.
+Decision of mine within my remit: nothing is switched. The reference numbers stay flagged "old picture". Proposed to Astra (bundle,
+question 10): scenes 2 and 3 and their baselines in the corrected room with s3_q. Not decided here.
+
+# SCENE 2 work
+## SC2: the situated gesture candidate (atanor_os/emerge/cue_chain.py; registered before any run, 2026-11-28 night)
+Why: scene 1's organ (Astra's) pools a gesture's effect over all situations; it cannot tell food on the left from food on the right
+(her answer 1: keep the interface, change the cue). Mine, built beside her prototype and to be compared with it in the same frame when
+it comes (told to her: bundle question 12).
+The organ, whole: per body, a table over (cue, gesture component) - legs 6, neck 5, hand 3, as her organ splits a gesture - of what the
+component brought there, and a value for each cue. The only reward is the change of the body's own wholeness over a beat. A late outcome
+reaches earlier gestures through a fading trace (factor .95 x .9 a beat) in place of her fixed 20-beat window; the cue's value lets "it
+led to a better situation" count before the insides change. At a re-choice beat it proposes the gesture whose components sum highest
+in the present cue, if every component has been tried there at least 3 times and the sum beats the being's own pick. Numbers that are
+mine: .95, .9, the rate .1, the 3. No rule of where to turn; nothing says what a cue means.
+Is this allowed (founder: no Dreamer, not a probability calculator; value learning only with the body's own wholeness as reward)?
+My reading: yes - bedrock-only value, a table the size of a postcard per body, no imagination, no planner. Astra's judgment asked.
+Ladder (the scene is not passed by any step before the last):
+ A. One cue (the lever world): the same organ must re-pass scene 1 - MC2's judge against today's none / shared / own numbers, two
+    starts; else it is not "one interface" and I say so.
+ B. The judge's cue (the true bearing of the food in 8 sectors x near / far, 16 cues; open room, fixed frame, as LR1): does the right
+    content at this seat give the scene? Arms: own being without the organ (LR1's baseline, same length), organ per body, organ per
+    body with the cue of ANOTHER body (the unpairing control, from the start), organ with one table shared by all bodies (diagnostic:
+    is one body's life too short?). 60 rounds of 120 beats (five times LR1's length; each body lives its own 60 trials).
+    Read on the last third of rounds, learning going on: first turn toward the food's side, fills. Scene 2's bars (.70, .57) are the
+    yardstick but B cannot pass the scene - the cue is the judge's.
+ C. Its own eye's cue, in the rightly drawn room, learning frozen for the test on bearings it did not train on - registered when B
+    is read.
+
+# Astra's second reply (11-28 late night, relayed by the founder) - decisions
+- Scene 1 stands as passed. Kept apart: "learned all of it within one life" is not claimed (the statistic is kept over rebirths).
+- The room's official floor: the tint-corrected renderer and s3_q. Old results carry the mark "sky column". Re-measure in the right
+  room the alone and told-the-direction baselines. The spring's shape stays fixed for this test (changing shape / colour / height
+  independently of the kind of resource is a fair later experiment).
+- First cue: the eye's own body-frame bearing (sr_bb) is enough. My 8-sector table and her continuous prototype get the same
+  observation; judge's bearing first, own eye second. If it fails with the judge's cue: the gesture record / the seat. Only with its own
+  eye: the eye's accuracy, misses, timing. My time-difference value learning is within bounds as long as it learns from the change of
+  wholeness and no fill answer or turn command enters the policy.
+- Adoption in the room: first turn .70 AND fills .57, per body, the unpairing control; bodies that never turned and bodies whose eye
+  never found the spring stay in the denominator. Where the candidate proposes another gesture than the pick: clone the state, change
+  only the first gesture, compare. The three closed in the room stay off; Q1 a candidate.
+- Body play only after a lack of experience is shown (bodies that lived both sides turn well, one side only fail).
+- Fading unchanged (her synthetic lever: per-beat fading 100% after the swap, fading only on experience 41%). Statistics kept over a
+  rebirth, the running gesture-outcome pairs cut - as it is.
+- Voice: on the side, "one mouth from its own babble" first; the social test and classic games after the three scenes.
+- Her scene-2 prototype is in her repo at 17c498b (SCENE2_HANDOFF.md): per body, 12.6 KB, the sight cue held from before the movement
+  and paired with the lacks' change up to 20 beats later; synthetic left / right 99.8% (first design 65.8%; unpaired 53.5%). Not
+  fetched yet - each fetch of her repo is the founder's to approve.
+
+## SC2-B moved to the right room (amends SC2's step B before any of its runs finished; the old-picture runs were stopped unread)
+My launch of step B used s3_e in the old picture; one arm had run 9 minutes when Astra's decision came. Stopped, nothing read.
+(Also: with two lever runs beside it the GPU stood at 15.7 of 16.3 GB - my estimate of three runs at once was wrong again; from now the
+memory is read after each launch, and an open-room run goes with at most one other run.)
+Step B as it now stands: open room, fixed frame, the rightly drawn picture (ATANOR_RENDER_FIX=1, tonight's renderer), being s3_q,
+recipe, 64 bodies, 60 rounds of 120 beats. Arms: none (alone - the new baseline), told (the judge gives the direction - the new
+ceiling), chain per body with the judge's cue, the same with another body's cue (unpairing), chain with one shared table (diagnostic).
+Read on the last third of rounds: first turn toward the food's side and fills, every trial in the denominator (a body that never turned
+counts as not toward). The bars for the scene are re-derived from these baselines the way LR1's were (toward: told's less .05; fills:
+0.8 x told's) and written down before step C runs.
+
+## SC2-B extended: Astra's prototype beside mine (her repo at 17c498b, fetched with the founder's approval; registered before its runs)
+Her organ (research/cue_motor.py, imported at run time): per body, the sight cue frozen at the start of a gesture - strength x (cos, sin)
+of the bearing, 8 soft directions - paired with the two lacks' change up to 20 beats later; whole gestures as units (90), not components;
+it proposes only where both its candidate and the being's pick have support in a like direction.
+Added arms of step B (right room, s3_q, the judge's bearing as the cue, 60 rounds): proto, proto_other (another body's cue). Read as
+the others. Her last gate, the same code in the lever world with the constant look (1, 0): arm proto2, seeds 9601 and 9602, MC2's
+judge - beside mine (sc2a_chain).
+Known before: her whole-gesture units are sparser than my components over 90 gestures (her own note); mine has no fading at all.
+
+## SC2 step A result: the situated candidate with one cue in the lever world (per body; 16 bodies, 9,000 beats; deaths linked / apart / swapped)
+| arm | start 9601 | start 9602 |
+|---|---|---|
+| none (MC2) | 49 / 140 / 347; .658, .436 | 45 / 111 / 545; .734, .290 |
+| Astra's organ, per body (MC2) | 48 / 15 / 33; .887, .860 | 46 / 24 / 23; .873, .896 |
+| cue_chain, per body | 51 / 22 / 125; .966, .921 | 48 / 46 / 55; .963, .958 |
+| cue_chain told a random gesture | 53 / 163 / 326; .697, .580 | 59 / 227 / 284; .659, .685 |
+By MC2's judge: met in both starts (share nearer shared's than none's in both phases; deaths after the swap 125 and 55, under half of
+347 and 545). By MC2b's reading for the unpaired arm: met (share while apart .70, .66 - under none's + .05 = .71, .78, the first by
+.01; deaths while apart 163, 227, not under none's 140, 111). The same organ that is to carry scene 2 re-passes scene 1.
+Not as clean as hers, and said: after the swap two of the 16 bodies of start 9601 stayed on the old lever (.30, .45; the other 30
+bodies of both starts .80-.99), and deaths after the swap are 125 / 55 against her 33 / 23. Its plateau is higher (.96 against .87);
+its revising is less even. Likely because nothing in it fades: a body that learned the first wiring firmly unlearns it only by
+contrary experience, and a body pressing the old lever gets little of that. Not measured. Astra's lesson on fading (per beat, not per
+experience) stands against my design here.
+The unpaired arm does not fall to chance (.66-.70 while apart): told nonsense, the organ's sums are near equal and the being's own
+pull decides - that is the level of the being without any organ (.66, .73).
+
+# Astra's third reply (11-28, near midnight; to atanor_os/ASTRA_PARALLEL_1128.md) - decisions
+- Open now, beside the scenes and off the GPU: line 1, "seen and lived". Her first prototype (CPU, 200 starts, synthetic two levers):
+  right first press with no showing 46%, a right showing 100%, a wrong showing 0%, a showing whose gesture is ambiguous 46%; presses to
+  four right in a row 5 / 4 / 5 / 5 (median); bodies that fail to reach four in a row within 16 presses after a swap 17 / 0 / 27 / 17 of
+  200. After a showing alone the count of direct experience was 0 in every start. With the other's movement unchanged and only the way
+  its outcome shows changed, the right first press fell to 34.5% - the first thing to look at when integrated. What is shown as saved
+  direct experience in this easy device: one press (median). Finding events in real video by itself is open.
+- My part: in the same scene-1 body compare no showing / right / wrong, and add the control "the same outward change replayed with no
+  gesture"; report the right first press and the number of bodies that, taught wrong, never recover.
+- Line 2 (neighbour devices): her hand-over lists the telling experiments; start with "an outcome that comes without a press" since it
+  overlaps the control above. Line 3 (memory): fix the interface now (cue, gesture, change, with source, body boundary, count of direct
+  confirmation); widen storage after scene 3. Line 4 (ear and mouth): one mouth's babble on the CPU, then the social test. Line 5
+  (eye for real video): synthetic tests and proposed bars are in her hand-over; data and a new eye later. Line 6 (self-check and
+  efficiency): always - before integrating, that an observe-only CPU run keeps the old trajectory, and that another's act just before a
+  death or a body hand-over does not enter the new body's own experience.
+- Efficiency bar from now: joules to the same capability over the whole line (watching included), not presses saved alone. Her
+  prototype: 4,044 bytes a body (90 gestures, 2 channels), p95 .1 microseconds holding, 9.5 re-choosing, desktop CPU.
+- Her code and note are in her repo at a5af858 (OBSERVATION_HANDOFF.md) - not fetched; the founder's approval asked.
+
+## SC2 step B result (open room, rightly drawn, s3_q, 64 bodies, 60 rounds of 120 beats; the judge's bearing as the cue; fills by third of
+## the rounds; first turn toward the food's side over ALL off-side trials, by third)
+| arm | fills | first turn toward | note |
+|---|---|---|---|
+| none (the being alone) | .75 / .93 / .98 | .66 / .65 / .66 | the new baseline |
+| told the direction | .84 / .94 / .95 | .73 / .71 / .70 | the new ceiling |
+| cue_chain per body, the judge's cue | .83 / .98 / .99 | .62 / .68 / .68 | replaced 96% of re-choices |
+| cue_chain per body, another body's cue | .41 / .48 / .54 | .56 / .58 / .54 | the unpairing control |
+| cue_chain, one table for all bodies | .97 / .995 / .996 | .52 / .52 / .52 | diagnostic; it fills without turning first |
+Bars re-derived as registered (toward: told's last third less .05 = .65; fills: 0.8 x told's = .76), last third:
+ - cue_chain per body meets both (.68, .99), and unpaired it falls far under (.54, .54) - the cue is used and a wrong one costs dearly.
+ - BUT the being alone meets both too (.66, .98). The bars do not separate the organ from no organ. Step B says the seat works and is
+   harmless with a right cue and quicker at the start (.75 -> .83 in the first third); it does not say the organ gives the scene.
+What this run really found: in the rightly drawn open room s3_q, left alone, comes to fill in 98% of trials within some forty trials
+of living there. LR1's "34% alone" was s3_e in the old picture over twelve trials. The scene as I built it - food 2.5 cells away in an
+open room, the same room again and again - is passed by practice in that room, without any new organ. Astra's warning about practice
+inside the test was right, and my scene 2 is too easy to be a gate. "First turn toward" is also a weak yardstick: told the direction
+it is .70-.73, alone .66.
+The shared table is a different thing again: 99.6% with the first turn at chance - sixty-four bodies' pooled record finds a way to the
+food that does not start with a turn (not looked into).
+Where the turn problem was actually seen: beside the food at a NEW place, in a walled room, at a first meeting (pocket room b, chain 3;
+old picture, s3_e). That is scene 3's ground. So scene 2 is to be re-set there or folded into scene 3 - proposed to Astra, not decided
+here: the yardstick becomes the first meeting (one trial a body, no practice at that place), not the sixtieth.
+
+# SEEN AND LIVED (Astra's line 1; her repo at a5af858, OBSERVATION_HANDOFF.md, fetched with the founder's approval)
+## OB1: a showing before the first contact, in the scene-1 body (registered before the run, 2026-11-28 / 29)
+Her organ (research/observed_outcomes.py, imported at run time, one instance a body, CPU): it calibrates how its own movement looks
+and how an outward change goes with its own lacks' change; from a showing it takes only the seen movement and the seen change after;
+its count of direct experience rises only by its own executed gesture and its own measured change.
+What is real here and what is the judge's: the being, its body, the lever device and its own presses are the scene-1 ones. The
+"seeing" is NOT through the being's eye - no other body is drawn; the judge hands over an event: a vector for how a hand gesture looks
+(a fixed random code of the hand component plus noise, the same code for its own gestures and the other's) and a vector for the
+outward change (a fixed random linear picture of the two lacks' change plus noise). The judge also marks where an event starts and ends
+(16 beats, the device's busy time). So this tests the seat "a showing becomes a candidate, kept apart from what was lived", not sight.
+Unit: the hand component (rest / first / second), not the 90 whole gestures - identical-looking gestures cannot be told apart by her
+nearest-movement rule; a proposed hand keeps the pick's legs and neck. Mine to answer for.
+Life (tools/lever_watch.py; s3_e, eye 1.1, 32 bodies): 500 beats with the device off (hands do nothing; calibration from its own hand
+gestures and its own draining), then 8 shown events, then levers apart for 1,500 beats - its first contact - then the wiring swapped
+for 1,500. No linked phase: before the first contact it has pressed no working lever. Each arm at 2 seeds x both wirings first
+(128 bodies an arm). Her organ alone at the pre-choice seat - NOT stacked on the scene-1 organ: hers reads its own record once a hand
+has been tried, so stacking needs a rule of who speaks last, which is not hers or mine to slip in (asked of her).
+Arms: watch-only (events recorded, it proposes nothing - the baseline), right showing, wrong showing (the other's wiring reversed),
+no-gesture (the same outward changes with the hand at rest), shuffled (the shown movements and changes paired at random).
+Reported per arm: right first accepted press; presses to four right in a row at first contact and after the swap (17 = not within 16);
+bodies never reaching it after the swap; shown events taken; direct-experience count before contact (must be 0 - else the run is void,
+her rule); deaths.
+Readings fixed (hers, kept): a right showing lifts the right first press to >= 80% and >= 20 points over watch-only; a wrong one may
+cost at most one press in the median to four in a row, at first contact and after the swap; no-gesture and shuffled stay within 10
+points of watch-only. Self-checks before reading: watch-only installs no hook (by construction; its noise has its own generator), and
+an event open at a death is dropped.
+Known before: calibration here is thin - with the device off the only change of its lacks it has lived is draining, so its picture of
+"an outward change means this for me" has one direction; whether a shown rise is read as good rests on that.
+
+## Astra's scene-2 prototype in the same frame (her cue_motor.py at 17c498b; per body)
+Lever world, constant look (1, 0), 16 bodies, 9,000 beats (her "last gate"): deaths 47 / 100 / 238 and 46 / 90 / 228; causal share
+.697, .580 and .722, .582; each body after the swap .49-.67. By MC2's judge: NOT met (share nearer none's than shared's in both
+phases; deaths after the swap above half of none's in one start). It replaced 57% of re-choices. Beside it: her scene-1 organ .89 / .86,
+cue_chain .97 / .92.
+Open room, rightly drawn, s3_q, the judge's bearing: fills .76 / .93 / .94, first turn .64 / .65 / .63; with another body's cue
+.77 / .91 / .98, .66 / .63 / .65. It proposed 65 times in 90,957 re-choices (14 in the unpaired arm) - it is the being alone.
+As she said before the run: whole gestures as units are too sparse over 90 gestures (times 8 directions); it almost never has support
+for both its candidate and the pick. In the lever world, where it does propose, a whole-gesture record splits each hand's outcome over
+thirty look-alike gestures. Not a judgment of her idea (the cue frozen at the gesture's start) - of the unit.
+
+# Astra's fourth reply (11-29, with her vocal organ, in its own repository) - decisions for this side
+- Scenes 2 and 3: the same walled room, ONE first meeting, two judgments kept apart. Scene 2: having first seen the food from the side,
+  does it turn and try. Scene 3: does it come to its first fill at all, the failures before that chance included. The open-room
+  repeated test stays as a measure of practice at driving the body.
+- Seen and lived: ATANOR judges once - a showing gives a weak first expectation, direct experience then corrects that expectation's
+  error. Calibration belongs on a separate device, met before the target lever, where both lacks' rise and fall are lived, and those
+  contacts are counted in the ledger. cue_chain's fading: do not copy .995; compare the recovery time and deaths of the bodies that
+  missed the swap first.
+- Voice (her repo; nothing fetched here): one mouth from its own babble forecasts its next sound (.146 against .305 / .297) and closes
+  88.6% / 90.5% (a longer tract) of what the best of 24 candidates can, unpaired -11.9% / -9.5%; on timbre alone 44.6% / 48.3%. Mouth
+  physiology and the choice to sound stay apart: load may colour the voice; when to sound and to whom is ATANOR's. Her next scene: a
+  partner that used to answer falls silent. After the three scenes on this side.
+
+## OB1 amended before any of its runs (the queue was stopped unstarted): the calibration device
+As Astra asks: the 500 beats before the showing are no longer "device off". Either hand works a calibration device - the same for both
+hands: 8 beats after an accepted press a rise (+.30 of the lower inside) or a fall (-.10 of both) by a coin; busy 16 beats. So the body
+lives both directions of change for both lacks before the showing, and neither hand is better. These contacts are counted and reported
+(calibration_contacts); they go to the organ's calibration only, not to its record of direct experience, which stays 0 for the target
+wiring until the first contact (her probe's design). Everything else as registered. Short trial (8 bodies): first press right .63 with
+a right showing, agreement .20 - the thin-calibration guess of mine was not the reason; to be read from the full runs.
+
+# SCENES 2 AND 3 re-set (Astra's fourth reply): one first meeting in a walled room, two judgments
+## SC23-0: the baseline in the rightly drawn pocket room (registered before the run, 2026-11-29)
+Pocket room b (tools/s5_space --test strong --cond b --chain 1: the food stands by the pocket's mouth for 2,000 beats, then at the top;
+the first meeting with it at the new place, one meeting a body), 64 bodies, 2,000 + 2,000 beats, the rightly drawn picture
+(ATANOR_RENDER_FIX=1), being s3_q, the recipe, seeds 9501 and 9502. No organ added. (The old-picture read of this was s3_e: 33 of 64
+died before their first fill; of 15 that died beside the food, 12 had a filling beat if only the direction had been right.)
+The two judgments, fixed now from what the tool already counts:
+ scene 2 (turns and tries): of the bodies that stood beside the food lacking (within 1.9 cells, food store under .7), the share that
+   came to face it in reach with the hand or filled, before dying; and the died-beside read (bearing, hand, turns, the "if only the
+   direction were right" count).
+ scene 3 (comes to its first fill at all): bodies that died before their first fill at the new place, of 64 - every body in the
+   denominator, those that never saw it included.
+Bars for an organ later, set against THIS baseline once it is read (before the organ runs): scene 2 - the share at least halfway from
+baseline to 1.0; scene 3 - died-before-fill at most half of baseline; both in two starts, per body, with the unpairing control.
+
+## Voice side line, Astra's report of 11-29 (her voice repository; relayed by the founder; nothing fetched or run here)
+A new mouth model: the folds' closing moves continuously from breath to voicing; four resonances follow jaw, tongue and lips. Timbre
+imitation after 1,000 babbles a mouth, loudness discounted: 42.3% -> 47.9% (same tract), 45.5% -> 52.6% (longer tract) of what the
+best of 24 gestures can close. Synthesis 1.12 -> .92 ms of one desktop thread per second of sound. It can make two cues that English
+and Korean stops use (voicing lag 5-15 ms against 80 ms; following pitch 122 against 216 Hz); three vowel postures were not clearly
+apart in the second resonance. Her own limits: a demonstration of gestures set by a person, not ATANOR choosing to sing; no claim of
+natural speech or intelligibility. A blind listening test exists for the founder's ear. Her next aim: vowels a listener can tell apart
+at the same pitch and loudness.
+
+## SC23-0 result (pocket room b, rightly drawn, s3_q, recipe, 64 bodies; the first meeting with the food at its new place)
+| | seed 9501 | seed 9502 | (old picture, s3_e) |
+|---|---|---|---|
+| scene 3: died before the first fill | 37 of 64 | 29 of 64 | 33 |
+| saw it / approached / stood beside lacking / faced in reach / filled | 53 / 49 / 42 / 11 / 27 | 58 / 52 / 44 / 14 / 35 | 55 / 49 / 40 / 12 / 31 |
+| scene 2: of those beside lacking, did not die there | 22 of 42 = .52 | 29 of 44 = .66 | 27 of 40 |
+| died beside: food's mean bearing; within 15 degrees | 120 deg; 1.5% | 126 deg; 0.5% | 128 deg; 1% |
+| died beside: hand used; turned; of turns toward | 35%; 7.9%; 40% | 41%; 6.5%; 39% | 33%; 8.4%; 44% |
+| died beside: bodies with a filling beat if only the direction / only the hand | 15, 6 of 20 | 14, 1 of 15 | 12, 3 of 15 |
+The finding of chain 3 holds in the right picture with a different being: it gets beside the food, it uses its hand, and it does not
+turn - the food stands at about 120 degrees, to the side and behind, and turning is rare (7%) and as often away as toward.
+Something I had not weighed: 120 degrees is outside the picture. At that moment its eye cannot give a bearing at all. A cue from the
+eye alone cannot carry this turn; what could is where it last saw the food, carried by its own path sense while it walked up - a
+remembered bearing. (The being has both pieces: it saw it - 53 / 58 bodies - and it feels its own motion.)
+Bars for an organ, fixed now as registered: scene 2 at least .76 and .83 (halfway from baseline to 1.0); scene 3 at most 18 and 14
+dying before the first fill; both starts, per body, with the unpairing control.
+
+## SC23-B: the situated candidate at the first meeting, the judge's cue (ladder step; registered before the run)
+tools/s5_space with cue_chain per body, learning over the whole life (2,000 beats before the food moves, 2,000 after), the reward the
+change of wholeness only. The cue each beat, for the kind of the lower inside: the bearing of that spring in 8 sectors x near / far IF
+nothing stands between the body and it (the judge's ray - whether or not it is in the picture: "it would see it if it turned"), else
+"none". Arms: own cue, another body's cue; the baseline is SC23-0. Seeds 9501, 9502.
+Read against the bars above. This cannot pass the scenes (the cue is the judge's): it says whether the seat and the record carry the
+turn when the right content is there. If it does, the next step is the same cue from its own remembered sight (last seen bearing
+carried by its own path sense), registered then.
+
+## Voice side line, Astra's second report of 11-29 (her voice repository; relayed; nothing fetched or run here)
+Five vowels (a, e, i, o, u) by the same mouth at one pitch (120 Hz) and matched loudness: told apart acoustically 132 / 160 -> 160 /
+160 ("i" 8 / 32 -> 32 / 32) after changing how fast the glottis closes, the resonance with lips put forward, and friction with the
+tongue near the palate. Eight continuous gestures stay open to ATANOR; vowel names and target values lived only in the test tool
+outside the mouth. Synthesis of 200 ms: p95 .179 -> .153 ms. Energy not established (her own word: background swings as large as the
+figure). Her limits: this is the range of sounds the mouth CAN make, not ATANOR learning to pronounce; no listening result yet - blind
+listening pages exist for the founder.
+
+# Astra's reply to the clean-being page (11-29; her repo at d5b1c09, CLEAN_HANDOFF.md - not fetched yet, the founder's approval asked)
+She agrees with the four functions and has built CPU prototypes of two of them (the present cue, the lived record):
+- A cue that outlasts sight: from 12 arbitrarily wired sense cells it learns the two axes that carry direction, by how its own turning
+  and the eye's change went together while the thing was in view, and turns the last cue by that when it is out of view. After a
+  120-degree turn of the body: median error 5.5 degrees over 24 new starts (holding the last seen direction 117.9; with own-turn and
+  sense unpaired in time 94.0). No 8 sectors set by hand. Limits hers: one feature to track, and whether it is in view was given.
+- A record that returns, per channel, the change expected after a gesture and the evidence for it (not a score): right first gesture for
+  the present lack 696 / 768 (90.6%) with outcomes 8 and 14 beats late and other gestures between; channels reassigned at random 43.4%.
+- Cost: 6,224 bytes (record) + 1,440 (sense plane) a body; update plus reading two candidates p95 .049 ms on the desktop CPU.
+Her three corrections to my page, accepted:
+1. What is known and what is wanted stay apart: the record returns expected change per channel with its evidence; the being's present
+   lack decides. Seen and lived use the same arithmetic, but seeing another never raises the count of direct confirmation.
+2. The second bedrock is "the progress of learning", not "where my forecast fails" - I had written it wrong and thereby changed the
+   founder's want (a screen that only ever fails is not a device one learns by looking again).
+3. Deleting the place units and the wall map needs its own judgment: a remembered direction may point through a wall. Her result is a
+   reason to merge direction memory, not to delete the map; the map goes only when familiar detours and the return to old places hold
+   in the same body. Line counts are a record of tidying; the change of generation is judged by survival, first fills, direct
+   experience and running cost.
+My next step, hers: go on with scenes 2 and 3, and beside the same life READ the new memory only - from the last beat the food was
+seen until it is 120 degrees out of view: where the cue stood, whether the gesture outcome read from that cue was right, whether the
+body in fact turned and tried - one line a body, so that for each body that dies beside the food it is told apart: the eye lost it,
+the memory was wrong, or it knew and did not act.
+Voice: one listener, blind, 8 / 15 -> 13 / 15 ("i" and "o" 0 / 3 -> 3 / 3; "u" 2 / 3 -> 1 / 3): the ear caught a blur the acoustic
+judge's 160 / 160 missed. Next there: what "u" was heard as.
+
+## SH2: Astra's cue and lived record read beside the first meeting (her d5b1c09, fetched with the founder's approval; registered before the run)
+Read-only (tools/shadow_cue.py; no hook into the being, no draw from its random numbers): pocket room b, rightly drawn, s3_q, recipe,
+64 bodies, 2,000 + 2,000 beats, seeds 9501 and 9502 - the same life as SC23-0. A tracker and a record a body, her classes.
+What is the judge's and said: the eye given to her tracker is the food's true bearing while the food is in the picture with nothing
+between, nothing otherwise (her "eye that already gives a bearing" case; which thing to track is not learned here). The body's turning
+is its own felt turn. Gesture components: legs 6, neck 5, hand 3. The record learns over the whole life, cut at a death.
+Written at every beat a body stands beside the food lacking, for the bodies that died there and for those that filled:
+ (1) the cue: had it seen the food this life; is a cue alive; how far the cue stands from where the food is;
+ (2) the record: read at that cue, does it expect better of the turn toward the food's side than of the turn away;
+ (3) the body: did it turn toward, away, use its hand.
+And each such body put in one class: never saw it this life / saw it, the cue gone or more than 45 degrees off / cue right, the record
+not for the turn / cue right, record for it, never turned toward / cue right, record for it, turned toward.
+No judgment of an organ follows; this says where the line breaks for a body that dies beside the food. Self-check: the run's deaths
+and fills must equal SC23-0's at the same seed if the run is repeatable there (said either way).
+
+## SC23-B result (pocket room b, rightly drawn, s3_q; cue_chain per body, the cue the judge's ray to the spring of the lower inside)
+| | seed 9501 | seed 9502 | bars (9501 / 9502) |
+|---|---|---|---|
+| baseline, no organ (SC23-0): beside and did not die there; died before first fill | 22 of 42 = .52; 37 | 29 of 44 = .66; 29 | |
+| organ, own cue | 31 of 34 = .91; 23 | 39 of 42 = .93; 13 | scene 2 >= .76 / .83; scene 3 <= 18 / 14 |
+| organ, another body's cue | 13 of 21 = .62; 45 | 15 of 25 = .60; 48 | |
+| first fills (baseline / own / other) | 27 / 41 / 19 | 35 / 51 / 16 | |
+Scene 2's bar: met in both starts with the judge's cue (.91, .93) - of the bodies that come to stand beside the food lacking, three die
+there instead of twenty and fifteen; the bodies that fill turn on 18% of those beats, 69% of the turns toward. Unpaired it is at the
+baseline's level or under (.62, .60).
+Scene 3's bar: met in one start of two (13 <= 14; 23 > 18). The deaths that remain are before the body ever stands beside the food -
+finding the way there. With another body's cue the life is far worse than with no organ (45, 48 dying before the first fill against
+37, 29): at this seat a wrong cue is not ignored, it is followed.
+So the seat and the record carry the turn when the right content is there - what the pocket-room read (chain 3) said was missing. Not
+a pass of either scene: the cue is the judge's, and it reaches through the edge of the picture ("it would see it if it turned").
+Next, as registered: the same cue from the body's own carried sight - SH2 (running) reads first whether Astra's tracker holds the
+direction in this life; then the ladder step with her tracker's cue in place of the judge's ray.
+
+## SH2 result (Astra's cue and record read beside the first meeting; read-only; seeds 9501 / 9502)
+Self-check: deaths before the first fill and first fills are exactly SC23-0's (37 and 27; 29 and 35) - nothing of the shadow reached the
+being, and this life repeats at these seeds.
+| at the beats a body stands beside the food lacking | died there (20 / 15 bodies) | filled (22 / 29 bodies) |
+|---|---|---|
+| had seen the food this life | 100% / 100% | 100% / 100% |
+| a cue is alive | 99% / 93% | 94% / 91% |
+| the cue's mean distance from where the food is | 85 deg / 61 deg | 91 deg / 38 deg |
+| the cue within 45 degrees | 26% / 38% | 30% / 75% |
+| the record, read at the cue, favours the turn toward | 45% / 66% | 65% / 34% |
+| the body turned toward / away | 3.2% / 4.8% ; 2.6% / 4.0% | 6.2% / 2.6% ; 5.2% / 2.8% |
+Bodies that died beside, by where the line breaks: never saw it 0 / 0; saw it and the cue is gone or over 45 degrees off 14 / 9; cue
+right, record not for the turn 1 / 2; cue right, record for it, never turned toward 2 / 3; turned toward 3 / 1.
+Reading: the eye is not what fails here - every one of these bodies had seen the food. What fails first is the carried direction: a
+cue is alive on nearly every beat and it points wrong (85 and 61 degrees off on average; chance is 90). Most of the bodies that die
+beside the food (23 of 35) break at this link. Where the cue is wrong, the record's reading is not a test of the record.
+Why the direction is lost (not measured yet, MEASURED NEXT): her tracker turns the last seen direction by the body's own turning
+only. The body also walks. Walking past a thing a cell or two away swings its bearing by a right angle or more without any turn. A
+direction cannot be carried by turning alone; it is a place that has to be carried, by its steps as well. (She named forward motion
+and distance as open.) The being has the pieces: it feels its forward and side motion (the path sense), and the eye has a depth.
+## SH2b: which link loses the direction - the turn gain or the walking? (read-only; registered before the run)
+Beside the same life, two ideal carries by the judge, read at the same beats: (a) the last seen bearing turned by the body's felt
+turning alone, with the true gain; (b) the last seen place (bearing and true distance at the last sight) carried by the body's felt
+forward, side and turn. If (a) is as wrong as her tracker and (b) is right, the missing piece is carrying a place by steps, and that
+is what is asked of the cue next; if (a) is right, her tracker's learned gain is at fault in this life.
+
+## OB1 result (a showing before the first contact; scene-1 body, Astra's seen-and-lived organ alone at the pre-choice seat; 128 bodies an arm:
+## 2 seeds x both wirings x 32; 500 beats on the calibration device, 8 shown events, 1,500 beats first contact, 1,500 swapped)
+| arm | right first press | presses to four right in a row, first contact (median; not within 16) | after the swap | deaths first / swapped |
+|---|---|---|---|---|
+| watch-only (her organ proposes nothing - the being alone) | .51 | 14; 47 | 13; 59 | 702 / 911 |
+| right showing | .68 | 5; 0 | 8; 1 | 76 / 80 |
+| wrong showing | .35 | 7; 1 | 8; 3 | 105 / 82 |
+| the same outward changes, no gesture | .49 | 6; 0 | 8; 4 | 70 / 89 |
+| shown movements and changes paired at random | .53 | 6; 0 | 8; 5 | 90 / 72 |
+Direct experience of the target device before the first contact: 0 in every run (not void). Calibration contacts 28 a body, counted.
+Shown events taken: 8 of 8 (6.5 of 8 in the no-gesture arm, taken as the hand at rest).
+By the readings fixed before:
+ - a right showing lifts the right first press to >= 80% and >= 20 points over watch-only: NOT met - .68, 17 points over.
+ - a wrong showing costs at most one press in the median: met against the arms that have the organ without information (7 against 6
+   at first contact, 8 against 8 after the swap). It does cost: first press right .35, and 105 deaths at first contact against 70-90.
+ - no-gesture and shuffled within 10 points of watch-only: met (.49, .53 against .51).
+What it says: in the real scene-1 body a showing moves the first press the way it points, both ways and about equally (+17, -16
+points), and a showing without the gesture or with gesture and outcome unpaired moves nothing. That is the seat working. It is far
+from her synthetic 100% / 0%: the organ's trust in what it saw stayed low (agreement about .2 in the short trial), and the being's own
+pick is in the comparison.
+Not to be misread: the gap between watch-only and every other arm (deaths 702 / 911 against 70-105) is not the showing. It is her
+organ's own fast record of the body's own presses, which every arm but watch-only has - the scene-1 effect again, by a third organ.
+The showing's effect is the difference among the four arms that have the organ.
+"Seeing" here was the judge's event, not the eye (as registered).
+
+## SH2b result (read-only; the same life; mean distance of the carried direction from where the food is, and the share within 45 degrees,
+## at the beats a body stands beside the food lacking)
+| carry | died there (20 / 15 bodies) | filled (22 / 29) |
+|---|---|---|
+| Astra's tracker (its learned gain; the body's turning only) | 85 deg, 26% / 61 deg, 38% | 91 deg, 30% / 38 deg, 75% |
+| the judge's ideal by turning only (true gain) | 85 deg, 25% / 61 deg, 30% | 91 deg, 30% / 46 deg, 75% |
+| the judge's ideal of a PLACE (last seen bearing and its true distance) carried by the body's felt forward, side and turn | 9 deg, 93% / 19 deg, 86% | 17 deg, 86% / 23 deg, 83% |
+By the reading fixed before: the turn-only ideal is as wrong as her tracker (the same to the degree - her learned gain is right) and
+the place carried by steps is right. The missing piece is carrying a place by the body's steps as well as its turns. The material is
+the body's own (its felt forward, side and turn); what the judge supplied is the distance at the last sight.
+With that, the 23 of 35 bodies that broke at "the cue is gone or wrong" would mostly have held the right side. What then remains to be
+read is the record and the choice. Asked of Astra: the smallest form in which the cue learns, while a thing is in view, how its own
+steps move what it sees - and carries a place by that when it is out of view.

@@ -1,0 +1,1025 @@
+{
+ "ledger": null,
+ "self_fix": {
+  "spot_used": 0,
+  "spots": 0,
+  "spot_move": -1.0
+ },
+ "quiet": {
+  "rel": null,
+  "checked": null,
+  "turns_not_scored": 0
+ },
+ "rely": {
+  "eye_err": -1.0,
+  "mem_err": -1.0,
+  "eye_led": 0,
+  "memory_led": 0,
+  "seen_led": 0
+ },
+ "gut": {
+  "asked": 0,
+  "known": 0,
+  "differed": 0,
+  "journeys_ended": 0,
+  "usual_len": 0.0
+ },
+ "seen_map": {
+  "err": -1.0,
+  "stops": 0,
+  "writes": 0
+ },
+ "seen_relief": {
+  "hit": -1.0,
+  "samples": 0,
+  "writes": 0
+ },
+ "circ": {
+  "share": 0.035,
+  "order": "circling, else",
+  "hops": 4,
+  "src": [
+   [
+    0.173,
+    0.0,
+    0.0,
+    0.719,
+    0.108
+   ],
+   [
+    0.107,
+    0.0,
+    0.0,
+    0.793,
+    0.1
+   ]
+  ],
+  "goal": [
+   0.834,
+   0.772
+  ],
+  "hungry": [
+   0.835,
+   0.774
+  ],
+  "hungry_food_dist": [
+   [
+    0.099,
+    0.177,
+    0.724
+   ],
+   [
+    0.12,
+    0.122,
+    0.758
+   ]
+  ],
+  "at_goal_unit": [
+   0.02,
+   0.019
+  ],
+  "acts": [
+   [
+    0.015,
+    0.008,
+    0.01,
+    0.002,
+    0.001,
+    0.001,
+    0.003,
+    0.002,
+    0.002,
+    0.005,
+    0.004,
+    0.002,
+    0.001,
+    0.002,
+    0.002,
+    0.01,
+    0.057,
+    0.05,
+    0.002,
+    0.005,
+    0.004,
+    0.003,
+    0.001,
+    0.006,
+    0.027,
+    0.006,
+    0.008,
+    0.024,
+    0.008,
+    0.009,
+    0.021,
+    0.034,
+    0.029,
+    0.004,
+    0.001,
+    0.003,
+    0.002,
+    0.002,
+    0.004,
+    0.012,
+    0.011,
+    0.006,
+    0.003,
+    0.006,
+    0.007,
+    0.045,
+    0.024,
+    0.045,
+    0.003,
+    0.003,
+    0.005,
+    0.003,
+    0.003,
+    0.003,
+    0.002,
+    0.004,
+    0.019,
+    0.008,
+    0.008,
+    0.028,
+    0.024,
+    0.02,
+    0.093,
+    0.003,
+    0.002,
+    0.002,
+    0.004,
+    0.005,
+    0.004,
+    0.006,
+    0.011,
+    0.02,
+    0.015,
+    0.009,
+    0.013,
+    0.011,
+    0.04,
+    0.035,
+    0.003,
+    0.001,
+    0.003,
+    0.002,
+    0.004,
+    0.003,
+    0.014,
+    0.006,
+    0.008,
+    0.003,
+    0.003,
+    0.01
+   ],
+   [
+    0.054,
+    0.024,
+    0.025,
+    0.002,
+    0.001,
+    0.002,
+    0.003,
+    0.002,
+    0.002,
+    0.007,
+    0.007,
+    0.006,
+    0.004,
+    0.003,
+    0.003,
+    0.009,
+    0.079,
+    0.053,
+    0.001,
+    0.003,
+    0.003,
+    0.002,
+    0.002,
+    0.005,
+    0.021,
+    0.008,
+    0.007,
+    0.045,
+    0.007,
+    0.016,
+    0.016,
+    0.018,
+    0.016,
+    0.002,
+    0.002,
+    0.002,
+    0.002,
+    0.002,
+    0.002,
+    0.004,
+    0.005,
+    0.003,
+    0.004,
+    0.005,
+    0.004,
+    0.027,
+    0.022,
+    0.034,
+    0.003,
+    0.003,
+    0.003,
+    0.002,
+    0.002,
+    0.002,
+    0.003,
+    0.003,
+    0.02,
+    0.005,
+    0.005,
+    0.033,
+    0.013,
+    0.024,
+    0.092,
+    0.002,
+    0.002,
+    0.002,
+    0.002,
+    0.003,
+    0.003,
+    0.009,
+    0.005,
+    0.013,
+    0.007,
+    0.007,
+    0.008,
+    0.01,
+    0.045,
+    0.044,
+    0.002,
+    0.001,
+    0.002,
+    0.002,
+    0.002,
+    0.002,
+    0.008,
+    0.007,
+    0.006,
+    0.002,
+    0.002,
+    0.013
+   ]
+  ],
+  "c2": {
+   "abs_th_deg": [
+    96.7,
+    112.1
+   ],
+   "th_near90": [
+    0.316,
+    0.311
+   ],
+   "d_median": [
+    4.45,
+    4.67
+   ],
+   "heading_err_step_deg": [
+    0.0,
+    0.0
+   ],
+   "fore": {
+    "corr": [
+     0.939,
+     0.935,
+     0.99
+    ],
+    "turn_sign_agree": 1.0,
+    "sd_pred": [
+     0.16,
+     0.157,
+     0.125
+    ],
+    "sd_true": [
+     0.176,
+     0.169,
+     0.148
+    ]
+   }
+  },
+  "c4": {
+   "top_match": {
+    "pull": [
+     0.016,
+     0.028
+    ],
+    "harm": [
+     0.007,
+     0.005
+    ],
+    "futile": [
+     0.006,
+     0.008
+    ],
+    "going": [
+     0.752,
+     0.75
+    ],
+    "plan": [
+     0.019,
+     0.02
+    ],
+    "value": [
+     0.009,
+     0.012
+    ]
+   },
+   "spread": {
+    "pull": [
+     0.776,
+     0.79
+    ],
+    "harm": [
+     0.034,
+     0.031
+    ],
+    "futile": [
+     0.072,
+     0.077
+    ],
+    "going": [
+     2.778,
+     2.674
+    ],
+    "plan": [
+     0.276,
+     0.252
+    ],
+    "value": [
+     0.243,
+     0.217
+    ]
+   },
+   "choices": [
+    1283.0,
+    21898.0
+   ]
+  },
+  "c5": {
+   "target_change": [
+    0.156,
+    0.098
+   ],
+   "dth_deg_median": [
+    3.1,
+    0.5
+   ]
+  },
+  "c6": {
+   "line_blocked": [
+    0.712,
+    0.694
+   ],
+   "chosen_foreseen_forward": [
+    0.017,
+    0.027
+   ]
+  },
+  "c7": {
+   "bouts": 1513,
+   "d_start_median": 4.47,
+   "d_end_median": 4.46,
+   "share_closer_by_1": 0.098,
+   "share_same": 0.821
+  }
+ },
+ "bodies": 64,
+ "trust_end": 0.384,
+ "trust_promises": 522,
+ "mismatch_events": 390,
+ "trust_stalls": null,
+ "lw_phase": null,
+ "lw_diag": {
+  "mode": "beat",
+  "arrivals": 522,
+  "events": 0,
+  "trace_T": 100.0,
+  "split": {},
+  "goal_to_food": {
+   "n": 319,
+   "median": 219.0,
+   "p90": 547.5999999999999
+  }
+ },
+ "trapped": {
+  "body_beats": 78,
+  "died_inside": 0
+ },
+ "anticipation": {
+  "0": {
+   "when_next": 107.66666666666667,
+   "when_other": 303.6666666666667,
+   "n": [
+    3,
+    3
+   ]
+  },
+  "1": {
+   "when_next": 195.0,
+   "when_other": 765.0,
+   "n": [
+    4,
+    3
+   ]
+  },
+  "2": {
+   "when_next": 10.666666666666666,
+   "when_other": 125.25,
+   "n": [
+    3,
+    4
+   ]
+  }
+ },
+ "eye": 1.1,
+ "lw": null,
+ "goal_set_n": 148625,
+ "goal_unset": 54611,
+ "goal_switch": 9175,
+ "view": null,
+ "rep": 0,
+ "homing": 0,
+ "skill_every": 1000,
+ "approach": null,
+ "goal_unit_cells_from_corner": null,
+ "oracle_goal": 0,
+ "plan_weight": 0.1,
+ "decay": 0.9995,
+ "rdecay": 0.99,
+ "layout": "9104_0",
+ "being": "s3_q",
+ "beats": 3000,
+ "period": 300,
+ "still": 0,
+ "corners": [
+  [
+   16,
+   7
+  ],
+  [
+   1,
+   1
+  ],
+  [
+   16,
+   1
+  ]
+ ],
+ "deaths": 80,
+ "fills": [
+  394,
+  406
+ ],
+ "need_fills": 429,
+ "hunger_to_food": {
+  "n": 233,
+  "median": 281.0,
+  "mean": 297.6008583690987,
+  "first_half_median": 276.0,
+  "last_half_median": 281.0,
+  "died_hungry": 69
+ },
+ "deaths_per_1000": 0.417,
+ "food_fills_per_1000": 2.11,
+ "latency_first_third": 82.33333333333333,
+ "latency_last_third": 48.0,
+ "belief_on_food_corner": 0.717,
+ "cycles": [
+  {
+   "t": 0,
+   "corner": 0,
+   "first_fill": 58,
+   "fills": 11,
+   "deaths": 0,
+   "next_visits": 509,
+   "at_next": [
+    1,
+    1
+   ],
+   "late": [
+    305,
+    96,
+    134
+   ]
+  },
+  {
+   "t": 300,
+   "corner": 1,
+   "first_fill": 42,
+   "fills": 53,
+   "deaths": 0,
+   "next_visits": 76,
+   "at_next": [
+    16,
+    1
+   ],
+   "late": [
+    246,
+    1256,
+    17
+   ]
+  },
+  {
+   "t": 600,
+   "corner": 2,
+   "first_fill": 147,
+   "fills": 7,
+   "deaths": 26,
+   "next_visits": 336,
+   "at_next": [
+    16,
+    7
+   ],
+   "late": [
+    210,
+    658,
+    361
+   ]
+  },
+  {
+   "t": 900,
+   "corner": 0,
+   "first_fill": 1,
+   "fills": 67,
+   "deaths": 1,
+   "next_visits": 678,
+   "at_next": [
+    1,
+    1
+   ],
+   "late": [
+    1474,
+    262,
+    160
+   ]
+  },
+  {
+   "t": 1200,
+   "corner": 1,
+   "first_fill": 42,
+   "fills": 60,
+   "deaths": 16,
+   "next_visits": 130,
+   "at_next": [
+    16,
+    1
+   ],
+   "late": [
+    273,
+    1483,
+    12
+   ]
+  },
+  {
+   "t": 1500,
+   "corner": 2,
+   "first_fill": 46,
+   "fills": 18,
+   "deaths": 3,
+   "next_visits": 37,
+   "at_next": [
+    16,
+    7
+   ],
+   "late": [
+    22,
+    981,
+    163
+   ]
+  },
+  {
+   "t": 1800,
+   "corner": 0,
+   "first_fill": 0,
+   "fills": 52,
+   "deaths": 13,
+   "next_visits": 589,
+   "at_next": [
+    1,
+    1
+   ],
+   "late": [
+    1320,
+    163,
+    173
+   ]
+  },
+  {
+   "t": 2100,
+   "corner": 1,
+   "first_fill": 2,
+   "fills": 48,
+   "deaths": 8,
+   "next_visits": 169,
+   "at_next": [
+    16,
+    1
+   ],
+   "late": [
+    392,
+    1339,
+    3
+   ]
+  },
+  {
+   "t": 2400,
+   "corner": 2,
+   "first_fill": 141,
+   "fills": 22,
+   "deaths": 7,
+   "next_visits": 425,
+   "at_next": [
+    16,
+    7
+   ],
+   "late": [
+    91,
+    656,
+    687
+   ]
+  },
+  {
+   "t": 2700,
+   "corner": 0,
+   "first_fill": 1,
+   "fills": 68,
+   "deaths": 6,
+   "next_visits": 706,
+   "at_next": [
+    1,
+    1
+   ],
+   "late": [
+    1228,
+    259,
+    34
+   ]
+  }
+ ],
+ "trace": [
+  {
+   "t": 50,
+   "food_corner": 0,
+   "believed_corner": 0,
+   "believed_err": 1.34
+  },
+  {
+   "t": 100,
+   "food_corner": 0,
+   "believed_corner": 0,
+   "believed_err": 1.07
+  },
+  {
+   "t": 150,
+   "food_corner": 0,
+   "believed_corner": 0,
+   "believed_err": 0.91
+  },
+  {
+   "t": 200,
+   "food_corner": 0,
+   "believed_corner": 0,
+   "believed_err": 0.88
+  },
+  {
+   "t": 250,
+   "food_corner": 0,
+   "believed_corner": 0,
+   "believed_err": 0.86
+  },
+  {
+   "t": 300,
+   "food_corner": 0,
+   "believed_corner": 0,
+   "believed_err": 0.79
+  },
+  {
+   "t": 350,
+   "food_corner": 1,
+   "believed_corner": 0,
+   "believed_err": 15.11
+  },
+  {
+   "t": 400,
+   "food_corner": 1,
+   "believed_corner": 0,
+   "believed_err": 15.27
+  },
+  {
+   "t": 450,
+   "food_corner": 1,
+   "believed_corner": 0,
+   "believed_err": 15.22
+  },
+  {
+   "t": 500,
+   "food_corner": 1,
+   "believed_corner": 1,
+   "believed_err": 0.4
+  },
+  {
+   "t": 550,
+   "food_corner": 1,
+   "believed_corner": 1,
+   "believed_err": 0.47
+  },
+  {
+   "t": 600,
+   "food_corner": 1,
+   "believed_corner": 1,
+   "believed_err": 1.38
+  },
+  {
+   "t": 650,
+   "food_corner": 2,
+   "believed_corner": 0,
+   "believed_err": 6.54
+  },
+  {
+   "t": 700,
+   "food_corner": 2,
+   "believed_corner": 0,
+   "believed_err": 6.56
+  },
+  {
+   "t": 750,
+   "food_corner": 2,
+   "believed_corner": 0,
+   "believed_err": 6.56
+  },
+  {
+   "t": 800,
+   "food_corner": 2,
+   "believed_corner": 2,
+   "believed_err": 0.33
+  },
+  {
+   "t": 850,
+   "food_corner": 2,
+   "believed_corner": 0,
+   "believed_err": 6.56
+  },
+  {
+   "t": 900,
+   "food_corner": 2,
+   "believed_corner": 2,
+   "believed_err": 0.52
+  },
+  {
+   "t": 950,
+   "food_corner": 0,
+   "believed_corner": 0,
+   "believed_err": 1.42
+  },
+  {
+   "t": 1000,
+   "food_corner": 0,
+   "believed_corner": 0,
+   "believed_err": 0.5
+  },
+  {
+   "t": 1050,
+   "food_corner": 0,
+   "believed_corner": 0,
+   "believed_err": 1.44
+  },
+  {
+   "t": 1100,
+   "food_corner": 0,
+   "believed_corner": 0,
+   "believed_err": 2.16
+  },
+  {
+   "t": 1150,
+   "food_corner": 0,
+   "believed_corner": 0,
+   "believed_err": 1.84
+  },
+  {
+   "t": 1200,
+   "food_corner": 0,
+   "believed_corner": 0,
+   "believed_err": 1.81
+  },
+  {
+   "t": 1250,
+   "food_corner": 1,
+   "believed_corner": 2,
+   "believed_err": 13.08
+  },
+  {
+   "t": 1300,
+   "food_corner": 1,
+   "believed_corner": 1,
+   "believed_err": 1.38
+  },
+  {
+   "t": 1350,
+   "food_corner": 1,
+   "believed_corner": 1,
+   "believed_err": 0.38
+  },
+  {
+   "t": 1400,
+   "food_corner": 1,
+   "believed_corner": 1,
+   "believed_err": 1.39
+  },
+  {
+   "t": 1450,
+   "food_corner": 1,
+   "believed_corner": 1,
+   "believed_err": 0.48
+  },
+  {
+   "t": 1500,
+   "food_corner": 1,
+   "believed_corner": 1,
+   "believed_err": 0.55
+  },
+  {
+   "t": 1550,
+   "food_corner": 2,
+   "believed_corner": 1,
+   "believed_err": 13.83
+  },
+  {
+   "t": 1600,
+   "food_corner": 2,
+   "believed_corner": 2,
+   "believed_err": 0.39
+  },
+  {
+   "t": 1650,
+   "food_corner": 2,
+   "believed_corner": 2,
+   "believed_err": 0.41
+  },
+  {
+   "t": 1700,
+   "food_corner": 2,
+   "believed_corner": 2,
+   "believed_err": 0.52
+  },
+  {
+   "t": 1750,
+   "food_corner": 2,
+   "believed_corner": 2,
+   "believed_err": 3.16
+  },
+  {
+   "t": 1800,
+   "food_corner": 2,
+   "believed_corner": 2,
+   "believed_err": 0.55
+  },
+  {
+   "t": 1850,
+   "food_corner": 0,
+   "believed_corner": 0,
+   "believed_err": 0.58
+  },
+  {
+   "t": 1900,
+   "food_corner": 0,
+   "believed_corner": 0,
+   "believed_err": 0.57
+  },
+  {
+   "t": 1950,
+   "food_corner": 0,
+   "believed_corner": 0,
+   "believed_err": 0.62
+  },
+  {
+   "t": 2000,
+   "food_corner": 0,
+   "believed_corner": 0,
+   "believed_err": 1.76
+  },
+  {
+   "t": 2050,
+   "food_corner": 0,
+   "believed_corner": 0,
+   "believed_err": 0.67
+  },
+  {
+   "t": 2100,
+   "food_corner": 0,
+   "believed_corner": 0,
+   "believed_err": 1.79
+  },
+  {
+   "t": 2150,
+   "food_corner": 1,
+   "believed_corner": 1,
+   "believed_err": 0.5
+  },
+  {
+   "t": 2200,
+   "food_corner": 1,
+   "believed_corner": 1,
+   "believed_err": 0.39
+  },
+  {
+   "t": 2250,
+   "food_corner": 1,
+   "believed_corner": 0,
+   "believed_err": 16.25
+  },
+  {
+   "t": 2300,
+   "food_corner": 1,
+   "believed_corner": 1,
+   "believed_err": 0.5
+  },
+  {
+   "t": 2350,
+   "food_corner": 1,
+   "believed_corner": 0,
+   "believed_err": 16.22
+  },
+  {
+   "t": 2400,
+   "food_corner": 1,
+   "believed_corner": 1,
+   "believed_err": 0.59
+  },
+  {
+   "t": 2450,
+   "food_corner": 2,
+   "believed_corner": 0,
+   "believed_err": 5.87
+  },
+  {
+   "t": 2500,
+   "food_corner": 2,
+   "believed_corner": 0,
+   "believed_err": 5.87
+  },
+  {
+   "t": 2550,
+   "food_corner": 2,
+   "believed_corner": 0,
+   "believed_err": 5.87
+  },
+  {
+   "t": 2600,
+   "food_corner": 2,
+   "believed_corner": 2,
+   "believed_err": 0.42
+  },
+  {
+   "t": 2650,
+   "food_corner": 2,
+   "believed_corner": 0,
+   "believed_err": 5.14
+  },
+  {
+   "t": 2700,
+   "food_corner": 2,
+   "believed_corner": 2,
+   "believed_err": 1.83
+  },
+  {
+   "t": 2750,
+   "food_corner": 0,
+   "believed_corner": 1,
+   "believed_err": 14.33
+  },
+  {
+   "t": 2800,
+   "food_corner": 0,
+   "believed_corner": 0,
+   "believed_err": 0.55
+  },
+  {
+   "t": 2850,
+   "food_corner": 0,
+   "believed_corner": 0,
+   "believed_err": 0.61
+  },
+  {
+   "t": 2900,
+   "food_corner": 0,
+   "believed_corner": 0,
+   "believed_err": 1.34
+  },
+  {
+   "t": 2950,
+   "food_corner": 0,
+   "believed_corner": 1,
+   "believed_err": 14.34
+  },
+  {
+   "t": 3000,
+   "food_corner": 0,
+   "believed_corner": 0,
+   "believed_err": 0.7
+  }
+ ],
+ "seconds": 228
+}

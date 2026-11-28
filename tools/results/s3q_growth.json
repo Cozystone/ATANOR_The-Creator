@@ -1,0 +1,85 @@
+{
+ "protocol": "atanor_os/S3_S4_PROTOCOL.md (S3)",
+ "rows": [
+  {
+   "first_deaths": 1.01,
+   "last_deaths": 0.68,
+   "first_need": 0.81,
+   "last_need": 2.16,
+   "stay": 0,
+   "layout": "9104_0",
+   "forks": {
+    "far": [
+     1.0,
+     0.5625
+    ],
+    "stem": [
+     1.0,
+     0.875
+    ]
+   },
+   "units_used": 47,
+   "seconds": 922
+  },
+  {
+   "first_deaths": 0.93,
+   "last_deaths": 0.0,
+   "first_need": 0.71,
+   "last_need": 7.17,
+   "stay": 1,
+   "layout": "9105_1",
+   "forks": {
+    "far": [
+     0.4375,
+     1.0
+    ],
+    "stem": [
+     0.65625,
+     1.0
+    ]
+   },
+   "units_used": 64,
+   "seconds": 1288
+  },
+  {
+   "first_deaths": 0.66,
+   "last_deaths": 0.0,
+   "first_need": 2.43,
+   "last_need": 7.72,
+   "stay": 2,
+   "layout": "9106_0",
+   "forks": {
+    "far": [
+     0.625,
+     0.0
+    ],
+    "stem": [
+     0.0,
+     0.0
+    ]
+   },
+   "units_used": 64,
+   "seconds": 1661
+  },
+  {
+   "first_deaths": 0.78,
+   "last_deaths": 0.0,
+   "first_need": 0.85,
+   "last_need": 5.52,
+   "stay": 3,
+   "layout": "9104_0",
+   "forks": {
+    "far": [
+     0.96875,
+     0.96875
+    ],
+    "stem": [
+     1.0,
+     1.0
+    ]
+   },
+   "units_used": 64,
+   "seconds": 2027
+  }
+ ]
+}

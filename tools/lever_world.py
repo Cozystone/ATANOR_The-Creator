@@ -58,7 +58,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("out", nargs="?", default=""); ap.add_argument("--being", required=True); ap.add_argument("--eye", type=float, default=0.0)
     ap.add_argument("--bodies", type=int, default=16); ap.add_argument("--t1", type=int, default=1500); ap.add_argument("--t2", type=int, default=5000); ap.add_argument("--t3", type=int, default=9000)
     ap.add_argument("--seed", type=int, default=9601); ap.add_argument("--view", type=int, default=0)
-    ap.add_argument("--cut", type=int, default=1); ap.add_argument("--motor", default="", choices=["", "choice", "shuffle", "xshuffle", "anyact", "own", "ownany"]); ap.add_argument("--motor-src", default="")
+    ap.add_argument("--cut", type=int, default=1); ap.add_argument("--motor", default="", choices=["", "choice", "shuffle", "xshuffle", "anyact", "own", "ownany", "chain", "chainany", "chainshare", "proto2"]); ap.add_argument("--motor-src", default="")
     a = ap.parse_args(); V2["on"] = True
     if a.eye:
         RoomBody.default_eye = a.eye
@@ -70,9 +70,30 @@ def main():
     x = O(B.raw()); push = None
     probe = None                                                           # MC1: Astra's movement candidate (her class, imported from her checkout; None = the being as it was)
     if a.motor:
-        import importlib.util
-        sp_ = importlib.util.spec_from_file_location("motor_src", a.motor_src); mm_ = importlib.util.module_from_spec(sp_); sp_.loader.exec_module(mm_)
-        if a.motor in ("own", "ownany"):                                               # MC2: one organ a body - statistic, trace and proposable gestures all its own
+        if not a.motor.startswith("chain"):
+            import importlib.util
+            sp_ = importlib.util.spec_from_file_location("motor_src", a.motor_src); mm_ = importlib.util.module_from_spec(sp_); sp_.loader.exec_module(mm_)
+        if a.motor.startswith("chain"):                                    # SC2 ladder A: ATANOR's own situated candidate with a single cue
+            from atanor_os.emerge.cue_chain import CueChain
+            ch_ = CueChain(B.combos, n, 1, DEV, share=a.motor == "chainshare"); c0_ = torch.zeros(n, dtype=torch.long, device=DEV)
+            class _Ch:
+                changed = property(lambda self: ch_.changed); opportunities = property(lambda self: ch_.opportunities)
+                def propose(self, action, d, due, allowed):
+                    return ch_.propose(c0_, action, due, allowed)
+                def record(self, action, delta, cut):                     # delta here is the change of wholeness (set below)
+                    g_ = torch.randint(0, len(B.combos), (n,), generator=gsh).to(DEV) if a.motor == "chainany" else action
+                    ch_.record(c0_, g_, delta, c0_, cut)
+            probe = _Ch()
+        elif a.motor == "proto2":                                          # Astra's scene-2 prototype with the lever's constant look (1, 0): her last gate, the same code re-passing MC2
+            PO_ = mm_.CueMotorProposal(n, len(B.combos), DEV); one_ = torch.tensor([[1.0, 0.0]], device=DEV).repeat(n, 1)
+            class _P2:
+                changed = 0; opportunities = 0
+                def propose(self, action, d, due, allowed):
+                    out = PO_.propose(action, d, due, allowed, one_); _P2.changed += int((out != action).sum()); _P2.opportunities += int(due.sum()); return out
+                def record(self, action, delta, cut):                     # delta carries (before, after) here
+                    PO_.record(action, delta[0], delta[1], cut, one_)
+            probe = _P2()
+        elif a.motor in ("own", "ownany"):                                               # MC2: one organ a body - statistic, trace and proposable gestures all its own
             class _Own:
                 def __init__(self):
                     self.ps = [mm_.MotorProposal(torch.tensor(B.combos, device=DEV), 1) for _ in range(n)]
@@ -137,6 +158,10 @@ def main():
             time.sleep(0.03)
         if probe is not None:
             dlt = defi(x2) - defi(x)
+            if a.motor.startswith("chain"):
+                dlt = defi(x).square().mean(1) - defi(x2).square().mean(1)   # the change of wholeness (1 - mean squared lack)
+            if a.motor == "proto2":
+                dlt = (defi(x), defi(x2))
             if a.motor == "shuffle":                                       # the same body's change from 21-255 beats back: same numbers, no time pairing with what it did
                 ring[:, t % 256] = dlt; k_ = torch.randint(21, 256, (n,), generator=gsh).to(DEV); s_ = t - k_
                 dlt = torch.where((s_ >= 0)[:, None], ring[rows_, s_ % 256], torch.zeros_like(dlt))

@@ -99,6 +99,12 @@ class RoomBody:
             topw = -FY * (WALL_H - eye) / zw; botw = FY * eye / zw
             hitw = (r >= topw[:, None, :]) & (r <= botw[:, None, :]) & (dw[:, None, :] < 90) & (kw == G.WALL)[:, None, :]
             colw = G.COLOR.to(self.dev)[kw.long()] * (1.0 - zw / 14.0).clamp(0.3, 1.0)[..., None]
+            if self.cues:                                                               # audit 2026-11-28 (BC1): the wall behind a spring was drawn without its face tint - a patch that marked every spring
+                angw = w.head[:, None] + self.cols[None]; dxw, dyw = torch.cos(angw), torch.sin(angw)
+                hxw = w.pos[:, 0, None] + dxw * dw; hyw = w.pos[:, 1, None] + dyw * dw; xfw = hxw.floor() != (hxw - dxw * 0.05).floor()
+                facew = torch.where(xfw, torch.where(dxw > 0, 3, 1), torch.where(dyw > 0, 0, 2))
+                tintw = torch.tensor([[1.15, 0.95, 0.80], [0.80, 1.10, 0.85], [0.80, 0.90, 1.20], [1.10, 0.85, 1.10]], device=self.dev)[facew]
+                colw = colw * tintw
             base = torch.where(hitw[..., None], colw[:, None].expand(-1, H, -1, -1), base)
         img = torch.where(hit[..., None], col[:, None].expand(-1, H, -1, -1), base)
         if self.kin is not None:                                                        # the other body, where no wall or spring stands in front of it

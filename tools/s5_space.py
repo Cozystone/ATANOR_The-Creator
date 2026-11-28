@@ -58,7 +58,7 @@ def set_cells(w, cells, kind):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("--being", required=True); ap.add_argument("--eye", type=float, default=0.0)
     ap.add_argument("--test", choices=["shortcut", "detour", "strong"], required=True); ap.add_argument("--learn", type=int, default=3000); ap.add_argument("--after", type=int, default=2000)
-    ap.add_argument("--chain", type=int, default=0)
+    ap.add_argument("--chain", type=int, default=0); ap.add_argument("--organ", default="", choices=["", "own", "other"]); ap.add_argument("--shadow", default="")
     ap.add_argument("--cond", default="c", choices=["a", "b", "c"]); ap.add_argument("--seed", type=int, default=9501); ap.add_argument("--bodies", type=int, default=64)
     a = ap.parse_args(); V2["on"] = True
     if a.eye:
@@ -71,6 +71,7 @@ def main():
     every = torch.ones(n, dtype=torch.bool, device=DEV); B.w.store[:] = 0.75; place(B, info); O.reset(every); Mi.begin(every); Mi.prev = None
     x = O(B.raw())
     ph = lambda: dict(deaths=0, waits=[], ways=[0, 0, 0], beats=0)
+    ORG = None; SHD = None
     P = [ph(), ph()]; since = torch.full((n,), -1, dtype=torch.long, device=DEV); last_side = torch.full((n,), -1, dtype=torch.long, device=DEV)
     first_gap = None; blocked = None
     CH = None                                                              # PK3b-chain: one meeting per body, first beat of each stage after the food moves
@@ -96,6 +97,19 @@ def main():
                 place(B, info, torch.nonzero(inside)[:, 0])
                 O.reset(inside); Mi.begin(inside); B.felt[:] = 0             # HC1 (2026-11-28 audit): a body the judge moved is a cut - its path organ kept the old spot before
                 x = torch.where(inside[:, None], O(B.raw()), x)
+        if a.organ:
+            if ORG is None:                                               # SC23-B: the situated candidate, per body; the cue is the judge's ray to the spring of the lower inside
+                import math as _mm
+                from atanor_os.emerge.cue_chain import CueChain
+                ORG = CueChain(B.combos, n, 17, DEV); gorg = torch.Generator(); gorg.manual_seed(a.seed + 7); G_o = Mi.going; cue_now = [torch.zeros(n, dtype=torch.long, device=DEV)]
+                whole_ = lambda x_: 1 - (1 - x_[:, [G_o.ins[2], G_o.ins[1]]].clamp(0, 1)).square().mean(1)
+                def cue_of_():
+                    kd_ = w.store.argmin(1); sp_ = w.src[torch.arange(n, device=DEV), kd_].float() + 0.5; v_o = sp_ - w.pos; d_o = v_o.norm(dim=1); to_ = torch.atan2(v_o[:, 1], v_o[:, 0])
+                    b_o = torch.remainder(to_ - w.head + _mm.pi, 2 * _mm.pi) - _mm.pi; k_o, _ = w.cast(to_[:, None], step=0.05)
+                    c_ = torch.where(k_o[:, 0].long() == kd_ + 2, 1 + torch.remainder(torch.round(b_o / (_mm.pi / 4)).long(), 8) + 8 * (d_o < 1.6).long(), torch.zeros_like(kd_))
+                    return c_.roll(int(torch.randint(1, n, (1,), generator=gorg)), 0) if a.organ == "other" else c_
+                Mi.motor_candidate = lambda x_, pick, due, alw: ORG.propose(cue_now[0], pick, due, alw)
+            cue_now[0] = cue_of_()
         act = Mi.choose(x); PRE = None
         if a.chain and t >= a.learn:                                       # PK3b-chain 3 (Astra 2cef2a5 hand-over): the state at the moment the world judges a fill - before the step
             import math as _m
@@ -106,7 +120,17 @@ def main():
             PRE = dict(beside=(dist_ < 1.9) & (w.store[:, 1] < 0.7) & ~w.dead, bear=bear_.abs(), dist=dist_, hand=B.hand[act] == 2, facing=(k_a[:, 0] == _F2) & (d_a[:, 0] <= 1.2),
                        reach_if_faced=(k_b[:, 0] == _F2) & (d_b[:, 0] <= 1.2), turn=(B.neck[act] == 1) | (B.neck[act] == 2), step=B.legs[act] != 0,
                        turn_to=torch.where(B.neck[act] == 1, -1.0, torch.where(B.neck[act] == 2, 1.0, 0.0)) * torch.sign(bear_) > 0)
+        if a.shadow:                                                       # SH2: Astra's cue and record, read beside the life (nothing returns to the being)
+            if SHD is None:
+                from tools.shadow_cue import Shadow
+                SHD = Shadow(a.shadow, B, n, Mi.going, DEV)
+            if PRE is not None and CH is not None:
+                SHD.read((PRE["beside"] & CH["live"]).cpu().numpy(), w, act.cpu().numpy(), SHD.defi(x))
         al = ~B.dead.clone(); f = B.step(act); x2 = O(B.raw()); died = al & B.dead
+        if a.shadow:
+            SHD.update(w, act.cpu().numpy(), B.felt[:, 2].cpu().numpy(), SHD.defi(x), SHD.defi(x2), died.cpu().numpy(), felt=B.felt.cpu().numpy())
+        if a.organ:
+            ORG.record(cue_now[0], act, whole_(x2) - whole_(x), cue_of_(), died)
         P[k]["deaths"] += int(died.sum()); P[k]["beats"] += 1
         cx, cy = w.pos[:, 0].long().clamp(0, S - 1).tolist(), w.pos[:, 1].long().clamp(0, S - 1).tolist()
         for i in range(n):
@@ -203,6 +227,8 @@ def main():
                         fills_as_lived=int(q[:, 4].sum()), fills_if_only_direction_were_right=int(q[:, 5].sum()), fills_if_only_the_hand_were_used=int(q[:, 2].sum()), fills_if_both=int(q[:, 3].sum()),
                         bodies_with_a_beat=dict(direction_only=int((q[:, 5] > 0).sum()), hand_only=int((q[:, 2] > 0).sum()), both=int((q[:, 3] > 0).sum())))
         chain["beside"] = dict(died_beside=grp(dead_b), filled=grp(fill_b))
+        if SHD is not None:
+            chain["shadow"] = SHD.summary(dict(died_beside=np.asarray(dead_b), filled=np.asarray(fill_b)))
     r = dict(chain=chain, cond=a.cond, ledger=Mi.going.ledger_report(), self_fix=dict(spot_used=getattr(Mi.going, "sf1_n", 0), spots=int((Mi.going.Rpn > 0).sum()) if getattr(Mi.going, "Rpn", None) is not None else 0, spot_move=round(float(getattr(Mi.going, "rp_move", -1)), 2)), quiet=dict(rel=getattr(Mi, "q_rel", None), checked=getattr(Mi, "q_n", None), turns_not_scored=getattr(Mi, "q_turn", 0)), rely=dict(eye_err=round(float(getattr(Mi.going, "eye_err", -1)), 2), mem_err=round(float(getattr(Mi.going, "mem_err", -1)), 2), eye_led=getattr(Mi.going, "rely_eye", 0), memory_led=getattr(Mi.going, "rely_mem", 0), seen_led=getattr(Mi.going, "sm3_n", 0)), gut=dict(asked=getattr(Mi, "g_asked", 0), known=getattr(Mi, "g_known", 0), differed=getattr(Mi, "g_diff", 0), journeys_ended=getattr(Mi, "g_ends", 0), usual_len=round(float(getattr(Mi, "g_len", 0)), 1)), seen_relief=dict(hit=round(float(getattr(Mi.going, "sr_hit", -1)), 3), samples=getattr(Mi.going, "sr_n", 0), writes=getattr(Mi.going, "sr_writes", 0)), seen_map=dict(err=round(float(getattr(Mi.going, "sm_err", -1)), 3), stops=getattr(Mi.going, "sm_n", 0), writes=getattr(Mi.going, "sm_writes", 0)), e1=getattr(Mi, "e1_n", 0), w0=(dict(beats=getattr(Mi, "w0_n", 0), spread=round(float(getattr(Mi, "w0_spread", 0)), 5), picks=(Mi.w0_pick.tolist() if getattr(Mi, "w0_pick", None) is not None else None))), test=a.test, seed=a.seed, being=a.being, learn=a.learn, after=a.after, blocked_side=blocked, first_gap_food_beats_after=first_gap,
              phases=[dict(deaths=p["deaths"], food_fills=len(p["waits"]), food_wait_median=md(p["waits"]), ways_left_right_gap=p["ways"]) for p in P],
              strong=(dict(share_of_hungry_beats_at_pocket_top=round(pocket_lack[0] / max(pocket_lack[1], 1), 3), exits=len(exits), exit_beats_median_first_half=md([e[1] for e in exits if e[0] < a.learn]), exit_beats_median_second_half=md([e[1] for e in exits if e[0] >= a.learn])) if a.test == "strong" else None), remaps=getattr(Mi.going, "remaps", 0), seconds=round(time.time() - t0))

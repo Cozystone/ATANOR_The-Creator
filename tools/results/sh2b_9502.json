@@ -1,0 +1,260 @@
+{
+ "chain": {
+  "bodies": 64,
+  "died_before_fill": 29,
+  "died_lower_inside_water_food": [
+   0,
+   29
+  ],
+  "open_at_end": 0,
+  "each": {
+   "sight": {
+    "n": 58,
+    "median_beat": 200.0
+   },
+   "eye_says": {
+    "n": 0,
+    "median_beat": null
+   },
+   "eye_right_place": {
+    "n": 0,
+    "median_beat": null
+   },
+   "candidate": {
+    "n": 0,
+    "median_beat": null
+   },
+   "approach": {
+    "n": 52,
+    "median_beat": 451.0
+   },
+   "beside_lacking": {
+    "n": 44,
+    "median_beat": 574.0
+   },
+   "facing_in_reach_lacking": {
+    "n": 14,
+    "median_beat": 666.0
+   },
+   "fill": {
+    "n": 35,
+    "median_beat": 593.0
+   },
+   "candidate_at_old_place": {
+    "n": 0,
+    "median_beat": null
+   }
+  },
+  "before_fill": {
+   "sight": 58,
+   "eye_says": 0,
+   "eye_right_place": 0,
+   "candidate": 0,
+   "approach": 52,
+   "beside_lacking": 44,
+   "facing_in_reach_lacking": 14
+  },
+  "filled_without": {
+   "sight": 0,
+   "eye_says": 35,
+   "eye_right_place": 35,
+   "candidate": 35,
+   "approach": 0,
+   "beside_lacking": 6,
+   "facing_in_reach_lacking": 22
+  },
+  "died_ever_reached": {
+   "sight": 23,
+   "eye_says": 0,
+   "eye_right_place": 0,
+   "candidate": 0,
+   "approach": 17,
+   "beside_lacking": 15,
+   "facing_in_reach_lacking": 1
+  },
+  "eye_place_to_food_median": null,
+  "false_food_claim_share_of_beats": 0.0,
+  "eye": {
+   "sr_hit": -1.0,
+   "sr_n": 0,
+   "writes": 0
+  },
+  "beside": {
+   "died_beside": {
+    "bodies": 15,
+    "beside_lacking_beats": 430,
+    "beats_per_body_median": 15.0,
+    "hand_share": 0.407,
+    "facing_in_reach_share": 0.007,
+    "in_reach_if_it_faced_share": 0.881,
+    "mean_abs_bearing_deg": 125.7,
+    "within_15deg_share": 0.005,
+    "mean_dist": 1.38,
+    "turn_share": 0.065,
+    "turn_toward_share_of_turns": 0.393,
+    "step_share": 0.786,
+    "fills_as_lived": 0,
+    "fills_if_only_direction_were_right": 156,
+    "fills_if_only_the_hand_were_used": 3,
+    "fills_if_both": 379,
+    "bodies_with_a_beat": {
+     "direction_only": 14,
+     "hand_only": 1,
+     "both": 14
+    }
+   },
+   "filled": {
+    "bodies": 29,
+    "beside_lacking_beats": 423,
+    "beats_per_body_median": 8.0,
+    "hand_share": 0.317,
+    "facing_in_reach_share": 0.104,
+    "in_reach_if_it_faced_share": 0.74,
+    "mean_abs_bearing_deg": 91.1,
+    "within_15deg_share": 0.043,
+    "mean_dist": 1.36,
+    "turn_share": 0.08,
+    "turn_toward_share_of_turns": 0.647,
+    "step_share": 0.681,
+    "fills_as_lived": 13,
+    "fills_if_only_direction_were_right": 110,
+    "fills_if_only_the_hand_were_used": 44,
+    "fills_if_both": 313,
+    "bodies_with_a_beat": {
+     "direction_only": 28,
+     "hand_only": 13,
+     "both": 28
+    }
+   }
+  },
+  "shadow": {
+   "died_beside": {
+    "bodies": 15,
+    "beside_lacking_beats": 430,
+    "beats_having_seen_it_this_life": 1.0,
+    "beats_with_a_live_cue": 0.933,
+    "cue_error_deg_mean": 60.8,
+    "cue_within_45deg_of_live": 0.382,
+    "record_favours_turn_toward_of_live": 0.658,
+    "leverage_mean": 0.047,
+    "ideal_turn_only_error_deg": 61.1,
+    "ideal_turn_only_within_45": 0.302,
+    "ideal_place_by_steps_error_deg": 18.8,
+    "ideal_place_by_steps_within_45": 0.86,
+    "turned_toward": 0.026,
+    "turned_away": 0.04,
+    "hand": 0.407,
+    "body_classes": {
+     "never_saw_it_this_life": 0,
+     "saw_it_cue_gone_or_wrong": 9,
+     "cue_right_record_not_for_the_turn": 2,
+     "cue_right_record_for_it_never_turned_toward": 3,
+     "cue_right_record_for_it_turned_toward": 1
+    }
+   },
+   "filled": {
+    "bodies": 29,
+    "beside_lacking_beats": 423,
+    "beats_having_seen_it_this_life": 1.0,
+    "beats_with_a_live_cue": 0.91,
+    "cue_error_deg_mean": 37.8,
+    "cue_within_45deg_of_live": 0.745,
+    "record_favours_turn_toward_of_live": 0.338,
+    "leverage_mean": 0.085,
+    "ideal_turn_only_error_deg": 46.1,
+    "ideal_turn_only_within_45": 0.749,
+    "ideal_place_by_steps_error_deg": 22.7,
+    "ideal_place_by_steps_within_45": 0.827,
+    "turned_toward": 0.052,
+    "turned_away": 0.028,
+    "hand": 0.317,
+    "body_classes": {
+     "never_saw_it_this_life": 0,
+     "saw_it_cue_gone_or_wrong": 7,
+     "cue_right_record_not_for_the_turn": 8,
+     "cue_right_record_for_it_never_turned_toward": 8,
+     "cue_right_record_for_it_turned_toward": 6
+    }
+   }
+  }
+ },
+ "cond": "b",
+ "ledger": null,
+ "self_fix": {
+  "spot_used": 0,
+  "spots": 0,
+  "spot_move": -1.0
+ },
+ "quiet": {
+  "rel": null,
+  "checked": null,
+  "turns_not_scored": 0
+ },
+ "rely": {
+  "eye_err": -1.0,
+  "mem_err": -1.0,
+  "eye_led": 0,
+  "memory_led": 0,
+  "seen_led": 0
+ },
+ "gut": {
+  "asked": 0,
+  "known": 0,
+  "differed": 0,
+  "journeys_ended": 0,
+  "usual_len": 0.0
+ },
+ "seen_relief": {
+  "hit": -1.0,
+  "samples": 0,
+  "writes": 0
+ },
+ "seen_map": {
+  "err": -1.0,
+  "stops": 0,
+  "writes": 0
+ },
+ "e1": 0,
+ "w0": {
+  "beats": 0,
+  "spread": 0.0,
+  "picks": null
+ },
+ "test": "strong",
+ "seed": 9502,
+ "being": "s3_q",
+ "learn": 2000,
+ "after": 2000,
+ "blocked_side": null,
+ "first_gap_food_beats_after": -607,
+ "phases": [
+  {
+   "deaths": 63,
+   "food_fills": 178,
+   "food_wait_median": 240.0,
+   "ways_left_right_gap": [
+    176,
+    0,
+    2
+   ]
+  },
+  {
+   "deaths": 87,
+   "food_fills": 82,
+   "food_wait_median": 335.5,
+   "ways_left_right_gap": [
+    24,
+    23,
+    35
+   ]
+  }
+ ],
+ "strong": {
+  "share_of_hungry_beats_at_pocket_top": 0.306,
+  "exits": 201,
+  "exit_beats_median_first_half": 52.0,
+  "exit_beats_median_second_half": 81.5
+ },
+ "remaps": 0,
+ "seconds": 327
+}

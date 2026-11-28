@@ -23,7 +23,7 @@ s3_b 주선 대비 시작 3개: 죽음 47 = 47, 대기 199 vs 206.5, 맴돎 -72%
 2026-11-28 점검 뒤: 주선은 위 둘 + ATANOR_LEARNED_TRUST=1, 눈 1.1 (기준 죽음 14 / 20, 방 9104). 다시 태어난 몸만 새로 읽는 고침이 기본
 (ATANOR_OLD_REREAD=1이 옛 방식). 그리기 수정 (ATANOR_RENDER_FIX)은 s3_e에서 죽음을 늘려 (RF1) 꺼 둠 - 고친 세계에서 다시 기르는 것이 다음 후보.
 방에서 닫음: REMAP, GUT + OWN_LEAVE, SEEN + RELY. 후보: QUIET. 시험 깃발: REST_LEARN, PITCH, PITCH_RETURN, ATTEND, PLACE_FROM (M1d, 결과 없음).
-뷰어 8768 (그리기 수정 켬, 표지에 적음), 계기판 8777, 레버 세계 8780. 혼자서는 아무 일도 안 하는 깃발 묶음은 도구가 시작을 거부한다.
+2026-11-29: 방의 공식 바닥 = 색조까지 고친 그림 (ATANOR_RENDER_FIX=1) + 존재 probe-work/s3_q (죽음 80 / 54). 장면 1 넘음; 장면 2·3 = 주머니 방 b의 첫 만남 (tools/s5_space --chain 1; 기준 .76 / .83, 18 / 14). 고름 직전 자리의 기관: atanor_os/emerge/cue_chain.py (기본 꺼짐; 도구의 --motor chain, --organ own). 읽기 전용 연결: tools/shadow_cue.py. 뷰어 8768 (바른 방, s3_q), 계기판 8777; 레버 뷰어는 내림. 혼자서는 아무 일도 안 하는 깃발 묶음은 도구가 시작을 거부한다.
 
 ## 주선 켜짐 (환경 변수로 옛 판 재현)
 - ATANOR_INNATE_HOMING=1 (관문 1: 귀가 벡터 + 제 목표), ATANOR_LEARNED_TRUST=1 (LW3 믿음), ATANOR_WORLD_FIX=1, 눈 높이 1.6.

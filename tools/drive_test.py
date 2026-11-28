@@ -32,7 +32,7 @@ def wrap(a):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("--being", required=True); ap.add_argument("--eye", type=float, default=0.0)
-    ap.add_argument("--arm", default="own", choices=["own", "told", "script"]); ap.add_argument("--frame", type=int, default=1); ap.add_argument("--rounds", type=int, default=12); ap.add_argument("--cap", type=int, default=120)
+    ap.add_argument("--arm", default="own", choices=["own", "told", "script"]); ap.add_argument("--frame", type=int, default=1); ap.add_argument("--chain", default="", choices=["", "own", "other", "share", "proto", "proto_other"]); ap.add_argument("--chain-src", default=""); ap.add_argument("--rounds", type=int, default=12); ap.add_argument("--cap", type=int, default=120)
     ap.add_argument("--warm", type=int, default=100); ap.add_argument("--bodies", type=int, default=64); ap.add_argument("--seed", type=int, default=9701)
     a = ap.parse_args(); V2["on"] = True; assert not 7701 <= a.seed <= 7712
     if a.eye:
@@ -54,6 +54,8 @@ def main():
             hb = -math.pi / 2; d_ = w.pos - fc; c_, s_ = math.cos(hb), math.sin(hb)   # without this every round's zeroed path organ meant a different world spot for the same place unit
             O.path.p = torch.stack([d_[:, 0] * c_ + d_[:, 1] * s_, -d_[:, 0] * s_ + d_[:, 1] * c_], 1); O.path.h = (w.head - hb + math.pi) % (2 * math.pi) - math.pi
         Mi.begin(every); Mi.prev = None
+        if CH is not None:
+            CH.e.zero_(); CH.ev.zero_(); getattr(CH, "cut_all", lambda: None)()
         return O(B.raw())
 
     def bearing():
@@ -67,6 +69,36 @@ def main():
             return v[:, 0] * co + v[:, 1] * si, -v[:, 0] * si + v[:, 1] * co
         G_.oracle = oracle
     place_ = lambda: None
+    CH = None                                                            # SC2 ladder B: the situated candidate, its cue the judge's (true bearing in 8 sectors x near / far)
+    if a.chain:
+        from atanor_os.emerge.cue_chain import CueChain
+        CH = CueChain(B.combos, n, 17, DEV, share=a.chain == "share"); gch = torch.Generator(); gch.manual_seed(a.seed + 7); cue_now = [torch.zeros(n, dtype=torch.long, device=DEV)]
+        def cue_of():
+            b_, d_ = bearing(); c_ = 1 + torch.remainder(torch.round(b_ / (math.pi / 4)).long(), 8) + 8 * (d_ < 1.6).long()
+            if a.chain == "other":                                       # the unpairing control: another body's situation
+                c_ = c_.roll(int(torch.randint(1, n, (1,), generator=gch)), 0)
+            return c_
+        whole = lambda x_: 1 - (1 - x_[:, [G_.ins[2], G_.ins[1]]].clamp(0, 1)).square().mean(1)
+        Mi.motor_candidate = lambda x_, pick, due, alw: CH.propose(cue_now[0], pick, due, alw)
+        if a.chain.startswith("proto"):                                  # Astra's scene-2 prototype (her class, imported from her checkout at run time): the same observation,
+            import importlib.util                                        # handed over as she asks - strength x (cos bearing, sin bearing); its statistics are per body
+            sp_ = importlib.util.spec_from_file_location("cue_src", a.chain_src); mm_ = importlib.util.module_from_spec(sp_); sp_.loader.exec_module(mm_)
+            PO = mm_.CueMotorProposal(n, len(B.combos), DEV); defi = lambda x_: 1 - x_[:, [G_.ins[2], G_.ins[1]]].clamp(0, 1)
+            def vec_of():
+                b_, d_ = bearing(); v_ = torch.stack([torch.cos(b_), torch.sin(b_)], 1)
+                return v_.roll(int(torch.randint(1, n, (1,), generator=gch)), 0) if a.chain == "proto_other" else v_
+            class _P:
+                changed = 0; opportunities = 0; V = torch.zeros(1, 1); e = torch.zeros(1); ev = torch.zeros(1)
+                def propose(self, cue, pick, due, alw):
+                    out = PO.propose(pick, defi(self.x), due, alw, cue); _P.changed += int((out != pick).sum()); _P.opportunities += int(due.sum()); return out
+                def record(self, cue, act, r, cue2, cut):
+                    PO.record(act, defi(self.x), defi(self.x2), cut, cue)
+                def cut_all(self):                                       # a new trial: the running gesture-outcome pairs are cut, the statistics kept
+                    PO.keys.zero_(); PO.previous.fill_(-1)
+            CH = _P(); cue_of = vec_of; cue_now[0] = torch.zeros(n, 2, device=DEV)      # before the first trial: no direction
+            def _mc(x_, pick, due, alw):
+                CH.x = x_; return CH.propose(cue_now[0], pick, due, alw)
+            Mi.motor_candidate = _mc
     x = birth()
     for t in range(a.warm):                                              # a short life here first (its beat count passes 50; nothing is scored)
         act = Mi.choose(x); al = ~B.dead.clone(); B.step(act); x2 = O(B.raw()); died = al & B.dead; Mi.after(x, act, x2, died, B.dead & ~died); x = x2
@@ -78,6 +110,8 @@ def main():
         first = torch.zeros(n, device=DEV); side = torch.zeros(n, device=DEV); first_t = torch.full((n,), -1.0, device=DEV)   # LR1: the first turn of the trial and the side the food stood on
         for t in range(a.cap):
             b0, d0 = bearing()
+            if CH is not None:
+                cue_now[0] = cue_of()
             if t == 0:
                 side = torch.sign(b0) * (b0.abs() > math.radians(15)).float()
             if a.arm == "script":
@@ -114,6 +148,9 @@ def main():
             t_aim = torch.where(live & (t_aim < 0) & (b1.abs() <= math.radians(15)), torch.full_like(t_aim, t + 1), t_aim)
             t_face = torch.where(live & (t_face < 0) & (face | f[:, 1].bool()), torch.full_like(t_face, t + 1), t_face)
             got = live & f[:, 1].bool(); t_fill = torch.where(got, torch.full_like(t_fill, t + 1), t_fill); done |= got | died
+            if CH is not None:
+                CH.x, CH.x2 = x, x2
+                CH.record(cue_now[0], act, whole(x2) - whole(x), cue_of(), died | done)
             Mi.after(x, act, x2, died, B.dead & ~died); x = x2
             w.store[:, 0] = w.store[:, 0].clamp(min=0.5)                # the trial is about food; water is kept from running out
             if bool(done.all()):
@@ -133,7 +170,7 @@ def main():
         pr_ = lambda Q: round(float(np.mean([q["first"] > 0 for q in Q])), 3) if Q else None
         tw_ = [q["first"] * q["side"] > 0 for q in L_ + R_]
         return dict(trials=len(N_), turned_at_all=round(len(L_ + R_) / max(len(N_), 1), 3), first_turn_positive_when_side_neg=pr_(L_), first_turn_positive_when_side_pos=pr_(R_),
-                    first_turn_toward_share=round(float(np.mean(tw_)), 3) if tw_ else None, first_turn_beat_median=md([q["first_t"] for q in L_ + R_]),
+                    first_turn_toward_share=round(float(np.mean(tw_)), 3) if tw_ else None, first_turn_toward_of_all=round(sum(tw_) / max(len(N_), 1), 3), filled_of_all=round(float(np.mean([q["fill"] > 0 for q in N_])) if N_ else 0.0, 3), first_turn_beat_median=md([q["first_t"] for q in L_ + R_]),
                     filled_when_first_toward=round(float(np.mean([q["fill"] > 0 for q in L_ + R_ if q["first"] * q["side"] > 0] or [0])), 3), filled_when_first_away=round(float(np.mean([q["fill"] > 0 for q in L_ + R_ if q["first"] * q["side"] < 0] or [0])), 3))
     lr = dict(all=flip(trials), by_abs_bearing={str(b_): flip([q for q in trials if abs(q["bear"]) == b_]) for b_ in (45, 90, 135)}, by_third=[flip([q for q in trials if q["round"] * 3 // a.rounds == k]) for k in range(3)])
     fl = [q["fill"] for q in trials if q["fill"] > 0]
@@ -141,7 +178,7 @@ def main():
                      foreseen_turn_abs=round(float(np.average([c[2] for c in v], weights=[c[4] for c in v])), 3), felt_turn_abs=round(float(np.average([c[3] for c in v], weights=[c[4] for c in v])), 3), beats=int(sum(c[4] for c in v))) if v else None)
            for nm, v in E["cls"].items()}
     res = dict(protocol="atanor_os/WORLD_A_PROTOCOL.md DR1", arm=a.arm, being=a.being, bodies=n, rounds=a.rounds, cap=a.cap, seed=a.seed,
-               all=dict(trials=len(trials), filled_share=round(len(fl) / max(len(trials), 1), 3), fill_beats_median=md(fl), filled_share_by_third=thirds), by_bearing=by, first_turn=lr,
+               all=dict(trials=len(trials), filled_share=round(len(fl) / max(len(trials), 1), 3), fill_beats_median=md(fl), filled_share_by_third=thirds), by_bearing=by, first_turn=lr, chain=(dict(arm=a.chain, replaced=CH.changed, rechoices=CH.opportunities, cue_value_mean=[round(float(v), 4) for v in CH.V.mean(0).tolist()]) if CH is not None else None),
                body_knowledge=(dict(abs_error_median=dict(forward=md(E["f"]), side=md(E["s"]), turn=md(E["t"])), abs_error_mean=dict(forward=round(float(np.mean(E["f"])), 3), side=round(float(np.mean(E["s"])), 3), turn=round(float(np.mean(E["t"])), 3)),
                                     by_gesture_kind=cls, sign_right_share=dict(turn=round(SG[0] / max(SG[1], 1), 3), step=round(SG[2] / max(SG[3], 1), 3))) if E["f"] else None),
                oracle_calls=(OC[0] if a.arm == "told" else None), seconds=round(time.time() - t0))

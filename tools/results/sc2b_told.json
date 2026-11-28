@@ -1,0 +1,213 @@
+{
+ "protocol": "atanor_os/WORLD_A_PROTOCOL.md DR1",
+ "arm": "told",
+ "being": "s3_q",
+ "bodies": 64,
+ "rounds": 60,
+ "cap": 120,
+ "seed": 9701,
+ "all": {
+  "trials": 3840,
+  "filled_share": 0.911,
+  "fill_beats_median": 19.0,
+  "filled_share_by_third": [
+   0.839,
+   0.941,
+   0.952
+  ]
+ },
+ "by_bearing": {
+  "0": {
+   "trials": 480,
+   "filled_share": 0.942,
+   "fill_beats_median": 7.0,
+   "aimed_share": 0.975,
+   "aim_beats_median": 1.0,
+   "faced_in_reach_share": 0.967,
+   "turns_toward_mean": 1.49,
+   "turns_away_mean": 0.6,
+   "hand_beats_mean": 8.8,
+   "still_beats_mean": 5.97
+  },
+  "45": {
+   "trials": 960,
+   "filled_share": 0.925,
+   "fill_beats_median": 12.5,
+   "aimed_share": 0.791,
+   "aim_beats_median": 4.0,
+   "faced_in_reach_share": 0.941,
+   "turns_toward_mean": 2.74,
+   "turns_away_mean": 0.93,
+   "hand_beats_mean": 11.44,
+   "still_beats_mean": 8.84
+  },
+  "90": {
+   "trials": 960,
+   "filled_share": 0.914,
+   "fill_beats_median": 19.0,
+   "aimed_share": 0.635,
+   "aim_beats_median": 12.5,
+   "faced_in_reach_share": 0.929,
+   "turns_toward_mean": 3.45,
+   "turns_away_mean": 1.16,
+   "hand_beats_mean": 11.94,
+   "still_beats_mean": 11.78
+  },
+  "135": {
+   "trials": 960,
+   "filled_share": 0.89,
+   "fill_beats_median": 27.0,
+   "aimed_share": 0.621,
+   "aim_beats_median": 19.0,
+   "faced_in_reach_share": 0.908,
+   "turns_toward_mean": 4.05,
+   "turns_away_mean": 1.56,
+   "hand_beats_mean": 13.99,
+   "still_beats_mean": 14.97
+  },
+  "180": {
+   "trials": 480,
+   "filled_share": 0.89,
+   "fill_beats_median": 27.0,
+   "aimed_share": 0.602,
+   "aim_beats_median": 22.0,
+   "faced_in_reach_share": 0.91,
+   "turns_toward_mean": 3.91,
+   "turns_away_mean": 1.69,
+   "hand_beats_mean": 13.55,
+   "still_beats_mean": 17.13
+  }
+ },
+ "first_turn": {
+  "all": {
+   "trials": 3360,
+   "turned_at_all": 0.96,
+   "first_turn_positive_when_side_neg": 0.288,
+   "first_turn_positive_when_side_pos": 0.777,
+   "first_turn_toward_share": 0.741,
+   "first_turn_toward_of_all": 0.712,
+   "filled_of_all": 0.907,
+   "first_turn_beat_median": 1.0,
+   "filled_when_first_toward": 0.909,
+   "filled_when_first_away": 0.885
+  },
+  "by_abs_bearing": {
+   "45": {
+    "trials": 960,
+    "turned_at_all": 0.898,
+    "first_turn_positive_when_side_neg": 0.197,
+    "first_turn_positive_when_side_pos": 0.761,
+    "first_turn_toward_share": 0.782,
+    "first_turn_toward_of_all": 0.702,
+    "filled_of_all": 0.925,
+    "first_turn_beat_median": 3.0,
+    "filled_when_first_toward": 0.921,
+    "filled_when_first_away": 0.899
+   },
+   "90": {
+    "trials": 960,
+    "turned_at_all": 0.971,
+    "first_turn_positive_when_side_neg": 0.203,
+    "first_turn_positive_when_side_pos": 0.838,
+    "first_turn_toward_share": 0.818,
+    "first_turn_toward_of_all": 0.794,
+    "filled_of_all": 0.914,
+    "first_turn_beat_median": 1.0,
+    "filled_when_first_toward": 0.917,
+    "filled_when_first_away": 0.882
+   },
+   "135": {
+    "trials": 960,
+    "turned_at_all": 0.995,
+    "first_turn_positive_when_side_neg": 0.229,
+    "first_turn_positive_when_side_pos": 0.764,
+    "first_turn_toward_share": 0.768,
+    "first_turn_toward_of_all": 0.764,
+    "filled_of_all": 0.89,
+    "first_turn_beat_median": 1.0,
+    "filled_when_first_toward": 0.894,
+    "filled_when_first_away": 0.874
+   }
+  },
+  "by_third": [
+   {
+    "trials": 1120,
+    "turned_at_all": 0.971,
+    "first_turn_positive_when_side_neg": 0.283,
+    "first_turn_positive_when_side_pos": 0.784,
+    "first_turn_toward_share": 0.748,
+    "first_turn_toward_of_all": 0.726,
+    "filled_of_all": 0.831,
+    "first_turn_beat_median": 1.0,
+    "filled_when_first_toward": 0.838,
+    "filled_when_first_away": 0.792
+   },
+   {
+    "trials": 1120,
+    "turned_at_all": 0.957,
+    "first_turn_positive_when_side_neg": 0.291,
+    "first_turn_positive_when_side_pos": 0.772,
+    "first_turn_toward_share": 0.738,
+    "first_turn_toward_of_all": 0.706,
+    "filled_of_all": 0.938,
+    "first_turn_beat_median": 1.0,
+    "filled_when_first_toward": 0.937,
+    "filled_when_first_away": 0.929
+   },
+   {
+    "trials": 1120,
+    "turned_at_all": 0.953,
+    "first_turn_positive_when_side_neg": 0.291,
+    "first_turn_positive_when_side_pos": 0.774,
+    "first_turn_toward_share": 0.739,
+    "first_turn_toward_of_all": 0.704,
+    "filled_of_all": 0.951,
+    "first_turn_beat_median": 1.0,
+    "filled_when_first_toward": 0.954,
+    "filled_when_first_away": 0.932
+   }
+  ]
+ },
+ "chain": null,
+ "body_knowledge": {
+  "abs_error_median": {
+   "forward": 0.017520800232887268,
+   "side": 0.016000768169760704,
+   "turn": 0.007808290887624025
+  },
+  "abs_error_mean": {
+   "forward": 0.025,
+   "side": 0.024,
+   "turn": 0.013
+  },
+  "by_gesture_kind": {
+   "turn": {
+    "foreseen_forward": -0.008,
+    "felt_forward": 0.0,
+    "foreseen_turn_abs": 0.478,
+    "felt_turn_abs": 0.524,
+    "beats": 2782
+   },
+   "step": {
+    "foreseen_forward": 0.028,
+    "felt_forward": 0.029,
+    "foreseen_turn_abs": 0.011,
+    "felt_turn_abs": 0.0,
+    "beats": 74957
+   },
+   "still": {
+    "foreseen_forward": -0.0,
+    "felt_forward": 0.0,
+    "foreseen_turn_abs": 0.009,
+    "felt_turn_abs": 0.0,
+    "beats": 48125
+   }
+  },
+  "sign_right_share": {
+   "turn": 1.0,
+   "step": 0.998
+  }
+ },
+ "oracle_calls": 7210,
+ "seconds": 1020
+}
