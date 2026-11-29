@@ -1,0 +1,334 @@
+{
+ "protocol": "atanor_os/WORLD_A_PROTOCOL.md OL2",
+ "starts": [
+  {
+   "lived": {
+    "legs_still": 0.19,
+    "legs_still_before_first_contact": 0.7241379310344828,
+    "beats_before_first_contact": 29,
+    "neck_turning_while_still": 0.05263157894736842,
+    "neck_tilting_while_still": 0.7719298245614035,
+    "hand_reaching_while_still": 0.05263157894736842
+   },
+   "newcomer": {
+    "legs_still": 0.02,
+    "legs_still_before_first_contact": 0.02,
+    "beats_before_first_contact": 300,
+    "neck_turning_while_still": 0.3333333333333333,
+    "neck_tilting_while_still": 0.5,
+    "hand_reaching_while_still": 0.6666666666666666
+   },
+   "lived_empty": {
+    "legs_still": 0.4666666666666667,
+    "legs_still_before_first_contact": 0.4666666666666667,
+    "beats_before_first_contact": 300,
+    "neck_turning_while_still": 0.014285714285714285,
+    "neck_tilting_while_still": 0.7571428571428571,
+    "hand_reaching_while_still": 0.12142857142857143
+   },
+   "newcomer_empty": {
+    "legs_still": 0.26666666666666666,
+    "legs_still_before_first_contact": 0.26666666666666666,
+    "beats_before_first_contact": 300,
+    "neck_turning_while_still": 0.025,
+    "neck_tilting_while_still": 0.975,
+    "hand_reaching_while_still": 0.0375
+   }
+  },
+  {
+   "lived": {
+    "legs_still": 0.6,
+    "legs_still_before_first_contact": 0.09523809523809523,
+    "beats_before_first_contact": 21,
+    "neck_turning_while_still": 0.022222222222222223,
+    "neck_tilting_while_still": 0.07222222222222222,
+    "hand_reaching_while_still": 0.011111111111111112
+   },
+   "newcomer": {
+    "legs_still": 0.13,
+    "legs_still_before_first_contact": null,
+    "beats_before_first_contact": 11,
+    "neck_turning_while_still": 0.07692307692307693,
+    "neck_tilting_while_still": 0.8974358974358975,
+    "hand_reaching_while_still": 0.07692307692307693
+   },
+   "lived_empty": {
+    "legs_still": 0.4633333333333333,
+    "legs_still_before_first_contact": 0.4633333333333333,
+    "beats_before_first_contact": 300,
+    "neck_turning_while_still": 0.02158273381294964,
+    "neck_tilting_while_still": 0.03597122302158273,
+    "hand_reaching_while_still": 0.014388489208633094
+   },
+   "newcomer_empty": {
+    "legs_still": 0.26666666666666666,
+    "legs_still_before_first_contact": 0.26666666666666666,
+    "beats_before_first_contact": 300,
+    "neck_turning_while_still": 0.0375,
+    "neck_tilting_while_still": 0.1625,
+    "hand_reaching_while_still": 0.025
+   }
+  },
+  {
+   "lived": {
+    "legs_still": 0.37333333333333335,
+    "legs_still_before_first_contact": 0.6722689075630253,
+    "beats_before_first_contact": 119,
+    "neck_turning_while_still": 0.03571428571428571,
+    "neck_tilting_while_still": 0.75,
+    "hand_reaching_while_still": 0.017857142857142856
+   },
+   "newcomer": {
+    "legs_still": 0.03,
+    "legs_still_before_first_contact": 0.03,
+    "beats_before_first_contact": 300,
+    "neck_turning_while_still": 0.3333333333333333,
+    "neck_tilting_while_still": 0.5555555555555556,
+    "hand_reaching_while_still": 0.2222222222222222
+   },
+   "lived_empty": {
+    "legs_still": 0.18,
+    "legs_still_before_first_contact": 0.18,
+    "beats_before_first_contact": 300,
+    "neck_turning_while_still": 0.1111111111111111,
+    "neck_tilting_while_still": 0.6481481481481481,
+    "hand_reaching_while_still": 0.05555555555555555
+   },
+   "newcomer_empty": {
+    "legs_still": 0.38,
+    "legs_still_before_first_contact": 0.38,
+    "beats_before_first_contact": 300,
+    "neck_turning_while_still": 0.02631578947368421,
+    "neck_tilting_while_still": 0.9649122807017544,
+    "hand_reaching_while_still": 0.017543859649122806
+   }
+  },
+  {
+   "lived": {
+    "legs_still": 0.18333333333333332,
+    "legs_still_before_first_contact": null,
+    "beats_before_first_contact": 0,
+    "neck_turning_while_still": 0.03636363636363636,
+    "neck_tilting_while_still": 0.9272727272727272,
+    "hand_reaching_while_still": 0.07272727272727272
+   },
+   "newcomer": {
+    "legs_still": 0.03333333333333333,
+    "legs_still_before_first_contact": null,
+    "beats_before_first_contact": 0,
+    "neck_turning_while_still": 0.3,
+    "neck_tilting_while_still": 0.4,
+    "hand_reaching_while_still": 0.6
+   },
+   "lived_empty": {
+    "legs_still": 0.03,
+    "legs_still_before_first_contact": 0.03,
+    "beats_before_first_contact": 300,
+    "neck_turning_while_still": 0.2222222222222222,
+    "neck_tilting_while_still": 0.4444444444444444,
+    "hand_reaching_while_still": 0.5555555555555556
+   },
+   "newcomer_empty": {
+    "legs_still": 0.09666666666666666,
+    "legs_still_before_first_contact": 0.09666666666666666,
+    "beats_before_first_contact": 300,
+    "neck_turning_while_still": 0.10344827586206896,
+    "neck_tilting_while_still": 0.7931034482758621,
+    "hand_reaching_while_still": 0.1724137931034483
+   }
+  },
+  {
+   "lived": {
+    "legs_still": 0.4533333333333333,
+    "legs_still_before_first_contact": null,
+    "beats_before_first_contact": 1,
+    "neck_turning_while_still": 0.07352941176470588,
+    "neck_tilting_while_still": 0.04411764705882353,
+    "hand_reaching_while_still": 0.029411764705882353
+   },
+   "newcomer": {
+    "legs_still": 0.04666666666666667,
+    "legs_still_before_first_contact": null,
+    "beats_before_first_contact": 6,
+    "neck_turning_while_still": 0.5714285714285714,
+    "neck_tilting_while_still": 0.21428571428571427,
+    "hand_reaching_while_still": 0.2857142857142857
+   },
+   "lived_empty": {
+    "legs_still": 0.10333333333333333,
+    "legs_still_before_first_contact": 0.10333333333333333,
+    "beats_before_first_contact": 300,
+    "neck_turning_while_still": 0.3225806451612903,
+    "neck_tilting_while_still": 0.1935483870967742,
+    "hand_reaching_while_still": 0.22580645161290322
+   },
+   "newcomer_empty": {
+    "legs_still": 0.39,
+    "legs_still_before_first_contact": 0.39,
+    "beats_before_first_contact": 300,
+    "neck_turning_while_still": 0.08547008547008547,
+    "neck_tilting_while_still": 0.06837606837606838,
+    "hand_reaching_while_still": 0.03418803418803419
+   }
+  },
+  {
+   "lived": {
+    "legs_still": 0.26666666666666666,
+    "legs_still_before_first_contact": 0.26666666666666666,
+    "beats_before_first_contact": 300,
+    "neck_turning_while_still": 0.0875,
+    "neck_tilting_while_still": 0.4,
+    "hand_reaching_while_still": 0.0375
+   },
+   "newcomer": {
+    "legs_still": 0.20333333333333334,
+    "legs_still_before_first_contact": 0.20333333333333334,
+    "beats_before_first_contact": 300,
+    "neck_turning_while_still": 0.11475409836065574,
+    "neck_tilting_while_still": 0.6557377049180327,
+    "hand_reaching_while_still": 0.04918032786885246
+   },
+   "lived_empty": {
+    "legs_still": 0.41,
+    "legs_still_before_first_contact": 0.41,
+    "beats_before_first_contact": 300,
+    "neck_turning_while_still": 0.06504065040650407,
+    "neck_tilting_while_still": 0.18699186991869918,
+    "hand_reaching_while_still": 0.04065040650406504
+   },
+   "newcomer_empty": {
+    "legs_still": 0.53,
+    "legs_still_before_first_contact": 0.53,
+    "beats_before_first_contact": 300,
+    "neck_turning_while_still": 0.03773584905660377,
+    "neck_tilting_while_still": 0.9559748427672956,
+    "hand_reaching_while_still": 0.025157232704402517
+   }
+  },
+  {
+   "lived": {
+    "legs_still": 0.15,
+    "legs_still_before_first_contact": null,
+    "beats_before_first_contact": 0,
+    "neck_turning_while_still": 0.022222222222222223,
+    "neck_tilting_while_still": 0.5111111111111111,
+    "hand_reaching_while_still": 0.4666666666666667
+   },
+   "newcomer": {
+    "legs_still": 0.6066666666666667,
+    "legs_still_before_first_contact": null,
+    "beats_before_first_contact": 0,
+    "neck_turning_while_still": 0.01098901098901099,
+    "neck_tilting_while_still": 0.15384615384615385,
+    "hand_reaching_while_still": 0.01098901098901099
+   },
+   "lived_empty": {
+    "legs_still": 0.016666666666666666,
+    "legs_still_before_first_contact": 0.016666666666666666,
+    "beats_before_first_contact": 300,
+    "neck_turning_while_still": 0.4,
+    "neck_tilting_while_still": 0.6,
+    "hand_reaching_while_still": 0.4
+   },
+   "newcomer_empty": {
+    "legs_still": 0.2633333333333333,
+    "legs_still_before_first_contact": 0.2633333333333333,
+    "beats_before_first_contact": 300,
+    "neck_turning_while_still": 0.012658227848101266,
+    "neck_tilting_while_still": 0.7088607594936709,
+    "hand_reaching_while_still": 0.0379746835443038
+   }
+  },
+  {
+   "lived": {
+    "legs_still": 0.28,
+    "legs_still_before_first_contact": null,
+    "beats_before_first_contact": 15,
+    "neck_turning_while_still": 0.047619047619047616,
+    "neck_tilting_while_still": 0.25,
+    "hand_reaching_while_still": 0.011904761904761904
+   },
+   "newcomer": {
+    "legs_still": 0.043333333333333335,
+    "legs_still_before_first_contact": 0.043333333333333335,
+    "beats_before_first_contact": 300,
+    "neck_turning_while_still": 0.23076923076923078,
+    "neck_tilting_while_still": 0.7692307692307693,
+    "hand_reaching_while_still": 0.7692307692307693
+   },
+   "lived_empty": {
+    "legs_still": 0.39666666666666667,
+    "legs_still_before_first_contact": 0.39666666666666667,
+    "beats_before_first_contact": 300,
+    "neck_turning_while_still": 0.04201680672268908,
+    "neck_tilting_while_still": 0.24369747899159663,
+    "hand_reaching_while_still": 0.025210084033613446
+   },
+   "newcomer_empty": {
+    "legs_still": 0.20333333333333334,
+    "legs_still_before_first_contact": 0.20333333333333334,
+    "beats_before_first_contact": 300,
+    "neck_turning_while_still": 0.06557377049180328,
+    "neck_tilting_while_still": 0.01639344262295082,
+    "hand_reaching_while_still": 0.01639344262295082
+   }
+  }
+ ],
+ "legs_still_mean": {
+  "lived_with_orbs": 0.312,
+  "newcomer_with_orbs": 0.139,
+  "lived_empty": 0.258,
+  "newcomer_empty": 0.3
+ },
+ "lived_minus_newcomer": {
+  "with_orbs": 0.173,
+  "empty": -0.041,
+  "starts_lived_stiller_with_orbs": 7,
+  "starts_lived_stiller_empty": 3,
+  "per_start_with_orbs": [
+   0.17,
+   0.47,
+   0.343,
+   0.15,
+   0.407,
+   0.063,
+   -0.457,
+   0.237
+  ],
+  "per_start_empty": [
+   0.2,
+   0.197,
+   -0.2,
+   -0.067,
+   -0.287,
+   -0.12,
+   -0.247,
+   0.193
+  ]
+ },
+ "before_first_contact_with_orbs": {
+  "starts_read": 3,
+  "lived": 0.554,
+  "newcomer": 0.084
+ },
+ "while_still_lived": {
+  "neck_turning_while_still": 0.047,
+  "neck_tilting_while_still": 0.466,
+  "hand_reaching_while_still": 0.087
+ },
+ "while_still_newcomer": {
+  "neck_turning_while_still": 0.246,
+  "neck_tilting_while_still": 0.518,
+  "hand_reaching_while_still": 0.335
+ },
+ "while_still_lived_empty": {
+  "neck_turning_while_still": 0.15,
+  "neck_tilting_while_still": 0.389,
+  "hand_reaching_while_still": 0.18
+ },
+ "while_still_newcomer_empty": {
+  "neck_turning_while_still": 0.049,
+  "neck_tilting_while_still": 0.581,
+  "hand_reaching_while_still": 0.046
+ }
+}

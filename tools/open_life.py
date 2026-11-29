@@ -24,14 +24,17 @@ def space():
 def live(a, path, beats, seed, start=None, record=True, ckpt_dir=None, ckpt_every=2000):
     rows, info = space(); torch.manual_seed(seed); B = make(rows, 1, seed, 0.0); O, Mi = being(B, 1, path); w = B.w; G = Mi.going; one = torch.ones(1, dtype=torch.bool, device=DEV)
     B.w.store[:] = 1.0; place(B, info)
+    if a.lp:                                                             # DL1: the second bedrock the roadmap names (progress of its own learning), the same for every being of the test
+        Mi.lp = a.lp
+    yoke = np.load(a.yoke)["orbs"] if a.yoke else None                    # DL1: a life where the orbs move as they did in another's life, whatever this body does
     if start is not None:                                                 # a given place and heading to begin from (the next day's first minutes)
         w.pos[0, 0], w.pos[0, 1], w.head[0] = start
     O.reset(one); Mi.begin(one); Mi.prev = None; rs = np.random.RandomState(a.orbs); orbs = []
-    while len(orbs) < 6:
+    while len(orbs) < (0 if a.noorbs else a.norbs):
         c = (int(rs.randint(3, 13)), int(rs.randint(4, 13)))
         if int(w.map[0, c[0], c[1]]) == FLOOR and c not in orbs and c != (8, 8) and (start is None or abs(c[0] - start[0]) + abs(c[1] - start[1]) > 1.5):
             orbs.append(c); w.map[0, c[0], c[1]] = ORB
-    vel = [None] * 6; x = O(B.raw()); H = hashlib.sha256(); R = {k: [] for k in ("x", "act", "sense", "pos", "head", "orbs", "pushed", "orb_in_view", "nearest", "could_push")}
+    vel = [None] * len(orbs); x = O(B.raw()); H = hashlib.sha256(); R = {k: [] for k in ("x", "act", "sense", "pos", "head", "orbs", "pushed", "orb_in_view", "nearest", "could_push", "tried_push")}
 
     def save(t):
         if ckpt_dir:
@@ -40,7 +43,13 @@ def live(a, path, beats, seed, start=None, record=True, ckpt_dir=None, ckpt_ever
     for t in range(beats):
         act = Mi.choose(x); B.step(act); hq = float(w.head[0]); dx, dy = int(round(np.cos(hq))), int(round(np.sin(hq))); px, py = int(w.pos[0, 0]), int(w.pos[0, 1])
         doing = int(B.hand[act[0]]) == 2 or int(B.legs[act[0]]) in (1, 5); facing = any((ox, oy) == (px + dx, py + dy) for ox, oy in orbs) and bool(dx or dy); pushed = False
-        for j, (ox, oy) in enumerate(orbs):                               # the orbs' own physics, as in the viewer
+        if yoke is not None:                                              # the orbs go where they went in the other life; this body's pushes move nothing
+            for (ox, oy) in orbs:
+                w.map[0, ox, oy] = FLOOR
+            new = [tuple(int(v) for v in c) for c in yoke[min(t, len(yoke) - 1)]]; orbs = [c if c != (px, py) else orbs[j] for j, c in enumerate(new)]
+            for (ox, oy) in orbs:
+                w.map[0, ox, oy] = ORB
+        for j, (ox, oy) in enumerate(orbs if yoke is None else []):      # the orbs' own physics, as in the viewer
             if doing and (dx or dy) and (ox, oy) == (px + dx, py + dy):
                 vel[j] = [dx, dy, 3]; pushed = True
             if vel[j]:
@@ -54,8 +63,8 @@ def live(a, path, beats, seed, start=None, record=True, ckpt_dir=None, ckpt_ever
             kind, dist = w.cast(w.head[:, None] + B.cols[None], step=0.05); seen = kind[0] == ORB
             R["x"].append(x2[0].detach().cpu().numpy().astype(np.float16)); R["act"].append(int(act[0]))
             R["sense"].append(torch.cat([rw[0], rw[1], rw[2], rw[3], rw[4], rw[5], torch.nn.functional.adaptive_avg_pool2d(rw[6].float().mean(-1)[:, None], (4, 6)).flatten(1)], 1)[0].cpu().numpy().astype(np.float16))
-            R["pos"].append(w.pos[0].cpu().numpy().copy()); R["head"].append(hq); R["orbs"].append(np.array(orbs)); R["pushed"].append(pushed); R["orb_in_view"].append(bool(seen.any()))
-            R["nearest"].append(float(min(np.hypot(ox + 0.5 - float(w.pos[0, 0]), oy + 0.5 - float(w.pos[0, 1])) for ox, oy in orbs))); R["could_push"].append(bool(facing))
+            R["pos"].append(w.pos[0].cpu().numpy().copy()); R["head"].append(hq); R["orbs"].append(np.array(orbs).reshape(-1, 2)); R["pushed"].append(pushed); R["orb_in_view"].append(bool(seen.any()))
+            R["nearest"].append(float(min([np.hypot(ox + 0.5 - float(w.pos[0, 0]), oy + 0.5 - float(w.pos[0, 1])) for ox, oy in orbs] or [99.0]))); R["could_push"].append(bool(facing)); R["tried_push"].append(bool(facing and doing))
         Mi.after(x, act, x2, torch.zeros(1, dtype=torch.bool, device=DEV), torch.zeros(1, dtype=torch.bool, device=DEV)); x = x2
         if (t + 1) % 1000 == 0:
             G.learn()
@@ -70,15 +79,15 @@ def live(a, path, beats, seed, start=None, record=True, ckpt_dir=None, ckpt_ever
 
 def describe(R, B):
     pos = R["pos"]; step = np.linalg.norm(np.diff(pos, axis=0), axis=1); act = R["act"]; legs = B.legs.cpu().numpy()[act]; hand = B.hand.cpu().numpy()[act]; neck = B.neck.cpu().numpy()[act]; pu = np.nonzero(R["pushed"])[0]
-    return dict(beats=len(act), pushes=int(R["pushed"].sum()), first_push_at=(int(pu[0]) if len(pu) else None), beats_with_an_orb_in_view=int(R["orb_in_view"].sum()), beats_it_could_have_pushed=int(R["could_push"].sum()),
+    return dict(beats=len(act), pushes=int(R["pushed"].sum()), first_push_at=(int(pu[0]) if len(pu) else None), beats_with_an_orb_in_view=int(R["orb_in_view"].sum()), beats_it_could_have_pushed=int(R["could_push"].sum()), beats_it_tried_at_a_chance=int(R["tried_push"].sum()), tried_per_chance=round(float(R["tried_push"].sum() / max(R["could_push"].sum(), 1)), 3),
                 pushes_per_chance=round(float(R["pushed"].sum() / max(R["could_push"].sum(), 1)), 3), share_of_beats_moving=round(float((step > 0.02).mean()), 3), distance_walked=round(float(step.sum()), 1), cells_visited=int(len(set(map(tuple, pos.astype(int))))),
                 mean_distance_to_nearest_orb=round(float(R["nearest"].mean()), 2), share_of_beats_within_2_of_an_orb=round(float((R["nearest"] < 2).mean()), 3), share_legs_still=round(float((legs == 0).mean()), 3), share_hand_reaching=round(float((hand == 2).mean()), 3),
-                share_neck_turning=round(float(((neck == 1) | (neck == 2)).mean()), 3), orbs_moved_from_start=int((R["orbs"][0] != R["orbs"][-1]).any(1).sum()))
+                share_neck_turning=round(float(((neck == 1) | (neck == 2)).mean()), 3), orbs_moved_from_start=int((R["orbs"][0] != R["orbs"][-1]).any(1).sum()) if R["orbs"].size else 0)
 
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("--being", required=True); ap.add_argument("--beats", type=int, default=6000); ap.add_argument("--seed", type=int, default=9971); ap.add_argument("--orbs", type=int, default=9104)
-    ap.add_argument("--record", type=int, default=1); ap.add_argument("--episodes", type=int, default=0); ap.add_argument("--tag", default="day"); ap.add_argument("--eye", type=float, default=1.1)
+    ap.add_argument("--record", type=int, default=1); ap.add_argument("--episodes", type=int, default=0); ap.add_argument("--tag", default="day"); ap.add_argument("--eye", type=float, default=1.1); ap.add_argument("--noorbs", type=int, default=0); ap.add_argument("--norbs", type=int, default=6); ap.add_argument("--lp", type=float, default=0.0); ap.add_argument("--yoke", default="")
     a = ap.parse_args(); V2["on"] = True; RoomBody.default_cues = True; RoomBody.default_eye = a.eye; os.makedirs(a.out, exist_ok=True); t0 = time.time(); assert not 7701 <= a.seed <= 7712
     if a.episodes:                                                        # the first minutes of a next day: the same starts for whoever is put there
         rs = np.random.RandomState(4242); out = []

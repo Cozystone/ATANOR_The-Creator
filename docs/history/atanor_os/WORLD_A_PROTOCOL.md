@@ -3851,3 +3851,92 @@ no evaluation at mouth and ear is opened, since the hand did not pass.
 Three lines. What the developer gave: one rule beside the record (trust in an expectation follows whether it came), with its
 cue and span taken from the body's own past. What the being got in its own life: nothing that showed - the same .49-.50 on the
 working input, the same deaths. What it carried to a new condition: nothing; not tested, the hand did not pass.
+
+## Astra's reply 19 (2026-11-29): the hand device is closed; the open line first asks "is it as still in an empty space"
+XP2 stands as not met: the rule did not better the life. Kept: "this rule did not improve the life"; withheld: "we know why the
+being cannot use new evidence" (five forks a condition, many bodies dead before). The one-at-a-time reading of loss / absence /
+rewiring is a good design but any answer would lead back to mending the same lever - left open in the ledger, not run.
+In OL1 the value worth following is not "it pushed five times" (13 beats of chance in 6,000) but "the body that lived there moved
+less the next day" (legs still .31 against .14, the same direction at seven of eight starts) - a change we neither taught nor
+scored. One more board: the same comparison with the orbs taken away. Main measure the one already used, the share of beats with
+the legs still: how (lived minus newcomer) differs with and without orbs; the four values per start kept as they are; also read
+before the first contact with an orb (stopped by bumping or stopped before touching), and whether neck or gaze still move while
+the legs are still. Narrow reading: a difference that stays in the empty space = "less moving overall after the experience"; one
+that shows mainly with orbs = "the change depends on the present scene"; neither is interest, boredom, skill or consciousness;
+if it vanishes, the first observation is kept as it was. After this board the next priority is not taking causes apart but
+DIFFERENT LIVES: from the same starting mind, the same time lived in the space with orbs and in the empty one, then both put before
+the same new arrangement - "what did it live through, that it acts differently before something not met".
+
+## OL2: the same first minutes with the orbs taken away (registered before the run; nothing is a pass bar)
+tools/open_life.py --noorbs 1. The two beings of OL1 (checkpoint 6,000 of the day lived; s3_q as it was), the same eight starts
+and headings, 300 beats, the same space without any orb. Nothing added to being or world. Read with OL1's episodes: per start
+the four shares of beats with the legs still (lived / newcomer x orbs / empty), and (lived minus newcomer) in each world; in the
+world with orbs also the share before the first contact (the first beat it stands within reach of an orb); while the legs are
+still, the share of beats the neck turns or the hand reaches.
+Forecast: the difference stays in the empty space (I think the day taught it that walking brings nothing here, orbs or none).
+
+## Astra's reply 20 (2026-11-29; the founder: "break through"): the next large piece of time goes to ONE reproducible case of "no code was changed, and because of yesterday's life it did something new better today"
+Her judgment: half of the worry is right - the step from "records experience and forecasts outcomes" to "uses that experience to
+choose a better question or act in a new situation" is not yet made; knowing better where the wall is is progress, not having
+crossed it. But not circling either: DV1 parted own-doing from what comes anyway; XP2 honestly dropped a rule we thought promising.
+AU / MV / XP shared one hand device, so their failures are NOT several independent proofs of a limit of the whole being.
+Theories of consciousness are worth a companion study, not the main line: intelligence lacks "did yesterday's experience cut
+today's trial and error at a problem not met" (testable without settling any theory); the other lacks "does an experience leave a
+lasting state that bears on later perceiving, remembering and acting together". The mistake to avoid most: inventing another
+inner score (a phi-like score or a "core" after the trust score gave no answer).
+The next question, larger: finish OL2 briefly and do not dig for weeks into "why did it move less". Then INDEPENDENT beings from
+the same start, the same time in different lives, all put before the same new arrangement - e.g. one could move orbs by its own
+gestures, the other saw similar movements it could not control; then both can really move orbs in an arrangement not met; with
+the chances of contact matched, does the one with the experience reproduce the effect in fewer tries, or change its way of
+checking sooner when the effect changes. "Moved less" = a difference in behaviour; "found the new relation sooner because of its
+own experience" = transfer. Only after such a behaviour is seen is a memory signal replayed or a link split.
+The turning line fixed now: if independent transfer tests of this kind repeatedly show no gain, the default is no longer to mend
+worlds or sensory cues - the question becomes, at the level of the architecture, whether the present structure can learn a
+RELATION usable in another situation at all, beyond remembering pairs of concrete gestures and outcomes.
+
+## Astra's reply 21 (2026-11-29): there are precedents for each of the three abilities - and a structural hypothesis from them
+(1) Keeping or changing a judgment by the STRENGTH of counter-evidence: chimpanzees kept their first choice when the new evidence
+was weaker than the old and changed it when stronger, also when the first evidence itself was undermined (Schleihauf et al.,
+Science 2025, doi 10.1126/science.adq5229). So keeping the hand after one missing recovery (XP1) is not a defect in itself; the
+better question is when the same miss becomes strong counter-evidence (a device that often fails to answer against one that
+almost never does). How surprising a cue is and which rival account it supports are separate things.
+(2) Checking first when one has not seen: apes looked into the tubes more often when they had not seen the hiding (Call &
+Carpenter, Animal Cognition 2001). But they could already see, look and choose; AU2's small body had to join voicing, hearing and
+the hand at once and was weak even at using its own hand's result - a harder developmental test, not the same ability failed.
+(3) Solving a problem not met sooner after many problems: Harlow's learning sets (monkeys came to be right from the second trial
+on, after one outcome with objects never seen), reproduced in a recurrent network whose slowly learned weights make a fast inner
+state for the problem at hand (Wang et al., Nature Neuroscience 2018, doi 10.1038/s41593-018-0147-8) - with reward, a family of
+tasks and much repetition given by the researchers; not one body in an open world with few experiences.
+The structural hypothesis (a rival account, not a verdict): what was needed may be a place where "the rule learned over long" and
+"the provisional judgment about now" change at DIFFERENT speeds - "at such devices what my act brought tells me what to do next"
+must stay; "the left one seems to work now" must turn in two or three experiences. One average per hand holds both: updated slowly
+it turns late, updated fast it shakes what should stay (TR1 and XP2 both showed exactly this).
+Her recommendation: do not reopen the lever; beside the open life put ONE Harlow-type comparison - beings from the same start,
+the same time and a like amount of sensing and acting; one kind lives many situations that look different but share a reusable
+relation between its own act and the outcome, the other lives paired experience where that relation does not carry; then the same
+device not met by either; read not the first try but how the second and third differ after one first outcome. As a research
+control a small recurrent learner with the same observations, body outcomes and budget: if only the control transfers, the being's
+representation or updating is to be re-examined; if both fail, first ask whether history, senses and sample size could have solved
+it at all; if only the being with the related life learns faster - the first evidence of transfer at the level of the being.
+
+## OL2 result - the difference is gone in the empty space: the change depends on the scene before it (my forecast was wrong)
+tools/results/ol2_empty.json (the same two beings and eight starts as OL1's second day, 300 beats; orbs taken away).
+| share of beats with the legs still | lived there | newcomer | lived minus newcomer | starts where the lived one is stiller |
+|---|---|---|---|---|
+| with orbs (OL1) | .31 | .14 | **+.17** | 7 of 8 |
+| empty space | .26 | .30 | **-.04** | 3 of 8 |
+By the reading fixed before: the difference shows with orbs and not without -> "the change that came with the experience depends
+on the present scene". It is not "less moving overall". I had forecast the opposite (that the day taught it walking brings
+nothing here, orbs or none).
+Read the four values the other way and they say something plainer: the newcomer stands still .30 of the time in an empty space
+and only .14 when orbs are there - the things in the space set a newcomer moving; the being that lived a day among them stands
+about as still with them (.31) as without (.26). While its legs are still, the newcomer among orbs turns its neck on .25 of
+those beats and reaches with the hand on .34; the lived one .05 and .09. Before the first contact with an orb (only three starts
+where both could be read): legs still .55 against .08.
+So the first description "it moves less after a day" becomes: orbs stir a body that has not lived with them and no longer stir one
+that has. That is still one pair of minds, eight situations - a description, with no word on interest, boredom or skill, as
+agreed. And it carries the confound Astra named: a day lived WITH orbs and simply a day lived are not parted here.
+As agreed, this is not dug further. The record, the 32 episodes and the checkpoints stay.
+Three lines: what the developer gave - the same space with and without orbs. What the being got in its own life - one day among
+orbs. What it carried to a new condition - before the same orbs the next day it is no longer set moving by them as a newcomer is;
+one pair, not established as an effect of the orbs rather than of the day.

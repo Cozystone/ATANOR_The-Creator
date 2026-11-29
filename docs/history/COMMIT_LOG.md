@@ -1545,3 +1545,8 @@
 - 2026-11-29 `f9053fa7` A reading method for the open line: replace one organ's signal with its recording from the original life (after integrated information theory's partition idea); not a gate or a reward
 - 2026-11-29 `9eda1026` OL1: the first open life - a quiet day (5 pushes in 13 chances), and on the second day the lived being stands still more (.31 against .14) and keeps nearer the orbs than a newcomer; one pair, a place to look, not a finding
 - 2026-11-29 `15131271` XP2: the one memory rule changes nothing in the life (+.100 against +.105; working input .49 against .51) and the deciding fork is too thin to read (most bodies die inside its 120 beats): NOT met; both hands' trust sits near .4 because the being never holds a lead
+- 2026-11-29 `f5267fa3` OL2 registered: the second day's first minutes with the orbs taken away; the hand device closed (Astra's reply 19)
+- 2026-11-29 `b3089642` Astra's reply 20: the next large piece of time goes to one reproducible case of transfer by a being's own life; the turning line to an architecture review fixed; open-life tool extended for different lives
+- 2026-11-29 `118ff5be` Astra's reply 21: precedents (belief revision by strength of evidence, checking when unseen, learning sets) and the two-speeds hypothesis; one Harlow-type comparison recommended
+- 2026-11-29 `58a28b9c` OL2: in the empty space the difference is gone (-.04 against +.17 with orbs) - orbs set a newcomer moving and no longer the being that lived a day among them; one pair, a description
+- 2026-11-29 `e4750fc7` export list: the open-life reading
