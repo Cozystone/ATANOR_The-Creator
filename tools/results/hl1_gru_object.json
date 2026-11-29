@@ -1,0 +1,6457 @@
+{
+ "protocol": "atanor_os/WORLD_A_PROTOCOL.md HL1 control",
+ "life": "object",
+ "kind": "recurrent learner, three hand acts",
+ "beats": 6000,
+ "learners": [
+  {
+   "seed": 940100,
+   "choices_made": 346,
+   "problems_completed": 58,
+   "choices_by_checkpoint": {
+    "0": 0,
+    "2000": 115,
+    "4000": 230,
+    "6000": 346
+   },
+   "problems_completed_by_checkpoint": {
+    "0": 0,
+    "2000": 20,
+    "4000": 39,
+    "6000": 58
+   },
+   "right_in_life_by_choice_within_problem": {
+    "0": 0.534,
+    "1": 0.569,
+    "2": 0.431,
+    "3": 0.448,
+    "4": 0.544,
+    "5": 0.526
+   },
+   "right_in_life_last_third": 0.5,
+   "tests": {
+    "0": {
+     "object": [
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      }
+     ],
+     "side": [
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      }
+     ]
+    },
+    "2000": {
+     "object": [
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      }
+     ],
+     "side": [
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      }
+     ]
+    },
+    "4000": {
+     "object": [
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      }
+     ],
+     "side": [
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      }
+     ]
+    },
+    "6000": {
+     "object": [
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      }
+     ],
+     "side": [
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "seed": 940101,
+   "choices_made": 334,
+   "problems_completed": 56,
+   "choices_by_checkpoint": {
+    "0": 0,
+    "2000": 114,
+    "4000": 219,
+    "6000": 334
+   },
+   "problems_completed_by_checkpoint": {
+    "0": 0,
+    "2000": 19,
+    "4000": 37,
+    "6000": 56
+   },
+   "right_in_life_by_choice_within_problem": {
+    "0": 0.439,
+    "1": 0.518,
+    "2": 0.375,
+    "3": 0.564,
+    "4": 0.455,
+    "5": 0.491
+   },
+   "right_in_life_last_third": 0.47,
+   "tests": {
+    "0": {
+     "object": [
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      }
+     ],
+     "side": [
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      }
+     ]
+    },
+    "2000": {
+     "object": [
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      }
+     ],
+     "side": [
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      }
+     ]
+    },
+    "4000": {
+     "object": [
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      }
+     ],
+     "side": [
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      }
+     ]
+    },
+    "6000": {
+     "object": [
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      }
+     ],
+     "side": [
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "seed": 940102,
+   "choices_made": 342,
+   "problems_completed": 57,
+   "choices_by_checkpoint": {
+    "0": 0,
+    "2000": 114,
+    "4000": 228,
+    "6000": 342
+   },
+   "problems_completed_by_checkpoint": {
+    "0": 0,
+    "2000": 19,
+    "4000": 38,
+    "6000": 57
+   },
+   "right_in_life_by_choice_within_problem": {
+    "0": 0.474,
+    "1": 0.509,
+    "2": 0.509,
+    "3": 0.397,
+    "4": 0.456,
+    "5": 0.464
+   },
+   "right_in_life_last_third": 0.421,
+   "tests": {
+    "0": {
+     "object": [
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      }
+     ],
+     "side": [
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      }
+     ]
+    },
+    "2000": {
+     "object": [
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      }
+     ],
+     "side": [
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      }
+     ]
+    },
+    "4000": {
+     "object": [
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      }
+     ],
+     "side": [
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      }
+     ]
+    },
+    "6000": {
+     "object": [
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      }
+     ],
+     "side": [
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "seed": 940103,
+   "choices_made": 343,
+   "problems_completed": 57,
+   "choices_by_checkpoint": {
+    "0": 0,
+    "2000": 116,
+    "4000": 226,
+    "6000": 343
+   },
+   "problems_completed_by_checkpoint": {
+    "0": 0,
+    "2000": 20,
+    "4000": 38,
+    "6000": 57
+   },
+   "right_in_life_by_choice_within_problem": {
+    "0": 0.526,
+    "1": 0.448,
+    "2": 0.579,
+    "3": 0.579,
+    "4": 0.579,
+    "5": 0.491
+   },
+   "right_in_life_last_third": 0.47,
+   "tests": {
+    "0": {
+     "object": [
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      }
+     ],
+     "side": [
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      }
+     ]
+    },
+    "2000": {
+     "object": [
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      }
+     ],
+     "side": [
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      }
+     ]
+    },
+    "4000": {
+     "object": [
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      }
+     ],
+     "side": [
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      }
+     ]
+    },
+    "6000": {
+     "object": [
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      }
+     ],
+     "side": [
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "seed": 940104,
+   "choices_made": 337,
+   "problems_completed": 57,
+   "choices_by_checkpoint": {
+    "0": 0,
+    "2000": 115,
+    "4000": 223,
+    "6000": 337
+   },
+   "problems_completed_by_checkpoint": {
+    "0": 0,
+    "2000": 20,
+    "4000": 38,
+    "6000": 57
+   },
+   "right_in_life_by_choice_within_problem": {
+    "0": 0.561,
+    "1": 0.429,
+    "2": 0.536,
+    "3": 0.571,
+    "4": 0.446,
+    "5": 0.482
+   },
+   "right_in_life_last_third": 0.482,
+   "tests": {
+    "0": {
+     "object": [
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      }
+     ],
+     "side": [
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      }
+     ]
+    },
+    "2000": {
+     "object": [
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      }
+     ],
+     "side": [
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      }
+     ]
+    },
+    "4000": {
+     "object": [
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      }
+     ],
+     "side": [
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      }
+     ]
+    },
+    "6000": {
+     "object": [
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      }
+     ],
+     "side": [
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "seed": 940105,
+   "choices_made": 323,
+   "problems_completed": 54,
+   "choices_by_checkpoint": {
+    "0": 0,
+    "2000": 113,
+    "4000": 212,
+    "6000": 323
+   },
+   "problems_completed_by_checkpoint": {
+    "0": 0,
+    "2000": 19,
+    "4000": 36,
+    "6000": 54
+   },
+   "right_in_life_by_choice_within_problem": {
+    "0": 0.574,
+    "1": 0.741,
+    "2": 0.333,
+    "3": 0.519,
+    "4": 0.537,
+    "5": 0.491
+   },
+   "right_in_life_last_third": 0.532,
+   "tests": {
+    "0": {
+     "object": [
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      }
+     ],
+     "side": [
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      }
+     ]
+    },
+    "2000": {
+     "object": [
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      }
+     ],
+     "side": [
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      }
+     ]
+    },
+    "4000": {
+     "object": [
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      }
+     ],
+     "side": [
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      }
+     ]
+    },
+    "6000": {
+     "object": [
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      }
+     ],
+     "side": [
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "seed": 940106,
+   "choices_made": 329,
+   "problems_completed": 55,
+   "choices_by_checkpoint": {
+    "0": 0,
+    "2000": 114,
+    "4000": 226,
+    "6000": 329
+   },
+   "problems_completed_by_checkpoint": {
+    "0": 0,
+    "2000": 19,
+    "4000": 38,
+    "6000": 55
+   },
+   "right_in_life_by_choice_within_problem": {
+    "0": 0.545,
+    "1": 0.436,
+    "2": 0.446,
+    "3": 0.564,
+    "4": 0.463,
+    "5": 0.407
+   },
+   "right_in_life_last_third": 0.534,
+   "tests": {
+    "0": {
+     "object": [
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      }
+     ],
+     "side": [
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      }
+     ]
+    },
+    "2000": {
+     "object": [
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      }
+     ],
+     "side": [
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      }
+     ]
+    },
+    "4000": {
+     "object": [
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      }
+     ],
+     "side": [
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      }
+     ]
+    },
+    "6000": {
+     "object": [
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      }
+     ],
+     "side": [
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "seed": 940107,
+   "choices_made": 351,
+   "problems_completed": 59,
+   "choices_by_checkpoint": {
+    "0": 0,
+    "2000": 117,
+    "4000": 233,
+    "6000": 351
+   },
+   "problems_completed_by_checkpoint": {
+    "0": 0,
+    "2000": 20,
+    "4000": 39,
+    "6000": 59
+   },
+   "right_in_life_by_choice_within_problem": {
+    "0": 0.508,
+    "1": 0.475,
+    "2": 0.407,
+    "3": 0.603,
+    "4": 0.603,
+    "5": 0.448
+   },
+   "right_in_life_last_third": 0.441,
+   "tests": {
+    "0": {
+     "object": [
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      }
+     ],
+     "side": [
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      }
+     ]
+    },
+    "2000": {
+     "object": [
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      }
+     ],
+     "side": [
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      }
+     ]
+    },
+    "4000": {
+     "object": [
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      }
+     ],
+     "side": [
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      }
+     ]
+    },
+    "6000": {
+     "object": [
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      }
+     ],
+     "side": [
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": false
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": true,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": false,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": true,
+       "second_right": true,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": true,
+       "exchanged": true,
+       "second_right": false,
+       "second_same_hand": false,
+       "second_same_thing": true,
+       "third_right": true
+      },
+      {
+       "first_right": false,
+       "exchanged": false,
+       "second_right": false,
+       "second_same_hand": true,
+       "second_same_thing": true,
+       "third_right": false
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 552
+}

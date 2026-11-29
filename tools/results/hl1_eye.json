@@ -1,0 +1,17 @@
+{
+ "protocol": "atanor_os/WORLD_A_PROTOCOL.md HL1 eye",
+ "inner_input_size": 180,
+ "train_samples": 2560,
+ "test_samples": 768,
+ "look_read_from_inner_input_unseen_things": {
+  "left_r2": 0.457,
+  "right_r2": 0.268
+ },
+ "names_the_unseen_thing_on_the_left_of_4": 0.939,
+ "exchange_read_from_inner_input": {
+  "unseen_things": 1.0,
+  "things_of_the_lives": 1.0,
+  "chance": 0.5
+ },
+ "seconds": 7
+}

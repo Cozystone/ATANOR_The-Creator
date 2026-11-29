@@ -29,7 +29,7 @@ def layout():
 
 class PairBody(LeverBody):
     def setup(self, gen, rule, pool=TRAIN, force_swap=False):
-        n, d = self.n, self.dev; self.gen = gen; self.rule = rule; self.pool = pool; self.force_swap = force_swap; self.left = torch.zeros(n, dtype=torch.long, device=d); self.right = torch.zeros(n, dtype=torch.long, device=d)
+        n, d = self.n, self.dev; self.gen = gen; self.rule = rule; self.pool = pool; self.force_swap = force_swap; self.trials_per = TRIALS; self.plan = None; self.swapped = torch.zeros(n, dtype=torch.bool, device=d); self.left = torch.zeros(n, dtype=torch.long, device=d); self.right = torch.zeros(n, dtype=torch.long, device=d)
         self.good_obj = torch.zeros(n, dtype=torch.long, device=d); self.good_side = torch.ones(n, dtype=torch.long, device=d); self.trial = torch.zeros(n, dtype=torch.long, device=d); self.problem = torch.zeros(n, dtype=torch.long, device=d)
         self.swap_in = torch.full((n,), -1, dtype=torch.long, device=d); self.rose = torch.zeros(n, dtype=torch.bool, device=d); self.right_now = torch.zeros(n, dtype=torch.bool, device=d); self.took_obj = torch.full((n,), -1, dtype=torch.long, device=d)
         for i in range(n):
@@ -55,9 +55,14 @@ class PairBody(LeverBody):
         self.rise_in = torch.where(self.rise_in >= 0, self.rise_in - 1, self.rise_in)
         for i in torch.nonzero(self.swap_in == 0)[:, 0].tolist():        # after the outcome has had its beat: the next choice is set out (the things may have changed sides; a new pair after the last choice of a problem)
             self.trial[i] += 1
-            if int(self.trial[i]) >= TRIALS:
-                self.new_problem(i)
-            elif (self.force_swap and int(self.trial[i]) == 1) or torch.rand(1, generator=self.gen).item() < 0.5:
+            if int(self.trial[i]) >= self.trials_per:
+                self.new_problem(i); self.swapped[i] = False; continue
+            if int(self.trial[i]) == 1 and self.plan is not None:        # the test: whether the things change sides between the first and second choice follows a balanced plan the body cannot foresee
+                sw = bool(self.plan[(int(self.problem[i]) - 1) % len(self.plan)])
+            else:
+                sw = (self.force_swap and int(self.trial[i]) == 1) or torch.rand(1, generator=self.gen).item() < 0.5
+            self.swapped[i] = sw
+            if sw:
                 self.left[i], self.right[i] = self.right[i].clone(), self.left[i].clone()
         if bool((self.swap_in == 0).any()):
             self.draw()

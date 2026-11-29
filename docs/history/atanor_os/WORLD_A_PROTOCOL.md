@@ -3996,3 +3996,106 @@ swapped lever in scene 1) - weakly, as MV1 showed; the OBJECT relation will not,
 the body's lacks and gestures only and never what the eye sees, and the being's own chooser found nothing at the lever without
 that record (DV1: 1 of 48). If so the result would say where the wall is in the architecture: what the eye tells apart does not
 reach the place where "what followed what I did" is kept.
+
+## Astra's reply 23 (2026-11-29): HL1 goes ahead as "object life / side life", as one research bundle without stopping for approval; a shortcut to be closed first
+The design is kept (both lives act and earn, each has a rule worth learning across problems; no control with the good thing
+redrawn every choice). But the script table's 1.00 / .00 also shows a shortcut that needs NO EYE: if the sides are always
+exchanged between first and second choice, "after success take the other hand, after failure the same hand" solves the thing-test.
+So the test must contain exchanges the body cannot foresee: success / failure x exchanged / kept, balanced; test form, exchange
+and thing identities never given to the being. And the picture changing by 19.8 shows only that a change of scene can be sensed -
+whether WHICH thing went WHERE is kept in the eye's output is to be read apart.
+The recurrent control starts with three hand acts (rest / first / second); same observations and outcomes at the same beats, no
+labels; beats, choices and completed problems all reported. A control with three acts succeeding alone does NOT show the being's
+memory structure inferior (finding the hand among 90 gestures costs too): only if a result is to justify a structural change am I
+to add a control under the same 90-gesture contract, or a reading where both models are given the same trajectory.
+6,000 beats is the first judgment, fixed; checkpoints 0 / 2,000 / 4,000 / 6,000; the axis carries beats AND problems completed.
+The unit is the independently grown BEING - problems and checkpoints of one being are not counted as beings. Main result: the
+double split by history; first outcome good and bad kept apart; with 8 a kind a wide uncertainty is left open as such.
+Her table of outcomes, fixed before: both lives ahead on their own relation, also under unforeseeable exchange -> related past
+experience changed how a first outcome is used at new things (first evidence of transfer within a family of tasks). Side learned,
+thing not, three-act control alone succeeds -> solvable by a simple motor system at this budget; in the being, search for the act,
+visual representation and the link to memory all stay candidates. The eye's output keeps the correspondence AND a control matched
+in motor chances solves it, but the information is gone in the being's record of outcomes and its preference -> counted as the
+first case for a structural review (whether the sense just before an act and the outcome after it are joined in one experience).
+Both fail -> unsolved at this budget and input; neither length nor structure is concluded. And: the eye is NOT wired into the
+record now - "the record beside has no eye" is a fact of code, "nowhere in the integrated mind can the thing-relation be used" is
+what HL1 is run to find out.
+
+## HL1 amended before any life (the test)
+At each checkpoint, per test form, 12 problems of things never shown, three choices each; between the first and second choice the
+two things change sides in exactly half of the problems, in an order drawn afresh for each being, checkpoint and form, that the
+body has no way to foresee; between second and third by lot. Read per being: second choice right, by first outcome (right / wrong)
+and by exchanged / kept; "took the same thing again" and "took the same side again" both kept, so that a being following the
+thing shows as same-thing in both exchanged and kept problems, one following the side as same-side in both, and the eyeless
+shortcut (other hand after success) as right when exchanged and wrong when kept. A problem in which the body dies between its
+first and second choice is left out and counted.
+Independent beings: object life seeds 9201-9208, side life seeds 9301-9308; s3_e with Astra's scene-1 record, the recipe of DV1.
+
+## Astra's replies 24 and 25 (2026-11-29), kept for the reading of HL1 - a hypothesis of structure and a review of the code (no result was seen by her; no code of the running lives is changed)
+Central hypothesis: within one life three times must work together - the last few beats (what was sensed before acting, what was
+done, what really changed: so that a late outcome is not credited to whatever was done last); the span of one situation (a
+PROVISIONAL judgment that one decisive experience may change); the whole life (the way experience is read, which must survive
+while the provisional judgment is mended). Not three new modules: a standard for telling how far each function already exists.
+What is to be learned over a life is not a developer's slot ("object id", "side rule") but which differences of sense and act
+have again and again told outcomes apart. No result makes "a bigger model" the default.
+Her decisions by outcome of HL1: double split holds -> the core is FROZEN, no organ added, the range of transfer is explored;
+side only, controls with matched motor chances solve both -> read whether the eye's output keeps "the thing I just took has
+moved"; if it does and it is lost in the memory of outcomes, ONE link is opened (the sense just before an act joined with the
+outcome after it) - no object tracker; the record holds what is needed but the choice stays -> the memory organ is left, the
+chooser is studied (candidate's forecast, preference, act: where does it first not respond); both fail or chances differ much ->
+no verdict on the structure. After HL1 three scenes: experience speeds learning (HL1); experience changes the way of CHECKING
+(no order of checking given); a relation learned in one medium used in another (screen, small program).
+Her review of the public code (fixed copy 121806a):
+ - the core's memory of recovery writes the sense and act of the beat the rise is felt - for a press 8 beats earlier that is not
+   the press's own sense and act (a "trail" path exists, conditional);
+ - the per-body hand record that carried DV1 / MV1 is handed the earlier pick, the two lacks, whether to re-choose and the allowed
+   acts - no feature of the eye. The two memories hold different halves: the core sees but ties a late recovery weakly to its
+   moment; the hand record ties act and delayed outcome but does not see;
+ - a fast inner state h (a recurrent cell fed by sense and last gesture) exists in the mind and is OFF in the being as built;
+ - between preference and act stands a gate (re-choice only when `again` holds, then random tries): "which candidate led / could
+   it change then / what was done" should be logged on the same beat before any organ is added;
+ - the being file does not hold the replay of the value learner, the present h, or optimizer states: loading it is not resuming
+   the same learning.
+ One point bears on HL1 as built: the things change sides one beat AFTER the outcome's beat, so at the moment of recovery the
+ picture still shows the arrangement of the choice - the core has an opening there. So HL1 is worth seeing through as it is.
+Her first candidate if a structure is changed: not an object memory but one common path by which a single experience changes the
+next choice while what was long learned stays - testable cheaply with the existing h: clone a being with related experience, hold
+the long weights, let both live the same first act and outcome, and before the second choice let one use the provisional state
+updated by that first experience and reset the other's to before it.
+My note for the analysis: the running lives log choices and outcomes, not the three values at the gate; if the result calls for
+it, that log is added in a follow-up run, not read into these.
+
+## HL1 result - both fail: neither the being nor the recurrent control learns either relation in 6,000 beats; the eye's output does keep which thing stands where
+tools/results/hl1/ (16 independent beings), hl1_read.json (with the control), hl1_gru_object.json, hl1_gru_side.json (8 + 8 independent
+recurrent learners, three hand acts), hl1_eye.json. Each life about 330-340 choices and 55-57 problems in 6,000 beats.
+Second choice right at things never shown, at beat 6,000 (unit = independent being or learner, 8 a cell):
+| | object-test: object life / side life | own minus other | side-test: object life / side life | own minus other |
+|---|---|---|---|---|
+| the being | .46 / .42 | +.04 [-.08, +.17] | .48 / .51 | +.04 [-.08, +.14] |
+| recurrent control | .46 / .42 | +.04 [-.08, +.17] | .57 / .47 | -.10 [-.20, +.01] |
+No double split in either, at any checkpoint (2,000 / 4,000 / 6,000 all inside chance). Against itself at beat 0, no cell gains
+in more than 4 of 8. In the life itself, right in the last third: being .49 (object life) / .50 (side life); control .48 / .53;
+and the share right does not rise from the first to the sixth choice of a problem for either - they do not learn the relation
+WITHIN a problem, let alone across problems.
+What both do instead: repeat the same side about 70-80% of the time whatever the outcome; this is what makes the side-test look
+like "after right .74, after wrong .22" - a habit, not use of evidence (the same pattern in "took the same side again" after right
+and after wrong: .74 / .75 for the being, .75 / .58 for the control).
+The eye (hl1_eye.json): from the being's inner input alone, readers trained on the eight looks of the lives name which of the four
+NEVER-SHOWN looks stands on the left .94 of the time, and tell whether the two things changed sides 1.00 for unseen things. So
+WHICH thing stands WHERE is kept in what the eye hands on. The information is not lost at the eye.
+By Astra's table fixed before: "the being AND the control both fail" -> unsolved at this budget and input; neither length nor
+structure is concluded. Read, as she asked, whether history, senses and sample size could have sufficed:
+ - senses: yes - the eye's output carries both the look and the exchange;
+ - history: about 55 problems and 330 choices a life. Harlow's monkeys took hundreds of problems; Wang's recurrent learners were
+   trained over very many episodes. The control here learns from the change of its own wholeness alone, 340 times - far below
+   what any learner in the precedents had;
+ - motor chances: matched (choices 323-351 for the control, 328-335 for the being).
+So the plain reading: 6,000 beats is too short for EITHER kind of learner to find a relation that changes every six choices - the
+being's failure here does not single out its structure. My forecast ("side learned weakly, object not") was half wrong: the side
+was not learned either.
+One thing this run does settle, and it is new: within a problem (six choices with the same relation) neither the being with
+Astra's record nor a fresh recurrent learner improves at all. That is the same weakness the hand device showed (MV1 .52, XP2 .49):
+a relation that holds for only ~100 beats is not taken up at all. The learning set was asking for the second step before the first.
+Three lines. What the developer gave: two lives that differ only in which relation can be used again; unforeseeable exchange in
+the test; a control of the same senses and budget. What the being got in its own life: ~55 problems lived; no relation taken up,
+even within a problem. What it carried to a new condition: nothing measurable (no double split, no gain against itself).

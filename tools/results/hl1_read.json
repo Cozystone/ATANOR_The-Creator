@@ -1,0 +1,1135 @@
+{
+ "protocol": "atanor_os/WORLD_A_PROTOCOL.md HL1",
+ "beings": {
+  "object": 8,
+  "side": 8
+ },
+ "being": {
+  "checkpoint 0": {
+   "object-test | object life": {
+    "second_right": 0.448,
+    "per_being": [
+     0.55,
+     0.42,
+     0.55,
+     0.42,
+     0.3,
+     0.36,
+     0.58,
+     0.42
+    ],
+    "problems_read": 91,
+    "after_first_right": 0.511,
+    "after_first_wrong": 0.403,
+    "exchanged": 0.438,
+    "kept": 0.442,
+    "took_same_thing_again_after_first_right": 0.511,
+    "took_same_thing_again_after_first_wrong": 0.597,
+    "took_same_side_again_after_first_right": 0.609,
+    "took_same_side_again_after_first_wrong": 0.61,
+    "third_right": 0.4
+   },
+   "object-test | side life": {
+    "second_right": 0.529,
+    "per_being": [
+     0.5,
+     0.67,
+     0.5,
+     0.67,
+     0.5,
+     0.36,
+     0.33,
+     0.7
+    ],
+    "problems_read": 93,
+    "after_first_right": 0.54,
+    "after_first_wrong": 0.516,
+    "exchanged": 0.5,
+    "kept": 0.552,
+    "took_same_thing_again_after_first_right": 0.54,
+    "took_same_thing_again_after_first_wrong": 0.484,
+    "took_same_side_again_after_first_right": 0.735,
+    "took_same_side_again_after_first_wrong": 0.668,
+    "third_right": 0.502
+   },
+   "object-test: own-relation life minus the other life": {
+    "difference": -0.08,
+    "ci95": [
+     -0.19,
+     0.033
+    ],
+    "beings": [
+     8,
+     8
+    ]
+   },
+   "side-test | object life": {
+    "second_right": 0.562,
+    "per_being": [
+     0.42,
+     0.42,
+     0.42,
+     0.75,
+     0.5,
+     0.67,
+     0.67,
+     0.67
+    ],
+    "problems_read": 96,
+    "after_first_right": 0.639,
+    "after_first_wrong": 0.473,
+    "exchanged": 0.604,
+    "kept": 0.521,
+    "took_same_thing_again_after_first_right": 0.473,
+    "took_same_thing_again_after_first_wrong": 0.583,
+    "took_same_side_again_after_first_right": 0.639,
+    "took_same_side_again_after_first_wrong": 0.527,
+    "third_right": 0.604
+   },
+   "side-test | side life": {
+    "second_right": 0.493,
+    "per_being": [
+     0.67,
+     0.42,
+     0.36,
+     0.5,
+     0.58,
+     0.58,
+     0.42,
+     0.42
+    ],
+    "problems_read": 95,
+    "after_first_right": 0.723,
+    "after_first_wrong": 0.291,
+    "exchanged": 0.467,
+    "kept": 0.521,
+    "took_same_thing_again_after_first_right": 0.555,
+    "took_same_thing_again_after_first_wrong": 0.542,
+    "took_same_side_again_after_first_right": 0.723,
+    "took_same_side_again_after_first_wrong": 0.709,
+    "third_right": 0.461
+   },
+   "side-test: own-relation life minus the other life": {
+    "difference": -0.069,
+    "ci95": [
+     -0.18,
+     0.042
+    ],
+    "beings": [
+     8,
+     8
+    ]
+   },
+   "problems_completed_in_life_mean": {
+    "object": 0.0,
+    "side": 0.0
+   },
+   "choices_made_in_life_mean": {
+    "object": 0.0,
+    "side": 0.0
+   }
+  },
+  "checkpoint 2000": {
+   "object-test | object life": {
+    "second_right": 0.456,
+    "per_being": [
+     0.5,
+     0.4,
+     0.58,
+     0.09,
+     0.58,
+     0.58,
+     0.36,
+     0.55
+    ],
+    "problems_read": 91,
+    "after_first_right": 0.46,
+    "after_first_wrong": 0.504,
+    "exchanged": 0.554,
+    "kept": 0.367,
+    "took_same_thing_again_after_first_right": 0.46,
+    "took_same_thing_again_after_first_wrong": 0.496,
+    "took_same_side_again_after_first_right": 0.712,
+    "took_same_side_again_after_first_wrong": 0.804,
+    "third_right": 0.481
+   },
+   "object-test | side life": {
+    "second_right": 0.494,
+    "per_being": [
+     0.36,
+     0.42,
+     0.58,
+     0.33,
+     0.45,
+     0.64,
+     0.67,
+     0.5
+    ],
+    "problems_read": 93,
+    "after_first_right": 0.447,
+    "after_first_wrong": 0.554,
+    "exchanged": 0.446,
+    "kept": 0.546,
+    "took_same_thing_again_after_first_right": 0.447,
+    "took_same_thing_again_after_first_wrong": 0.446,
+    "took_same_side_again_after_first_right": 0.825,
+    "took_same_side_again_after_first_wrong": 0.699,
+    "third_right": 0.624
+   },
+   "object-test: own-relation life minus the other life": {
+    "difference": -0.038,
+    "ci95": [
+     -0.18,
+     0.09
+    ],
+    "beings": [
+     8,
+     8
+    ]
+   },
+   "side-test | object life": {
+    "second_right": 0.509,
+    "per_being": [
+     0.67,
+     0.55,
+     0.55,
+     0.67,
+     0.36,
+     0.5,
+     0.58,
+     0.2
+    ],
+    "problems_read": 91,
+    "after_first_right": 0.698,
+    "after_first_wrong": 0.242,
+    "exchanged": 0.479,
+    "kept": 0.537,
+    "took_same_thing_again_after_first_right": 0.463,
+    "took_same_thing_again_after_first_wrong": 0.386,
+    "took_same_side_again_after_first_right": 0.698,
+    "took_same_side_again_after_first_wrong": 0.758,
+    "third_right": 0.529
+   },
+   "side-test | side life": {
+    "second_right": 0.549,
+    "per_being": [
+     0.73,
+     0.58,
+     0.67,
+     0.58,
+     0.67,
+     0.55,
+     0.2,
+     0.42
+    ],
+    "problems_read": 92,
+    "after_first_right": 0.803,
+    "after_first_wrong": 0.283,
+    "exchanged": 0.521,
+    "kept": 0.567,
+    "took_same_thing_again_after_first_right": 0.526,
+    "took_same_thing_again_after_first_wrong": 0.444,
+    "took_same_side_again_after_first_right": 0.803,
+    "took_same_side_again_after_first_wrong": 0.717,
+    "third_right": 0.594
+   },
+   "side-test: own-relation life minus the other life": {
+    "difference": 0.04,
+    "ci95": [
+     -0.112,
+     0.193
+    ],
+    "beings": [
+     8,
+     8
+    ]
+   },
+   "problems_completed_in_life_mean": {
+    "object": 18.4,
+    "side": 18.6
+   },
+   "choices_made_in_life_mean": {
+    "object": 108.6,
+    "side": 110.6
+   }
+  },
+  "checkpoint 4000": {
+   "object-test | object life": {
+    "second_right": 0.479,
+    "per_being": [
+     0.42,
+     0.55,
+     0.45,
+     0.58,
+     0.33,
+     0.58,
+     0.33,
+     0.58
+    ],
+    "problems_read": 94,
+    "after_first_right": 0.498,
+    "after_first_wrong": 0.475,
+    "exchanged": 0.521,
+    "kept": 0.442,
+    "took_same_thing_again_after_first_right": 0.498,
+    "took_same_thing_again_after_first_wrong": 0.525,
+    "took_same_side_again_after_first_right": 0.648,
+    "took_same_side_again_after_first_wrong": 0.754,
+    "third_right": 0.477
+   },
+   "object-test | side life": {
+    "second_right": 0.44,
+    "per_being": [
+     0.64,
+     0.3,
+     0.33,
+     0.67,
+     0.42,
+     0.25,
+     0.5,
+     0.42
+    ],
+    "problems_read": 93,
+    "after_first_right": 0.476,
+    "after_first_wrong": 0.463,
+    "exchanged": 0.483,
+    "kept": 0.4,
+    "took_same_thing_again_after_first_right": 0.476,
+    "took_same_thing_again_after_first_wrong": 0.537,
+    "took_same_side_again_after_first_right": 0.743,
+    "took_same_side_again_after_first_wrong": 0.722,
+    "third_right": 0.564
+   },
+   "object-test: own-relation life minus the other life": {
+    "difference": 0.039,
+    "ci95": [
+     -0.09,
+     0.154
+    ],
+    "beings": [
+     8,
+     8
+    ]
+   },
+   "side-test | object life": {
+    "second_right": 0.519,
+    "per_being": [
+     0.36,
+     0.25,
+     0.91,
+     0.33,
+     0.5,
+     0.55,
+     0.67,
+     0.58
+    ],
+    "problems_read": 93,
+    "after_first_right": 0.834,
+    "after_first_wrong": 0.225,
+    "exchanged": 0.604,
+    "kept": 0.433,
+    "took_same_thing_again_after_first_right": 0.42,
+    "took_same_thing_again_after_first_wrong": 0.516,
+    "took_same_side_again_after_first_right": 0.834,
+    "took_same_side_again_after_first_wrong": 0.775,
+    "third_right": 0.634
+   },
+   "side-test | side life": {
+    "second_right": 0.39,
+    "per_being": [
+     0.18,
+     0.3,
+     0.5,
+     0.4,
+     0.42,
+     0.45,
+     0.36,
+     0.5
+    ],
+    "problems_read": 89,
+    "after_first_right": 0.74,
+    "after_first_wrong": 0.08,
+    "exchanged": 0.479,
+    "kept": 0.308,
+    "took_same_thing_again_after_first_right": 0.369,
+    "took_same_thing_again_after_first_wrong": 0.542,
+    "took_same_side_again_after_first_right": 0.74,
+    "took_same_side_again_after_first_wrong": 0.92,
+    "third_right": 0.464
+   },
+   "side-test: own-relation life minus the other life": {
+    "difference": -0.129,
+    "ci95": [
+     -0.295,
+     0.015
+    ],
+    "beings": [
+     8,
+     8
+    ]
+   },
+   "problems_completed_in_life_mean": {
+    "object": 36.8,
+    "side": 37.5
+   },
+   "choices_made_in_life_mean": {
+    "object": 218.6,
+    "side": 223.1
+   }
+  },
+  "checkpoint 6000": {
+   "object-test | object life": {
+    "second_right": 0.458,
+    "per_being": [
+     0.33,
+     0.33,
+     0.42,
+     0.75,
+     0.33,
+     0.42,
+     0.67,
+     0.42
+    ],
+    "problems_read": 96,
+    "after_first_right": 0.427,
+    "after_first_wrong": 0.446,
+    "exchanged": 0.479,
+    "kept": 0.437,
+    "took_same_thing_again_after_first_right": 0.427,
+    "took_same_thing_again_after_first_wrong": 0.554,
+    "took_same_side_again_after_first_right": 0.767,
+    "took_same_side_again_after_first_wrong": 0.782,
+    "third_right": 0.573
+   },
+   "object-test | side life": {
+    "second_right": 0.417,
+    "per_being": [
+     0.27,
+     0.42,
+     0.64,
+     0.42,
+     0.33,
+     0.5,
+     0.4,
+     0.36
+    ],
+    "problems_read": 91,
+    "after_first_right": 0.429,
+    "after_first_wrong": 0.468,
+    "exchanged": 0.475,
+    "kept": 0.35,
+    "took_same_thing_again_after_first_right": 0.429,
+    "took_same_thing_again_after_first_wrong": 0.532,
+    "took_same_side_again_after_first_right": 0.694,
+    "took_same_side_again_after_first_wrong": 0.745,
+    "third_right": 0.51
+   },
+   "object-test: own-relation life minus the other life": {
+    "difference": 0.041,
+    "ci95": [
+     -0.082,
+     0.166
+    ],
+    "beings": [
+     8,
+     8
+    ]
+   },
+   "side-test | object life": {
+    "second_right": 0.477,
+    "per_being": [
+     0.58,
+     0.45,
+     0.42,
+     0.36,
+     0.5,
+     0.5,
+     0.58,
+     0.42
+    ],
+    "problems_read": 94,
+    "after_first_right": 0.735,
+    "after_first_wrong": 0.253,
+    "exchanged": 0.571,
+    "kept": 0.383,
+    "took_same_thing_again_after_first_right": 0.466,
+    "took_same_thing_again_after_first_wrong": 0.697,
+    "took_same_side_again_after_first_right": 0.735,
+    "took_same_side_again_after_first_wrong": 0.747,
+    "third_right": 0.498
+   },
+   "side-test | side life": {
+    "second_right": 0.513,
+    "per_being": [
+     0.5,
+     0.67,
+     0.27,
+     0.33,
+     0.58,
+     0.5,
+     0.67,
+     0.58
+    ],
+    "problems_read": 95,
+    "after_first_right": 0.745,
+    "after_first_wrong": 0.215,
+    "exchanged": 0.508,
+    "kept": 0.521,
+    "took_same_thing_again_after_first_right": 0.502,
+    "took_same_thing_again_after_first_wrong": 0.51,
+    "took_same_side_again_after_first_right": 0.745,
+    "took_same_side_again_after_first_wrong": 0.785,
+    "third_right": 0.556
+   },
+   "side-test: own-relation life minus the other life": {
+    "difference": 0.036,
+    "ci95": [
+     -0.081,
+     0.137
+    ],
+    "beings": [
+     8,
+     8
+    ]
+   },
+   "problems_completed_in_life_mean": {
+    "object": 55.0,
+    "side": 56.0
+   },
+   "choices_made_in_life_mean": {
+    "object": 327.9,
+    "side": 335.2
+   }
+  },
+  "against_itself_at_the_start": {
+   "object-test | object life": {
+    "gain": 0.01,
+    "beings_better": 4,
+    "beings": 8
+   },
+   "object-test | side life": {
+    "gain": -0.111,
+    "beings_better": 3,
+    "beings": 8
+   },
+   "side-test | object life": {
+    "gain": -0.085,
+    "beings_better": 2,
+    "beings": 8
+   },
+   "side-test | side life": {
+    "gain": 0.02,
+    "beings_better": 3,
+    "beings": 8
+   }
+  },
+  "in_the_life_itself": {
+   "object": {
+    "right_last_third": 0.494,
+    "per_being": [
+     0.47,
+     0.528,
+     0.518,
+     0.527,
+     0.464,
+     0.476,
+     0.5,
+     0.472
+    ],
+    "right_by_choice_within_a_problem": {
+     "0": 0.486,
+     "1": 0.46,
+     "2": 0.524,
+     "3": 0.509,
+     "4": 0.524,
+     "5": 0.536
+    }
+   },
+   "side": {
+    "right_last_third": 0.501,
+    "per_being": [
+     0.613,
+     0.596,
+     0.431,
+     0.433,
+     0.427,
+     0.571,
+     0.513,
+     0.427
+    ],
+    "right_by_choice_within_a_problem": {
+     "0": 0.498,
+     "1": 0.542,
+     "2": 0.522,
+     "3": 0.543,
+     "4": 0.549,
+     "5": 0.598
+    }
+   }
+  }
+ },
+ "recurrent_control": {
+  "checkpoint 0": {
+   "object-test | object life": {
+    "second_right": 0.504,
+    "per_being": [
+     0.42,
+     0.5,
+     0.33,
+     0.83,
+     0.58,
+     0.5,
+     0.36,
+     0.5
+    ],
+    "problems_read": 95,
+    "after_first_right": 0.443,
+    "after_first_wrong": 0.557,
+    "exchanged": 0.525,
+    "kept": 0.479,
+    "took_same_thing_again_after_first_right": 0.443,
+    "took_same_thing_again_after_first_wrong": 0.443,
+    "took_same_side_again_after_first_right": 0.496,
+    "took_same_side_again_after_first_wrong": 0.564,
+    "third_right": 0.482
+   },
+   "object-test | side life": {
+    "second_right": 0.526,
+    "per_being": [
+     0.58,
+     0.45,
+     0.58,
+     0.33,
+     0.67,
+     0.58,
+     0.42,
+     0.58
+    ],
+    "problems_read": 95,
+    "after_first_right": 0.542,
+    "after_first_wrong": 0.569,
+    "exchanged": 0.583,
+    "kept": 0.462,
+    "took_same_thing_again_after_first_right": 0.542,
+    "took_same_thing_again_after_first_wrong": 0.431,
+    "took_same_side_again_after_first_right": 0.538,
+    "took_same_side_again_after_first_wrong": 0.665,
+    "third_right": 0.461
+   },
+   "object-test: own-relation life minus the other life": {
+    "difference": -0.022,
+    "ci95": [
+     -0.135,
+     0.105
+    ],
+    "beings": [
+     8,
+     8
+    ]
+   },
+   "side-test | object life": {
+    "second_right": 0.52,
+    "per_being": [
+     0.58,
+     0.42,
+     0.42,
+     0.5,
+     0.75,
+     0.58,
+     0.36,
+     0.55
+    ],
+    "problems_read": 94,
+    "after_first_right": 0.616,
+    "after_first_wrong": 0.448,
+    "exchanged": 0.542,
+    "kept": 0.487,
+    "took_same_thing_again_after_first_right": 0.537,
+    "took_same_thing_again_after_first_wrong": 0.573,
+    "took_same_side_again_after_first_right": 0.616,
+    "took_same_side_again_after_first_wrong": 0.552,
+    "third_right": 0.509
+   },
+   "side-test | side life": {
+    "second_right": 0.456,
+    "per_being": [
+     0.45,
+     0.5,
+     0.42,
+     0.33,
+     0.42,
+     0.67,
+     0.36,
+     0.5
+    ],
+    "problems_read": 94,
+    "after_first_right": 0.6,
+    "after_first_wrong": 0.358,
+    "exchanged": 0.5,
+    "kept": 0.412,
+    "took_same_thing_again_after_first_right": 0.461,
+    "took_same_thing_again_after_first_wrong": 0.564,
+    "took_same_side_again_after_first_right": 0.6,
+    "took_same_side_again_after_first_wrong": 0.642,
+    "third_right": 0.455
+   },
+   "side-test: own-relation life minus the other life": {
+    "difference": -0.063,
+    "ci95": [
+     -0.169,
+     0.043
+    ],
+    "beings": [
+     8,
+     8
+    ]
+   },
+   "problems_completed_in_life_mean": {
+    "object": 0.0,
+    "side": 0.0
+   },
+   "choices_made_in_life_mean": {
+    "object": 0.0,
+    "side": 0.0
+   }
+  },
+  "checkpoint 2000": {
+   "object-test | object life": {
+    "second_right": 0.542,
+    "per_being": [
+     0.67,
+     0.67,
+     0.5,
+     0.75,
+     0.58,
+     0.17,
+     0.42,
+     0.58
+    ],
+    "problems_read": 96,
+    "after_first_right": 0.579,
+    "after_first_wrong": 0.494,
+    "exchanged": 0.437,
+    "kept": 0.646,
+    "took_same_thing_again_after_first_right": 0.579,
+    "took_same_thing_again_after_first_wrong": 0.506,
+    "took_same_side_again_after_first_right": 0.749,
+    "took_same_side_again_after_first_wrong": 0.521,
+    "third_right": 0.51
+   },
+   "object-test | side life": {
+    "second_right": 0.555,
+    "per_being": [
+     0.75,
+     0.45,
+     0.45,
+     0.42,
+     0.82,
+     0.5,
+     0.5,
+     0.55
+    ],
+    "problems_read": 92,
+    "after_first_right": 0.569,
+    "after_first_wrong": 0.514,
+    "exchanged": 0.583,
+    "kept": 0.517,
+    "took_same_thing_again_after_first_right": 0.569,
+    "took_same_thing_again_after_first_wrong": 0.486,
+    "took_same_side_again_after_first_right": 0.671,
+    "took_same_side_again_after_first_wrong": 0.732,
+    "third_right": 0.455
+   },
+   "object-test: own-relation life minus the other life": {
+    "difference": -0.013,
+    "ci95": [
+     -0.174,
+     0.132
+    ],
+    "beings": [
+     8,
+     8
+    ]
+   },
+   "side-test | object life": {
+    "second_right": 0.435,
+    "per_being": [
+     0.58,
+     0.75,
+     0.5,
+     0.58,
+     0.27,
+     0.33,
+     0.45,
+     0.0
+    ],
+    "problems_read": 93,
+    "after_first_right": 0.392,
+    "after_first_wrong": 0.47,
+    "exchanged": 0.379,
+    "kept": 0.492,
+    "took_same_thing_again_after_first_right": 0.52,
+    "took_same_thing_again_after_first_wrong": 0.421,
+    "took_same_side_again_after_first_right": 0.392,
+    "took_same_side_again_after_first_wrong": 0.53,
+    "third_right": 0.557
+   },
+   "side-test | side life": {
+    "second_right": 0.508,
+    "per_being": [
+     0.42,
+     0.42,
+     0.6,
+     0.58,
+     0.55,
+     0.5,
+     0.45,
+     0.55
+    ],
+    "problems_read": 91,
+    "after_first_right": 0.706,
+    "after_first_wrong": 0.33,
+    "exchanged": 0.525,
+    "kept": 0.488,
+    "took_same_thing_again_after_first_right": 0.555,
+    "took_same_thing_again_after_first_wrong": 0.575,
+    "took_same_side_again_after_first_right": 0.706,
+    "took_same_side_again_after_first_wrong": 0.67,
+    "third_right": 0.552
+   },
+   "side-test: own-relation life minus the other life": {
+    "difference": 0.073,
+    "ci95": [
+     -0.077,
+     0.241
+    ],
+    "beings": [
+     8,
+     8
+    ]
+   },
+   "problems_completed_in_life_mean": {
+    "object": 19.5,
+    "side": 19.8
+   },
+   "choices_made_in_life_mean": {
+    "object": 114.8,
+    "side": 114.8
+   }
+  },
+  "checkpoint 4000": {
+   "object-test | object life": {
+    "second_right": 0.5,
+    "per_being": [
+     0.58,
+     0.5,
+     0.5,
+     0.17,
+     0.5,
+     0.42,
+     0.67,
+     0.67
+    ],
+    "problems_read": 93,
+    "after_first_right": 0.526,
+    "after_first_wrong": 0.505,
+    "exchanged": 0.408,
+    "kept": 0.594,
+    "took_same_thing_again_after_first_right": 0.526,
+    "took_same_thing_again_after_first_wrong": 0.495,
+    "took_same_side_again_after_first_right": 0.762,
+    "took_same_side_again_after_first_wrong": 0.657,
+    "third_right": 0.562
+   },
+   "object-test | side life": {
+    "second_right": 0.48,
+    "per_being": [
+     0.25,
+     0.5,
+     0.55,
+     0.55,
+     0.5,
+     0.42,
+     0.67,
+     0.42
+    ],
+    "problems_read": 94,
+    "after_first_right": 0.442,
+    "after_first_wrong": 0.549,
+    "exchanged": 0.487,
+    "kept": 0.471,
+    "took_same_thing_again_after_first_right": 0.442,
+    "took_same_thing_again_after_first_wrong": 0.451,
+    "took_same_side_again_after_first_right": 0.709,
+    "took_same_side_again_after_first_wrong": 0.682,
+    "third_right": 0.493
+   },
+   "object-test: own-relation life minus the other life": {
+    "difference": 0.02,
+    "ci95": [
+     -0.12,
+     0.146
+    ],
+    "beings": [
+     8,
+     8
+    ]
+   },
+   "side-test | object life": {
+    "second_right": 0.498,
+    "per_being": [
+     0.42,
+     0.58,
+     0.45,
+     0.5,
+     0.5,
+     0.75,
+     0.42,
+     0.36
+    ],
+    "problems_read": 92,
+    "after_first_right": 0.761,
+    "after_first_wrong": 0.297,
+    "exchanged": 0.542,
+    "kept": 0.429,
+    "took_same_thing_again_after_first_right": 0.441,
+    "took_same_thing_again_after_first_wrong": 0.565,
+    "took_same_side_again_after_first_right": 0.761,
+    "took_same_side_again_after_first_wrong": 0.703,
+    "third_right": 0.493
+   },
+   "side-test | side life": {
+    "second_right": 0.538,
+    "per_being": [
+     0.67,
+     0.5,
+     0.58,
+     0.73,
+     0.55,
+     0.42,
+     0.36,
+     0.5
+    ],
+    "problems_read": 93,
+    "after_first_right": 0.75,
+    "after_first_wrong": 0.341,
+    "exchanged": 0.567,
+    "kept": 0.512,
+    "took_same_thing_again_after_first_right": 0.505,
+    "took_same_thing_again_after_first_wrong": 0.568,
+    "took_same_side_again_after_first_right": 0.75,
+    "took_same_side_again_after_first_wrong": 0.659,
+    "third_right": 0.534
+   },
+   "side-test: own-relation life minus the other life": {
+    "difference": 0.04,
+    "ci95": [
+     -0.074,
+     0.148
+    ],
+    "beings": [
+     8,
+     8
+    ]
+   },
+   "problems_completed_in_life_mean": {
+    "object": 37.9,
+    "side": 38.4
+   },
+   "choices_made_in_life_mean": {
+    "object": 224.6,
+    "side": 228.8
+   }
+  },
+  "checkpoint 6000": {
+   "object-test | object life": {
+    "second_right": 0.458,
+    "per_being": [
+     0.58,
+     0.33,
+     0.33,
+     0.5,
+     0.5,
+     0.42,
+     0.58,
+     0.42
+    ],
+    "problems_read": 96,
+    "after_first_right": 0.466,
+    "after_first_wrong": 0.408,
+    "exchanged": 0.479,
+    "kept": 0.438,
+    "took_same_thing_again_after_first_right": 0.466,
+    "took_same_thing_again_after_first_wrong": 0.592,
+    "took_same_side_again_after_first_right": 0.68,
+    "took_same_side_again_after_first_wrong": 0.715,
+    "third_right": 0.427
+   },
+   "object-test | side life": {
+    "second_right": 0.419,
+    "per_being": [
+     0.64,
+     0.42,
+     0.25,
+     0.64,
+     0.25,
+     0.45,
+     0.45,
+     0.25
+    ],
+    "problems_read": 92,
+    "after_first_right": 0.396,
+    "after_first_wrong": 0.404,
+    "exchanged": 0.446,
+    "kept": 0.375,
+    "took_same_thing_again_after_first_right": 0.396,
+    "took_same_thing_again_after_first_wrong": 0.596,
+    "took_same_side_again_after_first_right": 0.557,
+    "took_same_side_again_after_first_wrong": 0.594,
+    "third_right": 0.509
+   },
+   "object-test: own-relation life minus the other life": {
+    "difference": 0.04,
+    "ci95": [
+     -0.079,
+     0.167
+    ],
+    "beings": [
+     8,
+     8
+    ]
+   },
+   "side-test | object life": {
+    "second_right": 0.568,
+    "per_being": [
+     0.55,
+     0.5,
+     0.67,
+     0.5,
+     0.5,
+     0.58,
+     0.58,
+     0.67
+    ],
+    "problems_read": 95,
+    "after_first_right": 0.748,
+    "after_first_wrong": 0.417,
+    "exchanged": 0.554,
+    "kept": 0.583,
+    "took_same_thing_again_after_first_right": 0.483,
+    "took_same_thing_again_after_first_wrong": 0.408,
+    "took_same_side_again_after_first_right": 0.748,
+    "took_same_side_again_after_first_wrong": 0.583,
+    "third_right": 0.598
+   },
+   "side-test | side life": {
+    "second_right": 0.473,
+    "per_being": [
+     0.64,
+     0.42,
+     0.33,
+     0.45,
+     0.42,
+     0.67,
+     0.58,
+     0.27
+    ],
+    "problems_read": 93,
+    "after_first_right": 0.567,
+    "after_first_wrong": 0.384,
+    "exchanged": 0.467,
+    "kept": 0.487,
+    "took_same_thing_again_after_first_right": 0.517,
+    "took_same_thing_again_after_first_wrong": 0.495,
+    "took_same_side_again_after_first_right": 0.567,
+    "took_same_side_again_after_first_wrong": 0.616,
+    "third_right": 0.514
+   },
+   "side-test: own-relation life minus the other life": {
+    "difference": -0.096,
+    "ci95": [
+     -0.198,
+     0.007
+    ],
+    "beings": [
+     8,
+     8
+    ]
+   },
+   "problems_completed_in_life_mean": {
+    "object": 56.6,
+    "side": 57.6
+   },
+   "choices_made_in_life_mean": {
+    "object": 338.1,
+    "side": 343.2
+   }
+  },
+  "against_itself_at_the_start": {
+   "object-test | object life": {
+    "gain": -0.045,
+    "beings_better": 2,
+    "beings": 8
+   },
+   "object-test | side life": {
+    "gain": -0.107,
+    "beings_better": 3,
+    "beings": 8
+   },
+   "side-test | object life": {
+    "gain": 0.048,
+    "beings_better": 4,
+    "beings": 8
+   },
+   "side-test | side life": {
+    "gain": 0.016,
+    "beings_better": 3,
+    "beings": 8
+   }
+  },
+  "in_the_life_itself": {
+   "object": {
+    "right_last_third": 0.481,
+    "per_being": [
+     0.5,
+     0.47,
+     0.421,
+     0.47,
+     0.482,
+     0.532,
+     0.534,
+     0.441
+    ],
+    "right_by_choice_within_a_problem": {
+     "0": 0.52,
+     "1": 0.516,
+     "2": 0.452,
+     "3": 0.531,
+     "4": 0.51,
+     "5": 0.475
+    }
+   },
+   "side": {
+    "right_last_third": 0.53,
+    "per_being": [
+     0.543,
+     0.64,
+     0.487,
+     0.483,
+     0.588,
+     0.474,
+     0.473,
+     0.549
+    ],
+    "right_by_choice_within_a_problem": {
+     "0": 0.485,
+     "1": 0.512,
+     "2": 0.546,
+     "3": 0.503,
+     "4": 0.522,
+     "5": 0.505
+    }
+   }
+  }
+ }
+}

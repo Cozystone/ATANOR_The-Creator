@@ -1551,3 +1551,7 @@
 - 2026-11-29 `58a28b9c` OL2: in the empty space the difference is gone (-.04 against +.17 with orbs) - orbs set a newcomer moving and no longer the being that lived a day among them; one pair, a description
 - 2026-11-29 `e4750fc7` export list: the open-life reading
 - 2026-11-29 `7ebeeb65` HL1 registered: the learning-set comparison (an OBJECT life and a SIDE life, each the other's control; a double split at unseen things); the device check passes - the body tells the two things apart by its own senses, and each test is solved by its own relation only
+- 2026-11-29 `9afa9409` Astra bundle 11-29P: the empty-space board and the learning-set comparison (registered, device check passed, lives not yet run)
+- 2026-11-29 `bbe87a75` HL1 amended before any life: unforeseeable exchange in the test; the independent life with cloned tests at checkpoints
+- 2026-11-29 `40a9a114` Astra's replies 24-25: three times in one life; the code review (two memories hold different halves, the fast state is off, a gate between preference and act); decisions by outcome of HL1
+- 2026-11-29 `d429a9ce` HL1: neither the being nor a recurrent control learns either relation in 6,000 beats (no double split; no gain within a problem); the eye's output keeps which thing stands where (.94 on unseen looks, exchange 1.00) - unsolved at this budget, structure not singled out
