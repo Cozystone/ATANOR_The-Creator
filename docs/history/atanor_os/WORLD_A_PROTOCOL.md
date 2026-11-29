@@ -3149,3 +3149,62 @@ the lever's record and the mouth's forecaster. If right: (i) mouth - within 15 o
 forecast at the new beat exceeds the old; in the silence the expectation halves within 5 and is back within 5 when the other
 returns; (ii) lever - TC1's today shows a gain above zero (the upper bound too); (iii) cost - error on unchanged stretches no more
 than 5% worse. If only one of (i), (ii) holds, the cause was not common.
+
+## Astra's reply 10 (2026-11-29): the time revision is opened now, once, on the same two logs; the choosing mouth after it
+Where ME1 stands, in her words: the material to forecast an answer is there; "it sounded again to check the answer" is the next gate.
+The windows are long enough already (mouth 8 beats for +6, lever 40 for +12) - no longer memory. Hypothesis, without presuming one
+cause: when recent outcomes keep missing the old expectation, adapting faster to what was lived lately learns the new time and
+keeps the stable stretches. Rules of the reading: each beat's forecast is frozen before the outcome is seen; a miss is measured
+against that output's own error when it was steady; the stretch boundaries and the judge's ledger are used for scoring only. Two
+controls with the same number of updates: the rule as it was, and "always fast". If always fast does as well, the simpler rule is
+taken. In the mouth the body's own lingering voice is taken out of the score, from the judge's ledger. Development reading (both
+logs have been looked at); if only one task passes, the rule is not raised into the one being as a common principle.
+The choosing mouth: the babbling body with the second bedrock (progress of its own learning) reaching its mouth; no "sound again if
+unanswered", no reward for an answer; opened even if the time rule fails. One time-rule reading, then one behaviour test.
+
+## TR1: the time rule, read once on me1_life.npz and tc1_own_trace.npz (registered before it runs; no new life)
+The rule, one for both readers: the reader keeps, per output, a fast and a slow running mean of its own squared miss (taken from
+forecasts frozen before the outcome). Their ratio (fast over slow, between 1 and 4) says how badly it has been missing lately
+against its own steady level. Lever record: its step size is the old one (.3) times that ratio. Mouth forecaster: the share of
+each learning batch drawn from the last 200 beats instead of from all it has lived is (ratio - 1) / 3. Controls: OLD (ratio held
+at 1) and ALWAYS FAST (ratio held at 4), same updates. The mouth reader learns every 10 beats with 20 steps (the same total as ME1's
+50 / 100) in all three, so that single utterances can be told apart.
+Judge's ledger for the mouth (tools/mouth_reply.py own): the answered arm's gestures are played through the mouths again without
+the other, giving what the ear would have heard of its OWN voice alone on every beat; checked to equal the life's ear on beats with
+no answer. "Expectation of an answer" at a beat = the forecast's loudness in the other's four loudest bands minus the own-voice-only
+value there. If the replay does not reproduce the life, the silence criterion is declared unreadable rather than scored.
+Bars, fixed as proposed (answered arm, reader C+E; lever: the picked skin cue of TC1, fixed):
+ mouth-1: after the delay changes, by the body's 11th-15th utterance the expectation at +6 exceeds the one at +3;
+ mouth-2: in the silence, by the 6th-10th unanswered utterance the expectation at +3 is at most half its level in the last stable stretch;
+ mouth-3: after the other returns, by the 6th-10th utterance it is back to at least three quarters of that level;
+ lever: on today's unseen wiring the gain of the skin cue over gestures only is above zero (the judge's upper bound reported beside it);
+ cost: on the stable stretches (mouth 1,200-2,400; lever 3,000-6,000) the error is no more than 5% worse than OLD.
+Per-body numbers are kept. Forecast: the adaptive rule meets mouth-1 and the lever; mouth-2 is the one I doubt (ten utterances are
+few for a net); always fast will meet the changes and fail the cost.
+
+## TR1 result - the rule I proposed FAILS in both tasks; "always fast" passes the lever and half of the mouth; nothing is raised into the being
+Judge's ledger: the replay of the answered arm's own voice reproduces the life exactly (largest difference on beats without an
+answer 0.0), so the mouth's score is taken with the body's own lingering voice removed.
+Lever (tools/results/tr1_lever.json; TC1's picked skin cue, fixed; 48 bodies):
+| rule | mean ratio (held / today) | held: gain of the cue, bodies | today: gain of the cue, bodies | today: judge's upper bound | cost on held against OLD |
+|---|---|---|---|---|---|
+| old | 1.0 / 1.0 | +21.0%, 48 | -6.6%, 7 | -4.0% | 1.000 |
+| adaptive (registered) | 1.24 / 1.37 | +21.8%, 48 | **-2.3%, 16** | +3.8% | .994 |
+| always fast | 4.0 / 4.0 | +28.5%, 48 | **+7.3%, 32** | +20.9% | **.972** (better) |
+Mouth (tools/results/tr1_mouth.json; answered arm, reader C+E, 12 bodies; expectation of an answer = forecast minus own voice alone):
+| rule | mean ratio | new beat over old by utterances 11-15 (+6 / +3; bodies) | silence, 6-10: expectation against half the stable level | return, 6-10: against three quarters | cost on held |
+|---|---|---|---|---|---|
+| old | 1.0 | no (.03 / .33; 0 of 12) | .30 against .08 - no | (never fell) | 1.000 |
+| adaptive (registered) | 1.11 | no (.03 / .30; 0 of 12) | .24 against .09 - no | (never fell) | .993 |
+| always fast | 4.0 | **yes (.23 / .05; 11 of 12)** | .15 against .05 - no (reaches nil by 16-20) | .06 against .07 - no (back by 11-15) | **1.095 - over the 5% bar** |
+By the registered bars: the adaptive rule meets the cost bar and nothing else, in either task. Its ratio hardly leaves 1 (1.1-1.4):
+a miss at the few beats where an answer was due is thinned out in the running mean over all beats, so the reader never notices that
+it has been missing. My forecast (adaptive meets mouth-1 and the lever) was wrong.
+Always fast: the lever passes whole - today's gain positive in 32 of 48 bodies and the stable stretch better, not worse. The mouth
+moves to the new beat within 11-15 utterances in 11 of 12 bodies, but lets go and comes back one step of five utterances later than
+the bars ask, and costs 9.5% on the stable stretch. My forecast for it (meets the changes, fails the cost) held for the mouth and was
+wrong for the lever, where it costs nothing.
+Verdict under Astra's rule: no rule passes both tasks, so none is raised into the one being as a common principle. What stands:
+the old expectation at the old time is a matter of how fast lately lived things are learned, not of the window or the cue - in both
+tasks learning faster moves the forecast to the new time. What is not solved: doing so without paying on the stable stretch at the
+mouth, and noticing a miss at rare beats at all. The cap (one reading) is used; no second rule is tried.

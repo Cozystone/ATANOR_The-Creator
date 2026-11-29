@@ -1517,3 +1517,4 @@
 - 2026-11-29 `5724707a` export list: the after-outcome reading
 - 2026-11-29 `a5716c68` TC1: the touch device and the sense-picking reading - the unnamed learner picks the hand-lever skin place (+21% held, 48/48; shifted twin 0), but on the unseen wiring the gain is gone (-6.6%; the judge's upper bound too): FAILS as registered; on to mouth and ear
 - 2026-11-29 `2c0eeac4` ME1: mouth and ear, the first board - the ear carries the answer (error at answers -66% against commands, 12/12); the yoked twin does not come to expect one (registered measure confounded, said); the expectation stays at the old time, as at the lever
+- 2026-11-29 `be3d4b13` TR1: the time rule read once on two logs - the adaptive rule fails in both tasks (its ratio hardly moves); always fast passes the lever and half of the mouth (cost 9.5%); nothing raised into the being

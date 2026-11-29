@@ -75,6 +75,20 @@ def life(exe, out, pairs, seed):
     np.savez_compressed(out, gesture=G, felt=F, ear=E, judge_own_rms=rms, judge_own_onset=onset, judge_answer=answer, judge_scheduled=sched, judge_clip_ear=ear(clip), pairs=pairs, seed=seed)
 
 
+def own(exe, log, out):
+    """Judge's ledger: the answered arm's gestures played again without the other - what the ear would have heard of its own voice alone."""
+    z = np.load(log); G = z["gesture"].astype(int); pairs = int(z["pairs"]); T = G.shape[0]; M = [Mouth(exe) for _ in range(pairs)]; E0 = np.zeros((T, pairs, 16), np.float32); t0 = time.time()
+    for t in range(T):
+        for i, m in enumerate(M):
+            E0[t, i] = m.gesture(int(G[t, i]))
+        if (t + 1) % 1000 == 0:
+            print("beat", t + 1, "s", round(time.time() - t0), flush=True)
+    for m in M:
+        m.close()
+    na = ~z["judge_answer"][:, :pairs]; d = np.abs(E0 - z["ear"][:, :pairs]).max(-1); print(json.dumps(dict(largest_difference_on_beats_without_an_answer=float(d[na].max()), mean_difference_on_answer_beats=float(d[~na].mean()))), flush=True)
+    np.savez_compressed(out, own_ear=E0)
+
+
 class Net(nn.Module):
     def __init__(self, d):
         super().__init__(); self.net = nn.Sequential(nn.Linear(d, 128), nn.ReLU(), nn.Linear(128, 128), nn.ReLU(), nn.Linear(128, 16))
@@ -142,11 +156,13 @@ def read(log, out, block=50, steps=100, seed=0):
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("what", choices=["check", "life", "read"]); ap.add_argument("a"); ap.add_argument("b", nargs="?", default=""); ap.add_argument("--pairs", type=int, default=12); ap.add_argument("--seed", type=int, default=9981)
+    ap = argparse.ArgumentParser(); ap.add_argument("what", choices=["check", "life", "read", "own"]); ap.add_argument("a"); ap.add_argument("b", nargs="?", default=""); ap.add_argument("--pairs", type=int, default=12); ap.add_argument("--seed", type=int, default=9981)
     a = ap.parse_args()
     if a.what == "check":
         check(os.environ["ATANOR_MOUTH"], a.a)
     elif a.what == "life":
         life(os.environ["ATANOR_MOUTH"], a.a, a.pairs, a.seed)
+    elif a.what == "own":
+        own(os.environ["ATANOR_MOUTH"], a.a, a.b)
     else:
         read(a.a, a.b)

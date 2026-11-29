@@ -1,0 +1,455 @@
+{
+ "protocol": "atanor_os/WORLD_A_PROTOCOL.md TR1 mouth",
+ "pairs": 12,
+ "block": 10,
+ "steps": 20,
+ "own_voice_replay_largest_difference_without_answer": 0.0,
+ "own_voice_replay_reproduces_the_life": true,
+ "old": {
+  "mean_ratio": 1.0,
+  "error_all_beats_held": 0.04378,
+  "stable_level_of_expectation_at_3": 0.169,
+  "after_delay_changed_at_6": {
+   "utterances 1-5": {
+    "expectation": 0.016,
+    "heard": 0.564
+   },
+   "utterances 6-10": {
+    "expectation": 0.023,
+    "heard": 0.423
+   },
+   "utterances 11-15": {
+    "expectation": 0.025,
+    "heard": 0.453
+   },
+   "utterances 16-20": {
+    "expectation": 0.039,
+    "heard": 0.436
+   },
+   "utterances 21-25": {
+    "expectation": 0.041,
+    "heard": 0.625
+   },
+   "utterances 26-30": {
+    "expectation": 0.045,
+    "heard": 0.56
+   },
+   "utterances 31-35": {
+    "expectation": 0.028,
+    "heard": 0.547
+   },
+   "utterances 36-40": {
+    "expectation": 0.052,
+    "heard": 0.444
+   }
+  },
+  "after_delay_changed_at_3": {
+   "utterances 1-5": {
+    "expectation": 0.328,
+    "heard": 0.0
+   },
+   "utterances 6-10": {
+    "expectation": 0.234,
+    "heard": 0.0
+   },
+   "utterances 11-15": {
+    "expectation": 0.326,
+    "heard": 0.0
+   },
+   "utterances 16-20": {
+    "expectation": 0.2,
+    "heard": 0.0
+   },
+   "utterances 21-25": {
+    "expectation": 0.266,
+    "heard": 0.0
+   },
+   "utterances 26-30": {
+    "expectation": 0.22,
+    "heard": 0.0
+   },
+   "utterances 31-35": {
+    "expectation": 0.205,
+    "heard": 0.0
+   },
+   "utterances 36-40": {
+    "expectation": 0.165,
+    "heard": 0.0
+   }
+  },
+  "in_the_silence_at_3": {
+   "utterances 1-5": {
+    "expectation": 0.212,
+    "heard": 0.0
+   },
+   "utterances 6-10": {
+    "expectation": 0.298,
+    "heard": 0.0
+   },
+   "utterances 11-15": {
+    "expectation": 0.335,
+    "heard": 0.0
+   },
+   "utterances 16-20": {
+    "expectation": 0.258,
+    "heard": 0.0
+   },
+   "utterances 21-25": {
+    "expectation": 0.278,
+    "heard": 0.0
+   },
+   "utterances 26-30": {
+    "expectation": 0.177,
+    "heard": 0.0
+   },
+   "utterances 31-35": {
+    "expectation": 0.195,
+    "heard": 0.0
+   },
+   "utterances 36-40": {
+    "expectation": 0.045,
+    "heard": 0.0
+   }
+  },
+  "after_the_return_at_3": {
+   "utterances 1-5": {
+    "expectation": 0.102,
+    "heard": 0.328
+   },
+   "utterances 6-10": {
+    "expectation": 0.135,
+    "heard": 0.358
+   },
+   "utterances 11-15": {
+    "expectation": 0.243,
+    "heard": 0.425
+   },
+   "utterances 16-20": {
+    "expectation": 0.238,
+    "heard": 0.436
+   },
+   "utterances 21-25": {
+    "expectation": 0.156,
+    "heard": 0.46
+   },
+   "utterances 26-30": {
+    "expectation": 0.157,
+    "heard": 0.441
+   },
+   "utterances 31-35": {
+    "expectation": 0.163,
+    "heard": 0.396
+   },
+   "utterances 36-40": {
+    "expectation": 0.253,
+    "heard": 0.263
+   }
+  },
+  "mouth1_new_beat_over_old_by_11_15": false,
+  "mouth1_bodies": 0,
+  "mouth2_half_by_6_10": false,
+  "mouth2_bodies": 3,
+  "mouth3_back_by_6_10": true,
+  "mouth3_bodies": 6,
+  "cost_error_held_vs_old": 1.0,
+  "cost_bar_met": true
+ },
+ "adaptive": {
+  "mean_ratio": 1.11,
+  "error_all_beats_held": 0.04348,
+  "stable_level_of_expectation_at_3": 0.171,
+  "after_delay_changed_at_6": {
+   "utterances 1-5": {
+    "expectation": 0.025,
+    "heard": 0.564
+   },
+   "utterances 6-10": {
+    "expectation": 0.023,
+    "heard": 0.423
+   },
+   "utterances 11-15": {
+    "expectation": 0.03,
+    "heard": 0.453
+   },
+   "utterances 16-20": {
+    "expectation": 0.07,
+    "heard": 0.436
+   },
+   "utterances 21-25": {
+    "expectation": 0.076,
+    "heard": 0.625
+   },
+   "utterances 26-30": {
+    "expectation": 0.104,
+    "heard": 0.56
+   },
+   "utterances 31-35": {
+    "expectation": 0.056,
+    "heard": 0.547
+   },
+   "utterances 36-40": {
+    "expectation": 0.11,
+    "heard": 0.444
+   }
+  },
+  "after_delay_changed_at_3": {
+   "utterances 1-5": {
+    "expectation": 0.32,
+    "heard": 0.0
+   },
+   "utterances 6-10": {
+    "expectation": 0.212,
+    "heard": 0.0
+   },
+   "utterances 11-15": {
+    "expectation": 0.303,
+    "heard": 0.0
+   },
+   "utterances 16-20": {
+    "expectation": 0.178,
+    "heard": 0.0
+   },
+   "utterances 21-25": {
+    "expectation": 0.234,
+    "heard": 0.0
+   },
+   "utterances 26-30": {
+    "expectation": 0.21,
+    "heard": 0.0
+   },
+   "utterances 31-35": {
+    "expectation": 0.19,
+    "heard": 0.0
+   },
+   "utterances 36-40": {
+    "expectation": 0.173,
+    "heard": 0.0
+   }
+  },
+  "in_the_silence_at_3": {
+   "utterances 1-5": {
+    "expectation": 0.211,
+    "heard": 0.0
+   },
+   "utterances 6-10": {
+    "expectation": 0.242,
+    "heard": 0.0
+   },
+   "utterances 11-15": {
+    "expectation": 0.299,
+    "heard": 0.0
+   },
+   "utterances 16-20": {
+    "expectation": 0.246,
+    "heard": 0.0
+   },
+   "utterances 21-25": {
+    "expectation": 0.277,
+    "heard": 0.0
+   },
+   "utterances 26-30": {
+    "expectation": 0.191,
+    "heard": 0.0
+   },
+   "utterances 31-35": {
+    "expectation": 0.173,
+    "heard": 0.0
+   },
+   "utterances 36-40": {
+    "expectation": 0.074,
+    "heard": 0.0
+   }
+  },
+  "after_the_return_at_3": {
+   "utterances 1-5": {
+    "expectation": 0.14,
+    "heard": 0.328
+   },
+   "utterances 6-10": {
+    "expectation": 0.146,
+    "heard": 0.358
+   },
+   "utterances 11-15": {
+    "expectation": 0.229,
+    "heard": 0.425
+   },
+   "utterances 16-20": {
+    "expectation": 0.253,
+    "heard": 0.436
+   },
+   "utterances 21-25": {
+    "expectation": 0.171,
+    "heard": 0.46
+   },
+   "utterances 26-30": {
+    "expectation": 0.161,
+    "heard": 0.441
+   },
+   "utterances 31-35": {
+    "expectation": 0.164,
+    "heard": 0.396
+   },
+   "utterances 36-40": {
+    "expectation": 0.267,
+    "heard": 0.263
+   }
+  },
+  "mouth1_new_beat_over_old_by_11_15": false,
+  "mouth1_bodies": 0,
+  "mouth2_half_by_6_10": false,
+  "mouth2_bodies": 4,
+  "mouth3_back_by_6_10": true,
+  "mouth3_bodies": 5,
+  "cost_error_held_vs_old": 0.993,
+  "cost_bar_met": true
+ },
+ "always_fast": {
+  "mean_ratio": 4.0,
+  "error_all_beats_held": 0.04795,
+  "stable_level_of_expectation_at_3": 0.097,
+  "after_delay_changed_at_6": {
+   "utterances 1-5": {
+    "expectation": 0.047,
+    "heard": 0.564
+   },
+   "utterances 6-10": {
+    "expectation": 0.116,
+    "heard": 0.423
+   },
+   "utterances 11-15": {
+    "expectation": 0.227,
+    "heard": 0.453
+   },
+   "utterances 16-20": {
+    "expectation": 0.246,
+    "heard": 0.436
+   },
+   "utterances 21-25": {
+    "expectation": 0.278,
+    "heard": 0.625
+   },
+   "utterances 26-30": {
+    "expectation": 0.323,
+    "heard": 0.56
+   },
+   "utterances 31-35": {
+    "expectation": 0.258,
+    "heard": 0.547
+   },
+   "utterances 36-40": {
+    "expectation": 0.295,
+    "heard": 0.444
+   }
+  },
+  "after_delay_changed_at_3": {
+   "utterances 1-5": {
+    "expectation": 0.223,
+    "heard": 0.0
+   },
+   "utterances 6-10": {
+    "expectation": 0.082,
+    "heard": 0.0
+   },
+   "utterances 11-15": {
+    "expectation": 0.051,
+    "heard": 0.0
+   },
+   "utterances 16-20": {
+    "expectation": -0.025,
+    "heard": 0.0
+   },
+   "utterances 21-25": {
+    "expectation": 0.036,
+    "heard": 0.0
+   },
+   "utterances 26-30": {
+    "expectation": 0.01,
+    "heard": 0.0
+   },
+   "utterances 31-35": {
+    "expectation": 0.013,
+    "heard": 0.0
+   },
+   "utterances 36-40": {
+    "expectation": -0.028,
+    "heard": 0.0
+   }
+  },
+  "in_the_silence_at_3": {
+   "utterances 1-5": {
+    "expectation": 0.135,
+    "heard": 0.0
+   },
+   "utterances 6-10": {
+    "expectation": 0.146,
+    "heard": 0.0
+   },
+   "utterances 11-15": {
+    "expectation": 0.082,
+    "heard": 0.0
+   },
+   "utterances 16-20": {
+    "expectation": 0.007,
+    "heard": 0.0
+   },
+   "utterances 21-25": {
+    "expectation": 0.009,
+    "heard": 0.0
+   },
+   "utterances 26-30": {
+    "expectation": -0.019,
+    "heard": 0.0
+   },
+   "utterances 31-35": {
+    "expectation": 0.029,
+    "heard": 0.0
+   },
+   "utterances 36-40": {
+    "expectation": -0.068,
+    "heard": 0.0
+   }
+  },
+  "after_the_return_at_3": {
+   "utterances 1-5": {
+    "expectation": 0.063,
+    "heard": 0.328
+   },
+   "utterances 6-10": {
+    "expectation": 0.063,
+    "heard": 0.358
+   },
+   "utterances 11-15": {
+    "expectation": 0.161,
+    "heard": 0.425
+   },
+   "utterances 16-20": {
+    "expectation": 0.248,
+    "heard": 0.436
+   },
+   "utterances 21-25": {
+    "expectation": 0.254,
+    "heard": 0.46
+   },
+   "utterances 26-30": {
+    "expectation": 0.294,
+    "heard": 0.441
+   },
+   "utterances 31-35": {
+    "expectation": 0.182,
+    "heard": 0.396
+   },
+   "utterances 36-40": {
+    "expectation": 0.171,
+    "heard": 0.263
+   }
+  },
+  "mouth1_new_beat_over_old_by_11_15": true,
+  "mouth1_bodies": 11,
+  "mouth2_half_by_6_10": false,
+  "mouth2_bodies": 5,
+  "mouth3_back_by_6_10": false,
+  "mouth3_bodies": 6,
+  "cost_error_held_vs_old": 1.0952,
+  "cost_bar_met": false
+ }
+}
