@@ -1537,3 +1537,11 @@
 - 2026-11-29 `ab5c11d2` MV1: the integrated being at the AU hand device - its hand follows its own results only as a trace (+.121 [.093, .148]; working input .52; 436 deaths against the script's 0): NOT met; the ability does not move as a skill
 - 2026-11-29 `8b51dca8` XP1 tool: exact twins by saving and restoring the whole life; one pending recovery left out
 - 2026-11-29 `edfbb27a` XP1: exact twins - one missing recovery lowers the record's expectation by a fifth (+.018 [.009, .027]), turns no ranking (0 of 30 bodies), changes no next hand (same in all 43 events); the place to mend is memory, not choice
+- 2026-11-29 `4a33dcef` XP2 registered: one memory rule beside the record (trust in an expectation follows whether what was expected came); the fork A / B test and its bars
+- 2026-11-29 `9bc3d1b5` XP2 tool: the fork (one miss with the wiring kept / a real change) for the life without and with the rule
+- 2026-11-29 `b8aff4d6` Roadmap re-set to five gates (Astra, adopted): from organs completed one by one to a being solving harder problems by its own experience; three lines per result
+- 2026-11-29 `15ced475` Roadmap amended: a precise falsifying line and an open developmental line side by side; one common test of two beings with different lives
+- 2026-11-29 `a3f761cb` OL1 registered and built: the open line's first life - a recorded day in the let-loose space with checkpoints, then the first minutes of a second day (lived being against a newcomer); recording on/off gives the same life
+- 2026-11-29 `f9053fa7` A reading method for the open line: replace one organ's signal with its recording from the original life (after integrated information theory's partition idea); not a gate or a reward
+- 2026-11-29 `9eda1026` OL1: the first open life - a quiet day (5 pushes in 13 chances), and on the second day the lived being stands still more (.31 against .14) and keeps nearer the orbs than a newcomer; one pair, a place to look, not a finding
+- 2026-11-29 `15131271` XP2: the one memory rule changes nothing in the life (+.100 against +.105; working input .49 against .51) and the deciding fork is too thin to read (most bodies die inside its 120 beats): NOT met; both hands' trust sits near .4 because the being never holds a lead

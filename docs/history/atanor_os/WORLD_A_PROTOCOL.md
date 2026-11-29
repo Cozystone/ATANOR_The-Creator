@@ -3683,3 +3683,171 @@ sample among all it has; nothing about the miss being the very thing it was wait
 What the split also shows about choice: where the record ranks a hand first, the being tries that hand next .93 of the time - the
 record's order does reach the hand. So if the ranking turned, the hand would very likely follow.
 No rule was changed. The 43 events with their record values are kept in the result file.
+
+## Astra's reply 17 (2026-11-29): the memory rule is opened - one, for development; choice stays as it is; XP1 becomes the control, not the failure to beat
+Her correction of my reading: in XP1 the wiring had not changed and one recovery was missing, so lowering the expectation a little
+and keeping the hand may be exactly right; an 18% drop is no proof of "too little learned". What XP1 established: in the 43 chosen
+events the presence or absence of one recovery moved the per-hand forecast, and did not move the record's ranking or the next hand.
+The .93 agreement shows record and act go together; that a turned ranking would be followed by the hand is still open.
+What to mend: keep "this hand restored me before"; update "does that relation still hold now". The long record stays; how well it
+has been predicting the present enters the reading just before a choice - one change. A chance for an expectation to miss exists
+only where the body really felt a cue and recovery was expected enough within a span; while it may still come it is unsettled; one
+missing recovery is not subtracted over many empty beats; an answer that comes restores trust by the same principle; lower trust in
+one hand does not make evidence for the other; the chooser decides what to do. `accepted`, the right hand and the time of a change
+are for judging only.
+The decisive test is not "shift after the first miss" but "part ways afterwards": from the same start, A = wiring kept, one
+recovery missing; B = the wiring really changed. Up to the first miss the body has sensed the same, so the two are not required to
+act differently there. After real contacts have brought different evidence: A takes the recovery that comes again and keeps or
+regains the old hand; B lowers the lead of the hand that keeps missing and finds the working one sooner. Beats and real contacts
+both written down. Life as a whole: MV1's bars (+.15; .60), and the loss allowed on a steady wiring fixed in numbers beforehand.
+Old and new from the same start; where the ranking really turned, did the hand follow. Cap: one mending at the hand; if it passes,
+one untuned evaluation on a new mouth-and-ear seed (a silent other against a late one); if it stands at the hand only, it is booked
+as the hand's.
+
+## XP2: one memory rule - trust in an expectation follows whether what was expected came (registered before any run with it)
+The rule (tools/expect_trust.py), beside Astra's record and not inside it; her code is not changed or copied:
+ - the cue: the give felt at the hand (the skin change TC1's reader picked without being told), with the hand gesture made;
+ - the expectation: from the body's own past - the change of its lacks that followed such holds, beat by beat up to 20 beats (a
+   running mean per body and hand). The span in which recovery is expected = the beats where that mean is at least half as deep as
+   its deepest; "expected enough" = the sum over the span under -.05. No delay and no span is written in by hand;
+ - settled once, when the span has passed: it came (the lacks changed by at least half of what was expected) or it did not;
+ - trust in that hand moves a third of the way toward 1 or 0 (the one number of the rule, fixed here: three settled expectations
+   change it by about 70%); it starts at 1; a hold where little was expected, or a gesture that took hold of nothing, settles nothing;
+ - used only when the record is read for a choice: each hand's lead over resting the hand is scaled by the trust in that hand.
+   It never raises the other hand; Astra's proposal and the being's chooser run as before.
+The test (tools/expect_fork.py): MV1's being and device, seed 9963, 48 bodies, 6,000 beats, once with the rule and once without
+(same seed; the two lives part as soon as they act differently - the forks compare like with like inside each life). From beat
+3,000 every 250 beats the whole life is saved and lived three times for 120 beats: as it is (and it goes on from there); A - the
+pending recovery of the qualifying bodies left out, wiring kept; B - the same recovery left out AND the wiring changed for them
+(so that up to the first miss A and B have sensed the same). Qualifying as in XP1.
+Bars, fixed now. With the rule:
+ life - same input after right minus after wrong at least +.15 (interval above nil) and working input at least .60 (MV1's);
+ steady wiring - presses on the working input, from the 60th beat after a change on, not lower than without the rule by more than .03;
+ fork A (one miss, wiring kept) - over its next five real contacts the old (still working) hand at least .70, and not more than
+   .10 under the life without the rule;
+ fork B (real change) - share of real contacts on the newly working input over the 120 beats at least .10 above the life without
+   the rule, the 95% interval over bodies above nil; contacts until the first press on it reported.
+Reported, not gated: at the first miss, forecast / ranking / next hand in A and B (they should not differ from each other); in B,
+at the first moment the trusted reading ranks the other hand first, whether the next hand tried is that hand.
+PASS = all four. Then, and only then, the mouth-and-ear evaluation on a new seed, nothing retuned.
+Forecast: fork B improves clearly (three falls in a row take trust to .3); fork A holds (.70 met); the life's working input rises
+above .60; the steady-wiring loss is the bar I am least sure of - a hand whose rise is sometimes late or lost to the body's own
+doing will be distrusted when it should not be.
+
+## The roadmap is re-set to five gates (2026-11-29 evening; Astra, relayed by the founder; adopted) - tools/creator/ROADMAP.md
+From "organs completed one by one" to "a being solving ever harder problems by its own experience". Gates: 1 a being that mends its
+judgment by evidence against it (HERE); 2 the wordless problem solver; 3 learning from others and signals; 4 learning independently
+through screen, speech and code; 5 a general researcher and companion living one life. The distinction that matters most, between
+1 and 2: a method mended at the hand that also works at the mouth shows the DESIGN is general; of two beings with the same method,
+the one with related experience solving a new problem sooner shows the BEING carried something - booked apart. Working rules: the
+present hand experiment ends with the one run promised; an unseen problem is prepared apart by the one who builds worlds, sealed
+during development; a bridge to screen and code is laid early; every result carries three lines - what the developer gave / what
+the being got in its own life / what it carried to a new condition.
+
+## The roadmap, amended the same evening (Astra, after rereading the old ATANOR; relayed by the founder; adopted)
+The old demo did generalise narrowly (held-out contexts: next-token .132 against .119); what was missing was whether a part's gain
+became a new judging ability of the one integrated being - the same border as now. Old = breadth, present = telling causes apart;
+opposite weaknesses. One lesson kept: where one hand rule scores full marks, a more flexible ability cannot show. Change: the worlds
+of higher gates are no longer closed until lower gates are passed. Two lines side by side - the PRECISE line (one promised
+falsifying run at a time; the project does not hang on its scores) and the OPEN line (the same checkpoint being given a wider life:
+hand, sound, an other, devices combined over many days, no right act taught per scene; watch for checking again by itself, reusing
+an earlier act, reaching the same result by a new means, stopping once solved). An unexpected behaviour is then brought into a
+narrow test (clone the moment, change only the information, compare with a being of another life, try a new device): wide when
+looking, strict when claiming. One common test: two beings from the same code, the same time and compute, different lives, then a
+new environment whose order of solving no developer set - which past experience cut which trial and error, and does the gain vanish
+when that past is shuffled or removed.
+
+## Astra's reply 18 (2026-11-29): the open line starts by putting a record on the let-loose space, whatever the hand experiment scores
+The four behaviours named in the roadmap are NOT made into pass bars of an open life (a count of "checked again" can be a habit
+taken for inquiry, and what we did not expect falls in none of the four); they are hints for finding moments to look at again.
+First run: the being and the world as they are - no new reward, sense or rule; checkpoints before, after and on the way; the
+record copies existing inputs and outputs; record on / off compared first on a short same-seed life. "What it did" is kept with
+"what it had the chance to do" (an orb long on the screen that the body could not sense or move is not indifference); what the
+body got and did = the being's record, where the orbs really were and whether it touched = the judge's ledger; staying still is a
+valid observation. The first product is one life that can be gone back to, not a film of a success: at an interesting moment, fork
+from the checkpoint before and change the one suspected relation. If nothing stands out, that is written down. And apart from
+"it ran long": the first minutes of the second day - a being that lived there yesterday and one from the same start that enters
+today, before the same orbs: does yesterday change what it tries first. Her line: the hand experiment tells whether our hypothesis
+holds; the open life tells which hypotheses we have not yet made.
+
+## OL1: the first open life - one day let loose, recorded, then the first minutes of a second day (registered before the run; nothing here is a pass bar)
+tools/open_life.py. The viewer's let-loose space (16 x 16, no lack - the insides full and not draining - no task, six orbs that
+roll three cells when walked or reached into), the room's reference being s3_q with its recipe, one body, nothing added.
+Check done first (another seed, 400 beats): recording on and off give the same life (the same sha256 over every act and every
+inner input).
+Day one: 6,000 beats (run faster than its real tempo of five beats a second - practice time, said as such), seed 9971, orbs 9104.
+Checkpoints at 0, 2,000, 4,000, 6,000 (the being file: mind and place memory - what the project has always called the being; whether
+a life resumed from it goes on learning exactly as the unbroken life would is NOT established and is Astra's separate test).
+Kept per beat - the being's record: its inner input, its gesture, a copy of its senses; the judge's ledger: where it and the orbs
+were, whether an orb was in its picture, whether it stood facing one (a chance to push), whether it pushed.
+Second day, first minutes: 8 starts (place and heading drawn once, the same for both), 300 beats each, the orbs where day one
+began; once the being as it left day one (checkpoint 6,000), once the being as it was before (s3_q). Read side by side, start by
+start: when it first pushes, pushes per chance, how much an orb is in its picture, how near it keeps, how it moves.
+What can be said from this, written before: one mind and one newcomer are one pair, not a population - eight starts vary the
+situation, not the being. A difference is a place to fork and look, not a finding. No difference is written down as that.
+
+## A reading method kept for the open line (Astra, from integrated information theory; relayed by the founder 2026-11-29) - not a gate, not a reward
+The question borrowed: what in this being really works as one piece - leave every part alive and split the causal link between
+two of them; what disappears? It is NOT a computation of the theory's quantities and judges no felt experience. As a functional
+reading, for the first unexpected behaviour found in an open life: from the checkpoint before it, (1) confirm the behaviour comes
+again in the same world, and record what the one organ sent to choice; (2) change the world a little and see whether the whole
+being adjusts; (3) in the changed world, let that organ go on computing but feed choice the RECORDED signal of the original life
+at the same beats - after checking that in the original world this replacement changes nothing. If the familiar behaviour comes
+again but the adjustment to the new situation is gone, that link, updated by what is happening now, was really needed there; if
+nothing differs, a simpler sense-to-motor loop explains it. Showing one link is needed is far from showing one indivisible mind.
+No "integration score" is ever made a reward. What would be a finding: a link that could be cut without loss before the being
+lived, and that has become necessary for a new judgment after it learned something in its own life.
+
+## OL1 result - a quiet day, and a place to look: the being that lived there stands still more and keeps nearer the orbs (one pair; not a finding)
+tools/results/ol1_open_life.json; the day's record, the 16 episodes and four checkpoints in probe-work/ol1 (2 MB).
+Day one (6,000 beats, 8 minutes): it moved on 44% of beats, walked 842 cells' length, visited 148 cells; an orb was in its picture
+on 1,406 beats (23%); it stood facing one - a chance to push - on only 13 beats, and pushed 5 times (.38 of chances; first at beat
+399); three orbs ended somewhere else. By thousands: pushes 1 / 0 / 0 / 0 / 3 / 1; legs still .15 / .22 / .36 / .44 / .18 / .21.
+What it had the chance to do matters here as Astra said: with 13 beats of chance in a day, "it pushed five times" says almost
+nothing about interest either way. It saw orbs a quarter of the time and rarely went up to one.
+Second day, first 300 beats, eight starts, the same for both:
+| | lived there yesterday | newcomer | start by start |
+|---|---|---|---|
+| mean distance to the nearest orb | 3.69 | 4.23 | lived nearer in 6 of 8 |
+| share of beats with the legs still | .31 | .14 | lived stiller in 7 of 8 |
+| share of beats moving | .55 | .68 | |
+| beats facing an orb (chance to push); pushes | 68 (52 of them in one start); 9 | 8; 6 | |
+| orb in its picture (beats of 300, mean) | 120 | 110 | |
+Nothing here is a finding (one mind against one newcomer; eight starts vary the situation, not the being). What it gives is a
+place to fork and look: after a day in a world that asks nothing, the being stands still about twice as much. Readings that would
+tell apart what that is - (i) it has learned that moving brings nothing here (the same stillness should then appear in an empty
+space without orbs after such a day); (ii) it keeps near things it has met (then the stillness should sit near orbs and not
+elsewhere); (iii) the place memory of the day pulls it to familiar cells (then starts in cells it never visited should differ).
+None of these was run. No behaviour stood out strongly enough to call for the replay-link reading yet.
+Three lines: what the developer gave - the space, the orbs' physics, nothing asked. What the being got in its own life - a day
+of its own choosing, 5 pushes, a record and checkpoints. What it carried to a new condition - possibly more stillness and
+nearness on the next day; not established.
+
+## XP2 result - NOT met: the one memory rule changes nothing in the life; the fork that was to decide is too thin to read
+tools/results/xp2_old.json, xp2_new.json (the same seed without and with the rule; 48 bodies, 6,000 beats each; 16 and 21 minutes).
+| bar | without the rule | with the rule | met |
+|---|---|---|---|
+| life: same input after right minus after wrong (at least +.15) | +.105 [.075, .136] | **+.100 [.070, .131]** | no |
+| life: presses on the working input (at least .60) | .505 | **.490** | no |
+| steady wiring (not more than .03 lower) | .582 | .584 | yes |
+| fork A, one miss, wiring kept: old hand in its next five contacts (at least .70; not more than .10 lower) | .91 (16 forks read) | .87 (9 read) | yes |
+| fork B, real change: contacts on the newly working input (at least +.10 over without, interval above nil) | .29 (5 read) | .30 (5 read); difference +.01 [-.26, +.27] | no |
+Two of five; PASS needed all. XP2 fails.
+What the forks could and could not show. At the first miss, in both lives and both forks, the record still ranks the old hand
+first in every event and the hand tried next is the old one (.94-1.0) - as XP1. In fork B with the rule the trusted ranking did
+turn within the 120 beats in 3 of 5 events against 1 of 5 without, and where it turned the next hand tried was the other one in
+half of them - the direction the rule was meant to give, in numbers too small to carry anything. Most forks could not be read at
+all: 11 of 27 (without) and 3 of 12 (with) bodies died inside fork A's 120 beats, and 22 of 27 and 7 of 12 inside fork B's. A
+window of 120 beats in a device where this being dies about every 220 beats was a fault of my design of the test.
+Why the rule did nothing in the life, from its own book: the trust settled "came" 4,942 times and "did not come" 4,895 times -
+half and half, in the life without the rule exactly the same (4,973 / 4,887). The body presses the two inputs about equally, so
+each hand's holds are answered about half the time and BOTH hands' trust sits near .4. Scaling two small leads by the same factor
+turns no ranking. The rule answers "does this hand's relation still hold" correctly and equally for both hands, because at this
+device the being never held a hand long enough for one of them to earn trust. The weakness is upstream of the rule: there is
+hardly a lead to trust or distrust (XP1: the record's lead for a hand that has just worked is small in most cases).
+My forecast (fork B improves clearly, the working input rises above .60) was wrong on both counts; fork A holding was right.
+Under the cap (one mending at the hand): used. The state is left as it is; no third correcting rule is added to this device and
+no evaluation at mouth and ear is opened, since the hand did not pass.
+Three lines. What the developer gave: one rule beside the record (trust in an expectation follows whether it came), with its
+cue and span taken from the body's own past. What the being got in its own life: nothing that showed - the same .49-.50 on the
+working input, the same deaths. What it carried to a new condition: nothing; not tested, the hand did not pass.

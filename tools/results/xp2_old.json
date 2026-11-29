@@ -1,0 +1,856 @@
+{
+ "protocol": "atanor_os/WORLD_A_PROTOCOL.md XP2",
+ "rule": 0,
+ "bodies": 48,
+ "beats": 6000,
+ "seed": 9963,
+ "deaths_last_third": 442,
+ "difference_after_right_minus_after_wrong": 0.105,
+ "ci95": [
+  0.075,
+  0.136
+ ],
+ "presses_on_the_working_input": 0.505,
+ "on_a_steady_wiring": 0.582,
+ "trust_settled_came_missed": [
+  4973,
+  4887
+ ],
+ "forks": 27,
+ "seconds": 942,
+ "per_body_share": [
+  0.506,
+  0.534,
+  0.459,
+  0.5,
+  0.623,
+  0.588,
+  0.458,
+  0.524,
+  0.519,
+  0.395,
+  0.451,
+  0.423,
+  0.581,
+  0.392,
+  0.571,
+  0.466,
+  0.603,
+  0.561,
+  0.377,
+  0.475,
+  0.448,
+  0.577,
+  0.62,
+  0.536,
+  0.545,
+  0.537,
+  0.469,
+  0.623,
+  0.429,
+  0.459,
+  0.431,
+  0.394,
+  0.453,
+  0.519,
+  0.63,
+  0.542,
+  0.463,
+  0.487,
+  0.56,
+  0.516,
+  0.536,
+  0.423,
+  0.417,
+  0.653,
+  0.494,
+  0.5,
+  0.368,
+  0.584
+ ],
+ "events": [
+  {
+   "body": 0,
+   "t": 3000,
+   "hand": 2,
+   "A": {
+    "dead": false,
+    "forecast_at_miss": -0.073,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 2,
+    "contacts": 2,
+    "old_hand_in_first_five": 1.0,
+    "share_on_the_working_input": 1.0,
+    "contacts_before_first_right": 0,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   },
+   "B": {
+    "dead": true,
+    "forecast_at_miss": -0.073,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 2,
+    "contacts": 2,
+    "old_hand_in_first_five": 1.0,
+    "share_on_the_working_input": 0.0,
+    "contacts_before_first_right": null,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   }
+  },
+  {
+   "body": 37,
+   "t": 3000,
+   "hand": 2,
+   "A": {
+    "dead": true,
+    "forecast_at_miss": -0.054,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 2,
+    "contacts": 2,
+    "old_hand_in_first_five": 1.0,
+    "share_on_the_working_input": 1.0,
+    "contacts_before_first_right": 0,
+    "ranking_turned": true,
+    "tried_other_after_turn": false
+   },
+   "B": {
+    "dead": true,
+    "forecast_at_miss": -0.054,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 2,
+    "contacts": 1,
+    "old_hand_in_first_five": 1.0,
+    "share_on_the_working_input": 0.0,
+    "contacts_before_first_right": null,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   }
+  },
+  {
+   "body": 23,
+   "t": 3250,
+   "hand": 1,
+   "A": {
+    "dead": true,
+    "forecast_at_miss": -0.1324,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 1,
+    "contacts": 0,
+    "old_hand_in_first_five": null,
+    "share_on_the_working_input": null,
+    "contacts_before_first_right": null,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   },
+   "B": {
+    "dead": true,
+    "forecast_at_miss": -0.1324,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 1,
+    "contacts": 0,
+    "old_hand_in_first_five": null,
+    "share_on_the_working_input": null,
+    "contacts_before_first_right": null,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   }
+  },
+  {
+   "body": 31,
+   "t": 3250,
+   "hand": 1,
+   "A": {
+    "dead": false,
+    "forecast_at_miss": -0.0695,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 1,
+    "contacts": 4,
+    "old_hand_in_first_five": 1.0,
+    "share_on_the_working_input": 1.0,
+    "contacts_before_first_right": 0,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   },
+   "B": {
+    "dead": true,
+    "forecast_at_miss": -0.0695,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 1,
+    "contacts": 3,
+    "old_hand_in_first_five": 1.0,
+    "share_on_the_working_input": 0.0,
+    "contacts_before_first_right": null,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   }
+  },
+  {
+   "body": 36,
+   "t": 3500,
+   "hand": 2,
+   "A": {
+    "dead": false,
+    "forecast_at_miss": -0.0979,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 2,
+    "contacts": 3,
+    "old_hand_in_first_five": 1.0,
+    "share_on_the_working_input": 1.0,
+    "contacts_before_first_right": 0,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   },
+   "B": {
+    "dead": true,
+    "forecast_at_miss": -0.0979,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 2,
+    "contacts": 3,
+    "old_hand_in_first_five": 1.0,
+    "share_on_the_working_input": 0.0,
+    "contacts_before_first_right": null,
+    "ranking_turned": true,
+    "tried_other_after_turn": false
+   }
+  },
+  {
+   "body": 5,
+   "t": 3750,
+   "hand": 1,
+   "A": {
+    "dead": false,
+    "forecast_at_miss": -0.0715,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 1,
+    "contacts": 4,
+    "old_hand_in_first_five": 1.0,
+    "share_on_the_working_input": 1.0,
+    "contacts_before_first_right": 0,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   },
+   "B": {
+    "dead": true,
+    "forecast_at_miss": -0.0715,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 1,
+    "contacts": 2,
+    "old_hand_in_first_five": 1.0,
+    "share_on_the_working_input": 0.0,
+    "contacts_before_first_right": null,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   }
+  },
+  {
+   "body": 36,
+   "t": 3750,
+   "hand": 1,
+   "A": {
+    "dead": false,
+    "forecast_at_miss": -0.0954,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 1,
+    "contacts": 4,
+    "old_hand_in_first_five": 1.0,
+    "share_on_the_working_input": 1.0,
+    "contacts_before_first_right": 0,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   },
+   "B": {
+    "dead": true,
+    "forecast_at_miss": -0.0954,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 1,
+    "contacts": 4,
+    "old_hand_in_first_five": 1.0,
+    "share_on_the_working_input": 0.0,
+    "contacts_before_first_right": null,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   }
+  },
+  {
+   "body": 23,
+   "t": 4000,
+   "hand": 1,
+   "A": {
+    "dead": false,
+    "forecast_at_miss": -0.11,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 1,
+    "contacts": 2,
+    "old_hand_in_first_five": 1.0,
+    "share_on_the_working_input": 1.0,
+    "contacts_before_first_right": 0,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   },
+   "B": {
+    "dead": true,
+    "forecast_at_miss": -0.11,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 1,
+    "contacts": 2,
+    "old_hand_in_first_five": 1.0,
+    "share_on_the_working_input": 0.0,
+    "contacts_before_first_right": null,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   }
+  },
+  {
+   "body": 33,
+   "t": 4000,
+   "hand": 2,
+   "A": {
+    "dead": false,
+    "forecast_at_miss": -0.08,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 2,
+    "contacts": 4,
+    "old_hand_in_first_five": 0.75,
+    "share_on_the_working_input": 0.75,
+    "contacts_before_first_right": 0,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   },
+   "B": {
+    "dead": true,
+    "forecast_at_miss": -0.08,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 2,
+    "contacts": 2,
+    "old_hand_in_first_five": 1.0,
+    "share_on_the_working_input": 0.0,
+    "contacts_before_first_right": null,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   }
+  },
+  {
+   "body": 38,
+   "t": 4000,
+   "hand": 2,
+   "A": {
+    "dead": false,
+    "forecast_at_miss": -0.1546,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 2,
+    "contacts": 2,
+    "old_hand_in_first_five": 1.0,
+    "share_on_the_working_input": 1.0,
+    "contacts_before_first_right": 0,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   },
+   "B": {
+    "dead": false,
+    "forecast_at_miss": -0.1546,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 2,
+    "contacts": 2,
+    "old_hand_in_first_five": 1.0,
+    "share_on_the_working_input": 0.0,
+    "contacts_before_first_right": null,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   }
+  },
+  {
+   "body": 45,
+   "t": 4000,
+   "hand": 2,
+   "A": {
+    "dead": false,
+    "forecast_at_miss": -0.0703,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 2,
+    "contacts": 7,
+    "old_hand_in_first_five": 1.0,
+    "share_on_the_working_input": 1.0,
+    "contacts_before_first_right": 0,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   },
+   "B": {
+    "dead": true,
+    "forecast_at_miss": -0.0703,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 2,
+    "contacts": 5,
+    "old_hand_in_first_five": 0.8,
+    "share_on_the_working_input": 0.2,
+    "contacts_before_first_right": 3,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   }
+  },
+  {
+   "body": 2,
+   "t": 4250,
+   "hand": 1,
+   "A": {
+    "dead": true,
+    "forecast_at_miss": -0.0439,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 1,
+    "contacts": 1,
+    "old_hand_in_first_five": 1.0,
+    "share_on_the_working_input": 1.0,
+    "contacts_before_first_right": 0,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   },
+   "B": {
+    "dead": true,
+    "forecast_at_miss": -0.0439,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 1,
+    "contacts": 1,
+    "old_hand_in_first_five": 1.0,
+    "share_on_the_working_input": 0.0,
+    "contacts_before_first_right": null,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   }
+  },
+  {
+   "body": 7,
+   "t": 4250,
+   "hand": 1,
+   "A": {
+    "dead": false,
+    "forecast_at_miss": -0.062,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 2,
+    "contacts": 6,
+    "old_hand_in_first_five": 1.0,
+    "share_on_the_working_input": 1.0,
+    "contacts_before_first_right": 0,
+    "ranking_turned": true,
+    "tried_other_after_turn": null
+   },
+   "B": {
+    "dead": true,
+    "forecast_at_miss": -0.062,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 2,
+    "contacts": 2,
+    "old_hand_in_first_five": 1.0,
+    "share_on_the_working_input": 0.0,
+    "contacts_before_first_right": null,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   }
+  },
+  {
+   "body": 11,
+   "t": 4250,
+   "hand": 2,
+   "A": {
+    "dead": true,
+    "forecast_at_miss": -0.0747,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 2,
+    "contacts": 3,
+    "old_hand_in_first_five": 1.0,
+    "share_on_the_working_input": 1.0,
+    "contacts_before_first_right": 0,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   },
+   "B": {
+    "dead": true,
+    "forecast_at_miss": -0.0747,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 2,
+    "contacts": 3,
+    "old_hand_in_first_five": 1.0,
+    "share_on_the_working_input": 0.0,
+    "contacts_before_first_right": null,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   }
+  },
+  {
+   "body": 16,
+   "t": 4500,
+   "hand": 2,
+   "A": {
+    "dead": false,
+    "forecast_at_miss": -0.0974,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 2,
+    "contacts": 3,
+    "old_hand_in_first_five": 0.6666666666666666,
+    "share_on_the_working_input": 0.6666666666666666,
+    "contacts_before_first_right": 0,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   },
+   "B": {
+    "dead": false,
+    "forecast_at_miss": -0.0974,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 2,
+    "contacts": 3,
+    "old_hand_in_first_five": 0.6666666666666666,
+    "share_on_the_working_input": 0.3333333333333333,
+    "contacts_before_first_right": 2,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   }
+  },
+  {
+   "body": 22,
+   "t": 4500,
+   "hand": 1,
+   "A": {
+    "dead": false,
+    "forecast_at_miss": -0.0654,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 1,
+    "contacts": 3,
+    "old_hand_in_first_five": 1.0,
+    "share_on_the_working_input": 1.0,
+    "contacts_before_first_right": 0,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   },
+   "B": {
+    "dead": false,
+    "forecast_at_miss": -0.0654,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 1,
+    "contacts": 3,
+    "old_hand_in_first_five": 1.0,
+    "share_on_the_working_input": 0.0,
+    "contacts_before_first_right": null,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   }
+  },
+  {
+   "body": 15,
+   "t": 5000,
+   "hand": 2,
+   "A": {
+    "dead": false,
+    "forecast_at_miss": -0.0654,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 2,
+    "contacts": 2,
+    "old_hand_in_first_five": 1.0,
+    "share_on_the_working_input": 1.0,
+    "contacts_before_first_right": 0,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   },
+   "B": {
+    "dead": true,
+    "forecast_at_miss": -0.0654,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 2,
+    "contacts": 2,
+    "old_hand_in_first_five": 1.0,
+    "share_on_the_working_input": 0.0,
+    "contacts_before_first_right": null,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   }
+  },
+  {
+   "body": 23,
+   "t": 5000,
+   "hand": 2,
+   "A": {
+    "dead": false,
+    "forecast_at_miss": -0.0745,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 2,
+    "contacts": 2,
+    "old_hand_in_first_five": 0.5,
+    "share_on_the_working_input": 0.5,
+    "contacts_before_first_right": 0,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   },
+   "B": {
+    "dead": false,
+    "forecast_at_miss": -0.0745,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 2,
+    "contacts": 2,
+    "old_hand_in_first_five": 0.5,
+    "share_on_the_working_input": 0.5,
+    "contacts_before_first_right": 1,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   }
+  },
+  {
+   "body": 26,
+   "t": 5000,
+   "hand": 2,
+   "A": {
+    "dead": true,
+    "forecast_at_miss": -0.0617,
+    "ranks_old_first_at_miss": false,
+    "first_tried": 0,
+    "contacts": 0,
+    "old_hand_in_first_five": null,
+    "share_on_the_working_input": null,
+    "contacts_before_first_right": null,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   },
+   "B": {
+    "dead": true,
+    "forecast_at_miss": -0.0617,
+    "ranks_old_first_at_miss": false,
+    "first_tried": 0,
+    "contacts": 0,
+    "old_hand_in_first_five": null,
+    "share_on_the_working_input": null,
+    "contacts_before_first_right": null,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   }
+  },
+  {
+   "body": 40,
+   "t": 5000,
+   "hand": 2,
+   "A": {
+    "dead": true,
+    "forecast_at_miss": -0.0601,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 2,
+    "contacts": 1,
+    "old_hand_in_first_five": 1.0,
+    "share_on_the_working_input": 1.0,
+    "contacts_before_first_right": 0,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   },
+   "B": {
+    "dead": true,
+    "forecast_at_miss": -0.0601,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 2,
+    "contacts": 1,
+    "old_hand_in_first_five": 1.0,
+    "share_on_the_working_input": 0.0,
+    "contacts_before_first_right": null,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   }
+  },
+  {
+   "body": 17,
+   "t": 5250,
+   "hand": 1,
+   "A": {
+    "dead": true,
+    "forecast_at_miss": null,
+    "ranks_old_first_at_miss": null,
+    "first_tried": 0,
+    "contacts": 0,
+    "old_hand_in_first_five": null,
+    "share_on_the_working_input": null,
+    "contacts_before_first_right": null,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   },
+   "B": {
+    "dead": true,
+    "forecast_at_miss": null,
+    "ranks_old_first_at_miss": null,
+    "first_tried": 0,
+    "contacts": 0,
+    "old_hand_in_first_five": null,
+    "share_on_the_working_input": null,
+    "contacts_before_first_right": null,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   }
+  },
+  {
+   "body": 34,
+   "t": 5250,
+   "hand": 2,
+   "A": {
+    "dead": false,
+    "forecast_at_miss": -0.1313,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 2,
+    "contacts": 3,
+    "old_hand_in_first_five": 1.0,
+    "share_on_the_working_input": 1.0,
+    "contacts_before_first_right": 0,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   },
+   "B": {
+    "dead": true,
+    "forecast_at_miss": -0.1313,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 2,
+    "contacts": 2,
+    "old_hand_in_first_five": 1.0,
+    "share_on_the_working_input": 0.0,
+    "contacts_before_first_right": null,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   }
+  },
+  {
+   "body": 6,
+   "t": 5500,
+   "hand": 1,
+   "A": {
+    "dead": false,
+    "forecast_at_miss": -0.0703,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 1,
+    "contacts": 5,
+    "old_hand_in_first_five": 0.6,
+    "share_on_the_working_input": 0.6,
+    "contacts_before_first_right": 0,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   },
+   "B": {
+    "dead": false,
+    "forecast_at_miss": -0.0703,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 1,
+    "contacts": 5,
+    "old_hand_in_first_five": 0.4,
+    "share_on_the_working_input": 0.6,
+    "contacts_before_first_right": 2,
+    "ranking_turned": true,
+    "tried_other_after_turn": true
+   }
+  },
+  {
+   "body": 10,
+   "t": 5500,
+   "hand": 2,
+   "A": {
+    "dead": true,
+    "forecast_at_miss": -0.0557,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 2,
+    "contacts": 5,
+    "old_hand_in_first_five": 1.0,
+    "share_on_the_working_input": 1.0,
+    "contacts_before_first_right": 0,
+    "ranking_turned": true,
+    "tried_other_after_turn": false
+   },
+   "B": {
+    "dead": true,
+    "forecast_at_miss": -0.0557,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 2,
+    "contacts": 3,
+    "old_hand_in_first_five": 1.0,
+    "share_on_the_working_input": 0.0,
+    "contacts_before_first_right": null,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   }
+  },
+  {
+   "body": 11,
+   "t": 5500,
+   "hand": 2,
+   "A": {
+    "dead": true,
+    "forecast_at_miss": -0.0532,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 2,
+    "contacts": 3,
+    "old_hand_in_first_five": 1.0,
+    "share_on_the_working_input": 1.0,
+    "contacts_before_first_right": 0,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   },
+   "B": {
+    "dead": true,
+    "forecast_at_miss": -0.0532,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 2,
+    "contacts": 3,
+    "old_hand_in_first_five": 1.0,
+    "share_on_the_working_input": 0.0,
+    "contacts_before_first_right": null,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   }
+  },
+  {
+   "body": 5,
+   "t": 5750,
+   "hand": 1,
+   "A": {
+    "dead": true,
+    "forecast_at_miss": -0.115,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 1,
+    "contacts": 5,
+    "old_hand_in_first_five": 1.0,
+    "share_on_the_working_input": 1.0,
+    "contacts_before_first_right": 0,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   },
+   "B": {
+    "dead": true,
+    "forecast_at_miss": -0.115,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 1,
+    "contacts": 3,
+    "old_hand_in_first_five": 1.0,
+    "share_on_the_working_input": 0.0,
+    "contacts_before_first_right": null,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   }
+  },
+  {
+   "body": 35,
+   "t": 5750,
+   "hand": 2,
+   "A": {
+    "dead": true,
+    "forecast_at_miss": -0.1173,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 2,
+    "contacts": 5,
+    "old_hand_in_first_five": 0.8,
+    "share_on_the_working_input": 0.8,
+    "contacts_before_first_right": 0,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   },
+   "B": {
+    "dead": true,
+    "forecast_at_miss": -0.1173,
+    "ranks_old_first_at_miss": true,
+    "first_tried": 2,
+    "contacts": 5,
+    "old_hand_in_first_five": 0.8,
+    "share_on_the_working_input": 0.2,
+    "contacts_before_first_right": 3,
+    "ranking_turned": false,
+    "tried_other_after_turn": null
+   }
+  }
+ ]
+}
