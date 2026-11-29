@@ -1520,3 +1520,6 @@
 - 2026-11-29 `be3d4b13` TR1: the time rule read once on two logs - the adaptive rule fails in both tasks (its ratio hardly moves); always fast passes the lever and half of the mouth (cost 9.5%); nothing raised into the being
 - 2026-11-29 `768ddfbd` ME2 registered and built: the choosing mouth (progress of learning reaches the mouth; twins split at an own sound, with and without the answer); amended before the run
 - 2026-11-29 `179b51f4` ME2: the choosing mouth - the answer moves what it tries next, but no more in bodies whose own sound brought the answers (1.57 against 1.65 beats; -0.08 [-0.96, +0.78]); bedrock-off exactly nil; NOT met
+- 2026-11-29 `c1691d27` AU0: the world where an answer is worth using passes its scripted check (first press after a change .97 against .00; shuffled answers a coin); ME2's three readings unreadable - the learner was not kept
+- 2026-11-29 `37fae771` export: keep the device plan out of the public copy until told otherwise
+- 2026-11-29 `e1aa7706` export: fix the broken line of the last commit

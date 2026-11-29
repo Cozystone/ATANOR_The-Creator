@@ -3287,3 +3287,64 @@ in the answered kind), with one late jump in the yoked kind (.17 in the last 500
 Limits said plainly: one forecaster and one valuer are shared by the 12 bodies of a kind (as VO1 did), so "bodies" are not
 independent minds and the interval over bodies is narrower than it should be - which makes the failure, not the test, safer.
 The valuer sees commands and the ear's last 8 beats, the same window as the forecaster. The cap (one behaviour test) is used.
+
+## Astra's reply 12 (2026-11-29): ME2 closed as registered; where the bottleneck sits is left open; next the being that USES an answer
+Her reading: the path from ear to act works (the answer changed the next try; with the bedrock off the same intervention did exactly
+nothing). Not met is only that the history of having brought the answer makes the reaction larger. Two things forbid "value does
+not reach choice" as a verdict: a body that has learned well may react LESS when the expected answer comes (progress of learning
+falls silent once a thing is known); and ME1's reader is not ME2's learner; twelve bodies shared one net, so the interval is not one
+over independent minds. To be told apart: "cannot use the forecast in action" from "has no reason to use, now, what it has learned".
+First a reading without a new life, from ME2's actual learning state: (1) does the forecaster tell the candidates apart at the
+answer's beat, (2) did the bedrock have a difference to prefer, (3) where preferences differed, did choice follow. If the state is
+not kept: unreadable, and ME2 is not run again.
+THE READING IS UNREADABLE. tools/mouth_choose.py kept the trials and the rearing counts (tools/results/me2_choose.json) and nothing
+of the minds: not the forecaster, not the valuer, not what they had lived. My omission - a test whose failure needs explaining must
+keep its learner. From now on a behaviour test saves its nets and lived record. ME2 is not rerun.
+Next, hers: the first bedrock is used, but an answer must never fill the body ("answer received -> lack falls" would be "get
+answers" under another name). The hand device has two inputs; which one restores the body changes now and then; the other makes a
+different sound according to that state when the body sounds. The answer fills nothing; the hand on the real device does. Nothing
+tells which sound goes with which hand or when to sound. Main measure: sounding by itself when the state is uncertain, and using the
+answer to better its first hand choice - not how often it sounds. First a small scripted check: using the answer betters the choice;
+knowing the state already, or shuffled answers, take the gain away. A development probe until repeated with independent minds.
+
+## AU0: the world where an answer is worth using - scripted check only (registered before it runs; no being; CPU)
+tools/ask_world.py. One scalar body store (as the lever world: -.004 a beat, death at nil, refilled). Two hand inputs; the device
+is busy 16 beats after a press it takes. The working input brings +.30 eight beats later; the other brings -.10 fourteen beats
+later (the lever world's own rule, so a wrong press costs). Which input works changes, unseen, every 40-80 beats. An other hears
+the sound the mouth actually begins and 3 beats later answers with one of two fixed sounds, by which input works NOW. Answers fill
+nothing. Shuffled world: the same two sounds as often, drawn without regard to the device.
+Hands by script (the script's ear is the body's ear: it hears the mixed ear and must tell the two answers apart by it):
+ stay-or-shift: never sounds; keeps the input that brought a rise, shifts after a press that brought none;
+ asks-first: before every press it sounds, hears, and presses the input the answer names;
+ asks-when-unsure: sounds only when its last press brought no rise or its last rise is more than 40 beats old; else as stay-or-shift;
+ asks-first in the shuffled world; and a judge's hand that is told the working input (the bound).
+Read over 4,000 beats a hand: share of presses on the working input; the same for the first press after each change; rises, falls,
+deaths; sounds made; and how often the script's ear names the answer rightly.
+Pass of the WORLD (not of any being): asks-first clearly above stay-or-shift on the first press after a change and on deaths or
+rises; in the shuffled world asking is no better than a coin; the ear tells the two answers apart at least 9 times in 10 through
+its own voice. If asking does not pay here, the world gives a being no reason to ask and must be changed before anything lives in it.
+I expect a difficulty: with two inputs a failed press already tells which input works, so asking pays only by sparing that one press
+- the check will say how much that is.
+
+## AU0 result - the world passes its check: an answer used betters the hand; one thing Astra's table needs is NOT in it yet
+tools/results/au0_script.json (4,000 beats a hand; 66 changes of the working input; the two answers differ by .087 a band in the ear).
+| hand by script | presses on the working input | first press after a change right | rises / falls / deaths | sounds | its ear names the answer |
+|---|---|---|---|---|---|
+| told the working input (bound) | .99 | .97 | 220 / 2 / 0 | 0 | |
+| stay-or-shift, never sounds | .70 | **.00** | 156 / 66 / 0 | 0 | |
+| asks first, every press | .99 | **.97** | 179 / 2 / 0 | 182 | 1.00 |
+| asks only when unsure | .69 | .02 | 142 / 65 / 0 | 66 | 1.00 |
+| asks first, answers shuffled | .55 | .59 | 96 / 82 / 4 | 182 | 1.00 |
+The world's bars: asking first is far above stay-or-shift on the first press after a change (.97 against .00; falls 2 against
+66); with shuffled answers asking is a coin and worse than not asking (4 deaths); the script's ear tells the two answers apart
+every time through its own voice. PASS - a being has a reason to ask here, and the reason is its own body, not the answer.
+What the check also shows, as I expected and worse: "asks only when unsure" gains NOTHING (.02). In this world nothing the body can
+sense says the state has changed except a press that brought no rise - and with two inputs that press has already told it which
+input works. So the hand that waits to be unsure asks too late, every time. Asking pays only BEFORE the press, on no sign at all,
+and it costs nothing here (asking during the busy beats is free) - so the best hand simply asks before every press. Astra's first
+row ("the state already confirmed / not yet confirmed -> does sounding differ when the information is needed") has no two sides
+in this world as built: after every rise the state is equally (un)sure, about a quarter likely to have changed by the next press.
+For that row the world needs one of: a cost of sounding (breath taken from the body) together with stretches that differ in how
+stale the body's knowledge is, by its OWN doing (it rested long / it has just pressed) - or it must be dropped from the measure.
+Not decided by me; no being has been put in. Also noted: the asking hand as scripted presses less often (182 against 223) because
+it asks after the device is free; a hand asking during the busy beats would lose nothing.

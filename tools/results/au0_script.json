@@ -1,0 +1,66 @@
+{
+ "protocol": "atanor_os/WORLD_A_PROTOCOL.md AU0",
+ "beats": 4000,
+ "seed": 9993,
+ "the_two_answers_ear_distance": 0.087,
+ "told": {
+  "share_of_presses_on_the_working_input": 0.991,
+  "first_press_after_a_change_right": 0.97,
+  "changes": 66,
+  "presses": 223,
+  "rises": 220,
+  "falls": 2,
+  "deaths": 0,
+  "sounds": 0,
+  "answers": 0,
+  "ear_names_the_answer_rightly": null
+ },
+ "stay_or_shift": {
+  "share_of_presses_on_the_working_input": 0.704,
+  "first_press_after_a_change_right": 0.0,
+  "changes": 66,
+  "presses": 223,
+  "rises": 156,
+  "falls": 66,
+  "deaths": 0,
+  "sounds": 0,
+  "answers": 0,
+  "ear_names_the_answer_rightly": null
+ },
+ "asks_first": {
+  "share_of_presses_on_the_working_input": 0.989,
+  "first_press_after_a_change_right": 0.97,
+  "changes": 66,
+  "presses": 182,
+  "rises": 179,
+  "falls": 2,
+  "deaths": 0,
+  "sounds": 182,
+  "answers": 182,
+  "ear_names_the_answer_rightly": 1.0
+ },
+ "asks_when_unsure": {
+  "share_of_presses_on_the_working_input": 0.688,
+  "first_press_after_a_change_right": 0.015,
+  "changes": 66,
+  "presses": 208,
+  "rises": 142,
+  "falls": 65,
+  "deaths": 0,
+  "sounds": 66,
+  "answers": 66,
+  "ear_names_the_answer_rightly": 1.0
+ },
+ "asks_first_shuffled": {
+  "share_of_presses_on_the_working_input": 0.549,
+  "first_press_after_a_change_right": 0.588,
+  "changes": 68,
+  "presses": 182,
+  "rises": 96,
+  "falls": 82,
+  "deaths": 4,
+  "sounds": 182,
+  "answers": 182,
+  "ear_names_the_answer_rightly": 1.0
+ }
+}
