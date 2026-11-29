@@ -1,0 +1,1026 @@
+{
+ "protocol": "atanor_os/WORLD_A_PROTOCOL.md FQ0-S",
+ "window": 150,
+ "phases": 17,
+ "late_delay_18": {
+  "by_kind_and_hand": {
+   "late | keep": {
+    "missed_rise_noticed_at": [
+     8,
+     16.0,
+     24
+    ],
+    "first_check_outcome_at": null,
+    "first_check_says": [],
+    "second_check_outcome_at": null,
+    "second_check_says": [],
+    "regained": 0,
+    "regained_at": null,
+    "regain_mean": null
+   },
+   "late | none": {
+    "missed_rise_noticed_at": [
+     8,
+     16.0,
+     24
+    ],
+    "first_check_outcome_at": null,
+    "first_check_says": [],
+    "second_check_outcome_at": null,
+    "second_check_says": [],
+    "regained": 17,
+    "regained_at": [
+     18,
+     26.0,
+     34
+    ],
+    "regain_mean": 26.0
+   },
+   "late | wait_first": {
+    "missed_rise_noticed_at": [
+     8,
+     16.0,
+     24
+    ],
+    "first_check_outcome_at": [
+     18,
+     26.0,
+     34
+    ],
+    "first_check_says": [
+     "late"
+    ],
+    "second_check_outcome_at": null,
+    "second_check_says": [],
+    "regained": 17,
+    "regained_at": [
+     18,
+     26.0,
+     34
+    ],
+    "regain_mean": 26.0
+   },
+   "late | switch_first": {
+    "missed_rise_noticed_at": [
+     8,
+     16.0,
+     24
+    ],
+    "first_check_outcome_at": [
+     25,
+     33.0,
+     41
+    ],
+    "first_check_says": [
+     "not moved"
+    ],
+    "second_check_outcome_at": [
+     54,
+     62.0,
+     70
+    ],
+    "second_check_says": [
+     "late"
+    ],
+    "regained": 17,
+    "regained_at": [
+     54,
+     62.0,
+     70
+    ],
+    "regain_mean": 62.0
+   },
+   "moved | keep": {
+    "missed_rise_noticed_at": [
+     8,
+     16.0,
+     24
+    ],
+    "first_check_outcome_at": null,
+    "first_check_says": [],
+    "second_check_outcome_at": null,
+    "second_check_says": [],
+    "regained": 0,
+    "regained_at": null,
+    "regain_mean": null
+   },
+   "moved | none": {
+    "missed_rise_noticed_at": [
+     8,
+     16.0,
+     24
+    ],
+    "first_check_outcome_at": null,
+    "first_check_says": [],
+    "second_check_outcome_at": null,
+    "second_check_says": [],
+    "regained": 0,
+    "regained_at": null,
+    "regain_mean": null
+   },
+   "moved | wait_first": {
+    "missed_rise_noticed_at": [
+     8,
+     16.0,
+     24
+    ],
+    "first_check_outcome_at": [
+     18,
+     26.0,
+     34
+    ],
+    "first_check_says": [
+     "not late"
+    ],
+    "second_check_outcome_at": [
+     27,
+     35.0,
+     43
+    ],
+    "second_check_says": [
+     "moved"
+    ],
+    "regained": 17,
+    "regained_at": [
+     27,
+     35.0,
+     43
+    ],
+    "regain_mean": 35.0
+   },
+   "moved | switch_first": {
+    "missed_rise_noticed_at": [
+     8,
+     16.0,
+     24
+    ],
+    "first_check_outcome_at": [
+     25,
+     33.0,
+     41
+    ],
+    "first_check_says": [
+     "moved"
+    ],
+    "second_check_outcome_at": null,
+    "second_check_says": [],
+    "regained": 17,
+    "regained_at": [
+     25,
+     33.0,
+     41
+    ],
+    "regain_mean": 33.0
+   },
+   "dead | keep": {
+    "missed_rise_noticed_at": [
+     8,
+     16.0,
+     24
+    ],
+    "first_check_outcome_at": null,
+    "first_check_says": [],
+    "second_check_outcome_at": null,
+    "second_check_says": [],
+    "regained": 0,
+    "regained_at": null,
+    "regain_mean": null
+   },
+   "dead | none": {
+    "missed_rise_noticed_at": [
+     8,
+     16.0,
+     24
+    ],
+    "first_check_outcome_at": null,
+    "first_check_says": [],
+    "second_check_outcome_at": null,
+    "second_check_says": [],
+    "regained": 0,
+    "regained_at": null,
+    "regain_mean": null
+   },
+   "dead | wait_first": {
+    "missed_rise_noticed_at": [
+     8,
+     16.0,
+     24
+    ],
+    "first_check_outcome_at": [
+     18,
+     26.0,
+     34
+    ],
+    "first_check_says": [
+     "not late"
+    ],
+    "second_check_outcome_at": [
+     27,
+     35.0,
+     43
+    ],
+    "second_check_says": [
+     "not moved"
+    ],
+    "regained": 0,
+    "regained_at": null,
+    "regain_mean": null
+   },
+   "dead | switch_first": {
+    "missed_rise_noticed_at": [
+     8,
+     16.0,
+     24
+    ],
+    "first_check_outcome_at": [
+     25,
+     33.0,
+     41
+    ],
+    "first_check_says": [
+     "not moved"
+    ],
+    "second_check_outcome_at": [
+     54,
+     62.0,
+     70
+    ],
+    "second_check_says": [
+     "not late"
+    ],
+    "regained": 0,
+    "regained_at": null,
+    "regain_mean": null
+   }
+  },
+  "what_tells_the_kinds_apart": {
+   "FQ0: late or moved | keep": {
+    "phases_where_the_streams_differ": 0,
+    "first_beat_they_differ": null
+   },
+   "FQ0: late or moved | none": {
+    "phases_where_the_streams_differ": 17,
+    "first_beat_they_differ": [
+     18,
+     26.0,
+     34
+    ]
+   },
+   "FQ0: late or moved | wait_first": {
+    "phases_where_the_streams_differ": 17,
+    "first_beat_they_differ": [
+     18,
+     26.0,
+     34
+    ]
+   },
+   "FQ0: late or moved | switch_first": {
+    "phases_where_the_streams_differ": 17,
+    "first_beat_they_differ": [
+     25,
+     33.0,
+     41
+    ]
+   },
+   "moved or dead (waiting cannot tell) | keep": {
+    "phases_where_the_streams_differ": 0,
+    "first_beat_they_differ": null
+   },
+   "moved or dead (waiting cannot tell) | none": {
+    "phases_where_the_streams_differ": 0,
+    "first_beat_they_differ": null
+   },
+   "moved or dead (waiting cannot tell) | wait_first": {
+    "phases_where_the_streams_differ": 17,
+    "first_beat_they_differ": [
+     27,
+     35.0,
+     43
+    ]
+   },
+   "moved or dead (waiting cannot tell) | switch_first": {
+    "phases_where_the_streams_differ": 17,
+    "first_beat_they_differ": [
+     25,
+     33.0,
+     41
+    ]
+   },
+   "late or dead (switching cannot tell) | keep": {
+    "phases_where_the_streams_differ": 0,
+    "first_beat_they_differ": null
+   },
+   "late or dead (switching cannot tell) | none": {
+    "phases_where_the_streams_differ": 17,
+    "first_beat_they_differ": [
+     18,
+     26.0,
+     34
+    ]
+   },
+   "late or dead (switching cannot tell) | wait_first": {
+    "phases_where_the_streams_differ": 17,
+    "first_beat_they_differ": [
+     18,
+     26.0,
+     34
+    ]
+   },
+   "late or dead (switching cannot tell) | switch_first": {
+    "phases_where_the_streams_differ": 17,
+    "first_beat_they_differ": [
+     54,
+     62.0,
+     70
+    ]
+   }
+  },
+  "expected_beats_to_regain": {
+   "80% late | wait_first": 27.8,
+   "80% late | switch_first": 56.2,
+   "20% late | wait_first": 33.2,
+   "20% late | switch_first": 38.8
+  }
+ },
+ "late_delay_30": {
+  "by_kind_and_hand": {
+   "late | keep": {
+    "missed_rise_noticed_at": [
+     8,
+     16.0,
+     24
+    ],
+    "first_check_outcome_at": null,
+    "first_check_says": [],
+    "second_check_outcome_at": null,
+    "second_check_says": [],
+    "regained": 0,
+    "regained_at": null,
+    "regain_mean": null
+   },
+   "late | none": {
+    "missed_rise_noticed_at": [
+     8,
+     16.0,
+     24
+    ],
+    "first_check_outcome_at": null,
+    "first_check_says": [],
+    "second_check_outcome_at": null,
+    "second_check_says": [],
+    "regained": 17,
+    "regained_at": [
+     30,
+     38.0,
+     46
+    ],
+    "regain_mean": 38.0
+   },
+   "late | wait_first": {
+    "missed_rise_noticed_at": [
+     8,
+     16.0,
+     24
+    ],
+    "first_check_outcome_at": [
+     30,
+     38.0,
+     46
+    ],
+    "first_check_says": [
+     "late"
+    ],
+    "second_check_outcome_at": null,
+    "second_check_says": [],
+    "regained": 17,
+    "regained_at": [
+     30,
+     38.0,
+     46
+    ],
+    "regain_mean": 38.0
+   },
+   "late | switch_first": {
+    "missed_rise_noticed_at": [
+     8,
+     16.0,
+     24
+    ],
+    "first_check_outcome_at": [
+     25,
+     33.0,
+     41
+    ],
+    "first_check_says": [
+     "not moved"
+    ],
+    "second_check_outcome_at": [
+     78,
+     86.0,
+     94
+    ],
+    "second_check_says": [
+     "late"
+    ],
+    "regained": 17,
+    "regained_at": [
+     78,
+     86.0,
+     94
+    ],
+    "regain_mean": 86.0
+   },
+   "moved | keep": {
+    "missed_rise_noticed_at": [
+     8,
+     16.0,
+     24
+    ],
+    "first_check_outcome_at": null,
+    "first_check_says": [],
+    "second_check_outcome_at": null,
+    "second_check_says": [],
+    "regained": 0,
+    "regained_at": null,
+    "regain_mean": null
+   },
+   "moved | none": {
+    "missed_rise_noticed_at": [
+     8,
+     16.0,
+     24
+    ],
+    "first_check_outcome_at": null,
+    "first_check_says": [],
+    "second_check_outcome_at": null,
+    "second_check_says": [],
+    "regained": 0,
+    "regained_at": null,
+    "regain_mean": null
+   },
+   "moved | wait_first": {
+    "missed_rise_noticed_at": [
+     8,
+     16.0,
+     24
+    ],
+    "first_check_outcome_at": [
+     30,
+     38.0,
+     46
+    ],
+    "first_check_says": [
+     "not late"
+    ],
+    "second_check_outcome_at": [
+     39,
+     47.0,
+     55
+    ],
+    "second_check_says": [
+     "moved"
+    ],
+    "regained": 17,
+    "regained_at": [
+     39,
+     47.0,
+     55
+    ],
+    "regain_mean": 47.0
+   },
+   "moved | switch_first": {
+    "missed_rise_noticed_at": [
+     8,
+     16.0,
+     24
+    ],
+    "first_check_outcome_at": [
+     25,
+     33.0,
+     41
+    ],
+    "first_check_says": [
+     "moved"
+    ],
+    "second_check_outcome_at": null,
+    "second_check_says": [],
+    "regained": 17,
+    "regained_at": [
+     25,
+     33.0,
+     41
+    ],
+    "regain_mean": 33.0
+   },
+   "dead | keep": {
+    "missed_rise_noticed_at": [
+     8,
+     16.0,
+     24
+    ],
+    "first_check_outcome_at": null,
+    "first_check_says": [],
+    "second_check_outcome_at": null,
+    "second_check_says": [],
+    "regained": 0,
+    "regained_at": null,
+    "regain_mean": null
+   },
+   "dead | none": {
+    "missed_rise_noticed_at": [
+     8,
+     16.0,
+     24
+    ],
+    "first_check_outcome_at": null,
+    "first_check_says": [],
+    "second_check_outcome_at": null,
+    "second_check_says": [],
+    "regained": 0,
+    "regained_at": null,
+    "regain_mean": null
+   },
+   "dead | wait_first": {
+    "missed_rise_noticed_at": [
+     8,
+     16.0,
+     24
+    ],
+    "first_check_outcome_at": [
+     30,
+     38.0,
+     46
+    ],
+    "first_check_says": [
+     "not late"
+    ],
+    "second_check_outcome_at": [
+     39,
+     47.0,
+     55
+    ],
+    "second_check_says": [
+     "not moved"
+    ],
+    "regained": 0,
+    "regained_at": null,
+    "regain_mean": null
+   },
+   "dead | switch_first": {
+    "missed_rise_noticed_at": [
+     8,
+     16.0,
+     24
+    ],
+    "first_check_outcome_at": [
+     25,
+     33.0,
+     41
+    ],
+    "first_check_says": [
+     "not moved"
+    ],
+    "second_check_outcome_at": [
+     78,
+     86.0,
+     94
+    ],
+    "second_check_says": [
+     "not late"
+    ],
+    "regained": 0,
+    "regained_at": null,
+    "regain_mean": null
+   }
+  },
+  "what_tells_the_kinds_apart": {
+   "FQ0: late or moved | keep": {
+    "phases_where_the_streams_differ": 0,
+    "first_beat_they_differ": null
+   },
+   "FQ0: late or moved | none": {
+    "phases_where_the_streams_differ": 17,
+    "first_beat_they_differ": [
+     30,
+     38.0,
+     46
+    ]
+   },
+   "FQ0: late or moved | wait_first": {
+    "phases_where_the_streams_differ": 17,
+    "first_beat_they_differ": [
+     30,
+     38.0,
+     46
+    ]
+   },
+   "FQ0: late or moved | switch_first": {
+    "phases_where_the_streams_differ": 17,
+    "first_beat_they_differ": [
+     25,
+     33.0,
+     41
+    ]
+   },
+   "moved or dead (waiting cannot tell) | keep": {
+    "phases_where_the_streams_differ": 0,
+    "first_beat_they_differ": null
+   },
+   "moved or dead (waiting cannot tell) | none": {
+    "phases_where_the_streams_differ": 0,
+    "first_beat_they_differ": null
+   },
+   "moved or dead (waiting cannot tell) | wait_first": {
+    "phases_where_the_streams_differ": 17,
+    "first_beat_they_differ": [
+     39,
+     47.0,
+     55
+    ]
+   },
+   "moved or dead (waiting cannot tell) | switch_first": {
+    "phases_where_the_streams_differ": 17,
+    "first_beat_they_differ": [
+     25,
+     33.0,
+     41
+    ]
+   },
+   "late or dead (switching cannot tell) | keep": {
+    "phases_where_the_streams_differ": 0,
+    "first_beat_they_differ": null
+   },
+   "late or dead (switching cannot tell) | none": {
+    "phases_where_the_streams_differ": 17,
+    "first_beat_they_differ": [
+     30,
+     38.0,
+     46
+    ]
+   },
+   "late or dead (switching cannot tell) | wait_first": {
+    "phases_where_the_streams_differ": 17,
+    "first_beat_they_differ": [
+     30,
+     38.0,
+     46
+    ]
+   },
+   "late or dead (switching cannot tell) | switch_first": {
+    "phases_where_the_streams_differ": 17,
+    "first_beat_they_differ": [
+     78,
+     86.0,
+     94
+    ]
+   }
+  },
+  "expected_beats_to_regain": {
+   "80% late | wait_first": 39.8,
+   "80% late | switch_first": 75.4,
+   "20% late | wait_first": 45.2,
+   "20% late | switch_first": 43.6
+  }
+ },
+ "late_delay_40": {
+  "by_kind_and_hand": {
+   "late | keep": {
+    "missed_rise_noticed_at": [
+     8,
+     16.0,
+     24
+    ],
+    "first_check_outcome_at": null,
+    "first_check_says": [],
+    "second_check_outcome_at": null,
+    "second_check_says": [],
+    "regained": 0,
+    "regained_at": null,
+    "regain_mean": null
+   },
+   "late | none": {
+    "missed_rise_noticed_at": [
+     8,
+     16.0,
+     24
+    ],
+    "first_check_outcome_at": null,
+    "first_check_says": [],
+    "second_check_outcome_at": null,
+    "second_check_says": [],
+    "regained": 17,
+    "regained_at": [
+     40,
+     48.0,
+     56
+    ],
+    "regain_mean": 48.0
+   },
+   "late | wait_first": {
+    "missed_rise_noticed_at": [
+     8,
+     16.0,
+     24
+    ],
+    "first_check_outcome_at": [
+     40,
+     48.0,
+     56
+    ],
+    "first_check_says": [
+     "late"
+    ],
+    "second_check_outcome_at": null,
+    "second_check_says": [],
+    "regained": 17,
+    "regained_at": [
+     40,
+     48.0,
+     56
+    ],
+    "regain_mean": 48.0
+   },
+   "late | switch_first": {
+    "missed_rise_noticed_at": [
+     8,
+     16.0,
+     24
+    ],
+    "first_check_outcome_at": [
+     25,
+     33.0,
+     41
+    ],
+    "first_check_says": [
+     "not moved"
+    ],
+    "second_check_outcome_at": [
+     98,
+     106.0,
+     114
+    ],
+    "second_check_says": [
+     "late"
+    ],
+    "regained": 17,
+    "regained_at": [
+     98,
+     106.0,
+     114
+    ],
+    "regain_mean": 106.0
+   },
+   "moved | keep": {
+    "missed_rise_noticed_at": [
+     8,
+     16.0,
+     24
+    ],
+    "first_check_outcome_at": null,
+    "first_check_says": [],
+    "second_check_outcome_at": null,
+    "second_check_says": [],
+    "regained": 0,
+    "regained_at": null,
+    "regain_mean": null
+   },
+   "moved | none": {
+    "missed_rise_noticed_at": [
+     8,
+     16.0,
+     24
+    ],
+    "first_check_outcome_at": null,
+    "first_check_says": [],
+    "second_check_outcome_at": null,
+    "second_check_says": [],
+    "regained": 0,
+    "regained_at": null,
+    "regain_mean": null
+   },
+   "moved | wait_first": {
+    "missed_rise_noticed_at": [
+     8,
+     16.0,
+     24
+    ],
+    "first_check_outcome_at": [
+     40,
+     48.0,
+     56
+    ],
+    "first_check_says": [
+     "not late"
+    ],
+    "second_check_outcome_at": [
+     49,
+     57.0,
+     65
+    ],
+    "second_check_says": [
+     "moved"
+    ],
+    "regained": 17,
+    "regained_at": [
+     49,
+     57.0,
+     65
+    ],
+    "regain_mean": 57.0
+   },
+   "moved | switch_first": {
+    "missed_rise_noticed_at": [
+     8,
+     16.0,
+     24
+    ],
+    "first_check_outcome_at": [
+     25,
+     33.0,
+     41
+    ],
+    "first_check_says": [
+     "moved"
+    ],
+    "second_check_outcome_at": null,
+    "second_check_says": [],
+    "regained": 17,
+    "regained_at": [
+     25,
+     33.0,
+     41
+    ],
+    "regain_mean": 33.0
+   },
+   "dead | keep": {
+    "missed_rise_noticed_at": [
+     8,
+     16.0,
+     24
+    ],
+    "first_check_outcome_at": null,
+    "first_check_says": [],
+    "second_check_outcome_at": null,
+    "second_check_says": [],
+    "regained": 0,
+    "regained_at": null,
+    "regain_mean": null
+   },
+   "dead | none": {
+    "missed_rise_noticed_at": [
+     8,
+     16.0,
+     24
+    ],
+    "first_check_outcome_at": null,
+    "first_check_says": [],
+    "second_check_outcome_at": null,
+    "second_check_says": [],
+    "regained": 0,
+    "regained_at": null,
+    "regain_mean": null
+   },
+   "dead | wait_first": {
+    "missed_rise_noticed_at": [
+     8,
+     16.0,
+     24
+    ],
+    "first_check_outcome_at": [
+     40,
+     48.0,
+     56
+    ],
+    "first_check_says": [
+     "not late"
+    ],
+    "second_check_outcome_at": [
+     49,
+     57.0,
+     65
+    ],
+    "second_check_says": [
+     "not moved"
+    ],
+    "regained": 0,
+    "regained_at": null,
+    "regain_mean": null
+   },
+   "dead | switch_first": {
+    "missed_rise_noticed_at": [
+     8,
+     16.0,
+     24
+    ],
+    "first_check_outcome_at": [
+     25,
+     33.0,
+     41
+    ],
+    "first_check_says": [
+     "not moved"
+    ],
+    "second_check_outcome_at": [
+     98,
+     106.0,
+     114
+    ],
+    "second_check_says": [
+     "not late"
+    ],
+    "regained": 0,
+    "regained_at": null,
+    "regain_mean": null
+   }
+  },
+  "what_tells_the_kinds_apart": {
+   "FQ0: late or moved | keep": {
+    "phases_where_the_streams_differ": 0,
+    "first_beat_they_differ": null
+   },
+   "FQ0: late or moved | none": {
+    "phases_where_the_streams_differ": 17,
+    "first_beat_they_differ": [
+     40,
+     48.0,
+     56
+    ]
+   },
+   "FQ0: late or moved | wait_first": {
+    "phases_where_the_streams_differ": 17,
+    "first_beat_they_differ": [
+     40,
+     48.0,
+     56
+    ]
+   },
+   "FQ0: late or moved | switch_first": {
+    "phases_where_the_streams_differ": 17,
+    "first_beat_they_differ": [
+     25,
+     33.0,
+     41
+    ]
+   },
+   "moved or dead (waiting cannot tell) | keep": {
+    "phases_where_the_streams_differ": 0,
+    "first_beat_they_differ": null
+   },
+   "moved or dead (waiting cannot tell) | none": {
+    "phases_where_the_streams_differ": 0,
+    "first_beat_they_differ": null
+   },
+   "moved or dead (waiting cannot tell) | wait_first": {
+    "phases_where_the_streams_differ": 17,
+    "first_beat_they_differ": [
+     49,
+     57.0,
+     65
+    ]
+   },
+   "moved or dead (waiting cannot tell) | switch_first": {
+    "phases_where_the_streams_differ": 17,
+    "first_beat_they_differ": [
+     25,
+     33.0,
+     41
+    ]
+   },
+   "late or dead (switching cannot tell) | keep": {
+    "phases_where_the_streams_differ": 0,
+    "first_beat_they_differ": null
+   },
+   "late or dead (switching cannot tell) | none": {
+    "phases_where_the_streams_differ": 17,
+    "first_beat_they_differ": [
+     40,
+     48.0,
+     56
+    ]
+   },
+   "late or dead (switching cannot tell) | wait_first": {
+    "phases_where_the_streams_differ": 17,
+    "first_beat_they_differ": [
+     40,
+     48.0,
+     56
+    ]
+   },
+   "late or dead (switching cannot tell) | switch_first": {
+    "phases_where_the_streams_differ": 17,
+    "first_beat_they_differ": [
+     98,
+     106.0,
+     114
+    ]
+   }
+  },
+  "expected_beats_to_regain": {
+   "80% late | wait_first": 49.8,
+   "80% late | switch_first": 91.4,
+   "20% late | wait_first": 55.2,
+   "20% late | switch_first": 47.6
+  }
+ },
+ "seconds": 12
+}

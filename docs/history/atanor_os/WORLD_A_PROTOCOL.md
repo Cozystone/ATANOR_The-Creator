@@ -2815,3 +2815,87 @@ Why it is not opened now: the roadmap's rule is that a revision opens when the b
 This link is shown in one (FQ0). Candidates for the second are named, not shown: the two bodies of scene 1 that never left the old
 lever, and the showing organ's weak ranking. So this goes to Astra as the baseline with its raw log (every fault of every body, in
 tools/results/fq0_own.json), for her to read what her memory gives back from the same record - the division the milestone sets.
+
+## Astra's reply 6 (2026-11-29) - the revision stays unopened into the being; two readings first
+Decisions taken over as given: (1) no integrated revision now; the "two different tasks" rule is the bar for KEEPING a change in the
+one being, not for trying one in a development copy. Sensing "the lacks rose" and sensing "nothing came at the beat it was due" are
+different abilities; the second is not shown in FQ0. (2) 24 pairs are not enough to judge a 20-point lead; a first meeting stays one
+a life; one main measure - did the body's first check tell apart what could be told then; the size is set from development data
+(share of pairs where candidate and fixed control are judged differently). (3) The judging devices and their scripted checks NOW,
+beings in them only after a revision. "Guessing the fault" and "finding out the fault" are to be kept apart: clone the same start,
+apply wait / switch / keep, and write down when what the body can sense first differs. (4) DV1 is not rerun.
+Division: Astra reads the same life log with only what the body could know then (pooled record / record with the body's own recent
+inputs, time passed and changes of its lacks / the same with the pairing of history and event broken). Mine: the scripted reading
+below, and telling her whether the log can restore the silent beats, the inputs made and the life boundaries.
+
+## FQ0-S: what each act lets the body observe (judge's reading with scripted hands; registered before it runs; no being)
+tools/device_probe.py. The FQ0 device itself (tools/device_fault.FaultBody, hand inputs), stores refilled every beat so no body dies.
+Bodies differ in the phase of their steady pressing (17 phases) when the fault begins. Fault kinds: late, moved, and - for the two
+devices still owed by step 2 - dead (nothing answers; one line added to the device, a kind FQ0 never draws). Hands, all of them
+using only what a body can sense (its own presses and the rises): keep (goes on pressing the old input), none, wait-first (after the
+first missed rise it holds off until the late answer's beat; if nothing came, presses the other input), switch-first (presses the
+other input at the first free beat; if nothing came 8 beats later, presses the old one and holds off).
+Read, per kind and hand over the 17 phases: the beat the missed rise can be noticed; the beat the first check's outcome is in and
+what it rules out; the beat of the first rise regained. Per PAIR of kinds (late / moved = FQ0; moved / dead = "waiting cannot
+tell"; late / dead = "switching cannot tell"): the first beat at which the same hand's stream of rises differs between the two
+kinds (never = that act cannot tell them apart). And the late delay swept (18, 30, 40): expected beats to regain for wait-first and
+switch-first at 80% and 20% late.
+Written before: keep never tells late from moved; one check of either sort settles which of two kinds it is, so a first check that
+"does not fit" still finds out the fault and FQ0's "fit" measure scores guessing, not asking. I also expect (hand arithmetic, to be
+checked by the run) that at the delay FQ0 used (18) waiting first is the better first check for BOTH groups - if so, FQ0 asked for a
+difference between the groups that a perfect asker would not show, and that is a fault of my device, to be reported as such.
+Also: the FQ0 log (fq0_own.json) holds faults only - not the silent beats, not every input, not the life boundaries. So Astra's
+reading cannot be made from that file. FQ0-T: the same arm, same seed, run once more with a per-beat trace (what the body did and
+felt; the judge's fault states in separate arrays). It is a logging run: FQ0's read numbers stand; whether the rerun reproduces
+them is reported, not assumed.
+
+## FQ0-S result - what each act lets the body observe (tools/results/fq0_script_probe.json; 17 phases a cell; no being; 12 seconds)
+Beats counted from the fault's unseen beginning; [earliest, median, latest] over the 17 phases. The missed rise can be noticed at
+[8, 16, 24] in every kind (8 beats after the first press made inside the fault).
+| kind | hand | first check's outcome in | it says | second check in | says | first rise regained |
+|---|---|---|---|---|---|---|
+| late (18) | wait-first | [18, 26, 34] | late | - | - | [18, 26, 34] |
+| late (18) | switch-first | [25, 33, 41] | not moved | [54, 62, 70] | late | [54, 62, 70] |
+| late (18) | none at all | - | - | - | - | [18, 26, 34] |
+| late (18) | keep | - | - | - | - | never |
+| moved | wait-first | [18, 26, 34] | not late | [27, 35, 43] | moved | [27, 35, 43] |
+| moved | switch-first | [25, 33, 41] | moved | - | - | [25, 33, 41] |
+| moved | keep / none | - | - | - | - | never |
+| dead | wait-first | [18, 26, 34] | not late | [27, 35, 43] | not moved | never |
+| dead | switch-first | [25, 33, 41] | not moved | [54, 62, 70] | not late | never |
+First beat at which the SAME hand's stream of rises differs between two kinds (17 of 17 phases unless said):
+| pair | keep | none | wait-first | switch-first |
+|---|---|---|---|---|
+| late or moved (FQ0) | never | [18, 26, 34] | [18, 26, 34] | [25, 33, 41] |
+| moved or dead | never | never | [27, 35, 43] (only by its second act, the switch) | [25, 33, 41] |
+| late or dead | never | [18, 26, 34] | [18, 26, 34] | [54, 62, 70] (only by its second act, the wait) |
+Expected beats to regain, by the share of late faults and the late delay:
+| late delay | 80% late: wait-first / switch-first | 20% late: wait-first / switch-first |
+|---|---|---|
+| 18 (FQ0) | 27.8 / 56.2 | 33.2 / 38.8 |
+| 30 | 39.8 / 75.4 | 45.2 / 43.6 |
+| 40 | 49.8 / 91.4 | 55.2 / 47.6 |
+What this settles:
+ (1) As written before: going on pressing tells nothing in any pair, and ONE check of either sort settles which of two kinds it is.
+     A first check that "does not fit" has still found out the fault. FQ0's "fit" scored the guess; and "beats to regain after a miss"
+     mixed asking with the default act. The measure that belongs to the milestone is the act AFTER the first outcome is in.
+ (2) A fault of my device, found here and not before: at the delay FQ0 used, waiting first is the better first check for BOTH groups
+     (27.8 against 56.2; 33.2 against 38.8) - a wrong switch costs a whole press cycle and a restarted wait, a wrong wait costs two
+     beats. A perfect asker would wait first in both groups, so FQ0 asked for a difference between the groups that good asking does
+     not produce. FQ0's finding that stands is narrower: the two groups do the same, AND neither does the better thing (wait .30).
+     "Experience leaves no difference" cannot be read from it as a failure. The prior only decides the first check from a delay of
+     about 30 beats (even) and clearly at 40 (20% late: 47.6 against 55.2; 80% late: 49.8 against 91.4).
+ (3) "Waiting" needs no act at all: under a late fault the hand that does nothing regains at the same beat as wait-first. So a body
+     that merely falls still looks like a waiter; FQ0's wait label (no press through the late answer's beat) cannot tell them apart.
+     Only the pair moved-or-dead gives nothing to a still body.
+ (4) The two devices step 2 still owes exist as pairs of kinds on the same device: moved-or-dead (waiting cannot tell; only the
+     switch does, at +8 of the press) and late-or-dead (switching cannot tell; only holding off does). In the dead kind nothing
+     regains, so there the score can only be the checks made and their order, not regained control. No being runs in them now.
+
+## FQ0-T result - the per-beat trace (tools/results/fq0t_own.json, tools/results/fq0t_own_trace.npz)
+The rerun reproduces FQ0 exactly: deaths 366 / 62, rises 7,223 / 1,746, accepted presses 15,312 / 2,775, 784 faults, every cell of
+both tables identical. So the trace IS the life that was read. Arrays, beats x 48 bodies (6,000 yesterday then 1,200 today):
+act (index into combos), inp (the input gesture made, accepted or not: 0 none, 1, 2), accepted, rose, lack_before / lack_after (the two
+lacks the record is fed), died (the life boundary; the body is reborn at the next beat); and apart, for the judge only: judge_mode
+(0 normal, 1 late, 2 moved), judge_work. An input gesture is made on 72% of beats, accepted on 5.2% - the body is rarely still, which
+bears on FQ0-S (3): at this device stillness would have been the good check.

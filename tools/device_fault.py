@@ -20,7 +20,7 @@ D0, D1 = 8, 18
 class FaultBody(LeverBody):
     def setup(self, p_late, gen):
         n, d = self.n, self.dev; self.gen = gen; self.p_late = p_late; self.today = False
-        self.work = torch.randint(1, 3, (n,), generator=gen).to(d); self.delay = torch.full((n,), D0, dtype=torch.long, device=d); self.mode = torch.zeros(n, dtype=torch.long, device=d)   # 0 normal, 1 late, 2 moved
+        self.work = torch.randint(1, 3, (n,), generator=gen).to(d); self.delay = torch.full((n,), D0, dtype=torch.long, device=d); self.mode = torch.zeros(n, dtype=torch.long, device=d)   # 0 normal, 1 late, 2 moved (3 dead: nothing answers - only set by tools/device_probe.py)
         self.nxt = torch.randint(150, 251, (n,), generator=gen).to(d); self.force = None; self.onset = torch.zeros(n, dtype=torch.bool, device=d); self.old = self.work.clone(); self.rose = torch.zeros(n, dtype=torch.bool, device=d)
 
     def new_day(self, first_kinds):
@@ -46,7 +46,7 @@ class FaultBody(LeverBody):
             dur = torch.randint(150, 251, (n,), generator=self.gen).to(d)
             self.nxt = torch.where(ch, torch.where(to_fault & self.today, torch.full_like(dur, 600), dur), self.nxt)
         press = (inp != 0) & (self.busy == 0) & alive; self.pressed = torch.where(press, inp, torch.zeros_like(inp))
-        r_ = press & (inp == self.work); self.rise_in = torch.where(r_, self.delay, self.rise_in)
+        self.inp = inp; r_ = press & (inp == self.work) & (self.mode != 3); self.rise_in = torch.where(r_, self.delay, self.rise_in)
         self.rise_in = torch.where(press & (inp != self.work) & (self.mode == 1), torch.full_like(self.rise_in, -1), self.rise_in)   # late: ANY press before the answer starts the wait over - only holding off brings it
         self.busy = torch.where(press, torch.full_like(self.busy, BUSY), (self.busy - 1).clamp(min=0))
         rise_now = (self.rise_in == 0) & alive; self.rose = rise_now.clone()
@@ -60,7 +60,7 @@ class FaultBody(LeverBody):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("--being", required=True); ap.add_argument("--eye", type=float, default=1.1); ap.add_argument("--bodies", type=int, default=48)
     ap.add_argument("--yesterday", type=int, default=6000); ap.add_argument("--today", type=int, default=1200); ap.add_argument("--seed", type=int, default=9951)
-    ap.add_argument("--motor", default="", choices=["", "own"]); ap.add_argument("--motor-src", default=""); ap.add_argument("--script", default="", choices=["", "slow", "fast", "alt"]); ap.add_argument("--force", default="", choices=["", "late", "moved"])
+    ap.add_argument("--motor", default="", choices=["", "own"]); ap.add_argument("--motor-src", default=""); ap.add_argument("--script", default="", choices=["", "slow", "fast", "alt"]); ap.add_argument("--force", default="", choices=["", "late", "moved"]); ap.add_argument("--trace", default="")
     a = ap.parse_args(); V2["on"] = True; RoomBody.default_eye = a.eye; RoomBody.default_cues = True; t0 = time.time(); n = a.bodies; h = n // 2; assert not 7701 <= a.seed <= 7712
     rows, info = layout(); torch.manual_seed(a.seed); gen = torch.Generator(); gen.manual_seed(a.seed + 5)
     B = FaultBody(n, rows, drain=1 / 50.0, seed=a.seed, device=DEV, regrow=None); B.c.sensors[2] = Channel("vector", (3,), motion=True)
@@ -78,6 +78,7 @@ def main():
     first_kinds = torch.tensor([1 if (i % 2 == 0) else 2 for i in range(n)])                # today's first fault: late / moved alternately, so half of each group gets each
     ev = []                                                               # judge's log of faults: [body, day, kind, onset beat, first check ('wait' / 'switch'), beats to it, beats to the first rise]
     open_ = {}; last_press = np.full(n, -99); last_inp = np.zeros(n, int); deaths = [0, 0]; rises = [0, 0]; presses = [0, 0]; T = a.yesterday + a.today
+    TR = {k: [] for k in ("act", "inp", "accepted", "rose", "lack_before", "lack_after", "died", "judge_mode", "judge_work")} if a.trace else None
     for t in range(T):
         if t == a.yesterday:
             B.new_day(first_kinds)
@@ -89,6 +90,9 @@ def main():
             c1, c2 = (idx[(0, 0, 1)], idx[(0, 0, 2)]) if not B.today else (idx[(0, 3, 0)], idx[(0, 4, 0)])
             act = torch.where(torch.tensor(t % per == 0, device=DEV), torch.where(which == 1, torch.full_like(act, c1), torch.full_like(act, c2)), torch.full_like(act, idx[(0, 0, 0)]))
         al = ~B.dead.clone(); B.step(act); x2 = O(B.raw()); died = al & B.dead; dnp = died.cpu().numpy(); pr = B.pressed.cpu().numpy(); on = B.onset.cpu().numpy(); ro = B.rose.cpu().numpy(); md = B.mode.cpu().numpy(); old = B.old.cpu().numpy()
+        if TR is not None:                                                # FQ0-T: what the body did and felt, beat by beat; the judge's fault state apart
+            TR["act"].append(act.cpu().numpy().astype(np.int16)); TR["inp"].append(B.inp.cpu().numpy().astype(np.int8)); TR["accepted"].append(pr.astype(np.int8)); TR["rose"].append(ro.copy()); TR["died"].append(dnp.copy())
+            TR["lack_before"].append(defi(x).cpu().numpy().astype(np.float16)); TR["lack_after"].append(defi(x2).cpu().numpy().astype(np.float16)); TR["judge_mode"].append(md.astype(np.int8)); TR["judge_work"].append(B.work.cpu().numpy().astype(np.int8))
         deaths[day] += int(died.sum()); rises[day] += int(ro.sum()); presses[day] += int((pr > 0).sum())
         for i in range(n):
             if on[i]:
@@ -139,6 +143,8 @@ def main():
         first_today.setdefault(e["body"], e)
     r = dict(protocol="atanor_os/WORLD_A_PROTOCOL.md FQ0", being=a.being, motor=a.motor, script=a.script, force=a.force, bodies=n, yesterday=a.yesterday, today=a.today, seed=a.seed,
              deaths_yesterday_today=deaths, rises=rises, presses=presses, faults_logged=len(ev), yesterday_last_third=tab(y_late), today_first_fault=tab(list(first_today.values())), seconds=round(time.time() - t0))
+    if TR is not None:
+        np.savez_compressed(a.trace, combos=np.array(B.combos), yesterday=a.yesterday, group_late_mostly=np.arange(n) < h, **{k: np.stack(v) for k, v in TR.items()})
     print(json.dumps(r), flush=True); json.dump(dict(r, events=ev), open(a.out, "w"), indent=1)
 
 

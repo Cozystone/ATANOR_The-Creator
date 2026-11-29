@@ -1511,3 +1511,5 @@
 - 2026-11-29 `8404aad4` FQ0: device corrected by the scripted check (17-beat press period, pre-fault rises, any press restarts a late answer); clean double split
 - 2026-11-29 `9aa000dc` FQ0 (milestone step 2 baseline): ninety lived faults leave no difference in what the being tries when the answer stops; first broken link = memory; revision forecast written, not opened
 - 2026-11-29 `ff3e42a8` Astra bundle 11-29C (milestone steps 1 and 2 baseline); roadmap rewritten to the six gates and the milestone; export list extended
+- 2026-11-29 `7f5db713` FQ0-S: what each act lets the body observe (scripted, no being) - at delay 18 waiting first is best for both groups, a fault of my device; FQ0-T per-beat trace reproduces FQ0 exactly; Astra bundle 11-29D
+- 2026-11-29 `21564e77` export: copy the per-beat trace arrays as they are
