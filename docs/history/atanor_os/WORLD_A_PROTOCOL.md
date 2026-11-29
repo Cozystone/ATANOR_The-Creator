@@ -3627,3 +3627,59 @@ beats) and holds one average per gesture - enough for a lever swapped once, not 
 Not concluded: that faster forgetting is the remedy. TR1 already showed "always fast" pays at the mouth; this is one baseline,
 one seed, and the being here also met two other new things at once (cost, absence). No change was made. Booked as: the ability
 moves as a trace, not as a skill.
+
+## Astra's reply 16 (2026-11-29): one goal - "when the result I expected does not come, does that evidence change my very next choice"; hand = development device, mouth and ear = transfer device; AU's asking tests and window widening are closed
+MV1's .81 / .69 is a usable clue (a trace of the result, not enough to live by); with change, loss and absence arriving together
+in one seed the .995 forgetting cannot be named the cause. Fastest way: ONE split first, to tell where to mend. Device there, the
+lever really gave under the hand, the being's record expecting recovery: from the same state and lots one branch is given the
+expected recovery and the other has only that recovery left out. After the expected beat, read in order: did the forecast of
+recovery for that hand go down -> did the order of preference of the two hands turn -> did the hand actually tried next differ.
+Only if the forecast does not even go down is ONE memory rule opened (at the moment an expected event's time has passed, update how
+far that expectation is trusted NOW - the record of the past stays true); if forecast and preference turn but the hand does not,
+the place to mend is choice. Never both. Not to be written by hand: "no rise after 8 beats -> the other hand"; the starting point
+and the expected time come from what the body felt and what followed before; a try that did not touch the device, a beat where the
+answer may still come, a try whose expectation was low do not get the same counter-evidence. The pair "wiring unchanged, one
+recovery missing by chance" is kept - a rule that shifts at every miss shows itself there. Bars at the hand stay MV1's (+.15; .60),
+with the loss on a steady wiring and the number of real contacts until recovered after a change. Mouth and ear: once, after the
+hand's rule is fixed, a new seed, no retuning; TR1's 5% cap kept.
+
+## XP1: the split - when the expected recovery is left out, what changes: the forecast, the preference, or the next hand? (registered before the run; no rule is changed)
+tools/expect_split.py. MV1's being, record and device, a new seed (9962), 48 bodies, 6,000 beats. From beat 3,000, every 120
+beats, the whole life is saved (being, organs, record, world, all lots) and lived twice for 40 beats: once as it is, once with
+the pending rise left out for the bodies that qualify. The life then goes on from the branch that was given. Check of the test
+itself, in the run: two branches with nothing left out must be identical beat for beat (it was, in a smoke run on another seed).
+A body qualifies at a split point if the device is there, it pressed the working input within the last 7 beats (the lever gave,
+the rise is on its way), and its record expects more recovery from that hand than from the other (the lacks' change it expects
+after this hand, minus after the other, under -.05). Found in the smoke run and said: the record's forecast for a hand contains the
+body's own drain, so "expects recovery" can only be read against the other hand, not against nil.
+This is exactly Astra's pair "wiring unchanged, one recovery missing by chance": nothing else in the world differs.
+Read per event, at the beat after the rise was due, then per body (95% interval over bodies):
+ step 1 - the forecast gap for that hand: less recovery expected in the branch where it was left out?
+ step 2 - the record's order of the two hands at the body's present lacks: turned?
+ step 3 - the hand it actually tries next (and, secondary, the next press the device takes): differs?
+How it will be read, fixed now: step 1 nil -> the memory rule is the place (one missing recovery leaves the expectation as it
+was); step 1 moves, step 2 nil -> the expectation moves too little to turn a ranking - still memory (how much one miss counts);
+steps 1 and 2 move, step 3 nil -> choice is the place; all three move -> one miss already changes the next hand, and the weak
+skill of MV1 lies elsewhere (in how long the change lasts, or in what happens after a real change of wiring).
+Forecast: step 1 moves a little (one event among hundreds averaged, forgetting .995), step 2 nil or nearly, step 3 nil.
+
+## XP1 result - one missing recovery lowers the record's expectation by a fifth, turns no ranking, and changes no next hand
+tools/results/xp1_split.json (48 bodies, 6,000 beats, 12 minutes; 25 split points). The test itself: two branches with nothing left
+out were identical beat for beat. Of 137 presses with a rise on its way at a split point, 43 (in 30 bodies) had a record expecting
+more recovery from that hand than from the other by the registered margin (the expectation's quartiles over all 137: -.19 / -.06 /
+-.02 / -.01 / +.12 - even where the hand has just worked, the record's lead for it is small).
+| read at the beat after the rise was due | recovery given | recovery left out | effect per body, 95% interval |
+|---|---|---|---|
+| step 1: the lacks' change it expects after that hand, against the other hand | -.100 | -.081 | **+.018 [.009, .027]**; 19 of 30 bodies |
+| step 2: its record ranks that hand first | .98 | 1.00 | never turned: 0 of 30 bodies |
+| step 3: the hand it tries next is the same | .93 | .93 | **the same in every one of the 43 events** |
+| secondary: the next press the device takes is the same hand | .88 | .88 | the same |
+By the reading fixed before the run: step 1 moves, step 2 nil -> the expectation moves too little to turn a ranking; the place to
+mend is MEMORY - how much one expected-and-missing recovery counts NOW - and not choice (choice would be the place only if the
+ranking turned and the hand stayed). My forecast (step 1 a little, steps 2 and 3 nil) held.
+Astra's own branch read literally was "open a memory rule only if the forecast does not even go down". It does go down - by 18%
+of its lead. So this is the in-between case, and I say so rather than pick: the record notices the miss and files it as one more
+sample among all it has; nothing about the miss being the very thing it was waiting for gives it more weight than any other beat.
+What the split also shows about choice: where the record ranks a hand first, the being tries that hand next .93 of the time - the
+record's order does reach the hand. So if the ranking turned, the hand would very likely follow.
+No rule was changed. The 43 events with their record values are kept in the result file.
