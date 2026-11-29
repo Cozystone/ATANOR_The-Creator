@@ -3459,3 +3459,124 @@ chooses. The cap (one baseline) is used; nothing was rerun. The learners are kep
 on this run: does the forecaster tell candidates apart, did the bedrock have a preference, did choice follow.
 A rule for myself from this: before a being lives in a world, check by script not only that the world rewards the act, but that
 what the body is given can hold what the act depends on (here: one press cycle).
+
+## Astra's reply 14 (2026-11-29): AU1 = the world passes, AU2 = the being does not; next one run is (a), 8 against 24 beats - after one reading of the kept record
+"The window is too short" is likely, not settled: the lack's present level, a repeated gesture or a lingering touch could carry the
+last hand result indirectly. So first, from the kept AU2 record: at the moment the next hand is chosen, can "which hand last, and
+did the body recover after it" be read from what the body was actually given? The same simple reader for 8 and for 24 beats, no
+crossing of lives, the judge's ledger only as the answer key, and the share of ALL choices that could be read. And from the kept
+learners: the same mouth gesture held, only the hand changed - the valuer's preference between the two. What cannot be restored
+stays unmeasured. Rule: read at 24 but not at 8 -> the window is widened (one run); read at 8 too, yet unused -> the bottleneck is
+learning or choosing, not lost information; not read at 24 either -> no new life is spent on widening.
+The 24-beat run, if opened: cost .05, world, chooser, learning budget fixed; the 21-beat record of (b) not added; any growth of
+parameters or computation stated; beside it, the oldest 16 beats masked in the same net. First judgment where the wiring has held
+and both hands are possible: does it repeat the hand that restored it and leave the hand that cost it (AU2: .54 against .52), and
+does the share of presses on the working input rise from .49. Then, fixed beforehand: hand still blind -> stop, no more widening;
+hand alive but real and by-lot answers give the same press -> the time threshold is passed, next link is ear-to-hand; real answer
+betters the hand but no more asking when stale -> uses a given cue, does not choose when to check; all three -> first candidate,
+then a sealed transfer. Also hers: breath falling .24 -> .10 fits the cost but does not by itself show the first bedrock as its
+sole cause - I had called it a first positive sign; taken back to "consistent with".
+
+## AU2-R: reading the kept record - can what the body was given hold its last hand result? (registered before the reading; no new life)
+tools/ask_read.py, on probe-work/au2_state (both arms, 24 bodies). Every beat's command (mouth step, hand) and senses (ear, inside,
+touch) are rebuilt from each body's lived record; the judge's ledger gives the answer key.
+Choice moments: every press the device took that has an earlier taken press in the same life (share of all taken presses stated).
+Label, four ways: the earlier press was on the first / second input, and it was / was not followed by a rise.
+Reader: one small net (one hidden layer of 64), the same for both windows, given the body's own last 8 or last 24 beats before the
+choice; trained on the first two thirds of each body's choices, scored on the last third; bodies pooled. Also given: the same
+reader with only the present level of the inside (does the level alone tell).
+Reads counted: all four ways right; the hand right; the recovery right. Bars for "can be read": all-four accuracy at least .80
+(chance about .25-.35); "cannot": under .50.
+The kept valuers (end of life), at the choices of the last third: the mouth gesture as chosen, hand first against hand second -
+the share of choices where the valuer prefers the input that works, overall and split by whether the earlier press had been right.
+The forecaster looks one beat ahead and a hand's result comes 8 beats later: what it expects of the inside under each hand is NOT
+measurable from what was kept, and is left so.
+Forecast: 8 beats - hand under .6, all-four under .5; 24 beats - all-four over .8. The valuer prefers the working input at a coin.
+
+## AU2-R result - at 8 beats the last hand cannot be read from what the body was given; at 24 it can; the kept valuer is at a coin
+tools/results/au2r_read.json (24 bodies; 4,976 choices = 83% of all taken presses - the rest are the first press of a life;
+scored on the last third of each body's choices, 1,665).
+| what the reader is given | all four right | which hand last | did it recover |
+|---|---|---|---|
+| the body's last 8 beats (what it lived with) | **.44** | **.48** | .90 |
+| its last 24 beats | **.85** | .88 | .95 |
+| only the present level of its inside | .37 | .50 | .73 |
+(commonest label .29.) By the registered bars: at 8 "cannot" (under .50), at 24 "can" (at least .80). The recovery itself IS
+readable at 8 beats (.90 - the inside's level and its recent rise show it); what is lost is WHICH hand brought it. So the indirect
+cues Astra asked about carry "I was restored" but not "by this hand".
+The kept valuers, mouth gesture as chosen and only the hand changed (1,665 choices): they prefer the input that works in .49 of
+choices (.50 after an earlier press that was right, .48 after a wrong one); they prefer resting the hand over either input in .18.
+A coin, as forecast. What the forecaster expected of the inside under each hand: not measurable from what was kept (it looks one
+beat ahead; a hand's result comes 8 later) - left unmeasured.
+By Astra's rule: read at 24, not at 8 -> the window is widened, one run.
+
+## AU3: the same body with 24 beats before it instead of 8 - one run (registered before the life)
+tools/ask_body.py --window 24. Everything else as AU2 and the SAME seed (9995: the same worlds, the same lots): cost .05, world,
+chooser, learning budget, hidden width, 12 bodies an arm, 6,000 beats, 10 splits. The 21-beat record of the integrated being is
+not added. What grows with the window, stated: the first layer of each net takes 600 numbers instead of 200 (forecaster 43,000 ->
+94,000 weights; valuer 54,000 -> 105,000), and each learning step costs accordingly; nothing else.
+First judgment (last third; pressed twice in one life, the wiring the same at both presses, the device there and free at the
+second): share of second presses on the same input after a press that was right, minus after a press that was wrong - per body,
+both arms together (the hand's own result does not depend on the arm). Bar: at least +.15 with the 95% interval over bodies above
+nil, AND presses on the working input at least .60 (AU2: +.02; .49).
+Then, as fixed by Astra before the run: hand still blind -> stop, no more widening; hand alive, real and by-lot answers give the
+same press -> the time threshold is passed, the next link is ear to hand; the real answer betters the hand but no more sounding
+when stale -> uses a given cue, does not choose when to check; all three -> a first candidate, then a sealed transfer.
+Measures 1 and 2 exactly as AU2. Beside, afterwards, from the kept learners: the valuer's preference for the working input with
+the oldest 16 beats blanked (is the older past what it uses).
+Forecast: the hand comes alive in part (the difference above +.15, working input about .6-.7, well under the scripted .9); the
+answer still does not reach the hand; no more sounding when stale.
+
+## Astra's reply 15 (2026-11-29): the unit of success is changed - and AU closes after the one 24-beat run
+Her judgment: the research has moved, but there is no decisive evidence yet that intelligence has risen a step, and this is a fork
+where local optimising begins. The strongest evidence of intelligence so far is still DV1 (45 of 48 bodies on the hand that
+matters where the hand matters; none leaning so where the same results come anyway). AU1 is a script's proof that the world gives
+a reason to ask; in AU2 the living body chose the working hand .49 and the answer changed the first press once in 240 splits.
+If the 24-beat run succeeds, what is gained is "the result of the last act was carried to the next choice" - not "a being that asks
+when it needs to".
+The scene to aim at now: what worked yesterday fails at a device not met before; the being may try again at once or check first;
+where it already knows it acts, where it does not it does something that can tell the outcomes apart; and when the evidence goes
+against what it expected, it changes its next choice. The decisive moment is not the first sound made but the hand choice changed
+BECAUSE of what was heard - and, one step further, fewer trials and errors when the means of checking is another sense.
+Caps, taken over: (1) AU closes with the one conditional 24-beat run; if only the hand comes alive it is booked as the hand's; no
+third memory organ and no voicing rule is added to the AU device. (2) From the next experiment a development device and a
+transfer device are fixed as a PAIR from the start: what must differ in the transfer device is written before development begins;
+better a device where the same principle must be checked by another gesture or sense than a lever with another face; the sealed
+device is opened once, at the end. (3) When an integrated body fails, first look at the cost of MOVING an ability already shown:
+the old being used its hand's results, the new hand-and-mouth body lost that first. If this repeats, the next priority is not a new
+organ but that a being that has learned keeps its skill when it gains a new sense or gesture - the same thing as "the same ATANOR
+from laptop to glasses". On consciousness: nothing so far lets one judge that there is felt experience; what can be tested is
+whether, with the same present lack and the same thing before it, a past it could control and a past it could not make its
+attention, checking and choice differ lastingly in a strange situation, across more than one act.
+The unit of progress from here: not an organ, not some percent of error, not a room - "did one being, in a new condition, use its
+own experience to make a judgment it could not make before".
+
+## AU3 result - the hand is still blind with 24 beats before it: the information is there, the valuer does not use it. The AU line is closed.
+tools/results/au3_window24.json, au3_read.json (the same seed, worlds and lots as AU2; 21 minutes; learners kept in probe-work/au3_state).
+First judgment (last third; two presses in one life, the wiring the same at both; 24 bodies):
+| | AU2 (8 beats) | AU3 (24 beats) | bar |
+|---|---|---|---|
+| same input again after a press that was right / wrong | .54 / .52 | .50 / .49 | |
+| the difference | +.02 | **+.013 [-.031, +.057]**; 14 of 24 bodies above nil | at least +.15, interval above nil |
+| presses on the working input | .49 | **.49** (bodies from .39 to .59; none at .60) | at least .60 |
+NOT met, either part. By the reading fixed before the run: the hand is still blind -> the asking measures are set aside and no
+further widening is tried. (For the record they were: sounding-first when stale, coupled minus shuffled -.011 [-.050, +.030];
+first press after the real answer against the by-lot answer: the same in all 240 splits. Wholeness .71, deaths 132 / 150 in the
+last third; breath .26 -> .09.)
+My forecast (the hand comes alive in part, about .6-.7) was wrong.
+What the kept record of THIS run says (same reading as AU2-R): a simple reader given the body's own last 24 beats names the last
+hand and whether it restored the body in .83 of choices (hand .87); given the last 8 beats, .46. So in AU3 the body did have
+before it what the choice depends on. Its valuer, the mouth gesture held and only the hand changed, prefers the working input in
+.52 of choices (.57 after a press that was right, .46 after a wrong one - a trace in the right direction, far too small to act
+on: the typical gap between two hands is .48 on a scale where it prefers resting the hand in .28 of choices).
+So the two runs together separate what AU2 alone could not: at 8 beats the information was missing; at 24 it is present and
+unused. The bottleneck of this small body is the learner that turns "what followed what I did" into a preference - the ME2 kind
+of valuer (one number for each of 243 gestures, learned from what followed in the next 16 beats, by replay of everything lived
+with equal weight) - not the window. This is the thing the integrated being did NOT have a problem with at the lever: there the
+hand's result reached choice through the per-body record of scene 1 (onsets of each gesture's component against the change of
+the lacks, per lag), not through a valuer of whole gestures.
+Under Astra's caps: AU is closed here. No third memory organ, no voicing rule, no further window. What is booked: AU1 (the world
+gives a reason to ask only when one's knowledge is stale, at a cost of breath of .05) stands as a world; no being has yet used it.
+What it means for the next step is her third cap, now with a concrete case: an ability already shown (use of one's own hand's
+result) did not come along when the body got a mouth and an ear and a different chooser. The cost of moving it is the next thing
+to look at, before any new device.

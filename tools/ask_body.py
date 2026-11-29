@@ -146,8 +146,9 @@ def scripted(name, beats, seed):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("--state", required=True); ap.add_argument("--bodies", type=int, default=12); ap.add_argument("--beats", type=int, default=6000); ap.add_argument("--trials", type=int, default=10); ap.add_argument("--seed", type=int, default=9995)
-    a = ap.parse_args(); exe = os.environ["ATANOR_MOUTH"]; n = a.bodies; cl = clips(exe); t0 = time.time(); os.makedirs(a.state, exist_ok=True); T = a.beats
+    ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("--state", required=True); ap.add_argument("--bodies", type=int, default=12); ap.add_argument("--beats", type=int, default=6000); ap.add_argument("--trials", type=int, default=10); ap.add_argument("--seed", type=int, default=9995); ap.add_argument("--window", type=int, default=8)
+    a = ap.parse_args(); globals()["K"] = a.window                       # AU3: how many beats of its own past the body has before it
+    exe = os.environ["ATANOR_MOUTH"]; n = a.bodies; cl = clips(exe);t0 = time.time(); os.makedirs(a.state, exist_ok=True); T = a.beats
     ARMS = dict(coupled=[Body(exe, a.seed * 100 + i, False, T + 8) for i in range(n)], shuffled=[Body(exe, a.seed * 100 + 50 + i, True, T + 8) for i in range(n)]); every = [b for B in ARMS.values() for b in B]
     keys = ("present", "free", "store", "hand", "took", "right", "rose", "began", "loud", "ans", "died", "rise_age", "away", "work", "breath"); LG = {k: {q: np.zeros((T, n), np.float32) for q in keys} for k in ARMS}; curve = []
     for t in range(1, T + 1):
@@ -260,7 +261,7 @@ def main():
         r2["bar_met"] = False
     last = slice(T * 2 // 3, T); life = {k: dict(deaths_total=int(LG[k]["died"].sum()), deaths_last_third=int(LG[k]["died"][last].sum()), sounding_last_third=round(float(LG[k]["loud"][last].mean()), 4), breath_last_third=round(float(LG[k]["breath"][last].mean()), 4), sounds_begun_last_third_per_body=[int(v) for v in LG[k]["began"][last].sum(0)],
                                                      presses_last_third=int(LG[k]["took"][last].sum()), share_right_last_third=round(float(LG[k]["right"][last].sum() / max(LG[k]["took"][last].sum(), 1)), 3), mean_wholeness_last_third=round(float((1 - (1 - LG[k]["store"][last]) ** 2).mean()), 4)) for k in ARMS}
-    r = dict(protocol="atanor_os/WORLD_A_PROTOCOL.md AU2", bodies=n, beats=T, seed=a.seed, cost=COST, measure1_when_it_sounds=r1, measure2_what_it_does_with_the_answer=r2, passed=bool(r1["bar_met"] and r2["bar_met"]), life=life,
+    r = dict(protocol="atanor_os/WORLD_A_PROTOCOL.md AU2 / AU3", window=a.window, bodies=n, beats=T, seed=a.seed, cost=COST, measure1_when_it_sounds=r1, measure2_what_it_does_with_the_answer=r2, passed=bool(r1["bar_met"] and r2["bar_met"]), life=life,
              beside_by_script={nm: scripted(nm, T, a.seed + 5) for nm in ("always_asks", "never_asks")}, measure1_detail=m1, measure2_detail=m2, curve=curve, seconds=round(time.time() - t0))
     print(json.dumps({q: v for q, v in r.items() if q not in ("measure1_detail", "measure2_detail", "curve")}, indent=1), flush=True); json.dump(r, open(a.out, "w"), indent=1)
     for b in every:

@@ -1,0 +1,38 @@
+{
+ "protocol": "atanor_os/WORLD_A_PROTOCOL.md AU2-R",
+ "state": "au2_state",
+ "window_of_the_life": 8,
+ "taken_presses": 5979,
+ "choices_read": 4976,
+ "share_of_all_taken_presses_read": 0.832,
+ "reader_8": {
+  "test_choices": 1665,
+  "all_four_right": 0.441,
+  "hand_right": 0.483,
+  "recovery_right": 0.9,
+  "commonest_label_share": 0.285
+ },
+ "reader_24": {
+  "test_choices": 1665,
+  "all_four_right": 0.849,
+  "hand_right": 0.879,
+  "recovery_right": 0.948,
+  "commonest_label_share": 0.285
+ },
+ "reader_level": {
+  "test_choices": 1665,
+  "all_four_right": 0.371,
+  "hand_right": 0.496,
+  "recovery_right": 0.732,
+  "commonest_label_share": 0.285
+ },
+ "kept_valuer": {
+  "choices": 1665,
+  "prefers_the_working_input": 0.488,
+  "after_an_earlier_press_that_was_right": 0.498,
+  "after_one_that_was_wrong": 0.477,
+  "mean_preference_gap": -0.0292,
+  "typical_size_of_a_gap": 0.7141,
+  "prefers_resting_the_hand_over_either_input": 0.175
+ }
+}

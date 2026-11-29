@@ -94,7 +94,7 @@ class RoomBody:
         sky, gnd = G.SKY.to(self.dev), G.GROUND.to(self.dev)
         base = torch.where((r < 0)[..., None], sky, gnd).expand(self.n, H, W, 3)
         if _os_render_fix():                                                            # render fix (founder 2026-11-27: "the wall behind the box is open"):
-            kw, dw = w.cast(w.head[:, None] + self.cols[None], step=0.05, through=(G.WATER, G.FOOD))   # a spring is 1 cell high; the wall behind it
+            kw, dw = w.cast(w.head[:, None] + self.cols[None], step=0.05, through=(G.WATER, G.FOOD, G.MATE))   # a spring (or an orb of the free space) is 1 cell high; the wall behind it
             zw = (dw * torch.cos(self.cols)[None]).clamp(min=0.05)                       # shows above it (before, the ray stopped at the spring: sky)
             topw = -FY * (WALL_H - eye) / zw; botw = FY * eye / zw
             hitw = (r >= topw[:, None, :]) & (r <= botw[:, None, :]) & (dw[:, None, :] < 90) & (kw == G.WALL)[:, None, :]

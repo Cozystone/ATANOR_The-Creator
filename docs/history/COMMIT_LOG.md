@@ -1528,3 +1528,8 @@
 - 2026-11-29 `f808d299` AU2 tool: the small body (mouth, ear, hand, inside), every body its own mind, learner kept
 - 2026-11-29 `0c20bdb1` AU2: the baseline of independent small bodies - NOT met and the question not reached: the hand does not follow its own results (window of 8 beats cannot hold a press cycle of 17); the first bedrock does reach the mouth (breath .24 to .10)
 - 2026-11-29 `3380c00c` Device plan: alter egos - one being in many bodies while linked, each body living on from the last shared memory when cut off, merged into one life on meeting again (a design, nothing verified)
+- 2026-11-29 `85014691` AU2-R: at 8 beats the last hand cannot be read from what the body was given (.48), at 24 it can (.88); the kept valuer at a coin; AU3 (window 24) registered
+- 2026-11-29 `0f7b01ef` Astra's reply 15: the unit of success changed; AU closes after the one 24-beat run; development and transfer devices fixed as a pair from now
+- 2026-11-29 `c67eecbd` Viewer: a free-living mode (ATANOR_FREE=1) - an open space with no lack, no task, no judgment, six orbs that roll when pushed; a window on a life, not a measurement
+- 2026-11-29 `d96d74da` Free-living view: the wall behind an orb is drawn (render fix sees past orbs too); the being's inner state as one block (vital) in the viewer's state for any display
+- 2026-11-29 `1b7d9c9c` AU3: with 24 beats before it the hand is still blind (+.013 [-.031, +.057]; working input .49) - the information is there (a reader names the last hand .87), the valuer does not use it; the AU line is closed

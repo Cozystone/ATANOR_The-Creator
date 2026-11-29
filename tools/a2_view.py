@@ -31,10 +31,15 @@ if A3:
         rows, info, _ = a3_layout()
 else:
     rows, info = t_room(seed, bool(mirror))
+FREE = os.environ.get("ATANOR_FREE", "0") == "1"                        # FREE (founder 2026-11-29): let loose in an open space with nothing asked of it - no lack, no task, a few orbs it can push
+if FREE:
+    g_ = np.full((16, 16), "."); g_[0, :] = g_[-1, :] = g_[:, 0] = g_[:, -1] = "#"
+    g_[1, 1] = "w"; g_[1, 2] = g_[2, 1] = g_[2, 2] = "#"; g_[1, 14] = "f"; g_[1, 13] = g_[2, 14] = g_[2, 13] = "#"      # the world needs its springs to exist; they are walled off
+    rows = ["".join(r) for r in g_]; info = dict(x0=8.5, ys=8.5, layout="free", mirror=False); period = 10 ** 9
 torch.manual_seed(seed * 10 + mirror + 5)
 g = np.array([list(r) for r in rows]); H, W = g.shape
 f0 = tuple(int(v) for v in np.argwhere(g == "f")[0][::-1]); corners = [f0, (1, 1), (W - 2, 1)]
-B = make(rows, n, seed, V2["drain"]); O, Mi = being(B, n, path); w = B.w; G = Mi.going
+B = make(rows, n, seed, 0.0 if FREE else V2["drain"]); O, Mi = being(B, n, path); w = B.w; G = Mi.going
 NAME = (["정면 벽 너머 위쪽 (물은 아래쪽)"] * 3 if S5 else ["오른쪽 방 먼 구석 (물은 왼쪽 방 먼 구석)"] * 3) if A3 else ["다리 끝", "왼쪽 위 구석", "오른쪽 위 구석"]
 if A3:
     corners = [f0] * 3
@@ -46,13 +51,32 @@ def put(k):
     w.map[:, c[0], c[1]] = FOOD; w.src[:, 1] = torch.tensor(c, device=DEV); w.spots[FOOD] = torch.tensor([c], device=DEV)
 
 
-one = torch.ones(1, dtype=torch.bool, device=DEV); B.w.store[:] = 0.75; place(B, info); O.reset(one); Mi.begin(one); Mi.prev = None
-put(0); x = O(B.raw()); k = 0; t = 0; deaths = 0; got = [0, 0]; since = -1; waits = []
+one = torch.ones(1, dtype=torch.bool, device=DEV); B.w.store[:] = 1.0 if FREE else 0.75; place(B, info); O.reset(one); Mi.begin(one); Mi.prev = None
+put(0); ORBS = []; VEL = []; pushes = 0
+if FREE:
+    rs_ = np.random.RandomState(seed)
+    while len(ORBS) < 6:
+        c_ = (int(rs_.randint(3, 13)), int(rs_.randint(4, 13)))
+        if int(w.map[0, c_[0], c_[1]]) == FLOOR and c_ not in ORBS and c_ != (8, 8):
+            ORBS.append(c_); VEL.append(None); w.map[0, c_[0], c_[1]] = 4                      # an orb: a thing in the way that gives when pushed (seen as a green block)
+x = O(B.raw()); k = 0; t = 0; deaths = 0; got = [0, 0]; since = -1; waits = []
 while True:
     if t % period == 0:
         k = (t // period) % 3; put(k)
     p_was, h_was = w.pos.clone(), w.head.clone()
-    act = Mi.choose(x); al = ~B.dead.clone(); f = B.step(act); r = B.raw(); x2 = O(r); died = al & B.dead
+    act = Mi.choose(x); al = ~B.dead.clone(); f = B.step(act)
+    if FREE:                                                            # the orbs' own physics, nothing more: pushed by a body that walks or reaches into one, it rolls on a few cells
+        hq = float(w.head[0]); dx_, dy_ = int(round(np.cos(hq))), int(round(np.sin(hq))); px_, py_ = int(w.pos[0, 0]), int(w.pos[0, 1]); doing = int(B.hand[act[0]]) == 2 or int(B.legs[act[0]]) in (1, 5)
+        for j_, (ox_, oy_) in enumerate(ORBS):
+            if doing and (dx_ or dy_) and (ox_, oy_) == (px_ + dx_, py_ + dy_):
+                VEL[j_] = [dx_, dy_, 3]; pushes += 1
+            if VEL[j_]:
+                vx_, vy_, left_ = VEL[j_]; nx_, ny_ = ox_ + vx_, oy_ + vy_
+                if int(w.map[0, nx_, ny_]) == FLOOR and (nx_, ny_) != (px_, py_):
+                    w.map[0, ox_, oy_] = FLOOR; w.map[0, nx_, ny_] = 4; ORBS[j_] = (nx_, ny_); VEL[j_] = [vx_, vy_, left_ - 1] if left_ > 1 else None
+                else:
+                    VEL[j_] = None
+    r = B.raw(); x2 = O(r); died = al & B.dead
     fl = f[0].cpu().numpy().astype(int); got[0] += fl[0]; got[1] += fl[1]
     st = B.w.store[0].cpu().numpy()
     if st[1] < 0.7 and since < 0:
@@ -131,6 +155,21 @@ while True:
             w.pos, w.head = p_now.clone(), h_now.clone()
             fx, fy = corners[k]; rows_now = [("".join("." if ch == "f" else ch for ch in r_)) for r_ in rows]
             rows_now[fy] = rows_now[fy][:fx] + "f" + rows_now[fy][fx + 1:]      # the map shows where food is now (it moves), not where it started
+            if FREE:
+                rows_now = list(rows)
+                for (ox_, oy_) in ORBS:
+                    rows_now[oy_] = rows_now[oy_][:ox_] + "o" + rows_now[oy_][ox_ + 1:]
+                VIEW.push(eye_, rows_now, pos_, hd_, st, None, f"ATANOR - 풀어 둠 (아무것도 시키지 않음), 박자 {t}",
+                          f"모자람 없음 (속이 줄지 않음), 과제 없음, 판정 없음. 구슬 6개 - 걸어 들어가거나 손을 뻗으면 밀려 굴러감. 지금까지 민 횟수 {pushes}" + chr(10) + tele + chr(10)
+                          + "지도의 초록 = 구슬. 존재는 왼쪽의 제 눈만 봄. 무엇을 할지는 제가 고름; 우리는 의미를 주지 않음.")
+                import colorsys                                              # its inner state as one plain block for any display (the cube): nothing here is acted on by the being
+                P16 = np.array(TL["pos"]); act_ = float(np.clip(np.linalg.norm(np.diff(P16, axis=0), axis=1).mean() / 0.4, 0, 1)) if len(P16) > 1 else 0.0
+                think_ = float(np.mean(TL["again"])); new_ = float(row_["unfamiliar"]); whole_ = float(row_["whole"])
+                rgb_ = colorsys.hsv_to_rgb(0.60 - 0.50 * act_, 0.35 + 0.60 * new_, 0.35 + 0.65 * whole_)   # still = blue, moving = warm; the unfamiliar deepens the colour; wholeness lights it
+                with VIEW.LOCK:
+                    VIEW.STATE["vital"] = dict(t=t, activity=round(act_, 3), rethinking=round(think_, 3), unfamiliar=round(new_, 3), wholeness=round(whole_, 3), habit=round(float(row_["habit"]), 3), pushes=pushes,
+                                               touching_an_orb=bool(any(abs(ox_ - pos_[0]) < 1.6 and abs(oy_ - pos_[1]) < 1.6 for ox_, oy_ in ORBS)), rgb=[int(255 * v) for v in rgb_], orbs=[list(o_) for o_ in ORBS], me=[round(float(pos_[0]), 2), round(float(pos_[1]), 2), round(hd_, 2)])
+                time.sleep(0.04); continue
             VIEW.push(eye_, rows_now, pos_, hd_, st, sk,
                   ((f"강한 우회 방 (주머니 안에서 태어남: 먹이에서 먼저 멀어져야 감), 시작 {seed}, 눈높이 {EYE_H}칸, 박자 {t}" if S5 else f"관문 2 - 세계 A3 (두 방, 샘은 문 너머 안 보임), 시작 {seed}, 눈높이 {EYE_H}칸, 박자 {t}") if A3 else f"관문 1 주선 존재 (귀가 벡터 + 제 목표) - 세계 A2, 방 {lay}, 눈높이 {EYE_H}칸, 박자 {t}"),
                   (f"물 {st[0]:.2f}  먹이 {st[1]:.2f} | 먹이는 {NAME[k]} | {aim}" if A3 else f"물 {st[0]:.2f}  먹이 {st[1]:.2f} | 먹이는 지금 {NAME[k]} ({left}박자 뒤 옮김) | {aim}") + chr(10)
