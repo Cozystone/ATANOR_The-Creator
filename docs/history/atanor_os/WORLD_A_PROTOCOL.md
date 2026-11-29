@@ -3580,3 +3580,50 @@ gives a reason to ask only when one's knowledge is stale, at a cost of breath of
 What it means for the next step is her third cap, now with a concrete case: an ability already shown (use of one's own hand's
 result) did not come along when the body got a mouth and an ear and a different chooser. The cost of moving it is the next thing
 to look at, before any new device.
+
+## MV1: the cost of moving an ability already shown - the integrated being, as it is, at the AU hand device (registered before the run; one baseline)
+Why this and not a new device (Astra's third cap, with AU3 as its first case): "its hand uses its own results" stood in the
+integrated being (scene 1, DV1) and was absent from the first beat in the small hand-and-mouth body. Before anything is built, the
+ability that stood is put into the new condition unchanged, to see whether it is still there. Nothing is developed here.
+tools/device_move.py. s3_e with Astra's scene-1 record, one a body (the recipe of FQ0 and DV1), in the room body's lever cell with
+AU1's hand device and no mouth: the working input brings +.30 eight beats later, the other -.10 fourteen beats later, busy 16;
+which input works changes unseen every 150-250 beats; the device is away 50-100 beats after 120-200 there; the touch at the hand
+(give / stop / nothing). 48 bodies, 6,000 beats, seed 9961. New to this being: a wiring that keeps changing, a cost for the wrong
+input, a device that leaves.
+Scripted check first (the stay-or-shift hand in this very body and device, 8 bodies, 1,500 beats): it must live and press the
+working input well over .8 - if not, the device in the room body is wrong and nothing is run.
+Judgment, the same as AU3's first one (last third; two presses in one life, the wiring the same at both): same input again after
+a press that was right minus after one that was wrong at least +.15 with the 95% interval over bodies above nil, AND presses on
+the working input at least .60. Also read: first press after a change right; deaths.
+What each outcome would mean, written before: met -> the ability moves to a new condition with this being and this record; the
+loss in AU2 / AU3 belongs to the small body's chooser, and the way on is to give THIS being the mouth and ear rather than to grow
+a new small body. Not met -> the scene-1 ability itself does not survive a wiring that keeps changing and a device that leaves
+(FQ0 already hinted: after a fault it mostly switched whatever the fault), and that is the thing to understand before any asking.
+Forecast: met in part - the difference clearly above nil (the record re-found a swapped lever in scene 1), the working input
+between .6 and .75; slow after each change (the record weighs old and new alike, forgetting by .995 a beat).
+
+## MV1 result - NOT met: the integrated being's hand follows its own results only as a trace when the wiring keeps changing
+tools/results/mv1_own.json (s3_e + Astra's scene-1 record a body; 48 bodies, 6,000 beats, 11 minutes). Scripted check beforehand, the
+stay-or-shift hand in the same body and device (8 bodies, 1,500 beats): no deaths, working input .86 - the device is right.
+| last third | integrated being + record (MV1) | small body, 24 beats (AU3) | scripted stay-or-shift | bar |
+|---|---|---|---|---|
+| same input again after a press that was right / wrong | .81 / .69 | .50 / .49 | | |
+| the difference | **+.121 [.093, .148]**; 42 of 48 bodies above nil | +.013 [-.031, .057] | | at least +.15 |
+| presses on the working input | **.52** (bodies .40 to .66; 5 of 48 at .60) | .49 | .86 | at least .60 |
+| first press after a change right | .25 | | .00 | |
+| deaths, last third | 436 | 132 / 150 (another body and drain) | 0 | |
+Both parts of the bar missed: the difference is real (interval well above nil, 42 of 48 bodies) but under +.15, and the working
+input is pressed barely over a coin. By the reading written before the run: the ability that stood at a fixed wiring (DV1: .88 on
+the hand that matters) does not survive a wiring that changes every 150-250 beats, a cost for the wrong input and a device that
+leaves. What is left of it is a lean: it repeats an input a great deal whatever happened (.81 and .69), and a little more after
+it was restored. The scripted hand that merely shifts after one empty press gets .86 and never dies; the being dies 436 times.
+My forecast (difference clearly above nil: yes; working input .6-.75: no) was half right.
+Two things this settles for the road. (1) The loss in AU2 / AU3 was not only the small body's chooser: the ability was already
+too weak to carry in the being that had it. "Give this being a mouth and an ear" is therefore not yet the way on - its hand would
+not use an answer it cannot even use its own result for. (2) The common finding of the day, now in a third body: what was learned
+is held too long. Lever (TC1: eight empty gives to halve), mouth (ME1: the old beat kept through fifty utterances), and here the
+record that goes on repeating an input that has stopped restoring it. Astra's record forgets by .995 a beat (half in about 140
+beats) and holds one average per gesture - enough for a lever swapped once, not for a wiring that turns every 200 beats.
+Not concluded: that faster forgetting is the remedy. TR1 already showed "always fast" pays at the mouth; this is one baseline,
+one seed, and the being here also met two other new things at once (cost, absence). No change was made. Booked as: the ability
+moves as a trace, not as a skill.

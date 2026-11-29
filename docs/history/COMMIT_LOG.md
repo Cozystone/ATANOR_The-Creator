@@ -1533,3 +1533,5 @@
 - 2026-11-29 `c67eecbd` Viewer: a free-living mode (ATANOR_FREE=1) - an open space with no lack, no task, no judgment, six orbs that roll when pushed; a window on a life, not a measurement
 - 2026-11-29 `d96d74da` Free-living view: the wall behind an orb is drawn (render fix sees past orbs too); the being's inner state as one block (vital) in the viewer's state for any display
 - 2026-11-29 `1b7d9c9c` AU3: with 24 beats before it the hand is still blind (+.013 [-.031, +.057]; working input .49) - the information is there (a reader names the last hand .87), the valuer does not use it; the AU line is closed
+- 2026-11-29 `ee9a2590` MV1 registered and built: the integrated being, as it is, at the AU hand device (the cost of moving an ability already shown); scripted check passes (.86, no deaths)
+- 2026-11-29 `ab5c11d2` MV1: the integrated being at the AU hand device - its hand follows its own results only as a trace (+.121 [.093, .148]; working input .52; 436 deaths against the script's 0): NOT met; the ability does not move as a skill
