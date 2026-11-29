@@ -1523,3 +1523,4 @@
 - 2026-11-29 `c1691d27` AU0: the world where an answer is worth using passes its scripted check (first press after a change .97 against .00; shuffled answers a coin); ME2's three readings unreadable - the learner was not kept
 - 2026-11-29 `37fae771` export: keep the device plan out of the public copy until told otherwise
 - 2026-11-29 `e1aa7706` export: fix the broken line of the last commit
+- 2026-11-29 `1f19fa7a` Device plan: home and bodies (the founder's plan with Astra's four corrections) - a later stage, nothing verified; roadmap points to it
