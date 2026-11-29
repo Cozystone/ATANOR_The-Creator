@@ -1550,3 +1550,4 @@
 - 2026-11-29 `118ff5be` Astra's reply 21: precedents (belief revision by strength of evidence, checking when unseen, learning sets) and the two-speeds hypothesis; one Harlow-type comparison recommended
 - 2026-11-29 `58a28b9c` OL2: in the empty space the difference is gone (-.04 against +.17 with orbs) - orbs set a newcomer moving and no longer the being that lived a day among them; one pair, a description
 - 2026-11-29 `e4750fc7` export list: the open-life reading
+- 2026-11-29 `7ebeeb65` HL1 registered: the learning-set comparison (an OBJECT life and a SIDE life, each the other's control; a double split at unseen things); the device check passes - the body tells the two things apart by its own senses, and each test is solved by its own relation only

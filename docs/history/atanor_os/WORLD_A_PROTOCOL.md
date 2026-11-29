@@ -3940,3 +3940,59 @@ As agreed, this is not dug further. The record, the 32 episodes and the checkpoi
 Three lines: what the developer gave - the same space with and without orbs. What the being got in its own life - one day among
 orbs. What it carried to a new condition - before the same orbs the next day it is no longer set moving by them as a newcomer is;
 one pair, not established as an effect of the orbs rather than of the day.
+
+## Astra's reply 22 (2026-11-29): raising it as a digital infant - does experience change how fast the same being learns the next problem
+Clumsy on the first day is not failure; long lived is not developed - which experience changed the next learning must be shown.
+A newborn does not start knowing nothing of its body (rooting differs for its own hand against another's finger: Rochat & Hespos):
+giving the being the feel of its own movement is fine, deciding for it what the movement changes in the world and when it is of
+use is not. The orb board is closed well (+17 points with orbs, -4 without: an observation that breeds hypotheses). "30% of the
+gate" has no denominator and is dropped from reports: the position is "learning of act and outcome seen under fixed conditions;
+faster learning at a new problem not yet tested".
+Her decisions for the learning-set comparison: (1) no new organ - the same body, two histories of growing; the control also acts
+and changes outcomes by its own doing (all-random outcomes would mix "learned a common relation" with "learned my doing is no
+use"); the two histories differ, as narrowly as can be, in whether a relation could be used again across problems. (2) By script
+first: the body can tell the two things apart by its own senses, can take either, feels the first outcome before the second
+choice; the sides change between first and second, so that repeating the hand just moved parts from choosing again the thing just
+learned. If the check fails the device is mended before any test of the being. (3) Main measure: the SECOND choice at a problem not
+met, split by a good or a bad first outcome; the third is secondary; beside it a small recurrent learner with the same senses and
+budget, and the plain script "keep what restored, leave what did not". (4) Growth is recorded on the way: checkpoints are cloned
+and given new problems of the same difficulty, and the test's experience is not fed back into the life - so that one can see WHEN
+one experience began to be used for the next choice.
+
+## HL1: the learning-set comparison (registered here; the device check was run just before this text was written - it tests the device, no being chose)
+The device (tools/pair_world.py), in the being's own lever cell: two things of different colour stand two cells ahead, left and
+right; the first hand gesture takes the left one, the second the right one; one of them restores the body (+.30, 8 beats later;
+the other brings nothing); the device is busy 16 beats; after the outcome's beat the next choice is set out. A problem is six
+choices with one pair of things; then another pair. Twelve looks: eight for lives, four never shown before the test.
+Two lives, the same body, time and device; they differ in one thing only:
+ OBJECT life - through a problem the same THING restores; the two things change sides by lot between choices.
+ SIDE life - through a problem the same SIDE restores; the two things change sides by lot between choices.
+In both the body acts, both sides are worth taking half the time, the same rises can be earned by following the relation that
+holds, and each has a relation that can be used again in the next problem - a different one. So the comparison is not "taught
+against untaught": each life is the other's control, and the test has two forms - a problem where the THING stays (sides exchanged
+between the first and second choice) and one where the SIDE stays (things exchanged). The being as it was before either life is
+read on both as well.
+Device check (tools/results/hl1_check.json; s3_e's body and organs, no being choosing):
+ - telling apart by its own senses: with nothing changed its picture does not change (.0) and its inner input changes by .0003;
+   with the two things' sides exchanged the picture changes by 19.8 (of 255; the things fill 19% of it) and the inner input by
+   .070 - some 270 times the still level;
+ - taking either: scripted hands took left and right about equally (537 / 531);
+ - the first outcome is felt before the second choice in every case (1.00);
+ - what solves which test (second choice right; 180 second choices a cell):
+   | | hand that keeps the THING that restored it | hand that keeps the SIDE | by lot |
+   |---|---|---|---|
+   | test where the thing stays | 1.00 | .00 | .46 |
+   | test where the side stays | .00 | 1.00 | .49 |
+ PASS: the two tests are solved by two different relations and by nothing else; a hand repeating itself fails the first.
+The lives, to be run next (not yet run): independent beings - every one its own process, its own mind and record, from the same
+start (s3_e with Astra's scene-1 record) - 8 an OBJECT life and 8 a SIDE life, 6,000 beats; at beats 0, 2,000, 4,000, 6,000 the
+whole life is saved, given 12 problems of unseen things in each test form, and restored, so that the test leaves nothing in the
+life. Main measure, per being: second choice right, after a first that was right and after one that was wrong, on the test whose
+relation its life had against the other test. Read as a double split: OBJECT-life beings better on the thing-test than SIDE-life
+beings, and the reverse on the side-test, each with its 95% interval over independent beings above nil; and each against the same
+being at beat 0. Beside: the small recurrent learner with the same inner input, outcomes and beats; the two scripts above.
+Forecast, written before any life: the SIDE relation will be picked up (Astra's record holds a hand's average and re-found a
+swapped lever in scene 1) - weakly, as MV1 showed; the OBJECT relation will not, because the record that proposes hands is given
+the body's lacks and gestures only and never what the eye sees, and the being's own chooser found nothing at the lever without
+that record (DV1: 1 of 48). If so the result would say where the wall is in the architecture: what the eye tells apart does not
+reach the place where "what followed what I did" is kept.

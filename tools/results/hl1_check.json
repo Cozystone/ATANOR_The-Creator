@@ -1,0 +1,72 @@
+{
+ "protocol": "atanor_os/WORLD_A_PROTOCOL.md HL1 check",
+ "senses": {
+  "picture_change_nothing_changed": 0.0,
+  "picture_change_sides_exchanged": 19.7939,
+  "inner_input_change_nothing_changed": 0.00026,
+  "inner_input_change_sides_exchanged": 0.07029,
+  "inner_input_change_the_beat_after": 0.00091,
+  "share_of_the_picture_showing_the_two_things": 0.1883
+ },
+ "test where the object stays | hand that follows the object": {
+  "second_choices": 180,
+  "second_right_after_a_first_that_was_right": 1.0,
+  "second_right_after_a_first_that_was_wrong": 1.0,
+  "first_outcome_felt_before_the_second_choice": 1.0,
+  "presses_left_right": [
+   537,
+   531
+  ]
+ },
+ "test where the object stays | hand that follows the side": {
+  "second_choices": 180,
+  "second_right_after_a_first_that_was_right": 0.0,
+  "second_right_after_a_first_that_was_wrong": 0.0,
+  "first_outcome_felt_before_the_second_choice": 1.0,
+  "presses_left_right": [
+   540,
+   528
+  ]
+ },
+ "test where the object stays | hand that follows the lot": {
+  "second_choices": 180,
+  "second_right_after_a_first_that_was_right": 0.477,
+  "second_right_after_a_first_that_was_wrong": 0.447,
+  "first_outcome_felt_before_the_second_choice": 1.0,
+  "presses_left_right": [
+   529,
+   539
+  ]
+ },
+ "test where the side stays | hand that follows the object": {
+  "second_choices": 180,
+  "second_right_after_a_first_that_was_right": 0.0,
+  "second_right_after_a_first_that_was_wrong": 0.0,
+  "first_outcome_felt_before_the_second_choice": 1.0,
+  "presses_left_right": [
+   543,
+   525
+  ]
+ },
+ "test where the side stays | hand that follows the side": {
+  "second_choices": 180,
+  "second_right_after_a_first_that_was_right": 1.0,
+  "second_right_after_a_first_that_was_wrong": 1.0,
+  "first_outcome_felt_before_the_second_choice": 1.0,
+  "presses_left_right": [
+   464,
+   604
+  ]
+ },
+ "test where the side stays | hand that follows the lot": {
+  "second_choices": 180,
+  "second_right_after_a_first_that_was_right": 0.474,
+  "second_right_after_a_first_that_was_wrong": 0.506,
+  "first_outcome_felt_before_the_second_choice": 1.0,
+  "presses_left_right": [
+   529,
+   539
+  ]
+ },
+ "seconds": 144
+}
