@@ -3208,3 +3208,82 @@ Verdict under Astra's rule: no rule passes both tasks, so none is raised into th
 the old expectation at the old time is a matter of how fast lately lived things are learned, not of the window or the cue - in both
 tasks learning faster moves the forecast to the new time. What is not solved: doing so without paying on the stable stretch at the
 mouth, and noticing a miss at rare beats at all. The cap (one reading) is used; no second rule is tried.
+
+## ME2: the choosing mouth - does the same heard answer change what it tries next, by what its own sounding had to do with answers before? (registered before any run; one behaviour test)
+tools/mouth_choose.py. CPU only. The babbling body of VO1 / ME1 with the second bedrock reaching its mouth: its forecaster (the
+"old" one of TR1: commands and the ear's last 8 beats, replaying uniformly what it has lived) is compared at every beat with itself
+of up to 500 beats ago; the progress of its own learning on that beat (old miss minus present miss, never below nil) is the only
+thing it values. A second small net learns, from lived beats only, how much such progress followed each mouth gesture in each heard
+situation over the next 8 beats; at each new gesture the body takes the gesture it values most (one time in five a drawn one, as
+before; how long a gesture is held is drawn as before). Candidates are the 81 mouth gestures it always had; staying silent is among
+what they can do. Nothing says "sound again if unanswered"; nothing rewards an answer.
+Three kinds of body, 12 each, reared 3,000 beats: ANSWERED (the other answers the sound it actually begins, 3 beats later), YOKED
+(hears the answers of its pair in the answered group, whatever it does), ANSWERED WITH THE BEDROCK OFF (same world; gestures drawn
+by lot). One forecaster and one valuer per kind (as VO1 pooled its forecaster).
+The test (learning stopped; 10 trials a body): beside each body runs a twin mouth given the same gestures beat for beat (the mouth
+is deterministic - TR1's replay differed by 0.0; the twin's ear is checked against the body's before every split). When the body
+has just begun a sound of its own, it is split in two with the same state and the same stream of lots: one twin hears the familiar
+answer 3 beats later, the other hears everything the same except that answer. No other answers sound for 20 beats. The same is done
+to all three kinds.
+Main measure: over the 17 beats after the answer's beat, the share of beats on which the two twins TRY different mouth gestures.
+Secondary: the difference in beats until the next sound of their own begins; the difference in sounding beats (what the mouth
+actually did). The bedrock-off kind must show exactly nil (it cannot use what it hears) - the check of the test itself.
+Bar: the answered kind differs more than the yoked kind - difference of the main measure above nil with its 95% interval over
+bodies. Sounding more is not a pass in any kind. Whatever the direction of the change, it is reported, not judged.
+Forecast, plainly unsure: progress of learning is small once the answer is learned, so the valuer may hold little; I expect both
+kinds to split a little and the answered kind not clearly more. A fail here would say the forecaster's knowledge of the answer
+does not reach choice through this bedrock - the same wall as "value does not move choice", met again at the mouth.
+
+## ME2, amended before the run (found in a 2-body smoke run on another seed; no test data seen)
+(1) A twin mouth started beside a living body does NOT come to sound the same (ears differ by .02-.07 after 25 beats of the same
+gestures - the mouth program keeps state beyond its posture). So the split is made otherwise: at the body's own sound two FRESH
+mouths are brought to that moment by the same last 40 gestures from the same posture and given the body's state. The two are
+identical to each other beat for beat (difference 0.0 in the smoke run); they are close to, not the same as, the mouth they were
+split from. The comparison is twin against twin, so this is what the test needs. The body itself lives on untouched.
+(2) Between trials the yoked kind hears its pair's answers as they fell in the last 1,000 beats of rearing (a tape), so that its
+world at the test is the one it was reared in.
+(3) A first slip of mine in the tool (the ear's value taken for the sound wave) stopped the first smoke run; fixed before anything ran.
+
+## ME2 re-registered before any test data (Astra's reply 11; the founder: "an hour and a half is too long - simpler and surer")
+The first full run was stopped unread (about twenty minutes in, still rearing) when Astra's reply fixed the measure differently from
+mine. Taken over as given: TR1's verdict stands, no common rule is raised, no more tuning of the time rule.
+(1) The bedrock: only progress really gained so far (old miss minus present miss on the beat lived, never below nil) - as built;
+a sound that is merely badly forecast earns nothing; an answer is never a reward.
+(2) ONE main measure, replacing mine ("share of beats the tried gestures differ", now only reported): after a sound of its own the
+body is split; one twin hears the expected answer. Over the 17 beats after the answer's beat: beats until it next TRIES to sound
+(pushes its breath up while its own sound is not there); a twin silent to the end counts as 18. Doing more earns nothing.
+(3) The core comparison: the effect of the answer (the absolute difference between the twins, per body) in bodies reared with an
+other that answered their sound against bodies reared with the same sounds replayed; the bedrock-off kind must be exactly nil.
+Bar: answered minus yoked above nil with its 95% interval over bodies. The signed effect is reported, not judged. Each body's
+chances are written down: its share of sounding beats, own sounds begun, answers heard, answers that fell 3 beats after its own sound.
+Speed, the founder's point: the mouths were rendered one at a time. Read at once (a thread a mouth) they render 415 beats a second
+instead of 36; nothing else is changed, the same 12 bodies a kind, 3,000 beats and 10 trials - about a quarter of an hour.
+
+## ME2 result - NOT met: the answer changes what the choosing mouth tries next, but no more in the bodies whose own sound had brought the answers
+tools/results/me2_choose.json (12 bodies a kind, 3,000 beats reared, 10 trials a body - all 360 splits fell at a sound of the body's
+own; the twins' ears identical at every split, 0.0; 636 seconds).
+What each kind had the chance to hear in rearing (mean a body): answered - sounding on 33% of beats, own sound begun 186 times,
+178 answers heard, 177 of them 3 beats after its own sound; yoked - 28%, 111 times, the same 178 answers, 7 of them 3 beats after
+its own sound; bedrock off - 54%, 159 times, 153 answers, 151 after its own sound. Fewest own sounds in any body: 96.
+The main measure - beats until it next tries to sound, the twin that heard the answer against the twin that did not:
+| kind | absolute difference between the twins (mean over bodies) | with the answer / without | silent to the end (of 120): with / without |
+|---|---|---|---|
+| reared with an other that answered its sound | **1.57** | 8.2 / 8.5 | 18 / 20 |
+| reared with the same answers replayed | **1.65** | 9.8 / 10.5 | 29 / 33 |
+| bedrock off (gestures by lot) | 0.00 exactly | 11.3 / 11.3 | 43 / 43 |
+Answered minus yoked: -0.08, 95% interval over bodies [-0.96, +0.78]. The bar (above nil) is NOT met. The test itself holds: the
+bedrock-off kind is exactly nil in all 12 bodies.
+Reported, not judged: the tried gesture differs between the twins on 24% of beats in the answered kind and 23% in the yoked;
+signed, the twin without the answer tries a little later in both (+0.3 and +0.7 beats). Sounding beats 6.5 / 6.5 and 7.3 / 7.0.
+Reading. Astra's sentence for this case: if both histories react alike, it is a reaction to sound and no more. That is what was
+found. The answer is heard and it moves the mouth - but a body that sounded 177 times and was answered 177 times moves it no more
+than a body for which the same sounds came whatever it did. The forecaster of the answered kind holds the relation (ME1: error at
+answers -66% with the ear's past); it does not reach the choice through the progress of learning. My forecast (both split a
+little, the answered kind not clearly more) held. This is the wall named before - "value does not move choice" - met again at
+the mouth, now with a clean control.
+Two things seen in rearing, not asked: with the bedrock on, bodies sound less (33% and 28% of beats against 54% by lot) - what
+they value is not sounding as such; and the progress of learning stays small and falls (about .05 at 1,500 beats to .02 at 3,000
+in the answered kind), with one late jump in the yoked kind (.17 in the last 500 beats) that I have not explained.
+Limits said plainly: one forecaster and one valuer are shared by the 12 bodies of a kind (as VO1 did), so "bodies" are not
+independent minds and the interval over bodies is narrower than it should be - which makes the failure, not the test, safer.
+The valuer sees commands and the ear's last 8 beats, the same window as the forecaster. The cap (one behaviour test) is used.
