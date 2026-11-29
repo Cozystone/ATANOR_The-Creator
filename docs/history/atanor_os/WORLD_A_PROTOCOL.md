@@ -2899,3 +2899,41 @@ act (index into combos), inp (the input gesture made, accepted or not: 0 none, 1
 lacks the record is fed), died (the life boundary; the body is reborn at the next beat); and apart, for the judge only: judge_mode
 (0 normal, 1 late, 2 moved), judge_work. An input gesture is made on 72% of beats, accepted on 5.2% - the body is rarely still, which
 bears on FQ0-S (3): at this device stillness would have been the good check.
+
+## Astra's reply 7 (2026-11-29) and the check she set before any revision: does the body feel that the device took its press? NO
+Astra read the FQ0-T trace: with ACCEPTED presses as the starting point every body finds the 8-beat answer by itself (48 / 48) and
+"was the last use of this input answered" cuts the error of predicting the next rise (.249 -> .092 yesterday's unused part, .273 ->
+.075 today); with every attempted input as the starting point it does not (.03098 -> .03102). Her condition before a development
+copy: the integrated body must really receive something like `accepted` at that beat; if it is a flag only the device knows, it is
+not to be handed to the being. Main measure moved, as agreed: the act after the first outcome has reached the body (no table of
+right acts; 40 beats for the experience test, 18 kept as the comparison; recent history and long credit are not to be changed together).
+The check (reading the body's contract, tools/lever_world.py, atanor_os/emerge/room_body.py): the accepted press is `pressed`, kept
+on the judge's side. Nothing in the seven channels the being receives changes when the device takes or refuses a press - no touch,
+no sound, no sight. What the body has is its own gesture (made on 72% of beats) and its lacks.
+Exploratory readings of the same trace, made after seeing it (not registered before; said so), my rebuild of her method:
+| starting point of "a use of this input" | events | error, input's mean only -> with the last use's answer (yesterday's unused part / today) |
+|---|---|---|
+| accepted presses (judge's flag) | 16,950 | .247 -> .080 / .263 -> .048 |
+| every beat an input gesture is made | 245,530 | .0305 -> .0305 / .0451 -> .0451 |
+| the START of an input gesture (what the body and the record can know) | 32,286 | .0604 -> .0601 / .1036 -> .1028 |
+| starts, with "beats since my lacks last rose" and "which input preceded that rise" instead | same | .0630 -> .0613 / .1040 -> .0995 |
+Only 18% of gesture starts are accepted, and a third of accepted presses are gesture starts. So Astra's condition is NOT met, and
+nothing the body can know stands in for it (3-5% at best). The revision as written has no material in this body: the first broken
+link at this device is not memory but SENSING - the body cannot tell "I moved my hand" from "the device took it". The claim of
+1129C ("memory") is withdrawn a second time, now for a stated reason. No development copy was built.
+
+## FQ1-R: the act after the first outcome, read from the same trace (tools/fq0_after_outcome.py; exploratory; the baseline of the new main measure)
+A check is complete when its outcome is in (a press of the other input: 8 beats later; holding off after a press of the old input:
+the late answer's beat). The body's view of the two faults differs only by that outcome, so the use of the outcome is what it does
+differently next after the SAME check answered and not answered. 655 of 784 faults have a completed check. Yesterday (hand inputs):
+| first completed check | n | next accepted press is the other input | next press is held off after |
+|---|---|---|---|
+| switch, answered (it had moved) | 194 | .41 | .11 |
+| switch, not answered (it was late) | 180 | .26 | .11 |
+| wait, answered (it was late) | 113 | .37 | .48 |
+| wait, not answered (it had moved) | 98 | .29 | .38 |
+Use of the outcome, right direction positive, 95% interval over bodies: after a switch, staying on the other input +.15 [.07, .23];
+going back to hold off -.01 [-.07, .06]; after a wait, going to the other input -.09 [-.20, .03]; holding again +.10 [-.05, .24].
+Today's cells hold 6-18 faults and cannot be read. So the present being (with Astra's record) uses ONE outcome in one way: an
+answered switch makes it stay somewhat more. An empty wait does not send it to the other input, and an empty switch does not send
+it back to hold off. The next accepted press comes 7-9 beats after the outcome in every cell - as soon as the device is free.
