@@ -1555,3 +1555,19 @@
 - 2026-11-29 `bbe87a75` HL1 amended before any life: unforeseeable exchange in the test; the independent life with cloned tests at checkpoints
 - 2026-11-29 `40a9a114` Astra's replies 24-25: three times in one life; the code review (two memories hold different halves, the fast state is off, a gate between preference and act); decisions by outcome of HL1
 - 2026-11-29 `d429a9ce` HL1: neither the being nor a recurrent control learns either relation in 6,000 beats (no double split; no gain within a problem); the eye's output keeps which thing stands where (.94 on unseen looks, exchange 1.00) - unsolved at this budget, structure not singled out
+- 2026-11-29 `96af4d2f` EM1 registered and built: a two-speed event memory (fast = the last lived event; slow = how a past event foretells a start's outcome) at the motor seat of the real body; WP1 tools kept unrun after Astra's reply 26
+- 2026-11-29 `adb6459a` Astra's reply 27: what to read in EM1 (which event was held at the second choice), the tangled end of choosing, the shared life loop, and the AU1 path
+- 2026-11-29 `8566eb3b` Astra's reply 28: resemble conditions not means; own_goal narrows the answer to a place; EM1 breaks the one-judge rule (sum of lack fall against squared wholeness); next: unify the judge, then the sense opened by an act
+- 2026-11-29 `e4a33338` Astra bundle 11-29R: EM1 interim, my reading of replies 27-28, four small prototype experiments proposed
+- 2026-11-29 `0174dc53` Astra's reply 29: her four CPU prototype results (one judge turns the ranking 16/16; checking 4/16; uncontrollable past slows switching; recording vs live memory) and the diagnosis chain for EM1
+- 2026-11-29 `76b1f11b` EM1-D prepared: the diagnosis chain in a separate tool, to run after EM1; viewer taken down for GPU headroom
+- 2026-11-29 `4e00a016` EM1: memory grew to 20 GB a process at whole-life copies; side lane stopped and restarted from 9602 with a garbage collection after each restore (memory only)
+- 2026-11-29 `08e241c9` Astra's reply 30: run the diagnosis now on one being; memory after each restore logged
+- 2026-11-29 `cdc353e3` EM1-D on one being: events are ready (35 of 48 hold the first outcome in time), the chain breaks at reading (10 of 35 read; 16 never asked, 9 overwritten); memory stable with the collection; lives not bit-reproducible across processes on the GPU
+- 2026-11-29 `ea8cf731` EM1-U registered: put back the displaced first event at the moment choice asks (upper-bound diagnosis); one shared comparison event
+- 2026-11-29 `cfa5114b` EM1: not met - at things never shown the being's own last event does no better than one from another time (object -.03, side -.02); the outcome is held but seldom reaches choice
+- 2026-11-29 `9b8bba25` Astra's prototype CT recorded: a past life used for checking in a new body (designed common code of eye and ear is the limit she names)
+- 2026-11-29 `31a9c2f5` Astra's prototype UD recorded: transfer with the designed common code removed, by matching the changes one's own gestures produce; common causal structure still built in
+- 2026-11-29 `b379c46a` Astra's prototype PD (selective partial transfer) and her native port (wiring reaches the act, no gain yet) recorded
+- 2026-11-29 `783e53a9` EM1-U: putting the right first event back at the moment choice asks does not better the second press (19 cases: .58 lived, .47 restored); no new keeping rule is worth making - what the event carries to judgment is the gap
+- 2026-11-29 `e4cce225` Protocol: the voice organ's repository name replaced with a generic phrase (public notes)

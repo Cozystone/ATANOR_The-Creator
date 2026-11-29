@@ -1,0 +1,299 @@
+{
+ "protocol": "atanor_os/WORLD_A_PROTOCOL.md EM1-U",
+ "problems_at_6000": 191,
+ "per_being": {
+  "object_9512": {
+   "problems": 47,
+   "displaced": 4,
+   "restored": 4
+  },
+  "object_9513": {
+   "problems": 48,
+   "displaced": 4,
+   "restored": 4
+  },
+  "side_9702": {
+   "problems": 48,
+   "displaced": 5,
+   "restored": 5
+  },
+  "side_9703": {
+   "problems": 48,
+   "displaced": 6,
+   "restored": 6
+  }
+ },
+ "recovery_came": {
+  "n": 6,
+  "lived_right": 0.333,
+  "restored_right": 0.333,
+  "ranking_changed": 1,
+  "wrong_to_right": 0,
+  "right_to_wrong": 0
+ },
+ "recovery_missed": {
+  "n": 13,
+  "lived_right": 0.692,
+  "restored_right": 0.538,
+  "ranking_changed": 4,
+  "wrong_to_right": 1,
+  "right_to_wrong": 3
+ },
+ "all": {
+  "n": 19,
+  "lived_right": 0.579,
+  "restored_right": 0.474,
+  "ranking_changed": 5,
+  "wrong_to_right": 1,
+  "right_to_wrong": 3
+ },
+ "cases": [
+  {
+   "being": "object_9512",
+   "form": "side",
+   "came": false,
+   "own_right": true,
+   "restored_reads": 8,
+   "margin_restored": 0.0079,
+   "margin_as_lived": 0.0009,
+   "ranking_changed": false,
+   "proposed": 1,
+   "next_hand": 1,
+   "next_right": true
+  },
+  {
+   "being": "object_9512",
+   "form": "side",
+   "came": false,
+   "own_right": true,
+   "restored_reads": 4,
+   "margin_restored": 0.0342,
+   "margin_as_lived": 0.0339,
+   "ranking_changed": false,
+   "proposed": 1,
+   "next_hand": 2,
+   "next_right": true
+  },
+  {
+   "being": "object_9512",
+   "form": "side",
+   "came": false,
+   "own_right": true,
+   "restored_reads": 3,
+   "margin_restored": 0.0074,
+   "margin_as_lived": 0.0342,
+   "ranking_changed": false,
+   "proposed": 1,
+   "next_hand": 2,
+   "next_right": true
+  },
+  {
+   "being": "object_9512",
+   "form": "side",
+   "came": false,
+   "own_right": false,
+   "restored_reads": 1,
+   "margin_restored": -0.0532,
+   "margin_as_lived": -0.0114,
+   "ranking_changed": false,
+   "proposed": 2,
+   "next_hand": 2,
+   "next_right": false
+  },
+  {
+   "being": "object_9513",
+   "form": "object",
+   "came": false,
+   "own_right": true,
+   "restored_reads": 1,
+   "margin_restored": -0.0177,
+   "margin_as_lived": 0.0481,
+   "ranking_changed": true,
+   "proposed": 2,
+   "next_hand": 2,
+   "next_right": false
+  },
+  {
+   "being": "object_9513",
+   "form": "object",
+   "came": true,
+   "own_right": true,
+   "restored_reads": 3,
+   "margin_restored": -0.0278,
+   "margin_as_lived": -0.0344,
+   "ranking_changed": false,
+   "proposed": 2,
+   "next_hand": 1,
+   "next_right": true
+  },
+  {
+   "being": "object_9513",
+   "form": "object",
+   "came": true,
+   "own_right": true,
+   "restored_reads": 2,
+   "margin_restored": 0.0418,
+   "margin_as_lived": -0.0105,
+   "ranking_changed": true,
+   "proposed": 1,
+   "next_hand": 1,
+   "next_right": true
+  },
+  {
+   "being": "object_9513",
+   "form": "side",
+   "came": false,
+   "own_right": true,
+   "restored_reads": 1,
+   "margin_restored": -0.0307,
+   "margin_as_lived": 0.0729,
+   "ranking_changed": true,
+   "proposed": 2,
+   "next_hand": 2,
+   "next_right": false
+  },
+  {
+   "being": "side_9702",
+   "form": "object",
+   "came": false,
+   "own_right": true,
+   "restored_reads": 1,
+   "margin_restored": -0.1454,
+   "margin_as_lived": -0.0407,
+   "ranking_changed": false,
+   "proposed": 2,
+   "next_hand": 2,
+   "next_right": true
+  },
+  {
+   "being": "side_9702",
+   "form": "object",
+   "came": false,
+   "own_right": false,
+   "restored_reads": 3,
+   "margin_restored": -0.1372,
+   "margin_as_lived": -0.1918,
+   "ranking_changed": false,
+   "proposed": 2,
+   "next_hand": 2,
+   "next_right": false
+  },
+  {
+   "being": "side_9702",
+   "form": "side",
+   "came": true,
+   "own_right": false,
+   "restored_reads": 1,
+   "margin_restored": -0.0418,
+   "margin_as_lived": -0.0419,
+   "ranking_changed": false,
+   "proposed": 2,
+   "next_hand": 2,
+   "next_right": false
+  },
+  {
+   "being": "side_9702",
+   "form": "side",
+   "came": true,
+   "own_right": false,
+   "restored_reads": 3,
+   "margin_restored": -0.1895,
+   "margin_as_lived": -0.1477,
+   "ranking_changed": false,
+   "proposed": 2,
+   "next_hand": 2,
+   "next_right": false
+  },
+  {
+   "being": "side_9702",
+   "form": "side",
+   "came": true,
+   "own_right": false,
+   "restored_reads": 2,
+   "margin_restored": -0.182,
+   "margin_as_lived": -0.1344,
+   "ranking_changed": false,
+   "proposed": 2,
+   "next_hand": 2,
+   "next_right": false
+  },
+  {
+   "being": "side_9703",
+   "form": "object",
+   "came": false,
+   "own_right": true,
+   "restored_reads": 1,
+   "margin_restored": 0.0163,
+   "margin_as_lived": -0.031,
+   "ranking_changed": true,
+   "proposed": 1,
+   "next_hand": 2,
+   "next_right": true
+  },
+  {
+   "being": "side_9703",
+   "form": "object",
+   "came": false,
+   "own_right": true,
+   "restored_reads": 1,
+   "margin_restored": -0.0011,
+   "margin_as_lived": -0.0587,
+   "ranking_changed": false,
+   "proposed": 2,
+   "next_hand": 2,
+   "next_right": true
+  },
+  {
+   "being": "side_9703",
+   "form": "object",
+   "came": false,
+   "own_right": true,
+   "restored_reads": 2,
+   "margin_restored": -0.0192,
+   "margin_as_lived": -0.0102,
+   "ranking_changed": false,
+   "proposed": 2,
+   "next_hand": 1,
+   "next_right": false
+  },
+  {
+   "being": "side_9703",
+   "form": "object",
+   "came": false,
+   "own_right": false,
+   "restored_reads": 2,
+   "margin_restored": 0.0096,
+   "margin_as_lived": 0.0208,
+   "ranking_changed": false,
+   "proposed": 1,
+   "next_hand": 1,
+   "next_right": false
+  },
+  {
+   "being": "side_9703",
+   "form": "side",
+   "came": true,
+   "own_right": false,
+   "restored_reads": 1,
+   "margin_restored": 0.052,
+   "margin_as_lived": 0.0054,
+   "ranking_changed": false,
+   "proposed": 1,
+   "next_hand": 1,
+   "next_right": false
+  },
+  {
+   "being": "side_9703",
+   "form": "side",
+   "came": false,
+   "own_right": false,
+   "restored_reads": 1,
+   "margin_restored": -0.0125,
+   "margin_as_lived": 0.042,
+   "ranking_changed": true,
+   "proposed": 2,
+   "next_hand": 2,
+   "next_right": true
+  }
+ ]
+}

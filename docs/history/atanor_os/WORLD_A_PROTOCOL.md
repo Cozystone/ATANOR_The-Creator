@@ -4099,3 +4099,284 @@ a relation that holds for only ~100 beats is not taken up at all. The learning s
 Three lines. What the developer gave: two lives that differ only in which relation can be used again; unforeseeable exchange in
 the test; a control of the same senses and budget. What the being got in its own life: ~55 problems lived; no relation taken up,
 even within a problem. What it carried to a new condition: nothing measurable (no double split, no gain against itself).
+
+## Astra's reply 26 (2026-11-29): change the structure now - a two-speed event memory, joined to the real body at the six-choice world
+She withdrew her own priority (6 / 30 / 60 first): more time is not shown to be the answer by two failures. She built a CPU prototype
+(synthetic senses, two hands, the outcome handed over at the end of a choice): the SLOW part learns how well a past act, its outcome
+and the change of senses since then foretell the outcome of the act now; the FAST part is the last single event, replaced at once.
+On unseen pairs, second choice right with the first outcome kept / with the same first outcome flipped: object life .741 / .295,
+side life 1.00 / .00 (16 seeds, 55 problems, 330 choices each; then weights fixed). She marks its limits herself: designer-made
+feature (the change between two senses), the outcome handed over, two hands, random acts while learning; not comparable to HL1's .46.
+The decision handed to me: take 30 / 60 off the main line; join this memory to the body of the present six-choice world - catch
+the eye's actual output and the hand component when a gesture begins, keep the outcome attributed from the body's own lack changes,
+and at the next choice read the present senses with that one event to compare what the hand candidates foretell for the insides.
+The judge's object number, the moment a choice is taken and the right answer must NOT stand in for that link. Two judgments: at a
+problem not met, does one first outcome make the second choice better; and in an identically grown body, does shuffling only the
+last event take the gain away. If both stand, the next investment is moving the same memory to other gestures and senses.
+Note: the WP1 tools (tools/wp_life.py, tools/wp_gru.py, with the two alignment fixes she asked for) were built and their smoke run
+stopped when this reply came; they stay unrun. Her prototype file lies under the folder this work does not touch; it was not opened.
+
+## EM1: the two-speed event memory in the real body (registered before any life)
+The organ (atanor_os/emerge/event_memory.py), at the motor-candidate seat in place of Astra's scene-1 record; nothing else of the
+being changed. FAST: the last settled event - the being's inner input (what its eye and insides handed on) on the beat before a hand
+gesture began, the hand, and the outcome. The outcome is what the lacks did after that start, counted over the span the body's own
+past shows recovery comes (the mean lack change after a hand began, per lag up to 20; the lags at least half its deepest); settled
+as soon as that span has passed. SLOW: a small learner (two layers of 64) given the present inner input, a candidate hand, the
+fast event and the difference between the present input and the event's, trained to foretell a start's outcome, one step (with a
+replay of the last 400) each time an event settles. At a choice, ONLY if the being's own pick uses the hand, the organ proposes the
+same gesture with the hand it foretells better. No object number, no taken-choice signal, no answer reaches it.
+Device and lives as HL1 (six choices a problem), alignment checked in the run (presses where the arrangement seen at the choice was
+not the one taken: 0 in the smoke run). Independent beings: object life seeds 9501-9508, side life 9601-9608, 6,000 beats.
+Tests at beats 0, 3,000, 6,000 (fewer than HL1's four, to keep within the time; said here): the slow learner held fixed; 12 problems
+of never-shown things per form, three choices, exchange between first and second choice in exactly half, unforeseeable; one idle
+beat after the new things are set so the first choice sees them. At every problem, right after the first press, two branches from
+the same saved life: OWN (the organ keeps the event it just lived) and SHUFFLED (at the second choice the organ is handed an event
+drawn from another time of the same life). Read the second press.
+Judgment 1 (at 6,000, per being, its own life's test form): second choice right with OWN above .5, interval over the 8 beings above
+nil; and with first right / first wrong kept apart. Judgment 2: OWN minus SHUFFLED above nil, interval over beings above nil.
+Both on the own-relation form for both lives. Beside: HL1's beings (Astra's record) at the same device as the earlier baseline.
+Forecast: the side relation passes both (the hand is in the event and in the candidate); the object relation, which needs "the
+thing I took has moved" from the eye's difference, I am unsure of - perhaps above chance but weakly.
+
+## Astra's reply 27 (2026-11-29, while EM1 runs; she read the code, ran nothing): what to read in EM1, and the next path
+(1) For EM1 the thing to know first is WHICH event the organ held at the second choice: the world takes a press whenever the
+device is free and a hand is held, while the organ opens an event only when the hand component BEGINS; so the judge's first press
+and the body's first event can differ, and the test branches right after the press. A changed second hand shows "the content of
+recent memory moved the act"; "BECAUSE of the first outcome" needs that the event holding that outcome was settled and read before
+the second choice. My note: em_life does not log this; it is read in a short diagnostic after the runs, not changed mid-run.
+(2) The tangled part of the code is the end of choosing (proposal -> self.cur -> credit -> random tries -> gesture mapping -> later
+paths may rewrite act or self.cur): first make proposal / choice / execution explicit and show in one place what each learner
+credits - not delete behaviour rules. (3) First target for removing duplication: the life loop of the experiment tools (pair_life,
+em_life: body, choose-act-sense, death, save / restore, rewiring after restore); the common boundary is "what was executed and
+observed"; accepted as behaviour-preserving if the same seed gives the same first death, the same next act after a restore and the
+same next learning update.
+The moment to aim at, shortest: at an unseen device the being that has just checked acts at once, one without that evidence checks
+first; flipping one answer changes the next act; at another device with another means of checking, past experience cuts trial and
+error. Fastest path: reuse AU1 - (i) can it use an answer (one answer given free at the same moment of the same being; does the
+first hand differ rightly after the sound is gone); (ii) does it get the answer when needed (sounding when stale vs just checked,
+and wholeness with the breath cost; answers shuffled at the same rate take the gain away); (iii) does the past cut learning of a new
+means. One capability change only: the fast event also keeps the short change of senses an act opened (EM1 keeps x_after unused),
+read in foretelling other gestures' outcomes too. Precedents: Wang 2018, Call & Carpenter 2001, Daw et al. 2011 (a device where
+"always ask", "repeat the last success" and "react to the answer sound" give different predictions). Not yet a demonstrated moment.
+
+## Astra's reply 28 (2026-11-29, while EM1 runs): what to resemble in people, and where the code narrows the answer
+Principle: resemble the CONDITIONS that let people act intelligently, choose the means to suit the device. Kept because they are
+the vision: wants from the body's own needs; telling lived from seen; yesterday's experience carried into today's judgment across
+bodies. Tested, kept only if they cut trial and error at unseen problems at the same lived budget: fast and slow memory, curiosity,
+attention, forgetting, replay in sleep. Device strengths used freely: exact save, docking, time stamps, compute when needed.
+Efficiency counts both the cost of a beat and the cost of a life until a new ability. A rich body may be given; an answer must not
+be wired in. Human-level intelligence, human-like character and consciousness are judged separately.
+Her reading of the code (adb6459a; s3_e/mind.pt opened on CPU):
+ - kept: the body contract and whole() (1 - mean squared lack) as the starting point of what matters; core.keep() storing relief
+   with the senses and gesture of the moment (s3_e's innate relief, core.rel_inn, sums to 0 - grown weights and memories are an
+   inherited ability, booked apart); EM1's function (keep what was long learned, mend by the evidence of now), not its two-hand form;
+ - narrowing: Going.own_goal() - when a lack passes .3 the being aims at the PLACE where that channel was best; the strategy "the
+   answer to a need is somewhere to go" is a designer's, on by default in s4_kin; to be kept as one candidate, so that listening,
+   using the hand or asking may compete by experience;
+ - EM1 holds the scope of the question: only when the being already chose to use the hand, hand 1 against hand 2, an event opened
+   when the hand component begins, outcome within 20 beats. If it passes it shows "recent experience improved which of two hands";
+   finding another means of getting information cannot be tested by it. The world's good_obj / good_side are used only for the
+   rises and the scoring, never as EM1's input;
+ - ONE JUDGE broken: EM1 learns the SUM of the lacks' fall; the being's whole() squares the lacks. Lowering a lack .9 -> .8 and
+   .2 -> .1 count the same to EM1 and not to the being. EM1's hand test stays valid; it is not "chosen by the same judge as the
+   being". First line to unify in the next structure (EM1's results kept as they are).
+ - device-fitting: exact save and restore for branches; Mind.rest() already does the large learning when resting and books what
+   exceeded its cap (rest_lost); EventMemory's list slicing could be a ring (not measured as a bottleneck).
+Her decision for me: finish EM1 as registered, read as "the effect of the last experience on the choice between two hands". Next,
+two changes apart: first, where EM1's lack-fall and the being's change of wholeness rank candidates differently - unify the judge;
+then keep the short sense opened by an act in the event so other gestures can read it. First test at AU1: does one answer heard
+and gone change the next hand; then does it check when it does not yet know; then does a past life cut trial and error when the
+means of checking changes at a new device. The place skill is kept; which of hand, place or sound is the answer is never decided
+outside choice.
+
+## Astra's reply 29 (2026-11-29): her four CPU prototype experiments, criteria written first, 16 paired seeds each (her prototype; synthetic senses; not the being)
+(a) one judge: with lacks .90 / .25 the learner taught by the SUM of lack fall chose the hand filling the shallow lack by .16, the
+one taught by the change of WHOLENESS the hand filling the deep lack by .12 - 16 of 16; with .60 / .60 they chose alike; deaths 0
+for both in 3,000 beats (floor). The ranking does turn; a survival gain is not shown in that world.
+(b) checking when one needs to: with a valid cue, looking before the first choice 25%, before the second 0%; with shuffled cues
+0% / 0%; both bars per seed met in only 4 of 16 - NOT met: selective checking appeared in some seeds, not as a stable ability.
+(c) an uncontrollable past: after one forced failure in a new task, switching hands took 0.09 beats after a controllable life and
+8.95 after a yoked (replayed) one, still 0.09 / 7.31 in problems 5-12; but delay, less checking and slower switching all in the
+expected direction in both spans in only 1 of 16 - a lasting history effect on switching remains; the functional-emotion bar NOT
+met (a habit of the particular hand explains it as well).
+(d) replacing the memory link with its recording: when the things change sides AFTER the first event, the recording equals the
+live memory (74.3% both) - the original criterion not met; where the first hand's OUTCOME itself differed, the memory holding the
+new outcome gave 67.1%, the recording of the old 29.3%; before learning both 51.0% - learning made the last outcome be used.
+Her limits: (b) and (c) use +1 / -1 outcomes, not the being's continuous wholeness; no claim about the body, voice or consciousness.
+Her decisions for me: (1) if own and shuffled stay alike in EM1, diagnose first, read backwards from the second hand, each step over
+the cases that passed the step before: was an event opened for the first press -> settled with the first outcome in time -> read by
+choice -> did reading another change the candidates' ranking -> did the final hand follow. (2) Then ONE first change by what the
+diagnosis shows: events seldom ready -> event boundary and attribution (a start point only from a sense the body really gets that
+foretells the outcome's time better than the gesture start - not wiring a skin place by hand); ready and read -> re-score the same
+event and candidates under both judges and see how much the ranking moved in that life; ranking moved but the hand stayed -> the
+execution path of choice. (3) Then AU1: does a free short answer, given at the same moment of the same being, split the hand
+rightly after the sound is gone - before any asking.
+
+## EM1-D prepared (not yet run): the diagnosis chain Astra set, in a separate tool (tools/em_diag.py)
+The running lives import tools/em_life.py and atanor_os/emerge/event_memory.py at every new being, so neither is touched while they
+run; em_diag.py is a copy of em_life.py with the organ watched (a subclass writes down each event opened, each settle with its
+outcome, each time choice reads it). At the second press of each test problem, read backwards, each step over the cases that passed
+the step before: an event opened for the first press (between the previous press and that press, same hand; beats from its start
+to the press kept) -> settled before the second press, and the outcome it held -> read by choice with that event as the fast one ->
+whether an event from another time of the life would have changed which hand the organ ranks first -> whether the hand pressed
+followed the organ's proposal. To run on fresh beings once EM1 is done (a CPU run was tried and stopped at loading - the being's
+files load onto the GPU somewhere outside Mind.load; not pursued). The viewer was taken down: with the two EM1 lanes the GPU stood
+at 15.4 of 16.3 GB.
+EM1, said while running: at 21:11 the two lane processes held 19-20 GB of memory each (14 GB of 62 free), growing at each test of
+whole-life copies. The side lane was stopped (being 9602, mid-life; it is rerun from its start, same seed); a garbage collection after
+every restore was added to tools/em_life.py and tools/em_diag.py - memory only, nothing the being sees or does changes; the beings
+from 9503 and 9602 on run with it, 9501, 9601 and 9502 without. The viewer stays down until EM1 is done.
+
+## Astra's reply 30 (2026-11-29): the diagnosis does not wait for the whole of EM1
+8 + 8 stays (it judges how consistent an effect is); but "did the second choice have the chance to read the event holding the first
+outcome" is a question of the path and can be answered on one being. So at the next free GPU place, the diagnosis copy runs first:
+cases where first outcome -> settled event -> read at the second choice hold, and cases where it breaks; tries with no first outcome
+kept in the denominator; one seed's diagnosis only narrows the candidates. The memory fix is checked by a same-seed short branch
+(old and new: same gestures, same changes of the insides, same choice right after a restore) and memory is read as the value right
+after each restore over repeated restores (rising or level). If it rises, one lane only; if trajectories part, old and new reported apart.
+Done now: EM1-D on one fresh being (side life, seed 9701, 6,000 beats, tests at 0 and 6,000) as the third GPU process (viewer down;
+two EM1 lanes); memory after each restore logged.
+
+## EM1-D result (one being, side life, seed 9701; tools/results/em1d_side_9701.json) - the chain breaks at READING, not at the event
+48 test problems (tests at beat 0 and 6,000, both forms). Read backwards from the second press, each step over the cases before:
+| step | cases |
+|---|---|
+| an event opened for the first press (same hand, after the previous press) | 41 of 48 |
+| settled before the second press, holding the first outcome | 35 of 41 (it held the outcome rightly: about +.29 after a recovery, -.008 / -.016 - the drain - after none) |
+| choice consulted the organ with THAT event as the fast one | **10 of 35** |
+| - of the 25 not read: the organ was never consulted before the second press | 16 |
+| - consulted, but the fast slot held a later event (a hand start during the busy beats, settled with no outcome) | 9 |
+| an event from another time of the life would have changed the organ's ranking of the hands | 2 of 10 |
+| the hand pressed followed the organ's proposal | 8 of 10 |
+Narrowing (one seed; no effect claimed): the event boundary and the attribution work - the first outcome is held in time. The breaks
+come after: (1) in 16 of 35 the second press came by a path of choice that never asked the organ (the being's own pick did not use the
+hand at a due moment, or the press came from a gesture already held); (2) in 9 the one fast slot was overwritten by a hand start that
+the device did not take; (3) where it was read, the slow learner's ranking hardly depends on the fast event (2 of 10). So of Astra's
+three branches this is "events ready, not read": the first change, if one, is in how choice reaches the organ and in which event is
+kept - not the boundary and not (yet) the judge.
+Memory with the collection after each restore (102 restores): RAM 1.95 -> 2.19 GB and level over the last 30; GPU reserved 1.71 ->
+3.30 GB and level. Stable.
+Same-seed check of the memory fix: old and new gave the same life in a 500-beat run but not the same test branches - and two runs of
+the NEW tool on the same seed differ from each other too (choices and tests). The lives are not bit-reproducible run to run on the GPU,
+with or without the fix, so the fix cannot be shown identical by this check; EM1's beings are reported old (9501, 9601, 9502) and new
+(the rest) apart, as Astra asked. Within one process a save and restore did give identical twins (XP1's check); across processes no.
+
+## Astra's reply 31 (2026-11-29): neither (a) nor (b) as written - first an upper-bound check
+(a) forcing the organ at every press would change the path the being chooses by itself - held. (b) "keep only events where a large
+outcome came" would erase exactly the expected recovery that did NOT come - not adopted as written. Her recount of EM1-D: the 10 of
+35 mixes beat 0 and beat 6,000; after learning, 20 ready, 5 read, 2 of 5 with a different ranking; at beat 0 the life's store was
+empty so the comparison ranking equals its own; and the event used for the ranking read and the one put in the shuffled branch were
+drawn separately - so 2 of 5 is sensitivity of ranking to memory content, not a shown behaviour change. Next: at a learned checkpoint,
+only where the first event was settled and then pushed out, put it back at the moment the original choice asks the organ - marked
+as an UPPER-BOUND diagnosis (the judge picks the event) - and read how the two hands' forecast gap, the ranking, the next hand and
+being right change; recovery came / did not, apart; one shared comparison event for the ranking read and the shuffled branch. If
+restoring the right memory does not better the choice, no new keeping rule is worth making; if it does, the learning criterion for
+keeping an event becomes "did keeping it foretell later outcomes better", which keeps recoveries and empty expectations alike. The
+10 never-asked cases are not failures in themselves: count "mistakes that reading would have avoided".
+
+## EM1-U: the upper-bound restore (registered before the run)
+tools/em_diag.py, extended: the shuffled branch now gets the same event the ranking was read against. Where, in the lived branch, the
+first event was settled and later the slot held another event at a moment choice asked, a third branch from the same saved life:
+at every moment choice asks the organ before the second press, if the slot does not hold the first event, the judge puts it back
+for that reading only. Read at the first such reading: forecast gap of the two hands restored / as lived, ranking changed or not, the
+hand proposed, the next hand pressed, right or not; split by whether recovery came after the first press.
+Fresh beings: side 9702, 9703; object 9512, 9513; 6,000 beats; tests at 0 and 6,000 with 24 problems a form. Read at 6,000 only.
+Bar for "restoring helps": next press right in the restored branch above the lived branch over the displaced cases (pooled over the
+four beings, said as a diagnosis - not an effect estimate); and how many of the lived branch's wrong second presses become right.
+
+## EM1 result - NOT met: neither judgment stands; the being's own last event does no better than one from another time
+tools/results/em1/ (16 independent beings), tools/results/em1_read.json. Presses where the arrangement seen was not the one taken: 0.
+At beat 6,000, own-relation test form, second press right (mean over beings, 95% interval over beings):
+| | OWN last event | SHUFFLED event | own minus shuffled | own, after a first right / wrong |
+|---|---|---|---|---|
+| object life, thing-test (8) | .45 [.37, .53] | .48 [.41, .57] | -.03 [-.08, +.01] | .53 / .34 |
+| side life, side-test (8) | .56 [.50, .64] | .58 [.52, .65] | -.02 [-.08, +.05] | .77 / .32 |
+Judgment 1 (own above .5 with the interval clear of it): object no; side touches .50 - not met. Judgment 2 (own above shuffled):
+no, in both lives (slightly the other way). The new-tool beings alone (6 + 7) read the same (-.03, -.02); the old-tool beings are
+too few to read apart (2 + 1). The side-test pattern "after right .77, after wrong .32" is the same-side habit HL1 showed (repeating a
+side is right after a right first choice in that form), not use of the outcome - the shuffled branch shows it equally.
+In the life itself, right in the last third: object lives .44-.56, side lives .42-.67.
+Read with EM1-D: the event holding the first outcome is ready in time, but reaches choice in about a quarter of the cases after
+learning (5 of 20), and where it does the ranking is sensitive to it only sometimes. EM1 as built does not change the being's second
+choice by its first outcome. The upper-bound check (EM1-U) is running and decides whether better keeping alone could have mattered.
+Three lines: what the developer gave - a two-speed memory at the motor seat, with no answer reaching it. What the being got in its
+own life - about 300 presses and 2,000 settled events a life; outcomes held rightly. What it carried to a new condition - nothing
+measurable (own = shuffled at things never shown).
+
+## Astra's prototype CT (2026-11-29; relayed by the founder; her CPU prototype, not the being; her files were not opened here): a past life used for CHECKING in a new body
+Two bodies: one moves its gaze and sees four synthetic image pieces; one sounds four postures through the separate voice organ's mouth and hears its
+own wave with its ear. On changing body the gesture indices are shuffled and each gesture is tried once to see what sense it
+makes (a short self-calibration). No answer, no useful-act number, no map between the bodies is given. Slow memory: which gesture
+in which scene, with which sense, was followed by better wholeness; fast memory: one cue seen or heard and gone, held to the next act.
+In the free version every check costs .02 of the store, and it learns from the real change of wholeness; no rule "check when unsure"
+and no bonus for checking. Results in the new body (24 paired seeds a direction; the free version on 24 new seeds):
+ check-then-choose test, first 12 problems: useful check 92.4% related life / 30.2% unrelated / 31.9% newcomer; wrong final choices
+ .92 / 5.00 / 5.38 (related vs newcomer: 4.46 fewer, paired 95% interval 3.79-5.13);
+ free choice of five gestures: when the answer is not yet known, first act a useful check 49.6% / 23.4% / 20.9%; when it is known,
+ first act straight to the right one 75.5% / 42.2% / 47.6%; failures or unfinished in the first 24 problems 30.4% / 50.5% / 40.5%
+ (10.1 points fewer than the newcomer, interval 0.5-18.6); the experienced moved more (2.06 against 1.80 a problem) - it spent its
+ acts on checking.
+Her limits: the common code of eye and ear was DESIGNED (one relative-difference function over four senses given to both bodies; the
+codes agreed 100%), so eye -> ear and ear -> eye are not two independent successes; gesture pieces and the four-sense boundary given;
+CPU prototype only. Controls: without the self-calibration in the new body, useful checks fell from 92.4% to 30.9%; with the new
+world's causation reversed, 4.9% in the first 12 problems - the past moves choice strongly and, when it is wrong, misleads strongly:
+carrying experience is shown, knowing when to doubt it is not.
+What she takes to the main line: not the score but the way - in a new body, try one's own gestures briefly and find old experience
+through the senses they make. The next bar: with the designed common code removed, does the being grow the correspondence from its
+own gestures and their outcomes, and still make fewer mistakes at problems not met.
+My note on how it bears on the main line: in her prototype the memory IS the chooser; in the being, EM1 showed the memory holding
+the outcome but reaching choice in about a quarter of the cases. The prototype shows what the memory can do once it decides; the
+being's open problem is still the path from memory to choice (EM1-U, running, reads the upper bound of that).
+
+## Astra's prototype UD (2026-11-29; relayed by the founder; CPU prototype, not the being): transfer remains with the designed common code removed
+Eye: 36-pixel images; ear: 22 acoustic values read from waves the separate voice organ really synthesised; each body groups its own senses from its own
+data; gesture numbers reshuffled; no "this sound is that picture", no simultaneous demonstration, no answer for calibration. In the new
+body 240 random gestures with what was sensed before and after; then the correspondence of senses (6) and gestures (5) is found that
+best explains, all at once, the changes seen from many starting points ("here this gesture takes me there, that one elsewhere");
+recovered in every seed tried; old judgments read through it. Newcomers got the same calibration and mapping, with no past to bring.
+24 paired seeds each direction (the same seeds both ways - not pooled to 28): at the FIRST problem in the new body, of the 14 that had
+not yet seen the answer, a useful check as the first act 8 of 14 with the related past, 2 of 14 as newcomer, in both directions -
+before any outcome of that problem. First 24 problems: useful first check 48.6% / 18.9% (eye -> ear), 48.4% / 19.6% (ear -> eye);
+wrong or unfinished 26.0% / 45.5%, 23.6% / 42.0%. Per-being paired gains +29.7 points [16.7, 42.0] and +28.8 [16.9, 40.3]; failures
+down with intervals clear of nil - both bars written before met. Correspondence shuffled (old learning kept): useful first check
+16.7% / 16.0% - the gain is not "a long life of any kind".
+Her limits: the common CAUSAL structure is left in the world (the calibration device has exactly corresponding six states and five
+acts under different looks and numbers); the numbers of states and acts are given; the matching algorithm is designed - the being
+found WHICH items correspond, not the idea of correspondence; the new problems are of a familiar family; the old body lived 1,200
+problems. When the new device's causal structure is also changed, the experienced fail more than newcomers (56.3%, 50.2%); cutting
+calibration from 240 to 18 kept much of the result in this small world. The open problem she names: knowing how far a relation may
+be carried - with only PART of the relations shared, bring what holds and hold back what does not, and still fail less than a newcomer.
+What she takes to the main line: not the complete map of a small world but the principle - use the changes one's own acts produce,
+not the look of the senses, as the key to memory.
+
+## Astra's prototype PD and a native port (2026-11-29; relayed by the founder; her work, separate branch codex/shared-life-fork - not merged here)
+Partial transfer (CPU prototype): in the new body one of five calibration links changed and, in two of four situations, which check
+is useful. Her first rule (lower a memory's weight when old expectation and new outcome differ) beat newcomers but failed MORE than
+plain transfer; the second asks "which old situation best foretold whether my insides improved when I just did this act in this
+sense", checked on 24 new paired seeds: failures in the first 24 problems selective / plain / newcomer: eye -> ear 18.2 / 22.4 /
+49.7%, ear -> eye 16.8 / 18.4 / 50.3% (vs newcomer intervals clear of nil; ahead of plain transfer only eye -> ear, ear -> eye's
+interval includes nil). In the changed situations, useful first check rose over the first and last eight meetings from 27 to 62% and
+22 to 63%; weight left on the old mapping .93 / .92 where relations held, .19 / .22 where they changed - the judge alone knew which.
+The changed relations stay within the existing three checking acts; inventing a never-met relation is not measured.
+Native port (s3_e's senses and gestures, the being's own whole() as value; 96 beats in each body, then joined to choice in the new
+one; 384 beats, one seed, the hand device): the organ was called 110 times and changed the proposal 77 times - the wiring reaches
+the act; presses right 8 of 21 with the port, 10 of 21 with old judgments zeroed - no gain; not adopted. Her next change: hand the
+transfer rule evidence in the events the body itself settles, not the change of wholeness at every beat (with the hand's outcome 8
+beats late, other gestures in between take the credit).
+My note: EM1's organ already settles such events from the body's own lack changes (EM1-D: the first outcome held rightly and in time
+in 35 of 41) - the two pieces fit: her selection rule fed with EM1's settled events.
+
+## EM1-U result - putting the right event back does not better the choice (an upper bound; tools/results/em1u_read.json)
+Four fresh beings, test at 6,000, 24 problems a form: 191 problems; the first event settled and then pushed out of the slot in 19
+(4-6 a being) - so a better keeping rule could reach at most about one problem in ten.
+| the first event put back at the moment choice asks | cases | second press right, as lived / restored | ranking changed | wrong -> right | right -> wrong |
+|---|---|---|---|---|---|
+| recovery came after the first press | 6 | .33 / .33 | 1 | 0 | 0 |
+| recovery did not come (the empty expectation) | 13 | .69 / .54 | 4 | 1 | 3 |
+| all | 19 | .58 / .47 | 5 | 1 | 3 |
+Read by the rule fixed before: restoring the right memory does not make the choice better (if anything slightly worse) - no new rule
+for keeping events is worth making. The event arrives; what it carries to the judgment does not help. This agrees with what Astra
+found in her native port the same evening: what is passed on from an event to the next choice is the hand and the sign of the
+outcome only - the senses before the act are dropped, and with them anything that could tell a moved thing.
+Three lines: what the developer gave - a judge's restore of the right event at the right moment. What the being got in its own life -
+the settled events of a 6,000-beat life. What it carried to the new condition - with the right event in hand, no better second press.
