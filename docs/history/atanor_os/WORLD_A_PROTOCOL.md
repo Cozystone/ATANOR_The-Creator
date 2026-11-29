@@ -2937,3 +2937,78 @@ going back to hold off -.01 [-.07, .06]; after a wait, going to the other input 
 Today's cells hold 6-18 faults and cannot be read. So the present being (with Astra's record) uses ONE outcome in one way: an
 answered switch makes it stay somewhat more. An empty wait does not send it to the other input, and an empty switch does not send
 it back to hold off. The next accepted press comes 7-9 beats after the outcome in every cell - as soon as the device is free.
+
+## Astra's reply 8 (2026-11-29): the touch is put in the world - one paired device, one development reading; memory organ on hold
+FQ0 is frozen as the device that does not tell the body its press was taken. Her large gain rested on `accepted`, which the body
+cannot see: it stays as the judge's upper bound. The bottleneck named now: the body cannot steadily tell, from its own senses, the
+moment from which an answer is worth expecting. Cap: one touch device pair, one development reading. If it fails: no wiring of
+the skin by hand, no more lever senses - on to mouth and ear. If it passes: one behaviour judgment in a development copy (after an
+unanswered first check, do acts that can split the remaining explanations increase; main = the next gesture TRIED, secondary = the
+next press the device took), then mouth and ear all the same. FQ1-R's +.15 is a contrast of two observed conditions, not a causal effect.
+
+## TC1: the paired device with touch, and which sense the body's own record would start from (registered before any run)
+Device (tools/device_fault.py --touch 1; FQ0 untouched without the flag): the same two levers and faults. What happens between hand
+and lever goes to the one unused place of the skin: nothing while no hand gesture; a GIVE (.5) on the beat the lever travels under
+the hand; a hard STOP (1.0) while the hand pushes a lever that is down and locked (the 16 busy beats). The lever travels whenever it
+is free and pushed - whether or not anything will follow. Today in this device: the same hands, a wiring not met before (the answer
+12 beats after the press instead of 8, the working lever swapped), faults as before.
+Scripted check of the skin first (no being): (a) hand on a locked lever -> stop, never give; (b) lever travels on a lever whose
+wiring brings nothing (moved fault, the old lever; dead) -> the same give as when a rise follows. Pass: the skin follows contact and
+travel exactly, and the share of gives followed by a rise is the same number it would be without touch (it foretells nothing).
+The life: s3_e with Astra's scene-1 record, the FQ0 recipe, seed 9952, 48 bodies, 6,000 + 1,200 beats, once. Logged per beat by
+COPYING what the body is given (the raw list handed to its organs: the vector channels whole, the ears, the picture as 24 coarse
+patches) - the world is not drawn again; a hash of every act and store is compared between a short run with and without the log.
+The reading (tools/sense_anchor.py; on the log only; not connected to choice). Target at EVERY beat of every body: does a rise of its
+own lacks happen at this beat. Predictors, each learned online per body from the past only, scored on the same beats:
+ G  gestures only - beats since each hand gesture last began;
+ G+s  the same plus, for ONE nameless sense s, beats since s last changed while a hand gesture was made (per gesture);
+ G+s~  the same with the times of s's changes shifted within the body's life (gestures kept).
+Every logged sense is treated alike; the learner is given no place numbers, no `accepted`, no fault kinds. The sense is PICKED by the
+gain of G+s over G on beats before 3,000, and judged on beats 3,000-6,000 and on today's unseen wiring.
+Pass, all of: (1) the picked sense cuts the squared error by at least 10% on the held part and on today, in at least 40 of 48
+bodies; (2) its shifted twin gains nothing (under 1%); (3) judge's look afterwards only: the picked sense is one that follows the
+hand and lever, not sight swaying with the hand. Also reported, not gated: the gain against the judge's upper bound (`accepted` as
+the start), and how long a false expectation is kept - after a fault begins, how many unanswered gives until the predicted chance
+of a rise has halved.
+Forecast: the skin's give is picked; gain 20-40%; sight is not picked because knowing the gesture already explains its swaying.
+I am less sure of today: the lag learned at 8 must be relearned at 12 inside 1,200 beats.
+
+## TC1, before the life is read: the skin check, the hash, and the learner's rate fixed on OTHER data
+Skin check (tools/results/tc1_skin_check.json; a hand pushing the first lever on half the beats, 16 bodies a kind, 600 beats): the
+give comes exactly when the lever travels, the stop exactly when a locked lever is pushed, nothing without a hand, the rest of the
+skin unchanged - in all three kinds alike (gives on 5.6% of beats in each). Gives followed by a rise 8 beats later: 1.00 where the
+lever answers, .00 on the moved device's old lever, .00 on the dead one; stops: .00 everywhere. The touch follows hand and lever and
+foretells nothing. PASS.
+Hash: a short life (16 bodies, 700 beats) with and without the sense log and trace gives the same sha256 over every act and store.
+The learner: an online logistic record per body (one weight per gesture and lag up to 40 beats, the same for the sense's changes;
+"changed" = more than half that sense's usual beat-to-beat change, upward and downward kept apart - 136 candidates from 68 senses).
+Its rate was set on the FQ0-T trace, not on this life: at .1 the judge's upper bound gains only 11-28%, at 1.0 the gesture-only
+record becomes worse than a constant; .3 is taken (upper bound 24-37% there). On that trace gestures alone predict no better than a
+constant (.0196 against .0193) - so the baseline G is in effect "knows nothing". Known limit, said before reading: a give that
+BEGINS a gesture (a third of them) changes the skin upward like any gesture start, so the downward change catches about two thirds.
+
+## TC1 result - FAILS as registered: the sense is found and holds on the lived wiring; on the wiring not met before the gain is gone
+The life (s3_e + Astra's record, touch device, seed 9952): deaths 396 / 90, rises 7,103 / 1,600, accepted presses 15,328 / 2,995,
+793 faults (FQ0 without touch: 366 / 62) - the touch did not help the life by itself. Own-lack rise agrees with the judge's .994.
+The reading (tools/results/tc1_read.json; 136 candidates; picked on beats before 3,000; gain = cut of squared error against gestures only):
+| | picked on (<3,000) | held part (3,000-6,000) | today, wiring not met (answer at 12, lever swapped) |
+|---|---|---|---|
+| PICKED, unnamed: skin place 19 going down (fires on 4.0% of beats) | +14.1%, 48 / 48 bodies | **+21.0%, 48 / 48** | **-6.6%, 7 / 48** |
+| the same with its times shifted | +0.7% | +0.05% | +0.3% |
+| judge's upper bound (`accepted` as the start) | +23.6% | +29.8%, 48 / 48 | -4.0%, 12 / 48 |
+| second: skin place 19 going up (gesture starts, a third of gives among them) | +10.3% | +15.2%, 48 / 48 | -5.0% |
+| best of sight and felt motion | -0.03% | -0.15% | |
+By the registered conditions: (1) held part MET (21%, 48 of 48), today NOT met; (2) met (shifted twin +0.05%); (3) met - the learner,
+given no place and no flag, picked the place where hand and lever meet, and no sight or motion sense gains anything (as forecast:
+knowing the gesture explains their swaying). All of (1)-(3) were required: TC1 FAILS, on today alone.
+What today's failure is: the judge's upper bound fails there too (-4.0%). The record holds "a rise 8 beats after the give"; today
+the rise comes at 12, and inside 1,200 beats the old expectation costs more than the new one gains. It is not the sense that fails
+on the new wiring but the fixed lag of the expectation. I forecast doubt here; it is worse than doubt.
+A flaw of my reading, harmless this time: the lacks' own rise ("bedrock going up", third and fourth by pick gain, +23% held and
+today) is the target itself seen on the same beat - a candidate that should not have been among the 136. It was not picked.
+The false expectation (yesterday, picked record): predicted chance of a rise 8 beats after an answered give in normal times .23;
+after the 1st unanswered give of a fault .25, 4th .18, 8th .12 - it halves only after about eight unanswered gives (some 140 beats,
+most of a fault). The expectation is held long.
+By Astra's cap (one device pair, one reading): no wiring of the skin by hand, no further lever senses, no behaviour judgment here.
+Next is mouth and ear. What TC1 leaves for it: the picking rule works (gain beyond knowing the gesture; shifted control); the
+record's timing must not be a fixed lag learned once; an expectation must be let go faster than eight empty tries.

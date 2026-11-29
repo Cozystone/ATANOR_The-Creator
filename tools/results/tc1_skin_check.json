@@ -1,0 +1,30 @@
+{
+ "protocol": "atanor_os/WORLD_A_PROTOCOL.md TC1 skin check",
+ "give_exactly_when_the_lever_travels": true,
+ "stop_exactly_when_pushing_a_locked_lever": true,
+ "nothing_when_no_hand": true,
+ "rest_of_the_skin_unchanged": true,
+ "by_kind": {
+  "answering": {
+   "gives": 533,
+   "stops": 4270,
+   "share_of_beats_with_a_give": 0.0563,
+   "gives_followed_by_a_rise_8_beats_later": 1.0,
+   "stops_followed_by_a_rise_8_beats_later": 0.0
+  },
+  "moved, the old lever pushed": {
+   "gives": 530,
+   "stops": 4087,
+   "share_of_beats_with_a_give": 0.056,
+   "gives_followed_by_a_rise_8_beats_later": 0.0,
+   "stops_followed_by_a_rise_8_beats_later": 0.0
+  },
+  "dead": {
+   "gives": 538,
+   "stops": 4246,
+   "share_of_beats_with_a_give": 0.0568,
+   "gives_followed_by_a_rise_8_beats_later": 0.0,
+   "stops_followed_by_a_rise_8_beats_later": 0.0
+  }
+ }
+}

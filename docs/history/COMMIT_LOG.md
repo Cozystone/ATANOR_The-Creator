@@ -1515,3 +1515,4 @@
 - 2026-11-29 `21564e77` export: copy the per-beat trace arrays as they are
 - 2026-11-29 `7a0f9f10` Astra's check before the revision: the body does not feel that the device took its press - the first broken link at this device is sensing, not memory; FQ1-R: the act after the first outcome (baseline of the new main measure); no development copy built
 - 2026-11-29 `5724707a` export list: the after-outcome reading
+- 2026-11-29 `a5716c68` TC1: the touch device and the sense-picking reading - the unnamed learner picks the hand-lever skin place (+21% held, 48/48; shifted twin 0), but on the unseen wiring the gain is gone (-6.6%; the judge's upper bound too): FAILS as registered; on to mouth and ear

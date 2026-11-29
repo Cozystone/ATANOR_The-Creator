@@ -1,0 +1,1458 @@
+{
+ "protocol": "atanor_os/WORLD_A_PROTOCOL.md TC1",
+ "bodies": 48,
+ "beats": 7200,
+ "senses": 68,
+ "candidates": 136,
+ "target_base_rate": 0.0188,
+ "own_lack_rise_agrees_with_judge_rise": 0.9936,
+ "squared_error_of_gestures_only": {
+  "pick": 0.01924,
+  "held": 0.01816,
+  "today": 0.01758
+ },
+ "picked": {
+  "candidate": "skin place 19 going down",
+  "share_of_beats_it_fires": 0.04,
+  "real": {
+   "pick": {
+    "gain_mean": 0.1409,
+    "bodies_improved": 48
+   },
+   "held": {
+    "gain_mean": 0.2102,
+    "bodies_improved": 48
+   },
+   "today": {
+    "gain_mean": -0.0662,
+    "bodies_improved": 7
+   }
+  },
+  "times_shifted": {
+   "pick": {
+    "gain_mean": 0.0069,
+    "bodies_improved": 44
+   },
+   "held": {
+    "gain_mean": 0.0005,
+    "bodies_improved": 18
+   },
+   "today": {
+    "gain_mean": 0.0028,
+    "bodies_improved": 22
+   }
+  }
+ },
+ "judge_upper_bound_accepted": {
+  "pick": {
+   "gain_mean": 0.2359,
+   "bodies_improved": 48
+  },
+  "held": {
+   "gain_mean": 0.2983,
+   "bodies_improved": 48
+  },
+  "today": {
+   "gain_mean": -0.0404,
+   "bodies_improved": 12
+  }
+ },
+ "top_by_pick_gain": [
+  {
+   "candidate": "skin place 19 going down",
+   "fires": 0.04,
+   "real": {
+    "pick": {
+     "gain_mean": 0.1409,
+     "bodies_improved": 48
+    },
+    "held": {
+     "gain_mean": 0.2102,
+     "bodies_improved": 48
+    },
+    "today": {
+     "gain_mean": -0.0662,
+     "bodies_improved": 7
+    }
+   },
+   "times_shifted": {
+    "pick": {
+     "gain_mean": 0.0069,
+     "bodies_improved": 44
+    },
+    "held": {
+     "gain_mean": 0.0005,
+     "bodies_improved": 18
+    },
+    "today": {
+     "gain_mean": 0.0028,
+     "bodies_improved": 22
+    }
+   }
+  },
+  {
+   "candidate": "skin place 19 going up",
+   "fires": 0.0896,
+   "real": {
+    "pick": {
+     "gain_mean": 0.1032,
+     "bodies_improved": 48
+    },
+    "held": {
+     "gain_mean": 0.1524,
+     "bodies_improved": 48
+    },
+    "today": {
+     "gain_mean": -0.0495,
+     "bodies_improved": 3
+    }
+   },
+   "times_shifted": {
+    "pick": {
+     "gain_mean": 0.0036,
+     "bodies_improved": 35
+    },
+    "held": {
+     "gain_mean": -0.0015,
+     "bodies_improved": 13
+    },
+    "today": {
+     "gain_mean": -0.0034,
+     "bodies_improved": 13
+    }
+   }
+  },
+  {
+   "candidate": "bedrock 2 going up",
+   "fires": 0.0113,
+   "real": {
+    "pick": {
+     "gain_mean": 0.091,
+     "bodies_improved": 48
+    },
+    "held": {
+     "gain_mean": 0.2313,
+     "bodies_improved": 48
+    },
+    "today": {
+     "gain_mean": 0.2272,
+     "bodies_improved": 47
+    }
+   },
+   "times_shifted": {
+    "pick": {
+     "gain_mean": 0.0012,
+     "bodies_improved": 34
+    },
+    "held": {
+     "gain_mean": 0.0008,
+     "bodies_improved": 25
+    },
+    "today": {
+     "gain_mean": 0.0001,
+     "bodies_improved": 17
+    }
+   }
+  },
+  {
+   "candidate": "bedrock 1 going up",
+   "fires": 0.0107,
+   "real": {
+    "pick": {
+     "gain_mean": 0.0853,
+     "bodies_improved": 48
+    },
+    "held": {
+     "gain_mean": 0.23,
+     "bodies_improved": 48
+    },
+    "today": {
+     "gain_mean": 0.2302,
+     "bodies_improved": 47
+    }
+   },
+   "times_shifted": {
+    "pick": {
+     "gain_mean": 0.0013,
+     "bodies_improved": 35
+    },
+    "held": {
+     "gain_mean": 0.0009,
+     "bodies_improved": 31
+    },
+    "today": {
+     "gain_mean": -0.0002,
+     "bodies_improved": 16
+    }
+   }
+  },
+  {
+   "candidate": "skin place 8 going up",
+   "fires": 0.0,
+   "real": {
+    "pick": {
+     "gain_mean": 0.0,
+     "bodies_improved": 0
+    },
+    "held": {
+     "gain_mean": 0.0,
+     "bodies_improved": 0
+    },
+    "today": {
+     "gain_mean": 0.0,
+     "bodies_improved": 0
+    }
+   },
+   "times_shifted": {
+    "pick": {
+     "gain_mean": 0.0,
+     "bodies_improved": 0
+    },
+    "held": {
+     "gain_mean": 0.0,
+     "bodies_improved": 0
+    },
+    "today": {
+     "gain_mean": 0.0,
+     "bodies_improved": 0
+    }
+   }
+  },
+  {
+   "candidate": "skin place 18 going up",
+   "fires": 0.0,
+   "real": {
+    "pick": {
+     "gain_mean": 0.0,
+     "bodies_improved": 0
+    },
+    "held": {
+     "gain_mean": 0.0,
+     "bodies_improved": 0
+    },
+    "today": {
+     "gain_mean": 0.0,
+     "bodies_improved": 0
+    }
+   },
+   "times_shifted": {
+    "pick": {
+     "gain_mean": 0.0,
+     "bodies_improved": 0
+    },
+    "held": {
+     "gain_mean": 0.0,
+     "bodies_improved": 0
+    },
+    "today": {
+     "gain_mean": 0.0,
+     "bodies_improved": 0
+    }
+   }
+  },
+  {
+   "candidate": "skin place 17 going up",
+   "fires": 0.0,
+   "real": {
+    "pick": {
+     "gain_mean": 0.0,
+     "bodies_improved": 0
+    },
+    "held": {
+     "gain_mean": 0.0,
+     "bodies_improved": 0
+    },
+    "today": {
+     "gain_mean": 0.0,
+     "bodies_improved": 0
+    }
+   },
+   "times_shifted": {
+    "pick": {
+     "gain_mean": 0.0,
+     "bodies_improved": 0
+    },
+    "held": {
+     "gain_mean": 0.0,
+     "bodies_improved": 0
+    },
+    "today": {
+     "gain_mean": 0.0,
+     "bodies_improved": 0
+    }
+   }
+  },
+  {
+   "candidate": "bedrock 0 going up",
+   "fires": 0.0,
+   "real": {
+    "pick": {
+     "gain_mean": 0.0,
+     "bodies_improved": 0
+    },
+    "held": {
+     "gain_mean": 0.0,
+     "bodies_improved": 0
+    },
+    "today": {
+     "gain_mean": 0.0,
+     "bodies_improved": 0
+    }
+   },
+   "times_shifted": {
+    "pick": {
+     "gain_mean": 0.0,
+     "bodies_improved": 0
+    },
+    "held": {
+     "gain_mean": 0.0,
+     "bodies_improved": 0
+    },
+    "today": {
+     "gain_mean": 0.0,
+     "bodies_improved": 0
+    }
+   }
+  }
+ ],
+ "best_picture_or_motion_candidate": {
+  "candidate": "picture patch 5 going up",
+  "pick_gain": -0.0003,
+  "held_gain": -0.0015
+ },
+ "false_expectation_yesterday": {
+  "predicted_chance_8_beats_after_an_answered_give_in_normal_times": 0.228,
+  "after_the_jth_unanswered_give_in_a_fault": {
+   "1": [
+    0.248,
+    717
+   ],
+   "2": [
+    0.221,
+    701
+   ],
+   "3": [
+    0.198,
+    678
+   ],
+   "4": [
+    0.175,
+    639
+   ],
+   "5": [
+    0.155,
+    620
+   ],
+   "6": [
+    0.14,
+    589
+   ],
+   "7": [
+    0.127,
+    543
+   ],
+   "8": [
+    0.121,
+    481
+   ],
+   "9": [
+    0.106,
+    417
+   ],
+   "10": [
+    0.092,
+    837
+   ]
+  }
+ },
+ "all_candidates": [
+  {
+   "candidate": "bedrock 0 going up",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "bedrock 1 going up",
+   "fires": 0.0107,
+   "pick": 0.0853,
+   "held": 0.23,
+   "today": 0.2302,
+   "shifted_held": 0.0009
+  },
+  {
+   "candidate": "bedrock 2 going up",
+   "fires": 0.0113,
+   "pick": 0.091,
+   "held": 0.2313,
+   "today": 0.2272,
+   "shifted_held": 0.0008
+  },
+  {
+   "candidate": "channel-2 0 going up",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "felt motion 0 going up",
+   "fires": 0.071,
+   "pick": -0.0023,
+   "held": -0.0052,
+   "today": -0.0031,
+   "shifted_held": -0.0036
+  },
+  {
+   "candidate": "felt motion 1 going up",
+   "fires": 0.0722,
+   "pick": -0.0019,
+   "held": -0.004,
+   "today": -0.0057,
+   "shifted_held": -0.0035
+  },
+  {
+   "candidate": "felt motion 2 going up",
+   "fires": 0.0595,
+   "pick": -0.0014,
+   "held": -0.0032,
+   "today": -0.0025,
+   "shifted_held": -0.0028
+  },
+  {
+   "candidate": "skin place 0 going up",
+   "fires": 0.0351,
+   "pick": -0.0007,
+   "held": -0.0021,
+   "today": -0.002,
+   "shifted_held": -0.0009
+  },
+  {
+   "candidate": "skin place 1 going up",
+   "fires": 0.034,
+   "pick": -0.0007,
+   "held": -0.0014,
+   "today": -0.0023,
+   "shifted_held": -0.0008
+  },
+  {
+   "candidate": "skin place 2 going up",
+   "fires": 0.0343,
+   "pick": -0.0006,
+   "held": -0.0014,
+   "today": -0.0024,
+   "shifted_held": -0.0015
+  },
+  {
+   "candidate": "skin place 3 going up",
+   "fires": 0.0335,
+   "pick": -0.0005,
+   "held": -0.0015,
+   "today": -0.0022,
+   "shifted_held": -0.0015
+  },
+  {
+   "candidate": "skin place 4 going up",
+   "fires": 0.0351,
+   "pick": -0.0007,
+   "held": -0.0021,
+   "today": -0.002,
+   "shifted_held": -0.0012
+  },
+  {
+   "candidate": "skin place 5 going up",
+   "fires": 0.034,
+   "pick": -0.0007,
+   "held": -0.0014,
+   "today": -0.0023,
+   "shifted_held": -0.0018
+  },
+  {
+   "candidate": "skin place 6 going up",
+   "fires": 0.0343,
+   "pick": -0.0006,
+   "held": -0.0014,
+   "today": -0.0024,
+   "shifted_held": -0.001
+  },
+  {
+   "candidate": "skin place 7 going up",
+   "fires": 0.0335,
+   "pick": -0.0005,
+   "held": -0.0015,
+   "today": -0.0022,
+   "shifted_held": -0.0009
+  },
+  {
+   "candidate": "skin place 8 going up",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "skin place 9 going up",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "skin place 10 going up",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "skin place 11 going up",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "skin place 12 going up",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "skin place 13 going up",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "skin place 14 going up",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "skin place 15 going up",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "skin place 16 going up",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "skin place 17 going up",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "skin place 18 going up",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "skin place 19 going up",
+   "fires": 0.0896,
+   "pick": 0.1032,
+   "held": 0.1524,
+   "today": -0.0495,
+   "shifted_held": -0.0015
+  },
+  {
+   "candidate": "head tilt going up",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "ear band 0 going up",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "ear band 1 going up",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "ear band 2 going up",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "ear band 3 going up",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "ear band 4 going up",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "ear band 5 going up",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "ear band 6 going up",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "ear band 7 going up",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "ear band 8 going up",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "ear band 9 going up",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "ear band 10 going up",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "ear band 11 going up",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "ear band 12 going up",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "ear band 13 going up",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "ear band 14 going up",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "ear band 15 going up",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "picture patch 0 going up",
+   "fires": 0.0392,
+   "pick": -0.0007,
+   "held": -0.0012,
+   "today": -0.0018,
+   "shifted_held": -0.0013
+  },
+  {
+   "candidate": "picture patch 1 going up",
+   "fires": 0.0359,
+   "pick": -0.0006,
+   "held": -0.0015,
+   "today": -0.002,
+   "shifted_held": -0.0012
+  },
+  {
+   "candidate": "picture patch 2 going up",
+   "fires": 0.0364,
+   "pick": -0.0008,
+   "held": -0.0007,
+   "today": -0.0025,
+   "shifted_held": -0.0013
+  },
+  {
+   "candidate": "picture patch 3 going up",
+   "fires": 0.0359,
+   "pick": -0.0006,
+   "held": -0.001,
+   "today": -0.0017,
+   "shifted_held": -0.0014
+  },
+  {
+   "candidate": "picture patch 4 going up",
+   "fires": 0.0355,
+   "pick": -0.0007,
+   "held": -0.0013,
+   "today": -0.0019,
+   "shifted_held": -0.0013
+  },
+  {
+   "candidate": "picture patch 5 going up",
+   "fires": 0.0386,
+   "pick": -0.0003,
+   "held": -0.0015,
+   "today": -0.0022,
+   "shifted_held": -0.0014
+  },
+  {
+   "candidate": "picture patch 6 going up",
+   "fires": 0.076,
+   "pick": -0.0013,
+   "held": -0.0034,
+   "today": -0.0028,
+   "shifted_held": -0.0031
+  },
+  {
+   "candidate": "picture patch 7 going up",
+   "fires": 0.0743,
+   "pick": -0.0013,
+   "held": -0.0027,
+   "today": -0.0034,
+   "shifted_held": -0.0025
+  },
+  {
+   "candidate": "picture patch 8 going up",
+   "fires": 0.0769,
+   "pick": -0.0015,
+   "held": -0.0027,
+   "today": -0.0033,
+   "shifted_held": -0.0019
+  },
+  {
+   "candidate": "picture patch 9 going up",
+   "fires": 0.0763,
+   "pick": -0.0014,
+   "held": -0.0033,
+   "today": -0.0027,
+   "shifted_held": -0.0033
+  },
+  {
+   "candidate": "picture patch 10 going up",
+   "fires": 0.0734,
+   "pick": -0.0012,
+   "held": -0.0025,
+   "today": -0.0037,
+   "shifted_held": -0.0021
+  },
+  {
+   "candidate": "picture patch 11 going up",
+   "fires": 0.0743,
+   "pick": -0.0013,
+   "held": -0.0038,
+   "today": -0.0033,
+   "shifted_held": -0.0024
+  },
+  {
+   "candidate": "picture patch 12 going up",
+   "fires": 0.0756,
+   "pick": -0.0011,
+   "held": -0.0028,
+   "today": -0.003,
+   "shifted_held": -0.0025
+  },
+  {
+   "candidate": "picture patch 13 going up",
+   "fires": 0.0796,
+   "pick": -0.0007,
+   "held": -0.0032,
+   "today": -0.0036,
+   "shifted_held": -0.003
+  },
+  {
+   "candidate": "picture patch 14 going up",
+   "fires": 0.0823,
+   "pick": -0.0012,
+   "held": -0.0033,
+   "today": -0.0039,
+   "shifted_held": -0.0028
+  },
+  {
+   "candidate": "picture patch 15 going up",
+   "fires": 0.082,
+   "pick": -0.0012,
+   "held": -0.0027,
+   "today": -0.0034,
+   "shifted_held": -0.0021
+  },
+  {
+   "candidate": "picture patch 16 going up",
+   "fires": 0.0794,
+   "pick": -0.0011,
+   "held": -0.0025,
+   "today": -0.0027,
+   "shifted_held": -0.0026
+  },
+  {
+   "candidate": "picture patch 17 going up",
+   "fires": 0.0744,
+   "pick": -0.0011,
+   "held": -0.0036,
+   "today": -0.0028,
+   "shifted_held": -0.0028
+  },
+  {
+   "candidate": "picture patch 18 going up",
+   "fires": 0.0756,
+   "pick": -0.0011,
+   "held": -0.0028,
+   "today": -0.003,
+   "shifted_held": -0.0027
+  },
+  {
+   "candidate": "picture patch 19 going up",
+   "fires": 0.0763,
+   "pick": -0.0009,
+   "held": -0.003,
+   "today": -0.0037,
+   "shifted_held": -0.0023
+  },
+  {
+   "candidate": "picture patch 20 going up",
+   "fires": 0.0813,
+   "pick": -0.0011,
+   "held": -0.0031,
+   "today": -0.0039,
+   "shifted_held": -0.0022
+  },
+  {
+   "candidate": "picture patch 21 going up",
+   "fires": 0.0808,
+   "pick": -0.0011,
+   "held": -0.0025,
+   "today": -0.0037,
+   "shifted_held": -0.0028
+  },
+  {
+   "candidate": "picture patch 22 going up",
+   "fires": 0.0791,
+   "pick": -0.0011,
+   "held": -0.0025,
+   "today": -0.0029,
+   "shifted_held": -0.0027
+  },
+  {
+   "candidate": "picture patch 23 going up",
+   "fires": 0.0744,
+   "pick": -0.0011,
+   "held": -0.0037,
+   "today": -0.0028,
+   "shifted_held": -0.0029
+  },
+  {
+   "candidate": "bedrock 0 going down",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "bedrock 1 going down",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "bedrock 2 going down",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "channel-2 0 going down",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "felt motion 0 going down",
+   "fires": 0.0716,
+   "pick": -0.0022,
+   "held": -0.0041,
+   "today": -0.0028,
+   "shifted_held": -0.0032
+  },
+  {
+   "candidate": "felt motion 1 going down",
+   "fires": 0.0738,
+   "pick": -0.0019,
+   "held": -0.0045,
+   "today": -0.0044,
+   "shifted_held": -0.0029
+  },
+  {
+   "candidate": "felt motion 2 going down",
+   "fires": 0.0596,
+   "pick": -0.002,
+   "held": -0.0032,
+   "today": -0.0034,
+   "shifted_held": -0.0025
+  },
+  {
+   "candidate": "skin place 0 going down",
+   "fires": 0.0298,
+   "pick": -0.0005,
+   "held": -0.0017,
+   "today": -0.0019,
+   "shifted_held": -0.0015
+  },
+  {
+   "candidate": "skin place 1 going down",
+   "fires": 0.0293,
+   "pick": -0.0003,
+   "held": -0.0014,
+   "today": -0.0017,
+   "shifted_held": -0.0015
+  },
+  {
+   "candidate": "skin place 2 going down",
+   "fires": 0.0321,
+   "pick": -0.0005,
+   "held": -0.0018,
+   "today": -0.0023,
+   "shifted_held": -0.0014
+  },
+  {
+   "candidate": "skin place 3 going down",
+   "fires": 0.0288,
+   "pick": -0.0002,
+   "held": -0.0016,
+   "today": -0.0014,
+   "shifted_held": -0.001
+  },
+  {
+   "candidate": "skin place 4 going down",
+   "fires": 0.0298,
+   "pick": -0.0005,
+   "held": -0.0017,
+   "today": -0.0019,
+   "shifted_held": -0.002
+  },
+  {
+   "candidate": "skin place 5 going down",
+   "fires": 0.0293,
+   "pick": -0.0003,
+   "held": -0.0014,
+   "today": -0.0017,
+   "shifted_held": -0.0016
+  },
+  {
+   "candidate": "skin place 6 going down",
+   "fires": 0.0321,
+   "pick": -0.0005,
+   "held": -0.0018,
+   "today": -0.0023,
+   "shifted_held": -0.0015
+  },
+  {
+   "candidate": "skin place 7 going down",
+   "fires": 0.0288,
+   "pick": -0.0002,
+   "held": -0.0016,
+   "today": -0.0014,
+   "shifted_held": -0.0012
+  },
+  {
+   "candidate": "skin place 8 going down",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "skin place 9 going down",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "skin place 10 going down",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "skin place 11 going down",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "skin place 12 going down",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "skin place 13 going down",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "skin place 14 going down",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "skin place 15 going down",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "skin place 16 going down",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "skin place 17 going down",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "skin place 18 going down",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "skin place 19 going down",
+   "fires": 0.04,
+   "pick": 0.1409,
+   "held": 0.2102,
+   "today": -0.0662,
+   "shifted_held": 0.0005
+  },
+  {
+   "candidate": "head tilt going down",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "ear band 0 going down",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "ear band 1 going down",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "ear band 2 going down",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "ear band 3 going down",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "ear band 4 going down",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "ear band 5 going down",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "ear band 6 going down",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "ear band 7 going down",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "ear band 8 going down",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "ear band 9 going down",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "ear band 10 going down",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "ear band 11 going down",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "ear band 12 going down",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "ear band 13 going down",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "ear band 14 going down",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "ear band 15 going down",
+   "fires": 0.0,
+   "pick": 0.0,
+   "held": 0.0,
+   "today": 0.0,
+   "shifted_held": 0.0
+  },
+  {
+   "candidate": "picture patch 0 going down",
+   "fires": 0.0387,
+   "pick": -0.0006,
+   "held": -0.001,
+   "today": -0.0022,
+   "shifted_held": -0.0016
+  },
+  {
+   "candidate": "picture patch 1 going down",
+   "fires": 0.0376,
+   "pick": -0.0006,
+   "held": -0.0006,
+   "today": -0.0023,
+   "shifted_held": -0.002
+  },
+  {
+   "candidate": "picture patch 2 going down",
+   "fires": 0.0377,
+   "pick": -0.001,
+   "held": -0.0011,
+   "today": -0.0019,
+   "shifted_held": -0.0018
+  },
+  {
+   "candidate": "picture patch 3 going down",
+   "fires": 0.0371,
+   "pick": -0.0005,
+   "held": -0.0017,
+   "today": -0.0018,
+   "shifted_held": -0.0014
+  },
+  {
+   "candidate": "picture patch 4 going down",
+   "fires": 0.0373,
+   "pick": -0.0004,
+   "held": -0.001,
+   "today": -0.0022,
+   "shifted_held": -0.0016
+  },
+  {
+   "candidate": "picture patch 5 going down",
+   "fires": 0.0385,
+   "pick": -0.0006,
+   "held": -0.0013,
+   "today": -0.0027,
+   "shifted_held": -0.0012
+  },
+  {
+   "candidate": "picture patch 6 going down",
+   "fires": 0.0633,
+   "pick": -0.0011,
+   "held": -0.0036,
+   "today": -0.0037,
+   "shifted_held": -0.0022
+  },
+  {
+   "candidate": "picture patch 7 going down",
+   "fires": 0.0701,
+   "pick": -0.0009,
+   "held": -0.0032,
+   "today": -0.0043,
+   "shifted_held": -0.0025
+  },
+  {
+   "candidate": "picture patch 8 going down",
+   "fires": 0.071,
+   "pick": -0.001,
+   "held": -0.0026,
+   "today": -0.0033,
+   "shifted_held": -0.0029
+  },
+  {
+   "candidate": "picture patch 9 going down",
+   "fires": 0.0706,
+   "pick": -0.0011,
+   "held": -0.0033,
+   "today": -0.0036,
+   "shifted_held": -0.0028
+  },
+  {
+   "candidate": "picture patch 10 going down",
+   "fires": 0.0692,
+   "pick": -0.0015,
+   "held": -0.0032,
+   "today": -0.0028,
+   "shifted_held": -0.0028
+  },
+  {
+   "candidate": "picture patch 11 going down",
+   "fires": 0.0625,
+   "pick": -0.0014,
+   "held": -0.003,
+   "today": -0.0039,
+   "shifted_held": -0.003
+  },
+  {
+   "candidate": "picture patch 12 going down",
+   "fires": 0.071,
+   "pick": -0.0015,
+   "held": -0.0028,
+   "today": -0.0034,
+   "shifted_held": -0.002
+  },
+  {
+   "candidate": "picture patch 13 going down",
+   "fires": 0.0758,
+   "pick": -0.0015,
+   "held": -0.0027,
+   "today": -0.0032,
+   "shifted_held": -0.0031
+  },
+  {
+   "candidate": "picture patch 14 going down",
+   "fires": 0.0758,
+   "pick": -0.0011,
+   "held": -0.0021,
+   "today": -0.0044,
+   "shifted_held": -0.0018
+  },
+  {
+   "candidate": "picture patch 15 going down",
+   "fires": 0.076,
+   "pick": -0.001,
+   "held": -0.0032,
+   "today": -0.0037,
+   "shifted_held": -0.0026
+  },
+  {
+   "candidate": "picture patch 16 going down",
+   "fires": 0.076,
+   "pick": -0.0012,
+   "held": -0.0026,
+   "today": -0.005,
+   "shifted_held": -0.0025
+  },
+  {
+   "candidate": "picture patch 17 going down",
+   "fires": 0.0717,
+   "pick": -0.0008,
+   "held": -0.0024,
+   "today": -0.004,
+   "shifted_held": -0.002
+  },
+  {
+   "candidate": "picture patch 18 going down",
+   "fires": 0.0714,
+   "pick": -0.0014,
+   "held": -0.0028,
+   "today": -0.0033,
+   "shifted_held": -0.0027
+  },
+  {
+   "candidate": "picture patch 19 going down",
+   "fires": 0.0748,
+   "pick": -0.0013,
+   "held": -0.0029,
+   "today": -0.0027,
+   "shifted_held": -0.003
+  },
+  {
+   "candidate": "picture patch 20 going down",
+   "fires": 0.0763,
+   "pick": -0.0012,
+   "held": -0.0021,
+   "today": -0.0043,
+   "shifted_held": -0.0032
+  },
+  {
+   "candidate": "picture patch 21 going down",
+   "fires": 0.0762,
+   "pick": -0.001,
+   "held": -0.0031,
+   "today": -0.0037,
+   "shifted_held": -0.0029
+  },
+  {
+   "candidate": "picture patch 22 going down",
+   "fires": 0.0765,
+   "pick": -0.0012,
+   "held": -0.0026,
+   "today": -0.005,
+   "shifted_held": -0.0022
+  },
+  {
+   "candidate": "picture patch 23 going down",
+   "fires": 0.072,
+   "pick": -0.0008,
+   "held": -0.0026,
+   "today": -0.0039,
+   "shifted_held": -0.0028
+  }
+ ]
+}
