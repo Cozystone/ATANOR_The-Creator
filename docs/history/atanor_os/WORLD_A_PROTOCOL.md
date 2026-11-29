@@ -3012,3 +3012,140 @@ most of a fault). The expectation is held long.
 By Astra's cap (one device pair, one reading): no wiring of the skin by hand, no further lever senses, no behaviour judgment here.
 Next is mouth and ear. What TC1 leaves for it: the picking rule works (gain beyond knowing the gesture; shifted control); the
 record's timing must not be a fixed lag learned once; an expectation must be let go faster than eight empty tries.
+
+## Astra's reply 9 (2026-11-29): TC1 closed as failed; mouth and ear open with the existing babble loop; time rules after the baseline
+Kept from TC1: on the lived wiring a reader that already knows the gesture picks one unnamed skin change (+21%, shifted twin nil).
+On the new wiring neither it nor the judge's exact start helps - and since delay and lever changed together, "the fixed 8-beat
+expectation is the only cause" and "let go sooner than eight" stay hypotheses. Candidates that show the target itself are left out
+from the start. Mouth and ear: the body of tools/voice_babble.py (no new voice organ now). Two devices: an answering other (hears the
+sound actually made, answers shortly after; a mouth moved without sound gets nothing) and a yoked replay (a twin gets the same
+answers at the same beats and loudness whatever it does). The body gets its mouth's felt posture and ONE ear with everything mixed;
+"my sound began", "the other answered", "an answer was missing" exist only in the judge's ledger. Time: one thing at a time - a
+stretch where only the delay changes, a stretch where the other falls silent and later answers again. Cap: one mouth, one other,
+one yoked replay, one development baseline.
+
+## ME1: mouth and ear, the first board (registered before the life; CPU only)
+tools/mouth_reply.py. 12 pairs of babbling bodies (the VO1 mouth, gestures drawn as in VO1), 5,000 beats. The first of a pair has
+an other that answers: when the body's sound BEGINS (its own wave loud after a silent beat) and no answer is pending, the other
+answers D beats later with one fixed short sound, mixed into the body's one ear. The second of the pair hears that same answer at the
+same beats, whatever it does. Stretches: 2,400 beats D = 3; 1,000 beats D = 6 (only the delay changes); 400 beats D = 3; 600 beats
+the other is silent; 600 beats it answers again (D = 3).
+Scripted check first: the same mouth gesture occurs with sound and without (already seen in a 500-beat probe: 75 of 81 gestures
+both ways; but the felt posture nearly decides it - pressure at or above the third step with lips not shut sounds about 90% of the
+time. So "command" and "own sound" can be told apart, "felt posture" and "own sound" hardly; said before the run); a scripted
+talker is answered, a scripted mute mover never; the yoked twin's answers do not depend on what it does.
+The reading, on the log only (the body's forecaster of VO1 given the last 8 beats instead of one; learned from the past only,
+uniformly over what it has lived, block by block of 50 beats; pooled within an arm as in VO1). Target at every beat: what the ear
+hears now. Readers: C (its mouth commands), C+E (commands and what the ear heard before), C+F (commands and felt posture), C+F+E,
+and C+E~ (the ear's past taken from another time of the same body). The ear's present beat is never an input.
+Judged on beats 1,200-2,400 (the first 1,200 are learning): (a) in the answered arm C+E cuts the error at the beats an answer
+sounds by at least 20% against C, and C+E~ does not (under 5%); (b) in the yoked arm the reader does not come to expect an answer
+after its own sound: the forecast "answer-likeness" 3 beats after its own sound begins, over other beats, stays under a fifth of
+what the answered arm's is. Reported, not gated: C+F against C+F+E (does the ear add to posture); after the delay changes, how many
+of its own utterances until the forecast at the new beat exceeds the one at the old beat; in the silence, the forecast at the old
+beat by count of unanswered utterances; after the other returns, how many until it is back.
+The main measure Astra set - the next utterance after an answer came or did not, in clones - CANNOT be read with this body, and I
+say so before running: the babbler draws its gestures by lot; nothing it has learned reaches its mouth. Clones would differ by
+exactly nothing. That measure needs a body that chooses, which the mouth does not have yet.
+Forecast: (a) met; (b) met; the ear adds little to posture for its own sound but is what carries the other's answer.
+
+## ME1 scripted check (tools/results/me1_check.json) - passes in substance, not by the letter I wrote
+Talker (voice on four beats, off four): its sound began 29 times, 29 answers, and the yoked twin - doing something else altogether,
+sounding on 236 of 240 beats - heard those same 29. Mute mover (pressure nil, tongue and lips thrown about): its sound "began" once,
+and it got one answer. I had written "never". Looked at beat by beat: at beat 89 the thrown tongue made a faint click (.0109 against
+the loudness line of .0100); every other beat is under .0011. So the other did what the device says - it answers the sound actually
+made, not the mouth's movement - and my word "never" was the error, not the device. Nothing was changed. The line stays at .01.
+
+## ME1 result - (a) met, (b) NOT met as registered (my measure was confounded); the old-time expectation stays, as at the lever
+The life (tools/results/me1_life.npz; 12 pairs, 5,000 beats, 58 minutes of CPU): sounding on 52% of beats; own sound began 3,257
+times in the answered arm (2,671 answers; both arms hear the same 2,671), 3,266 in the yoked; 80 of 81 gestures occur with sound
+and without. Answers by stretch: 1,490 / 550 / 239 / 2 / 390 (the two in the silence were already due).
+Held beats 1,200-2,400 (tools/results/me1_read.json), squared error of what the ear hears:
+| reader | answered arm: all beats | at the beats an answer sounds | yoked arm: at answer beats |
+|---|---|---|---|
+| C, its mouth commands | .176 | .213 | .556 |
+| C+E, commands and the ear's past | .044 | **.073** | .605 |
+| C+E~, the ear's past from another time | .186 | .238 | .543 |
+| C+F, commands and felt posture | .037 | .168 | .647 |
+| C+F+E | .025 | .064 | .626 |
+(a) MET: the ear's past cuts the error at answers by 66% against commands alone, in 12 of 12 bodies; the shifted ear makes it 12%
+worse. And the ear adds to posture where it matters: 62% at answer beats (posture alone explains its own voice, .037 over all beats,
+but not the answer, .168). In the yoked arm nothing predicts the answers (errors .54-.65) - they are not its doing.
+(b) NOT MET as registered: forecast answer-likeness 3 beats after its own sound begins, yoked over answered = .48 (bar: under .20).
+But the measure is mine and it is confounded - found on reading, said as such: "answer-likeness" is loudness in the other's four
+loudest bands, and the body's OWN voice, still sounding 3 beats after it began, is loud there too. In the yoked arm the true value
+of that quantity is .275 with no answer at all, and the forecast is .281 - it forecasts its own voice, not an answer. The reading
+that is not confounded (made after seeing; not the registered one): forecast answer-likeness at the beats an answer really sounds,
+minus elsewhere - answered arm +.60 (heard +.70), yoked arm -.001 (heard +.67). The yoked reader does not come to expect an answer.
+I do not turn (b) into a pass: the registered number failed, for a fault of the measure; the device's question is answered by the
+second reading and it should be re-registered in that form if it is run again.
+The time stretches (answered arm, C+E; forecast above its usual level, by count of the body's own utterances since the change):
+| | forecast at +3 (old beat) | forecast at +6 (new beat) | heard at +3 / +6 |
+|---|---|---|---|
+| delay 6, utterances 1-5 | .56 | .16 | .27 / .62 |
+| delay 6, 16-20 | .55 | .25 | .32 / .64 |
+| delay 6, 36 and on | .47 | .15 | .25 / .55 |
+| silent, 1-5 | .46 | | .31 |
+| silent, 16-20 | .42 | | .24 |
+| silent, 26-30 | .50 | | .37 |
+| answers again, 1-5 | .49 | | .68 |
+In about fifty utterances a body after the delay changed, the forecast never moves to the new beat (.15 at the end against .55
+heard) and stays at the old one (.47 against .25 heard, which is its own voice). In about thirty-three unanswered utterances the
+forecast at the old beat does not fall (.46 -> .50). When the other answers again nothing had been lost. Same as at the lever
+(TC1: the gain gone on the new wiring; eight empty gives to halve): what was learned about WHEN stays as learned.
+Astra's condition for opening a common revision of the time memory - "it points at its own sound rightly, yet the expectation
+stays at the old time" - is met in two tasks. Caution, mine: the two readers are different learners (the lever's logistic record at
+a fixed rate, the mouth's forecaster replaying all it has lived uniformly, as VO1 did); the symptom is common, a common cause is
+not yet shown.
+The main measure (the next utterance after an answer came or did not, in clones) was not read, as said before the run: this body
+draws its gestures by lot.
+
+## ME1 result - (a) met, (b) NOT met as registered (my measure was confounded); the old-time expectation stays, as at the lever
+The life (tools/results/me1_life.npz; 12 pairs, 5,000 beats, 58 minutes of CPU): sounding on 52% of beats; own sound began 3,257
+times in the answered arm (2,671 answers; both arms hear the same 2,671), 3,266 in the yoked; 80 of 81 gestures occur with sound
+and without. Answers by stretch: 1,490 / 550 / 239 / 2 / 390 (the two in the silence were already due).
+Held beats 1,200-2,400 (tools/results/me1_read.json), squared error of what the ear hears:
+| reader | answered arm: all beats | at the beats an answer sounds | yoked arm: at answer beats |
+|---|---|---|---|
+| C, its mouth commands | .176 | .213 | .556 |
+| C+E, commands and the ear's past | .044 | **.073** | .605 |
+| C+E~, the ear's past from another time | .186 | .238 | .543 |
+| C+F, commands and felt posture | .037 | .168 | .647 |
+| C+F+E | .025 | .064 | .626 |
+(a) MET: the ear's past cuts the error at answers by 66% against commands alone, in 12 of 12 bodies; the shifted ear makes it 12%
+worse. And the ear adds to posture where it matters: 62% at answer beats (posture alone explains its own voice, .037 over all beats,
+but not the answer, .168). In the yoked arm nothing predicts the answers (errors .54-.65) - they are not its doing.
+(b) NOT MET as registered: forecast answer-likeness 3 beats after its own sound begins, yoked over answered = .48 (bar: under .20).
+But the measure is mine and it is confounded - found on reading, said as such: "answer-likeness" is loudness in the other's four
+loudest bands, and the body's OWN voice, still sounding 3 beats after it began, is loud there too. In the yoked arm the true value
+of that quantity is .275 with no answer at all, and the forecast is .281 - it forecasts its own voice, not an answer. The reading
+that is not confounded (made after seeing; not the registered one): forecast answer-likeness at the beats an answer really sounds,
+minus elsewhere - answered arm +.60 (heard +.70), yoked arm -.001 (heard +.67). The yoked reader does not come to expect an answer.
+I do not turn (b) into a pass: the registered number failed, for a fault of the measure; the device's question is answered by the
+second reading and it should be re-registered in that form if it is run again.
+The time stretches (answered arm, C+E; forecast above its usual level, by count of the body's own utterances since the change):
+| | forecast at +3 (old beat) | forecast at +6 (new beat) | heard at +3 / +6 |
+|---|---|---|---|
+| delay 6, utterances 1-5 | .56 | .16 | .27 / .62 |
+| delay 6, 16-20 | .55 | .25 | .32 / .64 |
+| delay 6, 36 and on | .47 | .15 | .25 / .55 |
+| silent, 1-5 | .46 | | .31 |
+| silent, 16-20 | .42 | | .24 |
+| silent, 26-30 | .50 | | .37 |
+| answers again, 1-5 | .49 | | .68 |
+In about fifty utterances a body after the delay changed, the forecast never moves to the new beat (.15 at the end against .55
+heard) and stays at the old one (.47 against .25 heard, which is its own voice). In about thirty-three unanswered utterances the
+forecast at the old beat does not fall (.46 to .50). When the other answers again nothing had been lost. Same as at the lever
+(TC1: the gain gone on the new wiring; eight empty gives to halve): what was learned about WHEN stays as learned.
+Astra's condition for opening a common revision of the time memory - "it points at its own sound rightly, yet the expectation
+stays at the old time" - is met in two tasks. Caution, mine: the two readers are different learners (the lever's logistic record at
+a fixed rate, the mouth's forecaster replaying all it has lived uniformly, as VO1 did); the symptom is common, a common cause is
+not yet shown.
+The main measure (the next utterance after an answer came or did not, in clones) was not read, as said before the run: this body
+draws its gestures by lot.
+The revision's shape and forecast, written before any change and NOT opened: trust in an expectation follows how it has fared
+lately - when its forecasts have been missing, what was lived lately weighs more; when they hold, learning is slow. One rule for
+the lever's record and the mouth's forecaster. If right: (i) mouth - within 15 of its own utterances after the delay changes the
+forecast at the new beat exceeds the old; in the silence the expectation halves within 5 and is back within 5 when the other
+returns; (ii) lever - TC1's today shows a gain above zero (the upper bound too); (iii) cost - error on unchanged stretches no more
+than 5% worse. If only one of (i), (ii) holds, the cause was not common.

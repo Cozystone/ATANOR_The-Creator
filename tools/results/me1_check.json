@@ -1,0 +1,17 @@
+{
+ "protocol": "atanor_os/WORLD_A_PROTOCOL.md ME1 check",
+ "talker": {
+  "own_sound_begins": 29,
+  "answers": 29,
+  "answers_the_yoked_twin_hears": 29,
+  "yoked_twin_sounding_beats": 236
+ },
+ "mute mover": {
+  "own_sound_begins": 1,
+  "answers": 1,
+  "answers_the_yoked_twin_hears": 1,
+  "yoked_twin_sounding_beats": 228
+ },
+ "clip_rms": 0.1568,
+ "pass": false
+}
