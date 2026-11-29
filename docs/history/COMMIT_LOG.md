@@ -1524,3 +1524,6 @@
 - 2026-11-29 `37fae771` export: keep the device plan out of the public copy until told otherwise
 - 2026-11-29 `e1aa7706` export: fix the broken line of the last commit
 - 2026-11-29 `1f19fa7a` Device plan: home and bodies (the founder's plan with Astra's four corrections) - a later stage, nothing verified; roadmap points to it
+- 2026-11-29 `bce995a6` AU1: a cost of sounding exists (0 to .10; .05 taken) at which asking pays only when the body's knowledge is stale; AU2 registered
+- 2026-11-29 `f808d299` AU2 tool: the small body (mouth, ear, hand, inside), every body its own mind, learner kept
+- 2026-11-29 `0c20bdb1` AU2: the baseline of independent small bodies - NOT met and the question not reached: the hand does not follow its own results (window of 8 beats cannot hold a press cycle of 17); the first bedrock does reach the mouth (breath .24 to .10)

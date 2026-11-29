@@ -3348,3 +3348,114 @@ For that row the world needs one of: a cost of sounding (breath taken from the b
 stale the body's knowledge is, by its OWN doing (it rested long / it has just pressed) - or it must be dropped from the measure.
 Not decided by me; no being has been put in. Also noted: the asking hand as scripted presses less often (182 against 223) because
 it asks after the device is free; a hand asking during the busy beats would lose nothing.
+
+## Astra's reply 13 (2026-11-29): (a) - a cost of sounding and moments where the body's own evidence differs in worth; the small body approved; no new chooser this time
+Taken over: finding before any being lived that "ask when unsure" cannot be judged in AU0 is the progress. A cost of sounding is
+allowed as breath actually spent - the same for a sound to itself, with no other there, or wrongly answered; the world never reads
+"a question" and never fills the body for an answer. Cost alone is not enough: there must be moments, before the hand moves, where
+the evidence the body already has is worth differently - RECENT (a hand result a moment ago) and STALE (long since, the wiring may
+well have changed) - kept in the judge's ledger, never given to the body as a flag; lack, hand availability and answer delay
+matched. One rule for the cost: from the same start, hand at once against sound-then-hand, by script, compared on the body's
+wholeness over the same time. Recent: the hand at once must be better; stale: asking first must be better; shuffled answers: that
+gain must vanish. If no reasonable cost gives this reversal the world is closed there. The cost is never tuned to what a being does.
+Body: the babbler plus the hand (rest / first / second) and one inside; forecaster of ear and inside, both bedrocks, the ME2 kind
+of valuer; every body its own nets and record; learner, preferences per candidate, choices and outcomes saved at each split.
+Pass = two things together: (1) per body, sounding-first when stale minus when recent, larger where answers go with the device than
+where they are shuffled; (2) split right after a sound of its own - the real answer against an answer of the same length that
+says nothing - the first hand choice more right with the real one. Always-ask and never-ask stand beside. Cap: one scripted check,
+one development baseline.
+
+## AU1: is there a cost at which asking pays only when the body's knowledge is stale? (scripted; registered before it runs; no being)
+tools/ask_world.py (au1). The AU0 world with: the working input changing every 150-250 beats (so that a fresh hand result is worth
+much and an old one little); breath as cost - each beat the store loses c times the breath pushed (a call by script: one beat at
+eight tenths); drain .003 a beat. Where stale moments come from in a life, without any flag: the device is not always there - it
+withdraws for 50-100 beats after 120-200 present, and the hand feels it (TC1's touch: a give when the lever travels, a stop on a
+locked lever, nothing when no lever is under the hand). After an absence the last hand result is old.
+The check itself needs no mouth (AU0 showed the ear names the answer every time): 20,000 matched starts a cell, the same store
+(.4 / .6 / .8), the hand free, the device there, the body holding the input that last brought a rise - which it did 17 beats ago
+(RECENT) or 100 beats ago (STALE; the wiring having gone on changing meanwhile by the world's own clock). From there: hand at once,
+or one call, the answer 3 beats later, then the hand named; both go on as stay-or-shift. Scored on the mean store over the next
+100 beats. Cost swept: 0, .02, .05, .10, .15, .20, .30.
+Pass of the world: a range of cost exists where asking is worse than the hand at once when RECENT and better when STALE, at every
+store level, and with shuffled answers asking is not better in either. The cost for the baseline is then the middle of that range,
+fixed here and not touched again. If there is no such range: the world is closed.
+My arithmetic beforehand: a wrong press costs about .40 (a fall and a rise lost); the wiring has changed by the next press with
+chance about .09 when recent and about .4 when stale; a call delays the press by 4 beats. So I expect the reversal for costs from
+near nil up to about .2, and the middle near .10.
+
+## AU1 result - the world stands: a cost exists at which asking pays only when the body's knowledge is stale (tools/results/au1_cost.json)
+20,000 matched starts a cell; gain of asking first over the hand at once, in mean store over the next 100 beats (standard error under .0006):
+| cost c | RECENT (hand result 17 beats old; the held input right .91): store .4 / .6 / .8 | STALE (100 beats old; right .48): .4 / .6 / .8 | stale, answers shuffled |
+|---|---|---|---|
+| 0 | -.015 / -.009 / -.003 | +.058 / +.040 / +.024 | -.039 / -.027 / -.014 |
+| .02 | -.022 / -.014 / -.005 | +.050 / +.035 / +.022 | -.049 / -.035 / -.019 |
+| .05 | -.035 / -.022 / -.008 | +.036 / +.026 / +.019 | -.067 / -.048 / -.027 |
+| .10 | -.056 / -.035 / -.016 | +.016 / +.014 / +.010 | -.094 / -.068 / -.041 |
+| .15 | -.077 / -.049 / -.029 | -.004 / -.001 / -.002 | |
+| .20 and .30 | negative | negative | |
+The reversal holds at every store level for costs 0 to .10, and with shuffled answers asking never pays. PASS. The middle of the
+range is taken and fixed: **c = .05** (the store loses .05 times the breath pushed, each beat). Said plainly: at cost nil the
+reversal is there only because the scripted asker presses 4 beats later; a cost makes it hold for an asker that loses no time.
+I ran a reduced-size trial of the same computation first to time it (same seed, 4,000 starts) and saw the same range before the
+registered run - a world's arithmetic, not a being's data, but said.
+
+## AU2: the baseline of independent small bodies - does one that knows lately use its hand at once, and one whose knowing is stale sound first and use what it hears? (registered before the life; one development baseline)
+tools/ask_body.py. CPU only. The body: the babbler's mouth and ear, the hand (rest / first / second), one inside; the touch of
+TC1 at the hand (a give, a stop, nothing - nothing also when the device is away). Its mind, EVERY BODY ITS OWN: a forecaster of
+what it will sense next (ear, inside, touch) from its last 8 beats of commands and senses; a valuer of the ME2 kind over the 243
+gestures (81 of the mouth x 3 of the hand), learning what followed each in the next 16 beats; valued are the two bedrocks only - the
+change of its own wholeness (1 - lack squared) and the progress of its own learning (scaled, as in the being, to the size of one
+beat's change of wholeness). One time in five a gesture by lot; holds drawn as before. Death at an empty inside, refilled, the
+life goes on. No "sound when unsure", no reward for an answer, no flag of knowing; the chooser is ME2's, nothing new.
+The world is AU1's with the real mouth: c = .05 on breath pushed, whatever the sound is for; drain .003; the working input changes
+every 150-250 beats; the device is away 50-100 beats after 120-200 there; the other answers the sound actually begun, 3 beats
+later, by the input that works then - or, in the SHUFFLED arm, by lot. 12 bodies an arm, 6,000 beats, one run.
+Kept: every body's nets and lived record at the end of the life; at every split the valuer's preference for all 243 gestures,
+the choice, and what ear and inside did after. Read beside, never fed back.
+Measure 1 (when it sounds), last third of the life, judge's ledger only: a "turn" runs from a beat the device is there and free
+to the next press it takes. RECENT turn: its last own rise at most 25 beats before. STALE turn: its last own rise 80 beats or more
+before. A turn counts as sounded-first if a sound of its own began in it before the press. Turns ending in death or the device
+leaving are dropped and counted. Compared within the same fifth of the inside's level (so that hunger is matched), per body:
+rate when stale minus rate when recent. A body with fewer than 10 turns of either kind is left out and counted. Bar: the mean of
+that difference in the coupled arm exceeds the shuffled arm's by at least .10, the 95% interval over bodies above nil.
+Measure 2 (what it does with the answer), learning stopped, up to 10 splits a body: when it has just begun a sound by itself with
+the device there, it is split (fresh mouths brought to the moment, the world copied); one twin hears the real answer, the other
+one of the two sounds by lot. Over the next 30 beats: was its first taken press on the working input. A twin that takes no press
+is reported and counts as not right. Bar: in the coupled arm the real answer's twin is right more often, the 95% interval over
+bodies above nil. Bodies that never sound give no splits; that is counted and is itself a result.
+PASS only if both bars are met. Beside, by script in the same world and time: always asks, never asks (stay-or-shift).
+Forecast: the cost makes the babbler's idle breath deadly at first (breath pushed on most beats), so the first thing wholeness
+must teach the mouth is quiet. I expect that to happen, and I expect it to go too far: bodies that seldom sound, too few stale
+turns sounded-first to tell arms apart, and few splits. Measure 1 most likely not met; measure 2 unreadable or nil. If the mouth
+does not even fall quiet, the first bedrock does not reach this chooser at all and that is the finding.
+
+## AU2 result - NOT met, and the question was not reached: this small body's hand does not follow its own results
+tools/results/au2_baseline.json (12 independent bodies an arm, 6,000 beats, 19 minutes; learners kept in probe-work/au2_state:
+nets, lived records, per-beat ledgers; 120 splits an arm with the valuer's 243 preferences each).
+| | coupled arm | shuffled arm | beside, by script |
+|---|---|---|---|
+| measure 1: sounded-first when stale minus when recent (mean over bodies read) | -.013 (11 bodies) | -.008 (11 bodies) | |
+| measure 2: first press right, real answer / answer by lot | .50 / .49 | .49 / .49 | |
+| last third: presses on the working input | **.49** | .50 | never-asks hand .9+ |
+| last third: mean wholeness; deaths | .71; 151 | .72; 152 | .98; 0 (both scripts) |
+| breath pushed, first 500 beats -> last third | .24 -> .10 | .23 -> .10 | |
+Measure 1: coupled minus shuffled -.005, interval [-.044, +.037]; bar (+.10) NOT met. Sounding first hardly occurs at all:
+of about 45 recent and 20 stale turns a body, 0 to 4 are sounded-first, in both arms alike.
+Measure 2: the real answer's twin and the by-lot twin make the same first press in all but one of 240 splits (.008, [0, .025]);
+bar NOT met. Every body gave its 10 splits, so they do sound of themselves - the answer simply changes nothing in the hand.
+What the kept ledger shows (read beside, after): the hand does not use its own result. After a press that was right the next
+press is on the same input .54 of the time; after a press that was wrong, .52. Presses land on the working input half the time -
+below the scripted hand that never asks. So the body fails before the question of asking begins: it has not found "the input that
+just restored me" at all, which the integrated being found at the lever with its per-body record (scene 1).
+The cause I can name is in my own build, and it was in the registration: the body sees its last 8 beats, a press cycle is 17
+beats and the rise comes 8 beats after the press - at the moment of the next press neither its last press nor (but for one beat)
+its last rise is inside what it sees. It cannot know which input it pressed last, so nothing it could learn tells the inputs apart.
+The same window came with ME2's chooser, where it sufficed (the answer falls 3 beats after the sound). I took it over without
+checking it against this world's clock - the scripted check tested the world, not whether this body's window can hold the world.
+What did work: the first bedrock reaches the mouth - breath pushed fell from .24 to .10 and stayed, in every body's own mind
+(my forecast "it will fall quiet" held; "too quiet to give splits" did not - they still begin a sound about 30 times a third).
+Verdict: AU2 fails as registered. It says nothing yet about asking, because the hand's own evidence never entered the mind that
+chooses. The cap (one baseline) is used; nothing was rerun. The learners are kept this time, so Astra's three readings are possible
+on this run: does the forecaster tell candidates apart, did the bedrock have a preference, did choice follow.
+A rule for myself from this: before a being lives in a world, check by script not only that the world rewards the act, but that
+what the body is given can hold what the act depends on (here: one press cycle).
