@@ -2,7 +2,7 @@
 and record; at checkpoints the whole life is saved, given problems of things never shown (in both test forms, the exchange of
 sides between first and second choice unforeseeable), and restored - the test leaves nothing in the life.
   PYTHONPATH=. python -m tools.pair_life OUT.json --being DIR --motor-src F --life object|side --seed N"""
-import argparse, copy, importlib.util, json, random, threading, time, types
+import argparse, importlib.util, json, time
 import numpy as np, torch
 from tools.need_fork import place, DEV
 from tools.a1_channel import V2
@@ -11,8 +11,7 @@ from tools.pair_world import PairBody, layout, TRAIN, HELD
 from atanor_os.emerge.room_body import RoomBody
 from atanor_os.emerge.body_contract import Channel
 
-for _t in (types.ModuleType, torch.Generator, type(threading.Lock()), type(threading.RLock())):
-    copy._deepcopy_dispatch[_t] = lambda x_, memo_: x_
+from tools.pair_fork import PairLifeFork, rebirth_pair
 
 
 def main():
@@ -32,17 +31,10 @@ def main():
         S["AO"].record(act, defi(x2) - defi(x), B_.dead.clone()); M_.after(x, act, x2, died, B_.dead & ~died); S["x"] = x2
         out = (int(B_.pressed[0]), int(B_.took_obj[0]), bool(B_.right_now[0]), bool(died[0]), tr, pb, sw)
         if B_.dead.any():
-            cut_ = B_.dead.clone(); dd_ = rebirth(B_, O_, M_, info); B_.busy[cut_] = 0; B_.rise_in[cut_] = -1; B_.swap_in[cut_] = -1; S["x"] = reread(B_, O_, S["x"], dd_)
+            rebirth_pair(S, info)
         return out
 
-    def save():
-        return copy.deepcopy(S), gen.get_state(), torch.get_rng_state(), torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None, np.random.get_state(), random.getstate()
-
-    def load(pack):
-        snap, gs, ts, cs, ns, rs = pack; S.update(copy.deepcopy(snap)); S["B"].gen = gen; gen.set_state(gs); torch.set_rng_state(ts); np.random.set_state(ns); random.setstate(rs)
-        if cs is not None:
-            torch.cuda.set_rng_state_all(cs)
-        S["Mi"].motor_candidate = cand
+    fork = PairLifeFork(S, gen, cand)
 
     def test(form, t):
         """Problems of things never shown, three choices each; the sides are exchanged between the first and second choice in half of them, by a plan the body cannot foresee."""
@@ -67,9 +59,9 @@ def main():
     life = []; tests = {}; t = 0
     while True:
         if t % a.every == 0:
-            pack = save(); tests[t] = {}
+            pack = fork.save(); tests[t] = {}
             for form in ("object", "side"):
-                tests[t][form] = test(form, t); load(pack)
+                tests[t][form] = test(form, t); fork.load(pack)
             print("checkpoint", t, "s", round(time.time() - t0), {f: len(v) for f, v in tests[t].items()}, flush=True)
         if t >= a.beats:
             break

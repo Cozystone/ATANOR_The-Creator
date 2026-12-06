@@ -35,7 +35,7 @@ TRAIL = []
 def push(eye, rows, pos, head, stores, stock, label, text):
     e = Image.fromarray(np.asarray(eye, np.uint8)); b = io.BytesIO(); e.save(b, format="JPEG", quality=80)
     S = len(rows); c = 16; im = Image.new("RGB", (S * c, S * c), (25, 25, 25)); d = ImageDraw.Draw(im)
-    col = {"#": (90, 90, 90), "w": (60, 120, 255), "f": (230, 150, 40), "p": (150, 20, 20), "o": (70, 210, 110)}
+    col = {"#": (90, 90, 90), "w": (60, 120, 255), "f": (230, 150, 40), "p": (150, 20, 20), "o": (70, 210, 110), "u": (235, 225, 120), "r": (230, 120, 190), "q": (90, 80, 140), "Q": (255, 250, 200)}
     for y, row in enumerate(rows):
         for x, ch in enumerate(row):
             if ch in col:

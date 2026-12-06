@@ -1557,6 +1557,7 @@
 - 2026-11-29 `d429a9ce` HL1: neither the being nor a recurrent control learns either relation in 6,000 beats (no double split; no gain within a problem); the eye's output keeps which thing stands where (.94 on unseen looks, exchange 1.00) - unsolved at this budget, structure not singled out
 - 2026-11-29 `96af4d2f` EM1 registered and built: a two-speed event memory (fast = the last lived event; slow = how a past event foretells a start's outcome) at the motor seat of the real body; WP1 tools kept unrun after Astra's reply 26
 - 2026-11-29 `adb6459a` Astra's reply 27: what to read in EM1 (which event was held at the second choice), the tangled end of choosing, the shared life loop, and the AU1 path
+- 2026-11-29 `d1b5f599` Share pair-device life forks and rebirth handling
 - 2026-11-29 `8566eb3b` Astra's reply 28: resemble conditions not means; own_goal narrows the answer to a place; EM1 breaks the one-judge rule (sum of lack fall against squared wholeness); next: unify the judge, then the sense opened by an act
 - 2026-11-29 `e4a33338` Astra bundle 11-29R: EM1 interim, my reading of replies 27-28, four small prototype experiments proposed
 - 2026-11-29 `0174dc53` Astra's reply 29: her four CPU prototype results (one judge turns the ranking 16/16; checking 4/16; uncontrollable past slows switching; recording vs live memory) and the diagnosis chain for EM1
@@ -1568,6 +1569,1263 @@
 - 2026-11-29 `cfa5114b` EM1: not met - at things never shown the being's own last event does no better than one from another time (object -.03, side -.02); the outcome is held but seldom reaches choice
 - 2026-11-29 `9b8bba25` Astra's prototype CT recorded: a past life used for checking in a new body (designed common code of eye and ear is the limit she names)
 - 2026-11-29 `31a9c2f5` Astra's prototype UD recorded: transfer with the designed common code removed, by matching the changes one's own gestures produce; common causal structure still built in
+- 2026-11-29 `97112f42` Add opt-in consequence-based context transfer and CPU body adapter
+- 2026-11-29 `4c3df3cb` Compare lived motor outcomes with a matched zero-prior body
 - 2026-11-29 `b379c46a` Astra's prototype PD (selective partial transfer) and her native port (wiring reaches the act, no gain yet) recorded
+- 2026-11-29 `94d8b074` Checkpoint body-settled event transfer and paired CPU pilot
+- 2026-11-29 `0a0cdd1b` Add seed-paired readout for event transfer trial
+- 2026-11-29 `8ddf6417` Checkpoint learned sensory event readout and paired held-out forks
 - 2026-11-29 `783e53a9` EM1-U: putting the right first event back at the moment choice asks does not better the second press (19 cases: .58 lived, .47 restored); no new keeping rule is worth making - what the event carries to judgment is the gap
 - 2026-11-29 `e4cce225` Protocol: the voice organ's repository name replaced with a generic phrase (public notes)
+- 2026-11-29 `77c5d0fa` Record paired seed contrasts and sensory intervention coverage
+- 2026-11-29 `fcad58d7` Astra's native test SD recorded: the past sense can change the act, no transfer gain; the seat itself (after the hand is chosen) cannot produce checking first
+- 2026-11-29 `735371a7` AU1 first test assigned to Astra's side
+- 2026-11-29 `dedda8ca` Checkpoint AU1 native hearing and matched silent-choice probes
+- 2026-11-29 `11e0ab42` Summarize paired auditory counterfactuals at seed level
+- 2026-11-29 `f6006bb3` Checkpoint conditional AU1 active sensing with counterbalanced motor access
+- 2026-11-29 `b2d4682a` Report opportunity denominators and paired active-sensing gate
+- 2026-11-30 `0fe5c84a` Astra's native AU tests: a sound heard and gone changes s3_e's first hand by its own experience (81.9% vs 48.6%, all six seeds); checking first when knowledge is old not passed
+- 2026-11-30 `a05f36b5` Checkpoint paired outcomes after spontaneous costly calls in the integrated body
+- 2026-11-30 `6bb29200` Load compact learned sensory weights through full Mind choice and observation lifecycle
+- 2026-11-30 `7c0e5555` Read paired wholeness and attempted and accepted actions including omissions
+- 2026-11-30 `621ee110` Astra's native test AS: an answer the being asked for makes the next accepted press more often right (+10.4 [4.2, 16.7]); wholeness unchanged; most hands tried before the answer arrived; read-out path integrated on her branch (one being's weights, inherited)
+- 2026-11-30 `ee589e56` Checkpoint lifetime temporal credit in full Mind and paired novel-delay trials
+- 2026-11-30 `e08e82fc` Derive sensory coefficient dimensions including intercept from contract
+- 2026-11-30 `76339072` Score waiting, errors and wholeness at the independent-life level
+- 2026-11-30 `0166cbaa` Handover of the experiment environments to Astra: where things are, recipe flags, run lines, times, rules that keep the PC safe, reproducibility, seeds used
+- 2026-11-30 `cb287722` Astra's native test OT: the link learned within a life and resumed exactly after a save; waiting for a late answer not learned (waited fully 1 of 126)
+- 2026-11-30 `d3879c42` Register and fork four saved minds at spontaneous actionable queries
+- 2026-11-30 `6d24d5a0` Summarize directional listening and paired waiting counterfactuals by mind
+- 2026-11-30 `2a636f6d` Astra's native test CW: beings whose sound link grew from zero cannot yet use the answer (0 of 18 pairs); waiting not better for them; next: the two learning ways side by side on the same body and experience
+- 2026-11-30 `9c39a6ec` Compare auditory predictors on identical lived beats through hidden reversal
+- 2026-11-30 `b72cbcff` Register one bounded-memory fallback on unused lives before outcomes
+- 2026-11-30 `d951c41a` Implement preregistered rolling return regression without reversal signals
+- 2026-11-30 `24dd87c2` Summarize per-window paired listening and selected wait trials
+- 2026-11-30 `5b6dd27c` Astra's native test MA: on the same body and experience the 20-beat outcome learner uses, keeps and (after reversal) is pulled by the old pairing; the online learner stays at a coin; no single being passes acquire-keep-relearn
+- 2026-11-30 `d7b055ff` Register and instrument rank interventions and persistence after auditory reversal
+- 2026-11-30 `d9ad0cac` Verify replay and compare frozen, cumulative and recent scores at identical inputs
+- 2026-11-30 `df0335d6` Serialize paired rank counts as native integers
+- 2026-11-30 `ffbe7a67` Ground interpretation and next transfer contrast in primary reversal studies
+- 2026-11-30 `fdc095d1` Astra's native test RR: two of four beings acquire, keep, are pulled after a hidden reversal, relearn and keep the new pairing; later updates can wear down a useful ranking; next: serial reversals
+- 2026-11-30 `4fe438b8` Test hidden serial reversals, omission forks and novel sounds on two reproduced lives
+- 2026-11-30 `83a6393d` Report eligible reversals and right-censored experience counts
+- 2026-11-30 `02e926d9` Add conditional omission follow-up on already demonstrated mappings
+- 2026-11-30 `38c5267a` Astra's native test SR: one missing answer keeps the old judgment (10 of 12 same hands); real reversals mended in 4 of 7 judged, no speed-up (19811: 20, 24, 32); transfer to an unseen sound pair splits by being; next: which way the next direct experience moves the hands' forecast gap
+- 2026-11-30 `4ae02d45` Proposal for Astra: HS1, many short sound-pair problems in one life, fast state h off vs on vs recurrent control, from the same moment
+- 2026-11-30 `54a759b9` Replay native decisions across novel cues and test reconsideration on held-out lives
+- 2026-11-30 `f24fcaca` Astra's native test SD2: in 19811 the last four outcomes turned the hands' ranking and the actual hand; in 19813 the weakened forecast does not explain the first failure; re-opening choice on a ranking change tried on four new beings, worse or equal in all, not adopted; correction: 19811 lost the pairing again at 12
+- 2026-11-30 `e3073428` Trace fitted credit and evaluate joint lag attribution in native lives
+- 2026-11-30 `03587325` Free-living space widened (founder 2026-11-30): 24x24 with pillars, a half wall with a gap and a nook; things that behave differently - heavy balls, light balls that bounce, wanderers that drift by themselves, lamps that switch when walked or reached into; things knock each other on. World physics only: no lack, no score, nothing told
+- 2026-11-30 `4845a57a` Astra's native test CA: 19813's recovery after hand 2 was booked mostly on resting beats and worked against hand 2; the weakened lead splits into new outcomes, refitting and dropped samples; joint-credit learner better in 1 of 4 new beings, not adopted; hand-device credit line closed; HS1 amended (young vs grown checkpoints with a practice control; check h reaches choice by swapping it first)
+- 2026-11-30 `878975a9` Run developmental sound-pair learning-set assay in native s3_e
+- 2026-11-30 `94037004` Viewer ports from ATANOR_VIEW_PORT / ATANOR_TELE_PORT, so a second being (s3_e) can live in the free space beside s3_q
+- 2026-11-30 `c3c44f4b` Free life kept as experience (founder 2026-11-30): with ATANOR_KEEP set to the being's own copy, the free-space life is saved there every 1000 beats (mind + going, atomic replace, beats counted across restarts); the source being is never written
+- 2026-11-30 `866cc4e1` Check direct outcome timing and score held-out second choices by individual
+- 2026-11-30 `fa5e023c` Register 150-problem extension with opposite-outcome twins
+- 2026-11-30 `c639d281` Distinguish helpful versus harmful first-outcome dependence in paired trials
+- 2026-11-30 `d4deadd5` Connect existing recurrent state to native motor outcome readout and isolate it during paired tests
+- 2026-11-30 `c1c87dbf` Keep pre-existing source line endings
+- 2026-11-30 `46f64fdf` Score direct paired effects of replacing only lived recurrent context
+- 2026-11-30 `e00623ad` Merge native experiment history; preserve dev-loop EM1 implementation
+- 2026-11-30 `ffea9355` Archive native-body measurements with verified SHA-256 manifests
+- 2026-11-30 `6320b337` Verify native result copies and register HS1 restart with repository-local outputs
+- 2026-11-30 `7ee56e5d` Merge native tests and verified research archives into dev-loop
+- 2026-11-30 `c17ac977` HS1 at 24 problems: no second-hand switch in 64 opposite-outcome pairs
+- 2026-11-30 `d7325c56` Record whole-being checkpoint and continuation requirement
+- 2026-11-30 `6873a178` Report native HS1 paired second choices after 24 problems
+- 2026-11-30 `e84495e6` Whole-life save (founder 2026-11-30: no rebuilding, the memory goes with the being): Mind.save_life/load_life keep the replay ring (fixed size), learners' momentum, fast state h and earned trust beside the weights; parity: a copy loaded with its life learns exactly as the original (max diff 0.0), weights-only cannot learn; free space keeps life.pt; keep_being rebuilds one of Astra's native beings once by her code with hash check and keeps it whole
+- 2026-11-30 `6499b98c` Resume HS1 from whole native lives; disk parity and six smoke checks pass
+- 2026-11-30 `99bb36a6` Distinguish sensory prediction training from reward-trained recurrent memory
+- 2026-11-30 `527772a7` Verify native checkpoint continuation in independent CPU interpreters
+- 2026-11-30 `bfad21ea` Compress native continuation stream and verify identical next 20 beats
+- 2026-11-30 `a37ee993` Count actual second-choice accuracy and separate missing from wrong actions
+- 2026-11-30 `1f90c5e2` HS1 four native lives after 24 problems: second choices 64 to 63 of 128
+- 2026-11-30 `619d8849` Qualify exploratory within-problem improvement by rebirth coverage
+- 2026-11-30 `f4d33722` Request for Astra: keep 19811 whole in her environment (my rebuild never matched her stream hash: CPU only, her stored sounds, all 16 recipe-flag combinations - 8 distinct streams, none hers); keep_being uses the stored sounds when present
+- 2026-11-30 `09ac3024` HS1 native replay: aligned history beats shifted in four lives but current-only wins all four
+- 2026-11-30 `a8e283ab` Verify paired cohort baselines and checkpoint lineage before HS1 scoring
+- 2026-11-30 `8e36ba2b` HS1 native 150 problems: 65 vs 64 of 128; improvement in one of four lives
+- 2026-11-30 `e5510fbe` Bound actual h transplant coverage from recorded donor availability
+- 2026-11-30 `95e0c18a` Freeze forecaster learning during native h intervention after parity failure
+- 2026-11-30 `cae0ed71` HS1 frozen h swaps: 126 of 128 second hands unchanged, one helped and one harmed
+- 2026-11-30 `26f85c5d` Share saved HS1 controls safely between queued and parallel workers
+- 2026-11-30 `3c9de994` Identify repeated-cue context of both helpful HS1 outcome switches
+- 2026-11-30 `ff836f6b` Register matched omission and persistent reversal forks on retained HS1 lives
+- 2026-11-30 `8d778af5` Identify conditional expressivity limit in native HS1 memory readout
+- 2026-11-30 `f4ac2320` Native replay interaction clears all matched controls in one of four lives
+- 2026-11-30 `93e82d62` Report observed contacts separately from missed fork opportunities
+- 2026-11-30 `79f911a3` HS1 paired faults: no joint retention and reversal pass in 19 eligible forks
+- 2026-11-30 `9869c88f` Register native frozen-readout trials with writable consequence memory
+- 2026-11-30 `eddfd945` Writable first-outcome memory: old native bodies score 33/64 with and without writes
+- 2026-11-30 `ef757d16` Verify native first-outcome timing and distinguish helpful from harmful hand changes
+- 2026-11-30 `0ae3d018` Matched native replays locate weak hand ranking even at actual contact (31/64)
+- 2026-11-30 `322830d1` Four native lives recover the eight-beat consequence lag, below contact precision gate
+- 2026-11-30 `30caabb8` Read all four matched HS1 histories at 24 problems: related 63, controls 65
+- 2026-11-30 `6f93e62a` Distinguish matched decisions from unequal bodily outcomes in HS1 controls
+- 2026-11-30 `d942bf7a` Register outcome-triggered native episodic attribution with delays learned per life
+- 2026-11-30 `fc86dcdc` Four mature bodies recover both consequence delays; novel second choices remain 32/64
+- 2026-11-30 `cb9a3416` Verify 530 exact native bindings; register a matched test of fitting on attributed outcomes
+- 2026-11-30 `a2aa6617` Outcome-attributed fit improves native second choices to 39/64; two of four pass
+- 2026-11-30 `ff8bad0d` Register matched-time isolated fast-event permutation on mature KC grafts
+- 2026-11-30 `4b5ffeea` Own fast event beats its matched-time permutation 39 to 29 on native second choices
+- 2026-11-30 `bd063ecd` Register matched-history control with locked KC readout on saved native lives
+- 2026-11-30 `2f97f57a` Match eight native batch fits with bounded streaming statistics across restore
+- 2026-11-30 `4dd98349` Four native bodies continue learning and reproduce all 224 beats across full restore
+- 2026-11-30 `c0812992` Register held-out behavioral comparison after actual streaming updates
+- 2026-11-30 `3ed41c28` Fresh native problems: continued bodies score 57/64; reverting coefficient updates preserves all choices
+- 2026-11-30 `15a24e40` Separate fresh-sound correction from retention after the first outcome
+- 2026-11-30 `2075419f` Same four bodies improve from 35 to 57 second choices on matched LV problems
+- 2026-11-30 `3b380c67` Four saved bodies improve second choice on prospectively fixed new sounds, 31 to 44 of 64
+- 2026-11-30 `a8c3758c` Permuting native event content cuts second-choice hits 44 to 33, driven by two bodies
+- 2026-11-30 `485b4d21` Match 224 beats of continuing learning in the first counterhistory pair
+- 2026-11-30 `906e8c93` Require four complete history pairs before scoring developmental specificity
+- 2026-11-30 `6b24951b` Archive second matched full-life control: 10 versus 8 second choices
+- 2026-11-30 `2f6964d0` Verify direct experience counts and report life boundaries by training history
+- 2026-11-30 `72a1c137` Score registered history contrast before the common 224-beat continuation
+- 2026-11-30 `d7c1d3dc` Document that the 150-problem history contrast can no longer meet its registered gate
+- 2026-11-30 `dddf907d` Match sounds across adult checkpoints: second hits rise 36 to 44 in four lives
+- 2026-11-30 `3747945f` Run learned whole-body action proposals on native 19920 beyond hand-only arbitration
+- 2026-11-30 `7f756c91` Compare full-action and native choices from one saved parent: 19 versus 12 correct of 22
+- 2026-11-30 `3e782a23` Register independent whole-body chooser replication and log actual world opportunities
+- 2026-11-30 `06e1e584` Resume acquired whole-body chooser under natural hidden rewiring and absences
+- 2026-11-30 `9bb8a877` Paired lapse and reversal: streaming 19921 passes seven of eight branches, 19920 three
+- 2026-11-30 `12ea48af` Count first call, contact, and simultaneous choices after device return
+- 2026-11-30 `9c759604` In changing world both native branches press first on both returns
+- 2026-11-30 `fd8daf61` Whole-action selection replicates accuracy and integrity gains in two of three new bodies on stable wiring
+- 2026-11-30 `46d4da7b` Compare checking after somatic loss and recovery at equal time at risk
+- 2026-11-30 `d723dfec` Third native reversal case keeps every omission but misses registered paired gate
+- 2026-11-30 `125b8008` Matched advance cue versus silence: all four native bodies press before checking
+- 2026-11-30 `3d72ce42` Close native omission-reversal gate: one of four bodies passes, thirteen of thirty-two paired cases
+- 2026-11-30 `43bb5fc9` Close eight native HS1 histories: one extra second-choice hit, identical total errors across histories
+- 2026-11-30 `e80c32ea` Complete matched history controls: related lives win all four after continuation, one of four before
+- 2026-11-30 `73f42de4` Lock both matched life histories and young baseline before testing a new sound bank
+- 2026-11-30 `24a81cb8` Replicate relevant-history advantage on unseen bank across all four matched adult pairs
+- 2026-11-30 `5c37e219` Verify native recurrent state was absent in all four successful transfer checkpoints
+- 2026-11-30 `d632fc08` Unnamed single-coordinate prediction fails to improve native outcome forecasts in four bodies
+- 2026-11-30 `aac7f744` Test unnamed event-relative sense and motor pairs on four held-out native histories
+- 2026-11-30 `f2e4d1f1` Select a predictive sensory channel from experience in all four native histories
+- 2026-11-30 `d507a499` Use native experience-selected sense in real choices: 42/64 versus 35/64
+- 2026-11-30 `c87acaa5` Isolate remembered sensory content: 13 corrections and 13 regressions on new sounds
+- 2026-11-30 `5fb9d373` Reject event GRU on native histories: intact state loses to zero in four bodies
+- 2026-11-30 `0c08466f` Recover event learner checkpoints and verify severe temporal overfit in all four
+- 2026-11-30 `e5d334c4` Randomized sensor and motor coding reduces prediction error to chance on later native events
+- 2026-11-30 `cf332df5` Verify paired tactile stimuli reach all four intact native bodies without changing next hand
+- 2026-11-30 `93e028b4` Astra reply 32: internal ontology - concepts kept when grouping predicts action-conditioned outcomes on new experience; relations choose checking; explanations verified by removing the relation at the choice
+- 2026-11-30 `40742274` Astra reply 33: keep representative cases within a fixed budget instead of averaging experience early (old Demo PHFE: merged vectors .05 vs baseline .15, kept traces voting 6/6); observed vs valid time; notes: exemplar models, episodic control, COIN contextual inference
+- 2026-11-30 `48c27d28` Compare equal-capacity native experience memories: surprise-only cases lose in four bodies
+- 2026-11-30 `54ba9375` Recenter development on an end-to-end nonverbal solver and cap device-specific tuning
+- 2026-11-30 `4e680e7f` Separate developmental evidence from engineered choices and decouple device design from evaluation
+- 2026-11-30 `e2e90346` Verify informative checking pays only when needed in two native-device ceilings
+- 2026-11-30 `4093fe15` Let promising individuals progress while population replication stays independent
+- 2026-11-30 `d3d73c20` Pin three whole beings before independent apparatus disclosure
+- 2026-11-30 `ea17264b` Carry selected 19921 through sound, silence and touch with 35 native learning updates
+- 2026-11-30 `fc3698dd` Archive four tactile-adapted bodies: selected skin in three, no choice advantage
+- 2026-11-30 `1a304842` Compare 19921 before and after broader life: no first-contact checking shift
+- 2026-11-30 `cb6447e3` Continue 19921 through eleven elicited tactile replies and fork five actual outcomes
+- 2026-11-30 `ac5ded09` Refresh developmental milestone report and verify six compressed life archives
+- 2026-11-30 `95d01c94` Prioritize nonverbal social exposure as a developmental shortcut before screen transfer
+- 2026-11-30 `5d737faf` Record 19921 retention at 4/8 and unchanged first hands after screen demonstrations
+- 2026-11-30 `4e00e949` ND1 sealed device frozen (nd1-v2): shared interface, sha256 fingerprints of the sealed files, script check passed (senses differ, own acts change outcomes); learner not adjusted, no being run in any version
+- 2026-11-30 `646a1f4f` Continue 19921 in shared orb room: 25 cells, no push opportunities
+- 2026-11-30 `58c3d92c` Recover 19921 sight lines during shared orb demonstration
+- 2026-11-30 `d64e6227` Render the wall and roof at cube contact; record matched spatial trials
+- 2026-11-30 `f7fbaf7a` Read HS1 cue repetition: first outcomes changed 3 of 64 adult paired choices
+- 2026-11-30 `3034938b` Verify the 15 frozen full-being files before independent device evaluation
+- 2026-11-30 `71e27f93` Release preselected 19921 cohort to Claude for ND1 first run
+- 2026-11-30 `37f5e04c` Free life of an s3_e copy closed at 135,000 beats (pushes 1,004, knocks 429, lamp switches 104; push rate rose 1.4 -> 16.4 per 1000) and kept whole; viewer ports 8769/8777 handed to Astra's social-learning life
+- 2026-11-30 `66192db3` Measure direct tone and action coverage across 600 native training problems
+- 2026-11-30 `77fbe01c` Test free-life transfer at matched starts: no consistent contact advantage
+- 2026-11-30 `cee7af56` ND1 revealed (hashes match the frozen nd1-v2) and first-run settings fixed before any being ran: world seed 9181, 6000 beats, same start, learning on; young event learner without an online form noted
+- 2026-11-30 `053d24f0` Test visual steering after free play: mature paths unchanged in paired forks
+- 2026-11-30 `75ff2e67` Continue shared-space life with spatial rolling sounds: two choices diverge
+- 2026-11-30 `8cf2ba68` Test first sight of offscreen rolling objects: none within 32 beats
+- 2026-11-30 `c92cdd41` Continue 19921 across unseen rolling events; two subsequent sightings, no transfer
+- 2026-11-30 `fd3b1f64` Measure native hidden-state variation and paired hand-score sensitivity in four adults
+- 2026-11-30 `9ddfab0f` Check native recurrent state on future bodily outcomes: gain in one of four
+- 2026-11-30 `40c5ccc7` Test action-conditioned sensory prediction across lived starts; persistence wins
+- 2026-11-30 `ca05fc13` Check all native action camera effects at a matched pose; additive fit fails
+- 2026-11-30 `fbdcaa80` Test scene-dependent motor forecasts across three new physical poses
+- 2026-11-30 `e959c5a5` Close hidden interaction readout: ear alone predicts better in all four adults
+- 2026-11-30 `ace06abe` Account separately for ND1 changes still open at end of observation
+- 2026-11-30 `340fdeef` Report first ND1 encounter: faster recovery in related adult, overall errors tied
+- 2026-11-30 `f3d30f6b` Follow first ND1 successes through delayed recovery: matched retention 8/12 each
+- 2026-11-30 `9ca55d4b` Preregister full 6000-beat ND1 replication in lineage 19920
+- 2026-11-30 `91b24215` Score paired ND1 changes across the 3000-beat save boundary
+- 2026-11-30 `d2d33c16` Align ND1 recovery timing with within-step switch before accepted press
+- 2026-11-30 `ea5a1b0b` Use effective wiring in headline recovery metrics and retain legacy scores
+- 2026-11-30 `ff22c72c` Distinguish existing recurrent return learning from a delay curriculum
+- 2026-11-30 `f9dae33c` ND1 first run: growth helps by every measure (young wrong .657, adults .494/.338); the related life does not beat the other life (other-life adult better on wrong presses, deaths, wholeness; related only faster to first right after a change, 1.92 vs 2.92); the other-life adult used the touch and the answer sound most; run made in two 3000-beat halves (my launch error), resumed from whole saves before any score was seen
+- 2026-11-30 `687c84d9` Record aligned 19921 transfer outcome and age-comparison limit
+- 2026-11-30 `30ea4c77` Decouple native outcome timing and verify unchanged action opportunities
+- 2026-11-30 `ed834515` Native DC1 pilot improved second choice from 8 to 10 of 16 at both delays
+- 2026-11-30 `36564cdf` Register DC1 replication in three independent native lineages
+- 2026-11-30 `5acdb869` Score second choices across fixed native replication seeds
+- 2026-11-30 `8ba59d4f` Record OTIB transfer criterion for embodied world-model research
+- 2026-11-30 `ad7a614f` Connect MLML benchmarks and world models to native transfer tests
+- 2026-11-30 `04fc62d1` Assess JEPA-WM and NeSyS planning against native transfer bottleneck
+- 2026-11-30 `2459cb0e` Organize developmental research entry point and five-gate execution roadmap
+- 2026-11-30 `68f0c267` DC1 independent lineage 19921 gained one short-delay choice and zero long-delay choices
+- 2026-11-30 `e36ecdc3` Record failed recurrent meta-RL positive control at 600 updates
+- 2026-11-30 `8524731c` ND1-S: swapping only the answer sound - young ignores it (0/84), related adult's hand moves without meaning (26/65 changed, accuracy unchanged), other-life adult moves the right way but weakly (+.071 right, CI includes 0); corrects my first-run reading
+- 2026-11-30 `763d1281` MR1: recurrent positive control solves 2037 of 2048 novel second choices
+- 2026-11-30 `2ef36a6d` Clarify native DC1 fork plasticity and archive first ND1 replication arm
+- 2026-11-30 `52950631` Archive the 6000-beat related-life ND1 replication trace
+- 2026-11-30 `90d0313b` Expose beneficial and detrimental native second-choice changes per matched fork
+- 2026-11-30 `4039054e` ND1 replication: earlier first success but more lifetime errors in both related lineages
+- 2026-11-30 `8dd61adc` DC1 19922 gains one short-delay choice and none at long delay; replication threshold unreachable
+- 2026-11-30 `4cefa752` Distinguish attempted pushes from actual object displacement in recorded open life
+- 2026-11-30 `25d9ee6b` MX1: mixed upbringing leaves novel second choices at 8 of 16 in one native lineage
+- 2026-11-30 `ee5d579f` Count continuous contact opportunities across all eight recorded open-space starts
+- 2026-11-30 `6beb7461` OC1: matched spatial replay verified, no eligible spontaneous displacement in 150 beats
+- 2026-11-30 `c767789d` Close adjacent-orb diagnostic: neither age had a scored opportunity
+- 2026-11-30 `8fca2bd2` Close DC1: replicated s3_e second choices gain one of 48 at short delay, zero at long delay
+- 2026-11-30 `19dbcc3d` Trace the two opposing second-choice changes under native h replacement
+- 2026-11-30 `7fc5d9a9` Verify h replacement preceded every scored second press in native HS1
+- 2026-11-30 `042ffcf3` ND2: exposure-matched related history does not reduce errors or improve wholeness on new schedule
+- 2026-11-30 `64f29423` Run recurrent whole-body policy on ND2: 62 errors in 113 accepted presses
+- 2026-11-30 `88ce9be7` Update developmental milestone and replace pilot with independent DC1 outcomes
+- 2026-11-30 `afa3c549` Preserve original line endings around the roadmap update
+- 2026-11-30 `81a112a8` ND1-T: no being uses what its hand feels (2 changed of 254 pairs); corrects my firm-lever reading; ND1's ordering is a persistence-versus-switching balance (switch rate young .12, other-life .23, related .36), not use of early information - no checking act found
+- 2026-11-30 `bb92b282` NR2: raised policy improves one device life but novel second choices stay 16/32
+- 2026-11-30 `79d0ac29` Rebuild roadmap around one adoption decision, open development and measured efficiency
+- 2026-11-30 `f08ed461` NR3 closes policy adoption test: matched-body benefit reverses across new schedules
+- 2026-11-30 `3e07f443` OS1 preserves a real peer trajectory with four matched movement onsets and zero shifted contacts
+- 2026-11-30 `88801b19` OS1-V: native camera sees peer and moving orb together in four of 31 eligible views
+- 2026-11-30 `3456dffa` Render optional peer orientation on the native visible surface; four optical checks pass
+- 2026-11-30 `1812f2cd` Native s3_e changes its third action in two of four peer-heading forks
+- 2026-11-30 `efe6e84a` OS3: prior upbringing yields no heading-congruent departure in eight paired choices of schedule
+- 2026-11-30 `116a817e` Carry prior post-caregiver survival controls into the open-development roadmap
+- 2026-11-30 `d9c9fdaf` OS4 room separates visible peer direction from directly experienced food and verifies both controls
+- 2026-11-30 `829ecd6a` Use output-space interpretability only to explain promising native behavior
+- 2026-11-30 `56c710e4` OS4-L: neither upbringing improves first-contact success over native birth checkpoint
+- 2026-11-30 `c0853539` Matched native cue forks leave all 36 contact sequences unchanged
+- 2026-11-30 `219956cf` Real free-life motor experience reduces held-pose goal-image error against shifted actions
+- 2026-11-30 `044ff8e1` save_life writes only the filled part of the replay ring (was the full 300,000-row capacity, ~440 MB per being; D: filled up); load_life writes it back into the same fixed-size ring; parity still exact (diff 0.0, life.pt 8 MB); viewer saves the three files as a set
+- 2026-11-30 `a5dd3f14` Native place goals guide experience-based action selection toward their representation in one step
+- 2026-11-30 `d50b3fa5` ND1: why touch never reached the choice - the only fast hand path keys on the ear alone; next design question is a fast state over the whole sense vector
+- 2026-11-30 `9195408f` Close inverse place-goal policy: closer representations do not yield actual relief
+- 2026-11-30 `8080e855` Native HS1 histories cover useful transitions under privileged event encoding in four lineages
+- 2026-11-30 `98327fec` HS1 native sensory history improves held return prediction against both controls in one lineage of four
+- 2026-11-30 `ae7c0756` Experience-selected native motor axis recovers 158 of 171 observed outcomes under event timing
+- 2026-11-30 `3ca9d4e7` Native integrity change selects the predictive motor axis in four HS1 histories
+- 2026-11-30 `5c4e39d7` Disk full repaired: life.pt now filled rows only; 151 old files compacted losslessly with per-file checks (D: 0 -> 27.2 GB); two cut-off os4 saves noted; viewer save made atomic; 19921 other-life adult back on 8769
+- 2026-11-30 `b38fce0e` Execute experience-ranked second choices in four native adults: 28/32 vs 17/32 with first-event timing supplied
+- 2026-11-30 `0c3ff195` Two native adults retain second-choice gain without a live first-press flag on immediate-contact probes
+- 2026-11-30 `c146cd57` HS1-Z: early motor marker preceded contact in 8/8, second choices 3 vs 4
+- 2026-11-30 `43f15a8f` HS1: paired h swaps changed two of 128 adult second presses
+- 2026-11-30 `d0e48d07` HS1-QR: recent history helped return prediction in four lives, current action barely mattered
+- 2026-11-30 `0042fd0f` Eight matched native command substitutions tied on 12-beat wholeness
+- 2026-11-30 `a64a0d58` Contact forks exposed three causal return differences; reader ranked one correctly
+- 2026-11-30 `6a5b3598` HS1 age comparison: youth 8/16, native adults 8/16, adult readout 15/16
+- 2026-11-30 `ab44de3d` Swapping first-event tuples reduced adult second choices from 15 to 8 of 16
+- 2026-11-30 `5728e878` Raw event GRU trails mean return on held first transitions in four lives
+- 2026-11-30 `a18b7972` Uniform event comparisons improve four predictors but beat mean in one lineage
+- 2026-11-30 `082c2d08` Four native histories select the same auditory and motor blocks from outcomes
+- 2026-11-30 `48b373bd` Learned sensory-motor block reader improves live second choices 8 to 11 of 16
+- 2026-11-30 `e57cec93` Matched youth scored 8/16 against 11/16 with adult learned block selection
+- 2026-11-30 `21e70e5d` Bodily movement boundaries recover hearing in four histories, hand in one
+- 2026-11-30 `2a50bf12` Sensory onsets select the causal motor axis in two of four native histories
+- 2026-11-30 `9ba9ce9d` Contact is decodable after the action on all four native histories
+- 2026-11-30 `4c75aeab` Two native histories recover contact and its eight-tick delay from bodily outcomes
+- 2026-11-30 `5c08598d` Conditioning on own action recovers contact in three of four histories
+- 2026-11-30 `56807c06` Native discovered event boundaries select hand in three of four HS1 histories
+- 2026-11-30 `af87b48b` Self-supervised event reader improves second press in one of two native lineages
+- 2026-11-30 `3a03042a` Trace live anchor provenance: only one early selector learned contact
+- 2026-11-30 `02f72c40` Later contact channel selection still failed to trigger live in 19923
+- 2026-11-30 `98c215fe` Local percentile markers reduced true contact coverage in all four lineages
+- 2026-11-30 `85feabd1` Continuous 19923 life confirms zero late-marker entries across eight new problems
+- 2026-11-30 `9a7124bb` 19923 missed its stored contact interval before and after restoration
+- 2026-11-30 `05a285d7` Relative sensory clusters restore event writes and improve 19923 live choices to 6/8
+- 2026-11-30 `c2065f4d` Fresh-bank 19922 replication: 5/8 vs 4/8 second choices and higher mean whole
+- 2026-11-30 `40807379` Latest auxiliary event beats one-event lag on second choices in both lineages
+- 2026-11-30 `fdb4fb59` Native recurrent states carry weak incremental previous-event information
+- 2026-11-30 `dcb53aa0` Training native GRU copies on bodily events improves sensory retention in four histories
+- 2026-11-30 `e87486e9` Native GRU memory transplant improved no second choices in two live lineages
+- 2026-11-30 `271962c4` Joint native history and motor readout scored 8/16 on new pairs
+- 2026-11-30 `02756238` Frozen history changed top motor in four of sixteen matched readouts
+- 2026-11-30 `38eb61db` Opposite-wiring history changed no motor at 14 native reselections
+- 2026-11-30 `0528258c` Matched short-problem upbringing left native novel choices at 8/16
+- 2026-11-30 `f9635f67` Restore both HG1 adult lives and verify outcome opportunities
+- 2026-11-30 `50caf818` Signed outcome replay did not improve novel second choices in either body
+- 2026-11-30 `e9c02787` Single native motor substitutions changed whole in seven of sixteen forks
+- 2026-11-30 `623cdb89` On-policy whole-motor learning showed no new-pair gain in two native lives
+- 2026-11-30 `2ef4bef0` Press-aligned growth left novel second choices at chance in both bodies
+- 2026-11-30 `dd3cbe0c` Native recurrent policy gradients reached memory but did not improve novel choices
+- 2026-11-30 `c4e20544` Calibrate MR1 at native episode counts and modest batched budgets
+- 2026-11-30 `9d26e6fc` Bridge pretrained reference to two real native sensory histories
+- 2026-11-30 `ced735f7` Pretrained memory reached three native decision windows in the live bridge
+- 2026-11-30 `13304b8c` Reselection expanded memory participation but left pooled accuracy unchanged
+- 2026-11-30 `95d2e1de` Whole-trace reader improved native execution in one of two lineages
+- 2026-11-30 `7eb0c80a` Own-life trace adaptation gave no gain over inherited reader on fresh pairs
+- 2026-11-30 `902d6a7b` Four-lineage own-life replay gave no consistent novel-pair learning curve
+- 2026-11-30 `99d8991d` Native relation readers trained on longer lives improved fresh second choices to 49/64
+- 2026-11-30 `2e68d7e8` Body-sensed event onset retained 42 of 64 correct novel second choices
+- 2026-11-30 `86b9801a` Sensory event durations calibrated from native history gave 43/64 novel second choices
+- 2026-11-30 `44c976ff` Readers fit on bodily events scored 39/64 without device timestamps
+- 2026-11-30 `06acb7d4` Age-specific native sensory readers scored 31/64 young and 39/64 adult
+- 2026-11-30 `6b9f5604` Matched unrelated adults score 36/64 on HS1 second choice
+- 2026-11-30 `0a891af2` Native recurrent state swap changes one of 64 second presses
+- 2026-11-30 `4b1df632` Replay confirms truncated delayed credit across 538 native policy decisions
+- 2026-11-30 `9c2d1b8f` Carrying whole-return credit across blocks leaves second choices at 16/32
+- 2026-11-30 `38c01eb2` Different first feedback moves native hidden state but scarcely changes full policy
+- 2026-11-30 `cfed91bb` Native h decodes first feedback on 30/32 but next hand on 13/32
+- 2026-11-30 `f2848f6e` Full-action return planning preserves history signal but misses new-sound transfer
+- 2026-11-30 `92ad30fa` Lived forecasts rank six of seven distinct contact outcomes on paired replay
+- 2026-11-30 `9580318b` Ranking two self-proposed gestures yields no developmental second-choice gain
+- 2026-11-30 `f4aa8ccb` Novel sounds remain distinguishable at the native ear across both lineages
+- 2026-11-30 `393afad3` Learned retrieval misses the current-only forecast in four native lives
+- 2026-11-30 `e2b9d186` Verify saved sensory and action continuity across eight native checkpoints
+- 2026-11-30 `f0dd63bd` Lagged action regression misses sensory-only prediction in four native lives
+- 2026-11-30 `de8aec63` Fresh sound bank gives adults 38/64 versus young 32/64 with limited donor coverage
+- 2026-11-30 `d5994c58` Trace four of five adult score differences to observed event substitutions
+- 2026-11-30 `56da4103` Own recent events beat archived events in two related adult lineages
+- 2026-11-30 `94bc1168` Native recurrent state recovers prior event features but rarely preserves motor ranking
+- 2026-11-30 `b77e2992` Native decoded event changes actual hands but misses explicit memory advantage
+- 2026-11-30 `068ca01e` Action-value distillation misses held motor-ranking controls in four lineages
+- 2026-11-30 `90f42c4f` Stream event-reader learning with exact checkpoint continuation across four lives
+- 2026-11-30 `1f927fc0` Full bodies continue learning online; second choices fall from 38 to 33 of 64
+- 2026-11-30 `26ff0f91` Replay eight full-body checkpoints: aligned reads persist despite lost accuracy in 19922
+- 2026-11-30 `b4845a88` Measure sparse local support for whole-body actions across four lived histories
+- 2026-11-30 `fca8d7cd` Motor composition improves immediate sensation forecasts in four lives; delayed integrity misses
+- 2026-11-30 `04c017f3` Verify predictions of immediate sensory contrasts in 32 full-body intervention pairs
+- 2026-11-30 `7f4721bc` Separate one-result recall from unseen-tone inference in 256 native wiring pairs
+- 2026-11-30 `27b4105d` Check timely h substitution and second presses across four native recurrent lives
+- 2026-11-30 `73f29e2b` Verify recurrent learning steps and test native forecast timing in four saved bodies
+- 2026-11-30 `49865806` Route native relief forecasts into full-body choice: 17/32 versus 16/32
+- 2026-11-30 `cc6520ba` Evaluate signed whole-outcome forecasts in native bodies: 16/32 second choices
+- 2026-11-30 `fea52c42` Temporal order affects return readout but does not beat matched training across lives
+- 2026-11-30 `9e1e9979` Test online whole-body motor evidence in four native bodies: 14/32 versus 16/32
+- 2026-11-30 `1d8bf4dd` Test bound sensory-motor evidence across upbringing: related 14, young 20, unrelated 17 of 32
+- 2026-11-30 `9cd855ca` Verify native batched device parity on eight distinct physical trajectories
+- 2026-11-30 `52ade546` Measure end-to-end native CPU batch training at 30.1 body-ticks per second
+- 2026-11-30 `1b01497b` Train shared recurrent reference on native sensory lanes; initial pilot stays at 8/16
+- 2026-11-30 `f6f864c4` BP4: native second choices 10 to 4 of 16 on matched body budget
+- 2026-11-30 `10e8d5de` BP5: restored body repeats its next 32 ticks and policy update
+- 2026-11-30 `bb78bd5a` BP7: first bodily feedback precedes all 16 second choices
+- 2026-11-30 `763c63a1` RS1 registered before training: BP3 learner and body unchanged on 512 GPU bodies (CPU/GPU parity exact; 5,808 body-ticks/s), 100,000 completed problems per seed, three seeds, dev and final exams with wiring twins and h exchange, pass/close rule fixed
+- 2026-11-30 `e964f113` HE38: four native p48 checkpoints replay their next training tick
+- 2026-11-30 `7e759d61` OL3: contingent and replay upbringing each recontact in one of two pairs
+- 2026-11-30 `0e32880e` ND2 sealed device frozen (nd2-v2): shared interface, fingerprints, script check passed (senses differ in more than one sense, own acts change outcomes, no route dominates after the v1 fix); no being run
+- 2026-11-30 `4b00f35e` Freeze all four HS1 sibling triplets for ND2 before reveal
+- 2026-11-30 `833091c1` BP6: reference ends at 7/16 after 1253 completed problems
+- 2026-11-30 `742922f2` ND2 revealed (hashes match nd2-v2; cohort 60 files re-hashed, 0 mismatches) and first-run settings fixed before any being ran
+- 2026-11-30 `390fec54` ND2_SEALED: remove a stray shell command pasted into the record by mistake
+- 2026-11-30 `15a501f7` RS1_REGISTRATION: remove a stray shell command pasted after the registered text by mistake (registered content unchanged)
+- 2026-11-30 `78db5a06` RB1: assemble independent forecast-driven body and verify next live update
+- 2026-11-30 `38d495e1` RB2: intact action forecasts improve wholeness in one of eight streams
+- 2026-11-30 `ecff6393` OL4: both readouts grasp without nudging on two test lives
+- 2026-11-30 `a218bf8b` Record developmental roadmap and OL4 motor repetition audit
+- 2026-11-30 `6f0782ed` OL5: earlier recurrent memories change zero of 286 replayed choices
+- 2026-11-30 `614a40ac` AU1-W: checking benefits stale knowledge under wholeness scoring
+- 2026-11-30 `a9307dc9` Audit scarce calls and outcome-time labeling in archived AU bodies
+- 2026-11-30 `05b7ec6a` Correct first-answer counterfactual timing and preserve world randomness
+- 2026-11-30 `5ca5e1fd` Distinguish twin behavior at 30k and reject nonmatching CPU replay
+- 2026-11-30 `2a8b19dd` Locate limited headroom in synthetic-to-native hand override
+- 2026-11-30 `147f21e1` Raw sensory case retrieval misses both cross-life action baselines
+- 2026-11-30 `38cba533` Test lived sensory context in physical action: no advantage in two bodies
+- 2026-11-30 `1b8cdc05` Exclude ND1 pilot in ND2 directory from sealed transfer evidence
+- 2026-11-30 `3eadd340` Record four-lineage growth through 96 problems without changing endpoint
+- 2026-11-30 `29656f2f` Record first matched ND2 lineage on verified sealed device
+- 2026-11-30 `83a7a0f8` Register one-touch sensory intervention from three saved ND2 lives
+- 2026-11-30 `88ce466a` ND2 touch forks yield no assessable next-opening pairs
+- 2026-11-30 `328ace1f` Verify lived event prefixes across ND2 body replacement
+- 2026-11-30 `38d1a25a` Set JARVIS gates and test resumed visual assignments: 11 of 32 pairs
+- 2026-11-30 `50aff93e` Goal-conditioned forward choice gets 14/32 on resumed visual assignments
+- 2026-12-01 `a5716668` Physical practice enables one-step goal discrimination; fixed exploration ties uniform
+- 2026-12-01 `3822568a` Recover a lived visual target more accurately with feedback across three seeds
+- 2026-12-01 `1c629823` Native adults recontact sticky object in one lineage with either upbringing
+- 2026-12-01 `deb9f930` Trace successful object retries to identical motor commands in paired worlds
+- 2026-12-01 `d7a28046` Name the JARVIS research line RONATA and define grounded understanding milestones
+- 2026-12-01 `a1fadf33` Normalize roadmap text to repository line endings
+- 2026-12-01 `e267bc4d` RONATA corrects visual control on two of three unseen motor permutations
+- 2026-12-01 `66079805` Carried motor corrections lower second-assignment cumulative error across three wirings
+- 2026-12-01 `bf6faf3e` Score second complete native ND2 lineage: adult ranking reverses
+- 2026-12-01 `074611eb` Distinguish arbitrary remapping from learnable shared tool dynamics
+- 2026-12-01 `8e11d125` One learned calibration action predicts untried movements on held-out surfaces
+- 2026-12-01 `eaed63a9` Optional calibration finds seven useful probes but misses net task benefit
+- 2026-12-01 `01d687d6` RS1 result: not passed (22101 no gain, 22102 +6 of 96 with h exchange removing 5; two of three seeds below +10 - pass unreachable); closed at this configuration and budget; 22103 left to finish
+- 2026-12-01 `14d66446` Read native nudge responses and separate RS1 coverage from accuracy
+- 2026-12-01 `a510aa2f` Inverting two naturally elicited touch pulses leaves recorded choices unchanged
+- 2026-12-01 `0e7c8fa0` Task movements supply feedback that improves physical reaches on three surface cohorts
+- 2026-12-01 `b704ec7a` Reproduce demonstrated displacement on changed surfaces: 65 versus 37 of 96
+- 2026-12-01 `e927c082` Use self-experienced visual transitions to follow egocentric movement demonstrations
+- 2026-12-01 `d676696d` Visual demonstration moves closer on 61 of 96 trials and newly reaches ten goals
+- 2026-12-01 `3a0f2a20` Finer video pooling quadruples feature memory without consistent arrival gains
+- 2026-12-01 `e3697e97` Two demonstrations disambiguate a supplied goal family in physical reaches
+- 2026-12-01 `ec275794` Learned demo interpretation increases arrivals but misses mean-error gate
+- 2026-12-01 `964569fa` Native growth at 144 problems shows no consistent within-problem correction
+- 2026-12-01 `005e4f54` Price clarification before intent is revealed on held-out lineages
+- 2026-12-01 `c7936b7f` A second demonstration helps a matched policy but simple endpoint control still wins
+- 2026-12-01 `c20cd90c` Selective clarification improves mean reach error with a real action-slot cost
+- 2026-12-01 `a35315a2` Clarification gains on familiar routines fail to transfer to new random continuations
+- 2026-12-01 `37db6ae9` Close four native 150-problem lives: held-out second choices 64 to 66 of 128
+- 2026-12-01 `88581e8e` Track native assay continuation and exam-only entry points used by HE38
+- 2026-12-01 `e6f7b015` Resume live RONATA reach learning in fresh processes with 288 exact decisions
+- 2026-12-01 `9a4f3ea3` Resume remaining displacement on two simulated body speeds; old calibration has mixed value
+- 2026-12-01 `c45832c4` Align RONATA roadmap with native growth, clarification and handoff results
+- 2026-12-01 `f701ffe8` R16 preserves 121 reaches with 57 fewer queries; superiority criterion missed
+- 2026-12-01 `4b689365` R17 retains 145 reaches with 65 fewer operator calls after randomized practice
+- 2026-12-01 `321b35bb` Close arbitrary routine clarification after delayed queries lose 12 reaches
+- 2026-12-01 `23df4f36` R19 delivers 768 sandbox files with 394 simulated operator calls
+- 2026-12-01 `55cdeb88` ND2 first run: no lineage-wide effect of the related life (other-life better in 19920, related in 19921, even in 19922, 19923 adults hardly opened); all twelve nudged but none used the nudge's answer - checking not found in the native body
+- 2026-12-01 `acd12bc2` ND2 record: name the device's routes correctly (rattle and glow)
+- 2026-12-01 `33df56de` Transfer file policy to booking tool after eight calibration tickets per seed
+- 2026-12-01 `e7a589b0` Check previously unsampled tool permutations separately
+- 2026-12-01 `76371919` Transfer booking policy without shared tool or field codes on three seeds
+- 2026-12-01 `4c7252da` First code lesson grounds the requested symbol but misses held-out output positions
+- 2026-12-01 `7252692f` Contrastive code lessons compose two cues on 288 held-out executions
+- 2026-12-01 `7e559bd6` Use one execution to repair 148 mistaken two-site edits while retaining 140 hits
+- 2026-12-01 `16375d4f` Resume a taught code edit in a fresh process and export runnable Python
+- 2026-12-01 `298e17d1` Check native sensory output on shifted Korean terminal text before teaching
+- 2026-12-01 `0ba85e5d` Raw-character execution lesson fails within training family at tested budget
+- 2026-12-01 `0db1f89d` Intermediate print lessons improve short predictions; define screen-reading task
+- 2026-12-01 `0a71729c` Locate held-out-font menu items with four native retinal observations
+- 2026-12-01 `0ddd85c2` L1 lesson registered before any being ran: world-side teacher and chock, doer vs watcher from one 19921 snapshot (127,000 free beats), test in new arrangements without the teacher
+- 2026-12-01 `fbfd1626` Verify spoken edits through pixel-selected save and re-executed files
+- 2026-12-01 `1110fa4f` Compose opposite delivery orders from observed tool effects
+- 2026-12-01 `5d3d1388` Ground paired delivery requests in single-clause demonstrations; retain teacher correction
+- 2026-12-01 `916d8aa2` Persist taught requests; withhold similarity suggestions after intent reversals fail
+- 2026-12-01 `e328a817` Refocus RONATA code learning on one continuing student's own programs
+- 2026-12-01 `674b3703` Continue one code student and record its selected programs and predictions
+- 2026-12-01 `553fab77` Carry open program across 96 edits; uncertain choices missed offered copy probes
+- 2026-12-01 `5ddce7b2` Continue student through a guided question; useful copy probe still absent
+- 2026-12-01 `393fe451` A worked copy example did not change the continuing student's delayed probe choices
+- 2026-12-01 `0716f833` Close probe selection tuning after observed progress fails to transfer
+- 2026-12-01 `8a3a3e2b` Frozen student retains literals but fails copied-value interventions across renamed roles
+- 2026-12-01 `a8ffc33f` Generic rereading fails copied-variable interventions even on practiced role arrangements
+- 2026-12-01 `6ee21e67` Notebook rules fit 480 observations but shuffled training matches transfer
+- 2026-12-01 `ba7224d6` Resume student's file and retain first successful cross-input repair
+- 2026-12-01 `576dc3f9` Prior file repair did not reduce trials on paired new files
+- 2026-12-01 `89259568` A live print changed one next edit across 96 notebook forks
+- 2026-12-01 `fb081194` Expose run transcript to notebook reader; 50 vs 49 on fresh files
+- 2026-12-01 `33e8e84a` Let notebook student edit freely across 160 actual executions
+- 2026-12-01 `7d4fe7e1` Open every edit in the student language and resume free practice
+- 2026-12-01 `e495b17b` Render live notebook edits and execution feedback into native retina
+- 2026-12-01 `826bb5d9` Stream ongoing free edits with trainable retinal context on localhost
+- 2026-12-01 `eea73b62` Runnable examples on an optional shelf went unopened in 48 free edits
+- 2026-12-01 `0087d879` Starting from working code yielded output in 13 free edits without transfer
+- 2026-12-01 `2a2596ca` Separate error prediction bias from retained literal and alias sensitivity
+- 2026-12-01 `78ad9b3f` Teach literal output and unbound names through an editable print lesson
+- 2026-12-01 `d664e940` RS1 seed 22103 finished: adult 49/96 at chance (young never reached a second press); verdict unchanged, not passed
+- 2026-12-01 `13c2023e` Execute pupil-selected signal programs; 12/12 after class vs 11/12 before
+- 2026-12-01 `988e0cde` Pair grounded requests with learned program forecasts: 66/144 vs shuffled 12
+- 2026-12-01 `16b75351` L1 first lesson: no useful try; the doer never touched the scene, neither arm saw any of the teacher's 14 pushes; in the test only the watcher once pushed the blocked ball 9 times the same way; the bottleneck is where the being goes and looks
+- 2026-12-01 `ede24fdd` Print pupil distinguishes display from silent evaluation only in familiar layout
+- 2026-12-01 `e5896dbe` Set practical Python curriculum and measure reusable variable selection
+- 2026-12-01 `f68bba29` Paired execution practice retained literals but did not improve variable reuse
+- 2026-12-01 `2055389a` Compare copy readout and ground next lessons in prediction and independent modification
+- 2026-12-01 `9673e62c` Teach variable copy order by execution; both outcomes on held name pairs 120/120
+- 2026-12-01 `3073330c` Order pupil constructs one reusable copy in unrestricted line insertion test
+- 2026-12-01 `93e58aac` Actual error updates did not outperform frozen retries on reusable edits
+- 2026-12-01 `5e84fbce` Transfer archived edits to renamed files and expose weak location control
+- 2026-12-01 `f30d91c1` Test equality on held values while retaining earlier order skill
+- 2026-12-01 `b66af5e1` Literal comparison lessons teach output type on familiar symbols without equality transfer
+- 2026-12-01 `4055e2ff` Teach complete output streams: held reversed literal pairs 15/15
+- 2026-12-01 `f9631a39` Expose failure to use literal stream forecasts for open edit selection
+- 2026-12-01 `d7e37f0e` Correct unreachable stream edit tasks: frozen pupil repairs 33 of 36
+- 2026-12-01 `717f1ed6` Frozen stream editor handles mixed faults but unnecessarily edits ten clean files
+- 2026-12-01 `ac60a78a` Preserve 12 clean classroom files and install 34 verified repairs
+- 2026-12-01 `acf92e1e` Rebinding order choices already at ceiling before teaching
+- 2026-12-01 `23ccea78` Held-out variable lookup exposes a recency shortcut and no net teaching gain
+- 2026-12-01 `c3a10b26` Locate lookup failure on familiar programs as well as held-out names
+- 2026-12-01 `d06c641d` Rule out early output emissions in all 720 lookup decisions
+- 2026-12-01 `408ff046` Recover both assigned values from frozen pre-query memory in 120 held-out contexts
+- 2026-12-01 `2fa30f76` Close source-rereading trial without variable lookup transfer
+- 2026-12-01 `c06671b8` Runtime trial feedback improves held-pair submissions in two reference pupils
+- 2026-12-01 `87c65d16` Optional runtime tests improve net utility over fixed choices in two pupils
+- 2026-12-01 `d4cfba9e` Command history guides paid execution with equally full terminal screens
+- 2026-12-01 `dfa16fee` Resume all classroom submissions but expose failure to follow a changed goal
+- 2026-12-01 `de539e79` Late requests improve familiar revisions but transfer to none of the held contexts
+- 2026-12-01 `b6e5bf08` Resumed editor meets five demonstrations and transfers none to fresh inputs
+- 2026-12-01 `787fbebc` One discriminating clarification resolves all 32 classroom reference tasks
+- 2026-12-01 `296ad280` Fixed input perturbation ties adaptive clarification and restore test input provenance
+- 2026-12-01 `64c45c0e` One binary clarification provides too little evidence for exact program identification
+- 2026-12-01 `c209bb84` Distinguish classroom checkpoint lineages and return J1 to one continuing artifact
+- 2026-12-01 `ce72d167` Normalize roadmap section ending
+- 2026-12-01 `86a62fa4` Continuing artifact history saves 100 executions without repairing four jobs
+- 2026-12-01 `c7c72d93` Resume seven of eight changed requests using source reuse and learned edit ranking
+- 2026-12-01 `ed849584` Own trace replay saves attempts but shuffled outcomes do equally well
+- 2026-12-01 `1e72c1b7` Retrieve seven past edits across renamed functions with limited intent transfer
+- 2026-12-01 `69d9f7f7` Export working Python row formatters from clarified examples
+- 2026-12-01 `ab0d2cb7` Resume example-driven CSV work across processes and export agreed rows
+- 2026-12-01 `3195958c` Correct client histories halve questions at a measured rework cost
+- 2026-12-01 `9e513cbc` Anonymous recurrent history lowers held request costs across three seeds
+- 2026-12-01 `0ad6e87d` Learn selective asking from observed action costs under partial feedback
+- 2026-12-01 `840d3f11` Execute frozen clarification policies on CSV copies under error-only feedback
+- 2026-12-01 `aba8ab2e` Recover permuted dock operations by charged dry runs across changing hosts
+- 2026-12-01 `7793d7c5` Continue learned collaboration policies in a fresh NumPy process with 128 bytes of stream state
+- 2026-12-01 `95727835` Resume portable online readout learning and measure the cost of returning home
+- 2026-12-01 `b02c9bfd` Frozen recurrent policies use experienced costs when cheap conditions return
+- 2026-12-01 `a7b19f8c` Select frozen fast-state reference on matched changing-cost streams
+- 2026-12-01 `0cabac36` Persist optional CSV advice across jobs and verify explicit feedback
+- 2026-12-01 `d39f8133` Measure learned run versus preserve effects on unseen terminal strings
+- 2026-12-01 `e8551589` Test saved Python pupil choosing immediate execution or a real edit
+- 2026-12-01 `756b715e` Check learned edits with external inputs and close copy-only replay
+- 2026-12-01 `810b7504` Measure whether a saved pupil chooses informative Python inputs
+- 2026-12-01 `908a4feb` Continue saved pupil through mixed Python execution lessons
+- 2026-12-01 `a672c8fc` Test full edit choice and locate a working execution-search baseline
+- 2026-12-01 `ed80af34` Reuse verified Python formatting experience to reduce candidate trials
+- 2026-12-01 `cd49b085` Reject unconditional edit reuse on held list jobs
+- 2026-12-01 `8b4096b3` Deliver finite list batches with executable clarification and Python export
+- 2026-12-01 `836369a4` Teach conditional execution and expose incomplete flag-value transfer
+- 2026-12-01 `3f3195a2` Distinguish literal-specific branch learning from cross-form transfer
+- 2026-12-01 `40fdc6d5` Measure one real probe before conditional editing and close weight-only repair
+- 2026-12-01 `0468b205` Reuse observed conditional output when string renaming preserves structure
+- 2026-12-01 `f4db5d59` Teach saved pupil to use recent terminal evidence across output substitutions
+- 2026-12-01 `e976a4a3` Learn terminal probe selection from downstream executed edit results
+- 2026-12-01 `3f2bccaf` Learn when another terminal probe pays for itself
+- 2026-12-01 `38894e2a` Test selective rechecking after intervening Python writes
+- 2026-12-01 `b675dcee` Compose observed Python write effects to avoid redundant terminal checks
+- 2026-12-01 `504a4b3f` Learn executable sparse input effects by querying hidden Python functions
+- 2026-12-01 `8ad76980` Measure learned execution trust on familiar and shifted function families
+- 2026-12-01 `dfc1d876` Use checked task outcomes to revise both trust and executable predictions
+- 2026-12-01 `c39554bc` Test learned readiness against actual formatter entry points and row shifts
+- 2026-12-01 `eca38f12` Test row-content evidence across reorderings and expose substring failure
+- 2026-12-01 `06bfbde3` Use verified past jobs to order clarification questions without changing delivery
+- 2026-12-01 `919930c8` Teach full Python loop transcripts and measure length extrapolation
+- 2026-12-01 `dafd1698` Infer executable loop state from short interactions and test long sequences
+- 2026-12-01 `a16df07c` Use saved loop pupil in a checked decomposition on longer inputs
+- 2026-12-01 `c059658b` Deliver resumable example-driven loop functions with verified batch output
+- 2026-12-01 `b38feed4` Resume two example-driven program jobs across portable SQLite snapshots
+- 2026-12-01 `a8bd4339` Make immediate and resumed program replies identical in Python too
+- 2026-12-01 `503816c3` Inherit verified list-job experience across portable task capsules
+- 2026-12-01 `2c0cb8ac` Verify the terminal reader continues an identical update from a copied job capsule
+- 2026-12-01 `0ffd089a` Reassignment lesson improves paired predictions but misses code repair control
+- 2026-12-01 `611cdb57` Run pupil-selected Python repairs; outcome-aligned practice misses retry control
+- 2026-12-01 `00465686` Use observed execution paths to repair three classroom functions in five candidate trials
+- 2026-12-01 `14d6e09a` Learn a repair search order that reduces attempts on two held functions
+- 2026-12-01 `406bc0f3` Learn when to trace repairs; small aggregate saving is confined to one task
+- 2026-12-01 `c91e454f` Deliver completed capsule jobs to a file with retry-safe publication
+- 2026-12-01 `f5463f9a` Carry numeric example history into text-list jobs and reduce clarification requests
+- 2026-12-01 `190b97c9` Infer demonstrated column layouts and resolve ambiguous batches through the capsule
+- 2026-12-01 `13d0fcca` Accept demonstrated batch jobs without requiring a solver family label
+- 2026-12-01 `c0aa1d54` Retain demonstrated experience when continuing unlabeled capsule jobs
+- 2026-12-01 `e3f900e4` Continue an attached reader and lesson receipts across successive capsule jobs
+- 2026-12-01 `2fd52cc8` Measure inherited reader decisions and expose loss of terminal context after repair lessons
+- 2026-12-01 `04f4082e` Bounded rehearsal preserves more terminal decisions at a cost to new repairs
+- 2026-12-01 `bd9349c8` Measure experience-based reader selection across retained and new lessons
+- 2026-12-01 `caa3f20b` Test whether retained lessons compose; no reader solves a full counterfactual quartet
+- 2026-12-01 `9d556a70` Use counterfactual Python runs to choose informative probes and compose edits
+- 2026-12-01 `08f09e17` Reuse experienced probe and edit outcomes; expose exact-layout dependence
+- 2026-12-01 `c216a456` Test changed-code reuse on causal edits and expose a coupled-witness blind spot
+- 2026-12-01 `52cbd1c4` Learn a two-check order; novel discrepancy detection ties shuffled experience
+- 2026-12-01 `347a6fe4` Condition checks on current evidence; gains reverse on unfamiliar relations
+- 2026-12-01 `1bea5c39` Learn task-specific symbol conventions from examples and apply them to new rows
+- 2026-12-01 `3722b6a5` Ground arbitrary demonstrated cues in paired visual recovery actions in RoomBody
+- 2026-12-01 `07e78412` Learn a visual goal convention from RoomBody ear observations and act after silence
+- 2026-12-01 `6cc0dc1e` Learn auditory goal selection across an unfiltered six-view RoomBody history
+- 2026-12-01 `0b633f5b` Test content-defined auditory goals; retrieval improves but motion gain varies
+- 2026-12-01 `829bcb57` Recalibrate visual goal pursuit after a hidden motor permutation in RoomBody
+- 2026-12-01 `ca9b33c9` Measure unpooled adaptation during twelve goal-directed RoomBody moves
+- 2026-12-01 `7a4dc49e` Personal visual calibration lowers room error at matched exploration timing in three seeds
+- 2026-12-01 `506d22ef` Separate editing from execution and verify retained terminal output
+- 2026-12-01 `39772e53` Text classroom reference chooses edit or run on 24 held-out starts
+- 2026-12-01 `36a4a797` One feedback update repairs none of 65 failed edits; 59 need multiple moves
+- 2026-12-01 `b54bc01f` Saved pupil ranks transferable repairs for 59 of 65 archived failures
+- 2026-12-01 `48b4d9a5` Observed runtime output helps the reader but repairs only four complete twin pairs
+- 2026-12-01 `2654b495` Lookup practice fails to transfer to reversed declarations and weakens copy predictions
+- 2026-12-01 `09b3c3a3` Saved reader echoes last assignment on 684 of 720 programs before lookup practice
+- 2026-12-01 `5d5f63f1` Learned line retrieval answers all three bindings on 68 to 120 of 120 pages
+- 2026-12-01 `ab70ac20` Order-sensitive reader solves held copy template in one seed but fails source substitution
+- 2026-12-01 `ffe34e96` One continued pupil transfers both copy-source edits on 240 held cases
+- 2026-12-01 `05aa2a73` Copy lessons improve portable unlocalized identifier repairs in all three pupils
+- 2026-12-01 `ade7fa53` Execution-error lesson fails shuffled repair control and erodes timing retention
+- 2026-12-01 `5c21d74e` Actual interpreter messages improve held repair outcomes across three frozen readers
+- 2026-12-01 `e0ae0316` Supplied two-world planner uses silent probes; alternate-name shortcut limits claim
+- 2026-12-01 `489992ac` Experienced inspection selects useful query in twelve fixed layouts
+- 2026-12-01 `f3a1a8da` Selective checks repay cost on familiar guards but lose on novel guards
+- 2026-12-01 `fa8fc76c` Resume one pending CSV job and its learned profile across a simulated round trip
+- 2026-12-01 `cc2bfa3a` Preserve named-column advice and subsequent learning across reordered CSV headers
+- 2026-12-01 `faec965d` Docked advisor changes preference after one or two answers in 24 CSV jobs
+- 2026-12-01 `f12e028e` Use existing reviewed CSV rows to finish four of eight jobs without follow-up
+- 2026-12-01 `ae311586` Conditional classroom pupil completes nine of 24 two-field formatting jobs
+- 2026-12-01 `5cc950ec` Single-field input generation fails to transfer consistently to compound conditions
+- 2026-12-01 `a334b2f3` Observed Boolean primitives compose into minimal witnesses in bounded reference
+- 2026-12-01 `5e4c20d1` Observed text reductions learn operator priority and expose chained comparison limit
+- 2026-12-01 `7ac99d47` Executed continuations distinguish four reusable states for extended comparison chains
+- 2026-12-01 `c7ea1b75` Counterexamples recover four reusable states with at most 288 runtime observations
+- 2026-12-01 `9868db5b` Observed motor history slightly helps familiar prediction but degrades after rewiring
+- 2026-12-01 `fcf4af7d` Personal room calibration lowers error on a second visual goal in three seeds
+- 2026-12-01 `d7f72616` Room motor experience retains visual benefit after partial hidden remapping
+- 2026-12-01 `c6ceef9d` Scene handoff preserves a visual advantage but fails to return home
+- 2026-12-01 `3d741e3e` Varied print lessons fix practiced distraction but miss new literal
+- 2026-12-01 `3324a7ee` Frozen readers prioritize useful deletions but overlook extra output
+- 2026-12-01 `ac27338e` Output review improves submission but does not consistently beat line counting
+- 2026-12-01 `2fb27bb0` One-line debugging transfers poorly despite strong practice repairs
+- 2026-12-01 `54582902` Pairing requests in matched rehearsal does not improve held-pair repair
+- 2026-12-01 `fbb4c3a4` Cross-function patch priorities transfer without a net feedback advantage
+- 2026-12-01 `70b1ec9f` Resume pending work across local docks and return verified delivery
+- 2026-12-01 `f004b9bb` Docked history preserves deliveries but saves no questions on repeated jobs
+- 2026-12-01 `c72ff134` Select an informative first demonstration and reduce user examples on 72 jobs
+- 2026-12-01 `0be3e4b7` Experienced first questions transfer costs but trail stock on list jobs
+- 2026-12-01 `cbab19b6` Verify native learner replay beside a resumable work capsule
+- 2026-12-01 `11a0d0d8` Switch native place goals at identical checkpoints without meaningful path separation
+- 2026-12-01 `4e4bc4d4` Reachable native targets separate one path without reliable two-goal control
+- 2026-12-01 `df0b69a4` Native action notebooks show limited movement diversity and no revisit gain
+- 2026-12-01 `d5727007` Identify sparse repeatable action opportunities in native free play
+- 2026-12-01 `166f8061` Matched encounters show first contact in every run and one actor-only success
+- 2026-12-01 `952df526` Test changed intent on one resumed learner and work file; both versions pass 0/60
+- 2026-12-01 `32441fde` Learn primitive effects from execution and revise multi-call programs on unseen values
+- 2026-12-01 `f34c75fb` Retain unobserved tool effects while recalibrating from executed calls
+- 2026-12-01 `389fee76` Adapt tool plans from final work outputs without calibration probes
+- 2026-12-01 `74b7b1c5` Compact tool effects adapt from final results but inherited bias impairs changed docks
+- 2026-12-01 `c5958d9b` Compare selective memory priors under hidden partial tool changes
+- 2026-12-01 `47f6c1f9` Clarify only consequential intent differences for learned tool compositions
+- 2026-12-01 `4579003e` Learn when to clarify from sampled delivery returns on held intents
+- 2026-12-01 `b0d820f0` Learn consequential questioning from visible examples without forecast counts
+- 2026-12-01 `c16e898b` Expose learned classroom tool effects as a local program compiler and verify two rows
+- 2026-12-01 `cea09e37` Locate loss of unseen output distinctions in two-line terminal jobs
+- 2026-12-01 `f1b0ed8e` Test open-vocabulary output memory across renamed and reordered programs
+- 2026-12-01 `77bec39a` Transfer eight observed line edits to held-out terminal predictions
+- 2026-12-01 `b2a4309c` Measure first-choice repairs and execution cost from saved editing experience
+- 2026-12-01 `0855c413` Close nearest-page feedback series after one additional operand repair
+- 2026-12-01 `68b20c1c` Compare cost and utility of differential examples for ambiguous repairs
+- 2026-12-01 `5a7b4ccc` Deliver classroom jobs through probed host tools across a changed layout
+- 2026-12-01 `8385b900` Remove PyTorch training import from classroom delivery startup
+- 2026-12-01 `ce5aa408` Infer tool effects from final outcomes and test unseen three-call sequences
+- 2026-12-01 `ba56bd08` Execute multistep deliveries using only archived final-outcome experience
+- 2026-12-01 `44c3a370` Measure endpoint learning with relaxed composable maps on the same delivery jobs
+- 2026-12-01 `833acca1` Compare intermediate and final feedback on identical multistep tool histories
+- 2026-12-01 `d51d6a2d` Test three retrospective inspections against equal-budget random observations
+- 2026-12-01 `99e624f7` Evaluate prospective inspection on sixteen held classroom worlds
+- 2026-12-01 `e7b2d937` Resume learned tool jobs from a portable capsule on a changed classroom host
+- 2026-12-01 `2e003d88` Carry host-induced clarification and recalibrated tool memory across resume
+- 2026-12-01 `f5aa840b` Carry verified tool experience into a distinct follow-up job
+- 2026-12-01 `94f3070d` Use a discriminating demonstration to verify inherited classroom plans before recalibration
+- 2026-12-01 `22a3a69f` Carry reviewed CSV formatting examples into new files and resolve new ambiguity
+- 2026-12-01 `18f09bab` Revise inherited CSV format from current examples while retaining verified evidence
+- 2026-12-01 `fc783702` Locate usable tactile evidence and lost decision opportunities in twelve native lives
+- 2026-12-01 `9f101f21` Predict delayed native body outcomes from tactile experience without answer labels
+- 2026-12-01 `16199bb0` Fork a restored native body at its own post-touch opening and measure action timing
+- 2026-12-01 `99b22e69` Record absence of a qualifying tactile decision in restored native continuation
+- 2026-12-01 `a44b55d1` Compare repeated encounter opportunities and subsequent unassisted native behavior
+- 2026-12-01 `238fa106` Correct interpretation of native exposure using saved motor routing and weight evidence
+- 2026-12-01 `8a0d2a10` Trace online weight changes through native candidate ranking and executed hands
+- 2026-12-01 `8ea8fcdf` 19921: later TD readout changed hands without increasing correct openings
+- 2026-12-01 `1126f933` Preserve the last terminal output while the pupil edits
+- 2026-12-01 `b7bafec5` Saved Python pupil preserves 237 of 240 requested outputs under renaming
+- 2026-12-01 `5dadd248` Copy-source twins yield 69/120 outputs and zero economical pairs
+- 2026-12-01 `83545a60` Executed copy lessons improve target output but encourage redundant edits
+- 2026-12-01 `8c45de85` Copy lesson retains 470/480 plain outputs and improves distractor tasks
+- 2026-12-01 `29073b03` Copy lesson increases reusable two-edit repairs from 34 to 50 of 60
+- 2026-12-01 `1c697ad3` Learned submission keeps 27 repairs with 72 versus 120 edits in replay
+- 2026-12-01 `6c1015a6` Cross-topic transfer weak on list repair; equality saturates under uniform edits
+- 2026-12-01 `14b5cfb7` Blank notebook transfer drops from 3/24 to 0/24 after copy lessons
+- 2026-12-01 `08e3c091` Worked print examples improve familiar names without cross-name gain
+- 2026-12-01 `356c8bad` Generic symbol traces transfer across renaming but fail temporal rearrangement
+- 2026-12-01 `6443909a` Induced line effects transfer across reordered and longer programs in reference model
+- 2026-12-01 `25bd6342` Disagreement-selected copy probe resolves 13 candidate rules in one execution
+- 2026-12-01 `0684c92a` Disagreement practice gains 12/360 over random but stays below first-input baseline
+- 2026-12-01 `dfab7ed7` Paired audit finds copy-order predictions unchanged in 173–177 of 180 twins
+- 2026-12-01 `b5e762bd` Learned line simulator supports correct edits on all 60 copy twins
+- 2026-12-01 `3d5b6505` Limit learned classroom forecasts to supported Python operations
+- 2026-12-01 `befd5364` Reuse learned forecasts for 1400 planning calls on clarification jobs
+- 2026-12-01 `e91b44c6` Local clarification simulator takes 1.53x wall time despite fewer executions
+- 2026-12-01 `15e24d82` Publish a completed CSV job atomically before allowing resume
+- 2026-12-01 `141da368` Resume a pending CSV clarification after a checkpoint round trip
+- 2026-12-01 `b9f9eb01` Verify exact next pupil update alongside a migrated pending CSV job
+- 2026-12-01 `c4c8e431` Restored coding pupil delivers 41/60 clarified CSV jobs with no incorrect delivery
+- 2026-12-01 `517f4481` Held-pair review policy saves 30 questions while preserving CSV deliveries in replay
+- 2026-12-01 `0db96c52` Projection-trained review policy asks 116 times without additional Boolean deliveries
+- 2026-12-01 `4fbffcc9` Execution journal retrieves working Boolean programs in previously failed jobs
+- 2026-12-01 `2710b65e` Use classroom execution history to clarify and finish reviewed CSV files
+- 2026-12-01 `f25cb578` Native goal forks show no goal-specific action; half the practice lives repeat one gesture
+- 2026-12-01 `36d8c6d2` Record executed native actions: diverse practice still yields no goal-specific movement
+- 2026-12-01 `6b898eca` Native goal recall distinguishes targets on 16 ticks but has zero eligible decisions
+- 2026-12-01 `ac4f6bc1` Distinguish valid print ordering from variable lookup: 60/60 versus 0/60 pairs
+- 2026-12-01 `75739afb` Name lesson fails on practice twins even with a trainable reader
+- 2026-12-01 `3ab7f30f` Actual terminal observation improves subsequent expression choice on four of sixty net
+- 2026-12-01 `3c3185f3` Close paid name inspection: even hindsight only ties direct execution
+- 2026-12-01 `42e38b78` Live execution feedback completes 22 of 30 persistent artifacts versus 8 frozen
+- 2026-12-01 `9d48e700` Whole drafts converge on all 30 namespaces without intermediate acceptance
+- 2026-12-01 `eb67220c` Unaligned terminal feedback solves both output orders in ten namespaces
+- 2026-12-01 `d9f83668` Allow line deletion so learned terminal artifacts preserve inputs across calls
+- 2026-12-01 `877411c2` Carrying the classroom pupil slows reverse jobs on disjoint bindings
+- 2026-12-01 `f04f042d` One retrieved native actuator pulse yields positive crossed goal advantage at 16 ticks
+- 2026-12-01 `d884f373` Compare native pulse to free locomotion: one tie and one worse
+- 2026-12-01 `32239b8a` Verified edit experience reduces capped repair search on held output scripts
+- 2026-12-01 `88a20e2a` Disjoint-value edit recall cuts classroom first-hit cost from 269 to 120
+- 2026-12-01 `1ca151f2` Cross-layout edit recall fails shuffled-memory control; close variant
+- 2026-12-01 `04d01a4a` Close template-level editor tuning and reconnect classroom evidence to J1
+- 2026-12-01 `0245f2f9` Restored classroom student completes changed file requests in 16 executions versus 27
+- 2026-12-01 `9f2073d6` Resumed pupil delivers both request branches on six saved jobs
+- 2026-12-01 `7009082a` Disjoint example bindings reverse the continued student's resume advantage
+- 2026-12-01 `064a7411` Single observed output preserves familiar gains but misses shifted resume cases
+- 2026-12-01 `ec932ac7` Bounded untrained search trails the parent reader on resumed files
+- 2026-12-01 `9363c9b2` Verify batch publication retry across lost acknowledgment and local docking
+- 2026-12-01 `6be92b43` Carry confirmed delivery receipts through capsule restart and snapshot
+- 2026-12-01 `5fd01d36` Publish capsule outputs on Windows without requiring hard links
+- 2026-12-01 `d2ddcaf3` Carry classroom learner and editable job together through two process hops
+- 2026-12-01 `0f75ec18` Resume a pending classroom request from the carried archive alone
+- 2026-12-01 `03876185` Publish classroom checkpoint archives only after ZIP completion
+- 2026-12-01 `a5ef9cc2` Learned query features trail existing disagreement queries on new row widths
+- 2026-12-01 `323fe05a` Past behavior tables improve queries on recurring tasks but miss unseen shift
+- 2026-12-01 `3e92cea8` Recurrent reference infers two withheld copy maps from raw demonstrations
+- 2026-12-01 `142b5388` Uncertainty-selected examples beat random but track symbol diversity
+- 2026-12-01 `b16f6036` Learned probe value reduces errors with history-specific equal-diversity questions
+- 2026-12-01 `fed68343` Learned query timing beats both fixed actions on held copy maps
+- 2026-12-01 `322adbf0` Run learned ask-or-answer policy on CSV jobs across process restart
+- 2026-12-01 `f8750293` Measure terminal repair with feedback: taught reader solves 293 of 480 in four tries
+- 2026-12-01 `93865dcd` Terminal feedback guides both repairs in 49 of 96 paired tasks
+- 2026-12-01 `c0be3c5d` Mask terminal target glyph: paired repairs fall from 11 to 4 of 24
+- 2026-12-01 `c1a2fdc6` Close context-free inspection classroom after chance repair performance
+- 2026-12-01 `9c24a481` Job-visible terminal reader uses probe results but selects useful probes at chance
+- 2026-12-01 `58368f33` Use learned column transformations on UTF-8 CSV cells, 12 of 16 jobs exact
+- 2026-12-01 `703a4158` Carry one learned clarification across a CSV table: 6 of 12 files exact
+- 2026-12-01 `ce5c063f` Share inferred copy mapping across rows: 10 of 12 complete tables correct
+- 2026-12-01 `144ccb57` Identify both CSV failures as contradictions detectable before delivery
+- 2026-12-01 `56a39239` Connect one native RONATA mind's prediction errors and lived returns to gesture selection
+- 2026-12-01 `65bfc0ee` Wire a bounded editable terminal into a native individual's motor and eye loop
+- 2026-12-01 `69159afa` Let native terminal output operate a world device independently of preview
+- 2026-12-01 `0683ca9c` Give native experience choice final motor authority and exclude forced-action credit
+- 2026-12-01 `39cc1fb8` Place native final action selection after all legacy motor paths
+- 2026-12-01 `3583bde1` Present the docked terminal before the native mind's first choice
+- 2026-12-01 `1ea817b8` Expose the full terminal keyboard and keep the edit cursor in view
+- 2026-12-01 `e6ac6fed` Register the native terminal autonomy decision and stop before behavioural rollout
+- 2026-12-01 `893a020a` Archive reference draft training and correct attribution of program sampling
+- 2026-12-01 `937c6885` Pin full native terminal starting checkpoint without advancing the being
+- 2026-12-01 `419f7c66` Observe native self-issued RUN: masking its error leaves subsequent edits identical
+- 2026-12-01 `6020e25d` L2 registered before any being ran: scene built in front of the being, teacher advances only while seen; doer vs watcher vs before from the same 19921 snapshot; test with the gap on the other side
+- 2026-12-01 `289a1f75` Teach native RONATA two print examples; neither target reproduced
+- 2026-12-01 `dfaaadee` Verify printed digit differences reach native RONATA sensory encoding
+- 2026-12-01 `dfe4fc72` Trace native print edit after own apply: visible DEL versus hidden RIGHT
+- 2026-12-01 `dcadfaba` Native print target twins make identical edits and never execute
+- 2026-12-01 `d3301c51` Native RONATA edits worked examples without activating either valve
+- 2026-12-01 `d3d3d475` Teach both physical print outcomes; need twins make identical edits
+- 2026-12-01 `37134a94` Native RONATA activates program cards but follows first position across paired needs
+- 2026-12-01 `faada309` Second program selection follows row two in both layouts
+- 2026-12-01 `8fde9075` Verify native core, worth and choice parameter changes during print lessons
+- 2026-12-01 `a644e262` L2 v1 built the scene once in 5000 beats (kept in l2_v1); placement widened to nearby in-view spots (39/60 random poses buildable, all open by the teacher); rerun as v2
+- 2026-12-01 `5db74b9d` Variable lesson pair shows no transfer to autonomous editing
+- 2026-12-01 `7e624406` Teach native Python reading: held-out predictions remain constant within phase
+- 2026-12-01 `bdfb57cc` Teach 16 print literals; held-out order predictions remain unchanged
+- 2026-12-01 `09556051` Native chooses eight literal inputs without improved output prediction
+- 2026-12-01 `4bd433b8` Trace all eight native print transitions through the actual optimizer
+- 2026-12-01 `b2e5fc57` Replace 8786 free training with live native experiment observations
+- 2026-12-01 `c0c7d3c9` Calibrate native print scores against blank and exact output controls
+- 2026-12-01 `6aafd510` Native forecast fails to distinguish terminal execution from waiting
+- 2026-12-01 `09b30aa4` Score output identity conditional only on RUN
+- 2026-12-01 `10df7df3` Direct native screen rehearsal yields no print-content score gain
+- 2026-12-01 `223dcb98` Magnified print rehearsal reaches 8 of 8 familiar and 5 of 8 held-out
+- 2026-12-01 `f1231e89` Feed native body source bytes and screen; literal transfer breaks on shifted layout
+- 2026-12-01 `1aa55781` Mixed notation restores practiced forms but does not generalize to a new offset
+- 2026-12-01 `f1c85de2` Shared source-byte signal fails held-out layout transfer
+- 2026-12-01 `dbf966aa` Native forecaster distinguishes taught variable queries but fails systematic transfer
+- 2026-12-01 `332a7a9d` Familiar-value recombination exposes dependence on supplied output candidates
+- 2026-12-01 `b3936e20` Contrastive examples preserve old bindings and transfer on four of eight reserved declarations
+- 2026-12-01 `69176a18` L2 v2: the teacher's pushes were seen 3/3, but no useful try - after being blocked the being neither cleared the chock nor returned to the freed ball; its two chock pushes were of a chock already lying loose; doer and watcher identical until the doer's first move
+- 2026-12-01 `a5851afc` Matched extra practice leaves reserved pair score at zero
+- 2026-12-01 `bc6db5ff` One reserved binding survives both equivalent declaration orders
+- 2026-12-01 `37d24435` Decode actual predicted stdout byte without choosing from answer candidates
+- 2026-12-01 `e544ea99` Native reading transfers overwrite versus preserve on three of eight reserved cases
+- 2026-12-01 `18311ffb` Native copy-order lesson transfers both execution orders on seven of eight reserved bindings
+- 2026-12-01 `c27de714` Changing the queried variable eliminates copy-order transfer
+- 2026-12-01 `6a00915a` Record native copy lesson with one of eight held-out bindings solved
+- 2026-12-01 `b50b00b2` Observe native pupil editing a print literal and executing it twice
+- 2026-12-01 `2691aa95` First authored print output changed zero of 64 subsequent fork actions
+- 2026-12-01 `b599473a` Native classroom forecasts fell from 83 of 96 to zero after free practice
+- 2026-12-01 `2e4f2b20` Ordinary native replay retained 27 of 96 print forecasts after practice
+- 2026-12-01 `34d575e5` No final-variable contrast survived free practice in 24 diagnostic pairs
+- 2026-12-01 `9ab39e49` Practice improved native sensory forecasts but persistence still won
+- 2026-12-01 `b5e93479` No checkpoint correctly predicted both RUN and key movement on a shared scene
+- 2026-12-01 `85994190` Native pupil edited nine times without executing four worked pages
+- 2026-12-01 `2d6dd1ef` Pupil ran its own edited page in both demonstration forks
+- 2026-12-01 `6970655a` Native pupil edited but fulfilled neither visual valve request
+- 2026-12-01 `46ebb897` Trace pupil ancestry and retire redundant valve lessons
+- 2026-12-01 `06a4fc2a` Recipient pilot reached no submission before either fork ended
+- 2026-12-01 `ac4e1ab5` Returned draft reached both pupil branches but neither repaired or resubmitted
+- 2026-12-01 `17771217` Keep teacher keyboard interventions out of native self-action forecast credit
+- 2026-12-01 `a5c87e48` Teacher-credit correction did not yield native repair or resubmission
+- 2026-12-01 `14a00d53` First post-cue card operated the same row under both targets
+- 2026-12-01 `75b8b935` Preserve hand state across docking; fresh choices still follow row two
+- 2026-12-01 `c7e7b8a5` Visible requests produced 32 submissions without a learned request switch
+- 2026-12-01 `9a7e7b8d` Native action forecasts do not reverse with visible request after apprenticeship
+- 2026-12-01 `6a5e083e` Both actions experienced in every request context with matching native gain
+- 2026-12-01 `1e712906` Blind episodic retrieval missed persistence baseline on future submissions
+- 2026-12-01 `bceae4da` Native forecasts favored the same output across both actions and card orders
+- 2026-12-01 `f35c1770` Preserve digital source and stdout on card panel; native request switching still absent
+- 2026-12-01 `f51507d9` Goal-image reference reaches both physical orb arrangements at translated starts
+- 2026-12-01 `6a53d718` Native room choices switched with goal image but reached one of two arrangements
+- 2026-12-01 `14b78735` Guided room practice reached both endpoints but native choice scored zero
+- 2026-12-01 `ea29441f` Room forecasts distinguish gestures without a truthful-practice advantage
+- 2026-12-01 `5d69acb3` Show why guided motor practice cannot train the final native choice layer
+- 2026-12-01 `1fee4438` Native proposal strength learned without changing the 192-step action sequence
+- 2026-12-01 `57fd2d0d` Correct native stdout exposure window and distinguish edits from verified repair
+- 2026-12-01 `042fe478` Recover first authored RUN forecast and identify invalid predicted output length
+- 2026-12-01 `67f3f4fd` Opposite bodily consequences left all four paired native action sequences identical
+- 2026-12-01 `57b795bc` Demonstrate identical native predictor inputs for two different terminal outcomes
+- 2026-12-01 `e637f063` Aligned motor history improved fitted forecasts but lost to sensory persistence
+- 2026-12-01 `5ebcfeb2` Native forecast advantages yielded no realized gain at three paired choices
+- 2026-12-01 `54353209` Verify zero immediate wholeness opportunity across all 270 candidate transitions
+- 2026-12-01 `591e3e4d` Native pupil repaired a faulty draft only with the real error visible in one paired fork
+- 2026-12-01 `18632f9a` Native pupil executed its repaired program then broke it five ticks later
+- 2026-12-01 `47519e5b` Successful submission prolonged one life without protecting its repaired source
+- 2026-12-01 `79862982` Native pupil reused its repaired file after interruption only when already open
+- 2026-12-01 `e09fc2dc` Deletion briefly repaired an excess delimiter but failed the opposite fault
+- 2026-12-01 `46344764` Focus RONATA development on native task resumption after interruption
+- 2026-12-01 `768e8ded` Check request visibility and actual access cost before task-resumption trials
+- 2026-12-01 `3bf5320e` Delayed requests failed to change native submissions across both starting files
+- 2026-12-01 `dc08cc7d` Verify request-matching consequences in the pupil's own replay
+- 2026-12-01 `85347f71` Instantaneous gain readout failed to produce a submission in all four conditions
+- 2026-12-01 `74694d95` Show that saved motor sequences lose one submission option at the inherited hand pose
+- 2026-12-01 `d9d83a07` Experience-selected motor state enables both keyboard submissions from the inherited pose
+- 2026-12-01 `13787c36` Separate native execution of learned routes from identifying the requested outcome
+- 2026-12-01 `75faaae4` Recover requested output across file orders from rendered pixels in one archived life
+- 2026-12-01 `d434a87d` Trace autonomous editing before feedback in the restored native pupil
+- 2026-12-01 `96565ba8` Worked output examples did not elicit native execution at keyboard handoff
+- 2026-12-01 `694a812c` Check experienced action contingency during native RUN practice and handoff
+- 2026-12-01 `b37adea6` Independent playback yielded three voluntary executions at full keyboard handoff
+- 2026-12-01 `39d46f7c` Showing the native RUN output changes the next key from deletion to rerun
+- 2026-12-01 `28b936ed` Native request change elicited two submissions of the wrong output
+- 2026-12-01 `b5271bab` Full keyboard exchange practice supplied only failed deliveries before death
+- 2026-12-01 `bc921ab8` Native pupil experienced positive and zero exchanges without full-keyboard submission transfer
+- 2026-12-01 `7b2535be` Measure asymmetric access to partner requests in native terminal observations
+- 2026-12-01 `3604881f` Expose visible partner requests through an opt-in native digital text port
+- 2026-12-01 `46e50c11` Digital request practice changed keyboard use without request-dependent repair
+- 2026-12-01 `8435e680` Verify native value updates and competing bodily changes during exchange learning
+- 2026-12-01 `171461a6` Separate partner supply from coincident bodily gains at all six native deliveries
+- 2026-12-01 `1b171a00` Reject historical neighbor correction against withheld-supply outcomes
+- 2026-12-01 `99d8b59e` L3 registered before any being ran: hunger on, food behind a chock in front of the being, teacher clears and leaves the way open; before/doer/watcher from the same 19921 snapshot
+- 2026-12-01 `3bb45557` Refocus J1 on choosing an observed outcome across layouts before testing delay
+- 2026-12-01 `ba5dce06` Check whether native sensory forecasts distinguish alternative artifact outcomes
+- 2026-12-01 `b6d21c70` Measure native J1 resource feasibility and set research-backed investment gates
+- 2026-12-01 `12049758` Specify embodied J1 decision architecture, organ interfaces and falsification criteria
+- 2026-12-01 `9d605f47` RONATA G0: visual goal reference reaches four of four orb targets
+- 2026-12-01 `7e046f98` RONATA G1 reaches 4/4 with learned value but shuffled feedback reaches 3/4
+- 2026-12-01 `ebe27076` G2: frozen comparator misses every off-axis displacement despite feasible gestures
+- 2026-12-01 `2760c7c0` G3 visual experience reference completes 16/16 new-view goals versus shuffled 8/16
+- 2026-12-01 `4868d877` G4 native mind supplies 11/48 successful pushes across both postures
+- 2026-12-01 `812ba119` G5 native own episodes complete 6/8 versus 5/8 shuffled; one layout retains previous action
+- 2026-12-01 `05c350dc` Replayed G5 proposals rescue both held displacements only with intact feedback
+- 2026-12-01 `9ed04345` G6 experience-conditioned reconsideration completes 16/16 vs 13/16 native gate
+- 2026-12-01 `069c5642` G7 independent upbringing improves one choice but misses seven of eight displacements
+- 2026-12-01 `f7203781` L3: no useful try; hungry and dying, the being never took visible food even with the way open (teacher cleared it twice, seen); its chock moves were of a chock already cleared
+- 2026-12-01 `4ecf1073` G8 online experience moves both ways on new placements, 8/8 vs frozen 6/8
+- 2026-12-01 `72530e0c` G9 retained visual goal completes 8/8 after four actions; swapping trace reverses all eight
+- 2026-12-01 `dd928405` G10 unassisted room delivery settles once in four; three trials never reach push range
+- 2026-12-01 `d083d208` G11 terminal credit trades one preservation for one delivery; no net improvement
+- 2026-12-01 `e6bafc14` G11 replay shows all three deliveries tolerate omitting the first six gestures
+- 2026-12-01 `4591c2fd` G12 validates consequential route choice; frozen native transfer 0/4
+- 2026-12-01 `9460c7f3` G13 native classroom never visits either destination in 208 steps
+- 2026-12-01 `21e4a192` G14 staged starts expose two target visits but no completions or junction transfer
+- 2026-12-01 `2eed0eba` G14-O finds identical entrance inputs and a reversible one-step informative probe
+- 2026-12-01 `9f211cf3` G15 native spontaneous views occur in four missions but cue swap changes no next choice
+- 2026-12-01 `23e69f63` Preserve G15 terminal beings and verify identical replay
+- 2026-12-01 `bd15e775` G16 rewards both arrivals immediately; all 28 action sequences match terminal-only control
+- 2026-12-01 `ae122e19` G17 authentic receipts change all initial visual proposals but no first motor output or arrivals
+- 2026-12-01 `d9614461` G18 exposes missing route experience even under privileged cell stitching
+- 2026-12-01 `30d9d682` G19 sensory forecast transfers forward 7/8 but lateral 0/8 on unseen cells
+- 2026-12-01 `af2d42bd` G20 matched action support suffices but motor-factor visual prediction fails on new cells
+- 2026-12-01 `4532343a` G21 visual transport reaches 5/8 each direction and separates paired fixed/moved views
+- 2026-12-01 `6251e473` G22 single-view residual flags identical fixed and moved trials despite perfect paired ordering
+- 2026-12-01 `765d21cb` G23 true second view adds no completions: all jams recover but all successful pushes are undone
+- 2026-12-01 `f5eb1d3a` G24 second-action experience changes two exam paths but neither arm exceeds four completions
+- 2026-12-01 `3a0db9f7` G24 matched memory preserves two of six deliveries and retains six repairs
+- 2026-12-01 `d6c61a6b` G25: room goal trace misses terminal requests in four input contrasts
+- 2026-12-01 `050b26a7` G26: retained terminal request guides 4/4 deliveries but fails whitespace transfer
+- 2026-12-01 `334c5294` Correct G26 paired-frame memory accounting
+- 2026-12-01 `e4d19a33` G27: compact terminal child retains delivery through unseen extra spacing
+- 2026-12-01 `b5c9a9ca` G27 forms: equivalent quote and variable programs each score two of four
+- 2026-12-01 `86583eb5` G28: showing own stdout repairs zero of two wrong deliveries
+- 2026-12-01 `dea72ff8` G29: native keyboard submissions observed; repair script exceeds horizon
+- 2026-12-01 `ca1c4303` G29B: native child delivers three correct drafts and repairs none at reachable horizon
+- 2026-12-01 `86b948c5` G30: two guided repairs completed but neither reproduced independently
+- 2026-12-01 `3f73242f` G31: action history resolves fitted ambiguity but exact recall loses repairs
+- 2026-12-01 `d4fba403` G32: visual transitions retrieve more of the correction but complete neither repair
+- 2026-12-01 `50ed784a` G33: visual goal pairs solved in both lineages, binding control separates only one
+- 2026-12-01 `a3d42bfe` G34: after hidden contact change, far outcomes occurred twice and zero times
+- 2026-12-01 `b07f7a65` G35: open candidates uncover five far outcomes in second lineage, paired reuse one of four
+- 2026-12-01 `e54645a7` G36: selective endpoint ablation removes one successful choice
+- 2026-12-01 `66e0278e` G36U: true future retina improves far choices but loses two near choices
+- 2026-12-01 `0f0694b0` G37: equal endpoint visibility across centers, goal ordering drops from 43 to 8
+- 2026-12-01 `42e26704` G38: varied upbringing improves held-place choices in one of two lineages
+- 2026-12-01 `7fba17f0` G39: restart preserves all sixteen choices; causal goal use in second lineage
+- 2026-12-01 `682ccfdc` G40: relative comparison diverges by lineage; absolute control solves seven paired scenes
+- 2026-12-01 `e84c8c74` G40H: both frozen children solve both requests at six of eight new poses
+- 2026-12-01 `9cfdb357` G41: interrupted work resumes exactly but neither lineage repairs its initial misses
+- 2026-12-01 `178e32c2` G41R: verify two immediately repairable misses on restored bodies
+- 2026-12-01 `1fc5c607` G41R: a reachable corrective action ranked fourth in each lineage
+- 2026-12-01 `92e8c79a` G42: online sensory updates change choices but repair none of seven initial misses
+- 2026-12-01 `dc1ef2c6` G43: second child recovers two misses and keeps twelve correct; first recovers none
+- 2026-12-01 `69a569e1` G44: one of two observed repairs depends on the post-action image
+- 2026-12-01 `2c999f5a` G44H: one new repair lost to visual substitution in second lineage, none in first
+- 2026-12-01 `093d736f` G45: learned handoff matches immediate delivery but uses more actions and repairs none
+- 2026-12-01 `c789f802` G46: both native lineages move the orb once and finish none of eight feasible two-push requests
+- 2026-12-01 `519c84e1` G47: neither upbringing contained successful preparation between two orb movements
+- 2026-12-01 `942399d7` G48: intermediate starts improve early deliveries but both upbringings finish one of eight exams
+- 2026-12-01 `c3de67c5` G49: changing the remembered goal alters both continuations but neither completes the feasible alternative
+- 2026-12-01 `2a921bda` G50: practiced paths reach straight target in both children but learned endpoint valuation misses it
+- 2026-12-01 `35b75c90` G51: aligned eye distinguishes three available goals but learned valuation selects none
+- 2026-12-01 `2a3d6e24` G52: endpoint comparison rises to 23 of 24 while native deliveries fall to zero of eight
+- 2026-12-01 `8af3421d` G53: lookahead finishes one of eight; close current J1 development at stop line
+- 2026-12-01 `17d4ce6a` Record J1 stop decision in the RONATA roadmap
+- 2026-12-01 `100ddf77` Gate new RONATA trials on evidence for the requested success probability
+- 2026-12-01 `a15ff833` Extract 26 verified G48 sensory action windows from the read-only checkpoint
+- 2026-12-01 `36adf4a3` Define RONATA2 Play-LMP interfaces and preserve native resource limits
+- 2026-12-01 `6a5ac176` Connect recorded native visual and action sequences to RONATA2 input contract
+- 2026-12-01 `b2b46bc3` Add compact RONATA2 visual plan proposal, recognition and discrete decoder
+- 2026-12-01 `708764a3` Connect discrete action and latent-plan objectives for recorded visual windows
+- 2026-12-01 `5afc4074` Group RONATA2 recorded windows by location for held-out evaluation
+- 2026-12-01 `e4e581a2` Expose serializable single-being plan state and masked action proposals
+- 2026-12-01 `1616a6b8` Measure single-thread RONATA2 proposal latency on synthetic inputs
+- 2026-12-01 `89f921b0` Document native arbitration and executed-action semantics for RONATA2
+- 2026-12-01 `311c9736` RONATA2: one held-location training run changes first action but completes neither request
+- 2026-12-01 `7acab694` RONATA2 play: retrieval proposed both verified paths, native arms completed 0/2 each
+- 2026-12-01 `70e41fb7` FE1: register what grew in the free life (three ages, new-thing and broken-consequence probes); correct the misattributed push table
+- 2026-12-01 `a55493ed` P1E: retrieval completes both requests without evaluation noise, VisualPlan neither
+- 2026-12-01 `6a69512f` Read frozen RONATA2 on teacher scenes: ambiguous straight branch and six missed diagonal pushes
+- 2026-12-01 `95c7e7e0` Mask post-arrival motor loss: final push diagonal 6/6, straight 2/6; stop before holdout
+- 2026-12-01 `16548101` Offline held-location retrieval: scene times all straight pushes, history adds diagonal gains
+- 2026-12-01 `771242e8` P1F: after a shared missed push, live history retrieval finishes both requests, fixed replay neither
+- 2026-12-01 `82c19020` Novel center and unseen turn: neither retrieval rule completes either request
+- 2026-12-01 `df280d01` Cross site and perturbation: history recovers misses at both sites, not turns
+- 2026-12-01 `a5968d11` Visual change alone leaves both post-turn diagonal lookups on straight traces
+- 2026-12-01 `d886d30e` Turn-only experience changes retrieval but fails to resume diagonal manipulation
+- 2026-12-01 `7c4e3443` Separate turn interpretation: diagonal trace recovered but matched after arrival
+- 2026-12-01 `1abdfdb2` Read native sensory transitions: progress detectable but immediate rotation misclassified
+- 2026-12-01 `fa3fca85` Native terminal transfer: zero edits in 32 beats, stopping contrast unmeasured
+- 2026-12-01 `f36dff59` Audit terminal goal path: glyph and bytes distinguish inputs, stored goal gap remains zero
+- 2026-12-01 `47e593f9` Connect bytes to goal and current scene; native scores distinguish goal only
+- 2026-12-01 `3a266b7d` Keyboard outcome lessons change one retrieved exemplar but no action ranking
+- 2026-12-01 `4af158d3` Balanced post-key experience reverses two lower actions, no voluntary retry
+- 2026-12-01 `ff2ea167` MC1: learned descriptors and uniform retrieval both predict 12/12 lengths
+- 2026-12-01 `ec84b229` Record unmodified Metacat baseline reproducing wyz at codelet 2170
+- 2026-12-01 `c9c5bc70` Metacat retains two episodes; clearing them leaves paired endpoint unchanged
+- 2026-12-01 `a3b9b22e` Metacat recall changes one search path but yields no matched-answer speedup
+- 2026-12-01 `63af258e` Trace three of four answer-support bridges to originating scouts
+- 2026-12-01 `115690c5` Bridge recall ranks nearby support but does not transfer across both analogies
+- 2026-12-01 `1a4f65e0` Execute two previously formed Metacat rules on fresh demonstrations and targets
+- 2026-12-01 `63338f72` Restore two native Metacat rules across processes from 376 bytes
+- 2026-12-01 `ee06f6df` Matched teacher interface learns selective paid queries on two restored rules
+- 2026-12-01 `ea768325` Native Metacat predicts 3/4 held text transitions from embodied records
+- 2026-12-01 `beef1eaf` Stop request-concatenation adapter after one of four useful action rankings
+- 2026-12-01 `85b08c7e` Action-conditioned expression baseline fulfills six end-cursor requests; fails both stress cases
+- 2026-12-01 `5579ce43` Reach a discriminating keyboard state and finish two requests on one continuous trajectory each
+- 2026-12-01 `9c79741b` Contingent keyboard reference earns higher cost-adjusted completion on paired hidden modes
+- 2026-12-01 `ebebd17e` Held-place sensory prediction favors transferred deltas over adaptive model choice
+- 2026-12-01 `ad418603` True end scenes rank only three of six requests; case retrieval selects all six archived trajectories
+- 2026-12-01 `2dd95933` Identify missing positive recipient exposure and saturated-store ambiguity
+- 2026-12-01 `bdfdd41c` Verify recipient match reaches native wholeness only below saturation
+- 2026-12-01 `9f29e261` Native transition reaches replay but 577 entries do not pass 4096-entry warmup
+- 2026-12-01 `781da767` Wire opt-in terminal life through native after and verify 16 persisted transitions
+- 2026-12-01 `baf1e84f` Stop terminal warmup: four autonomous forks record transitions but no submissions
+- 2026-12-01 `cd4c2a9a` Identify frozen case proposer replacing all 90 native suggestions on the restored scene
+- 2026-12-01 `f06d5019` Removing frozen override restores autonomous submissions in all four paired contexts
+- 2026-12-01 `60735ad4` RPE13 finds both request and draft distinctions in the native policy input
+- 2026-12-01 `160c1fae` Four native histories submit identically on matched new observations
+- 2026-12-01 `c8f55f1e` Trace native error-sensitive repair through actual submission and subsequent loss
+- 2026-12-01 `21b1d5fd` Recipient uptake sustains life but does not preserve the repaired draft
+- 2026-12-01 `3e4207e5` Locate repair feedback before the next native value learning step
+- 2026-12-01 `efc5fbcb` FE1 result: no novelty preference, broken consequence not noticed, free-life push rate is situational; oldest age only more persistent
+- 2026-12-01 `2abd7e66` Updated value weights do not improve the next terminal job at 42544
+- 2026-12-01 `0a4376f5` Teach variable print examples in a native life; held-out choices stay at four of eight
+- 2026-12-01 `9bd34b51` Literal workshop elicits edits without subsequent execution
+- 2026-12-01 `07a8d63f` Previewed edits produced only errors and no held-out print advantage
+- 2026-12-01 `e55b00b4` Native literal edits produce valid outputs without improved held-out choice
+- 2026-12-01 `a58e0750` Trace control layout and focus through the native terminal senses
+- 2026-12-01 `063a54ab` Bound restored Metacat transfer to observed output analogies
+- 2026-12-01 `ab77892a` Teach changing integer bindings through predictions before execution
+- 2026-12-01 `18ea5f05` Self-chosen integers yield real outputs but no held-out prediction gain
+- 2026-12-01 `66e85afc` Numeric workshop ended before the native forecast learning step
+- 2026-12-01 `335a372f` Forty more self-chosen integers change behavior but not layout-independent accuracy
+- 2026-12-01 `ece54e80` Four fresh numeric pairs show no fully layout-independent transfer
+- 2026-12-01 `fcfe4dc1` Native program execution succeeds in practice; held-out forecast remains unmeasured
+- 2026-12-01 `57feaa07` Matched RUN transitions show no assignment-dependent output ranking
+- 2026-12-01 `df1b5162` Disambiguate numeric binding from first-number copying in a native lesson
+- 2026-12-01 `913ab4ac` Bound token-correspondence retrieval with renamed and expanded programs
+- 2026-12-01 `95c0ffad` Bound direct temporal credit in the 100k-problem recurrent reference
+- 2026-12-01 `4ac485d9` Matched 64-tick credit fails to improve consistently over 32 ticks
+- 2026-12-01 `24f22a4d` Resolve competing token bindings from one observation in offline reference (4/4)
+- 2026-12-01 `46c7e7d1` Native adult selects second code sample in all 16 order-balanced trials
+- 2026-12-01 `c24cce39` Verify candidate order reaches the native chooser in all eight code pairs
+- 2026-12-01 `fcc8d988` Native chosen-output lesson yields no feedback-dependent response in 16 pairs
+- 2026-12-01 `e78747ae` Restore terminal learner continuation and bound its actual training exposure
+- 2026-12-01 `0afcfdbf` Recover all 16 report-time gains from native motor memory
+- 2026-12-01 `602a4b69` Localize usable option-output relation in native experience with shifted-credit controls
+- 2026-12-01 `a47a4660` Bounded token-relation reference adapts after hidden field switches across eight seeds
+- 2026-12-01 `4dc522c9` Native field readout fails stable retention and reversal thresholds
+- 2026-12-01 `500019ce` Recover correct stable field rankings despite native execution mismatch
+- 2026-12-01 `c903d704` Native learned routing gains five correct reports but misses bodily value criterion
+- 2026-12-01 `51e2b5e1` Routing history transfers one additional correct report, below criterion
+- 2026-12-01 `970cb10a` Native adult checks equally often with missing and visible terminal output
+- 2026-12-01 `a500c98e` Paid RUN improves native report only when the terminal output is hidden
+- 2026-12-01 `2d54e04d` Observed command-to-report returns still prefer skipping checks
+- 2026-12-01 `2d46118c` Terminal reporter completes neither paired-goal set in eight layouts
+- 2026-12-01 `b6ef808a` Remembered request changes native delivery but completes only four of eight goal pairs
+- 2026-12-01 `d5128401` File delivery stays on first options across all sixteen two-action jobs
+- 2026-12-01 `a68b5e1c` Locate file-task collapse in learned slot bias before motor execution
+- 2026-12-01 `87dbd1ee` After paired practice native file completion reaches 14/16 and 12/16 on fresh pages
+- 2026-12-01 `f31b9f6d` Restored adult completes four paired file goals after process exit
+- 2026-12-01 `a2a437ee` Native file worker fails when it must choose the operation sequence
+- 2026-12-01 `e10de47f` Recover held-out file action sequences by composing renamed lived transitions
+- 2026-12-01 `266243a7` Untyped episode planner recovers all eight interrupted-effect file jobs
+- 2026-12-01 `23157a13` Updated plan hints improve native file recovery from two to five of eight
+- 2026-12-01 `24edf03c` Reuse incidental cross-file transitions to recover two held-out wrong-open goals
+- 2026-12-01 `00bb1e66` Native adult completes seven of eight file jobs with lived transitions, four with them hidden
+- 2026-12-01 `40a23a8b` Relabeled lived events yield two extra native completions on new file names
+- 2026-12-01 `668965f3` Ground opaque SQLite editor command mapping in observed transitions from file experience
+- 2026-12-01 `13406edf` Native SQLite probes reveal one of two wirings and enable three completed requests
+- 2026-12-01 `3413d4d4` Close SQLite evidence audit and distinguish contradictions from unknowns
+- 2026-12-01 `29651d73` Native adult completes 0 of 8 file-to-database requests; reference completes all
+- 2026-12-01 `a05dcb5d` Identify state alias in shared command selector before further training
+- 2026-12-01 `e689a488` Learn opaque tool effects from play and complete eight structured copy requests
+- 2026-12-01 `c95286de` Frozen tool effects support hidden-source requests and feedback recovery
+- 2026-12-01 `888d8405` Recover four opaque tool effects from adult-selected play and complete four planner requests
+- 2026-12-01 `b1af40b9` Native motor choices complete four paired tool requests with learned-effect guidance
+- 2026-12-01 `948e96e7` Infer opposite request roles from examples and verify final ledgers on unseen names
+- 2026-12-01 `f32fd701` Demonstrated source roles guide native tool execution on four requests
+- 2026-12-01 `27038664` Learn stock changes from examples and execute four inventory requests through adult motor choices
+- 2026-12-01 `0cdf0c67` Compose separately learned tool effects in either requested order
+- 2026-12-01 `9627b520` Adult probes resolve renamed fields but mixed requests fail at native write selection
+- 2026-12-01 `84e7bf03` Restore mixed procedures and pending intent without reading experiment results
+- 2026-12-01 `ca4919b2` Resume two interrupted native workflows and verify both final ledgers
+- 2026-12-01 `1e2f5fd5` Provide example-driven document edit preview with explicit scope ambiguity
+- 2026-12-01 `df9318d1` Native document choices follow menu position across all four ambiguity pairs
+- 2026-12-01 `1fc95218` Document consequences change overall asking but yield no selective help in matched jobs
+- 2026-12-01 `a2d950e6` Separate assisted workflow evidence from the measured native deployment budget
+- 2026-12-01 `ea50e68a` Trim unused replay capacity while matching 64 native learning ticks
+- 2026-12-01 `2c4d7e13` Close full-history replay dictionary path after exact storage measurement
+- 2026-12-01 `a1a70742` Infer stable tool effects incrementally with bounded evidence state
+- 2026-12-01 `6742438f` Single-binding replanning retains stable jobs but fails covert tool changes
+- 2026-12-01 `479e8440` Trace seven failed recoveries to an overwrite and one to search depth
+- 2026-12-01 `f981447b` Retain evidence from reversible attempts and finish eight changed-tool jobs
+- 2026-12-01 `64db81e7` Clarify actual edits by line and reuse the approved document as a lesson
+- 2026-12-01 `21b021b1` Establish lack of matched starts in the adult replay archive
+- 2026-12-01 `e873c3c3` Measure native action forecasts against matched sensory outcomes
+- 2026-12-01 `775c124d` Use native forecasts to steer actual two-step sensory endpoints
+- 2026-12-01 `c9ea0853` Full-sensation forecasting fails to reproduce reachable text outcomes
+- 2026-12-01 `b10db04b` Expose final document to native senses for future outcome-grounded lessons
+- 2026-12-01 `0be96f20` Visible submission feedback reaches the adult but does not yield selective help
+- 2026-12-01 `86dd93e3` Recover recorded ledger transfers exactly once across commit interruption
+- 2026-12-01 `cafdb096` Complete two distinct document requests despite silent edit omissions
+- 2026-12-01 `05366abf` Infer two-action document requests from demonstrations and recover omitted writes
+- 2026-12-01 `cc74339a` Require the adult to use clarification after asking and trace paired choices
+- 2026-12-01 `6c795b6e` Close clarification menu lessons after actual adult feedback yields no paired transfer
+- 2026-12-01 `97fdd8bf` Establish identical proposal inputs across conflicting edit intentions
+- 2026-12-01 `8355936c` Separate preexisting slot bias from disappearing motor overrides
+- 2026-12-01 `6aa106f6` Record native keyboard play and distinguish autonomous from supplied exploration
+- 2026-12-01 `a5d3f742` Compose learned keyboard effects and type novel strings through native body ticks
+- 2026-12-01 `555d0b28` Generate source from observed examples and verify requested stdout through native actions
+- 2026-12-01 `8a289b6e` Test sensory imitation on the full keyboard body and expose failure to compose
+- 2026-12-01 `f6333fe8` Carry a demonstrated column operation into a fresh native execution process
+- 2026-12-01 `d1274ec8` Reject score-margin verification policy on disjoint classroom values
+- 2026-12-01 `3c56d1e8` Use informative reviewed rows when ambiguous examples exhaust formatting search
+- 2026-12-01 `c3f6d375` Separate goal matching failure from action coverage and replay
+- 2026-12-01 `fb1230c9` Test learned view invariance against shuffled evidence on held-out native goals
+- 2026-12-01 `e5ac9dfb` Locate same-field goal signal and test its cross-field limit in the actual body
+- 2026-12-01 `cb3437ac` Learn a cross-field sensory correspondence that transfers to unseen glyphs after reload
+- 2026-12-01 `ee46b5bb` Resume an erased sensory request and reverse the outcome by exchanging its memory
+- 2026-12-01 `3c794a6f` Learn which marked observation to retain from completed keyboard outcomes
+- 2026-12-01 `bab0bee3` Ground retained-cue value in measured native wholeness across reversed plumbing
+- 2026-12-01 `9d437e1c` Test continuous cue learning through matched omission and hidden reversal
+- 2026-12-01 `674713de` Test online prediction of bodily effects through omission and persistent reversal
+- 2026-12-01 `1cffb070` Execute learned supply choices through the actual APPLY key and record moving need
+- 2026-12-01 `74d23370` Ground demonstrated supply goals in learned action effects at matched bodily need
+- 2026-12-01 `03640d1f` Expose false goal acquisition during unmarked bodily demonstrations
+- 2026-12-01 `b468f5ca` Isolate inherited recovery as the cause of false demonstration selection
+- 2026-12-01 `f68c6dda` Rule out nearest native histories as a background-effect predictor
+- 2026-12-01 `cd730609` Measure native recovery after an omitted physical submission
+- 2026-12-01 `b43b4703` Test goal-conditioned native forecasts during real submission recovery
+- 2026-12-01 `59f46409` Close dispenser tuning after auditing incentives against the J1 objective
+- 2026-12-01 `f0760f75` Test retained ledger goals against reordered completed and pending documents
+- 2026-12-01 `be390c3a` Trace assisted document completion through physical action selection
+- 2026-12-01 `368aaaf8` Recover a missed ledger operation by observing the committed state again
+- 2026-12-01 `71511770` Expose premature completion after content-changing ledger errors
+- 2026-12-01 `fe21a8c4` Separate multi-step ledger planning from native dispatch failures
+- 2026-12-01 `c510be9d` Resolve novel composed requests by selecting a disambiguating demonstration
+- 2026-12-01 `7631cdc7` Separate the value of another demonstration from choosing a question
+- 2026-12-01 `21cf0ac1` Verify that selecting a specific intervention improves real ledger completion
+- 2026-12-01 `1fbb1d00` Test held-out question choice from sparse action outcomes
+- 2026-12-01 `c7096d46` Provide a resumable local ledger assistant with demonstrated requests
+- 2026-12-01 `eddf995e` Resume portable ledger jobs without loading the neural research runtime
+- 2026-12-01 `8769d051` Reuse demonstrated intent across jobs while preserving unresolved alternatives
+- 2026-12-01 `da59d568` Close unchanged Metacat memory transfer route after paired trace test
+- 2026-12-01 `4fe36c5c` Register outer-loop theory and OG1 credit-signal cost test before any run
+- 2026-12-01 `70912b29` OG1: prediction-only choice never grows in-life inference; policy gradient plus prediction completes it in 3/3 seeds at the same cost
+- 2026-12-01 `ede5dc53` Register OG1b plateau-shortening test (batch, stepping-stone curriculum) before any run
+- 2026-12-01 `d918c9ca` OG1b: stepping-stone world order shortens the outer-loop plateau about 7x; larger batch does not
+- 2026-12-01 `1a840e33` Register OG2: grown being in a staged lawful world family, markers on held-out worlds and an unmet rule
+- 2026-12-01 `23f7a94e` OG2 PASS: an outer-loop-grown being learns within each new life, notices a broken consequence, and carries it into an unmet double swap (3/3 seeds)
+- 2026-12-02 `8fe141f0` Launch OG-open: open-ended law grammar and curriculum in the room, 24-hour lineage with held-out exam; viewers 8780/8777
+- 2026-12-02 `201ccd77` Feed the outer-loop being's own numbers to the prism cube bridge on 8769 in the a2_view vital format
+- 2026-12-02 `8e884fe2` OG-open stopped at 12.4 h: in-life gap on held-out worlds appears only at rho=1 and carries to new objects under a known law, not to unlived laws; curriculum stalls on the lamp kind
+- 2026-12-02 `d5cb98ab` Register OG-open lamp-stall diagnosis: split lamp-world touches by lamp state, time since flip and life phase
+- 2026-12-02 `85568924` OG-open lamp-stall diagnosis: none of the registered readings; the lamp stops approach to the old food but does not start approach to the old harm (half inversion)
+- 2026-12-02 `481b1a90` D1/D2: hot-stove reading (tasted .69 vs not .38); register OG-open2: new kinds arrive with weak harm ramping to full, branch vs control from lineage 26401
+- 2026-12-02 `88544dc2` OG-open2 FAIL: weak-harm ramp for new kinds equals control (lamp-on food .57 vs .56, no third kind); hot-stove lever rejected, D2 gap read as selection
+- 2026-12-02 `eb35e3ca` T2 probe: in-life memory holds only what feeds, not what hurts (neutral vs harm ~.5); register OG-open3: flips start slow for new kinds
+- 2026-12-02 `a5707a04` OG-open3 FAIL: slow flips leave harm unread (probe .64/.58 vs ctrl2 .56/.54, lamp-on food .59 vs .56, no third kind); register OG-open4: per-column prophet on the touched thing
+- 2026-12-03 `5664578c` OG-open4 FAIL: per-column prophet leaves harm weakly kept (tasted harm .69 vs neutral .48); tasted split rules out not-knowing; register OG-open5: associative fast memory (cue -> felt), fw vs fw0
+- 2026-12-03 `797d413d` OG-open5 criterion 5 read-out: fw being with memory erased at test vs intact, lamp split
+- 2026-12-04 `840eb53d` OG-open5 FAIL: associative fast memory written (keep .96) but unused; A codes food vs not, harm = neutral; harm memory worth ~+3 pts alive (veto diagnostic) so the outer loop does not buy it; harm-memory branch retired; register OG-open6: plateau unlock, no mastery bar
+- 2026-12-04 `64c2586c` Register OG-cross: room-grown being onto a panel world (same body contract, new gestures and geometry); pricing first (in-life learning +90 pts alive on the panel); zero-shot read 0-6% alive; arms full / eye / mind / fresh
+- 2026-12-04 `870525b3` OG-cross PASS on the registered bar: full T50 100 vs fresh never; what carried is the eye (eye arm 92-96%, mind arm fails); room lost after the panel (37.9% -> 0.2-0.6%); register OG-both: one being alternating room and panel
+- 2026-12-04 `82adb8a9` OG-open6 FAIL (2 of 4): plateau unlock opens 7 kinds and teaches in-life reversal (held-out alive 33.0% vs 21.9%), food-share bars not met; room curriculum closed as committed
+- 2026-12-04 `bdd03805` OG-both PASS: one being alternating room and panel holds both (panel 87%, room 42-45%, h erased 7-9%) in both seeds
+- 2026-12-04 `d5272ea1` Register OG-third: both / room / panel / fresh beings onto a sealed third device built by a separate world-builder
+- 2026-12-04 `f8fb33c8` OG-third at 600 updates: no arm reaches 50% on the sealed device (10-23%, no in-life learning, no head start from any past); budget raised once to 3,000 as registered
+- 2026-12-04 `6b840afd` OG-third closed: no arm grows on the sealed device (both 24-27% at 3,000); register OG-many, the closing measurement: held-out bodies vs number of bodies lived (N = 1, 8, 4096)
+- 2026-12-04 `042af0eb` Register OG-rehearse: a fixed store of the being's own room lives rehearsed during panel growth (S = 0, 16, 256), bars set before running
+- 2026-12-04 `60c7e6bb` Register OG-prophet-price: what a reward-free next-picture prophet is worth on never-met bodies (instrument only; bars set before any run)
+- 2026-12-04 `2eb60086` OG-many first launch void: three growth jobs overflowed GPU memory (17 s an update); rerun decisive arm first
+- 2026-12-04 `d342e01d` OG-prophet-price: batch count fixed at 1,500 after the timing test; mixed precision for speed
+- 2026-12-04 `cbae8dc2` OG-prophet-price: learning stretch 24 beats to keep the GPU job under 5 GB (before any result)
+- 2026-12-04 `60a3de4a` OG-prophet-price result: not worth building as registered (late/early .62 picture, .51 readout; instrument 47% alive on never-met bodies); the body is found inside a life (68% vs 20% erased), labelled upper bound 82% / 64%, pools of 1 and 8 carry nothing
+- 2026-12-05 `c8d43438` OG-rehearse KEEPS: 16 stored room lives rehearsed during panel growth hold the room (45.5%) with the panel at 87.1%; control 0.6%; S=256 dropped after the S=16 result
+- 2026-12-05 `45fbf9ae` Register OG-prophet-price-2: last price of the prophet, one changed objective (next picture + which of my acts caused this change), arm 4096 only, same bars
+- 2026-12-05 `04ac3fc9` Register OG-rehearse-small: a packed record no larger than the being (364 KB, whole lives under LZMA), bars and order fixed before running
+- 2026-12-05 `6c148a30` OG-prophet-price-2 result: worth building (all three bars met on never-met bodies: readout 97.6% vs 21% erased, late/early .48 picture and .07 readout, instrument 82% alive) with next picture + which of my acts caused this change
+- 2026-12-05 `d728b16e` Register OG-prophet-being: the frozen 4096_inv prophet as one more sense in the being's fast cell, whole() the only judge; OG-many's bars, readings and stop rule fixed before running
+- 2026-12-05 `4df10719` OG-many result: closed - 4,096 bodies by whole() alone reach 13.7% on never-met bodies and 12.9% on their own pool (bar 40%); outer-loop path closed, no variants; row kept as the no-prophet control
+- 2026-12-05 `94b130af` Register OG-shown: does whole() alone grow the keeping of a shown, withdrawn want (price: worth 0 points where trying is cheap, 50 at harm x2); bars set before any growth
+- 2026-12-05 `236dc889` OG-shown amended before any growth: tiles absent during the showing and 16 beats after, so the first press must come from a kept want; harm factor dropped (trying 52% vs keeping 100% at x1)
+- 2026-12-05 `5472875a` OG-rehearse-small KEEPS: a 357 KB packed record (14 lives) holds the room at 46.3% with the panel at 89.1%; register OG-rehearse-gist (where blind keeping fails, then felt-chosen vs blind at equal bytes)
+- 2026-12-05 `ca6fa00f` og_rehearse: fragment arms for OG-rehearse-gist (blind or felt-centred 12-beat fragments, zero fast state)
+- 2026-12-05 `d09b1a6b` OG-rehearse-gist step 1: one whole raw life misses (room seen 9.0% at 1,000, panel 87.7%); step 2 = blind 192 vs felt 192 running
+- 2026-12-05 `fbc16cfc` OG-prophet-being MISS: prophet inside the being gives 18.2% on never-met bodies (control 13.7%, bars 40% / +20 / erased half); readout about 90% in its own lives - knows, does not use; line stops
+- 2026-12-05 `edea90f5` OG-shown KEEPS: whole() alone grows the keeping of a shown, withdrawn want (first press on food 35% -> 86%, alive 91% vs blank arm 46%; fast state erased 29%; ungrown gap 40: 81%)
+- 2026-12-05 `71a628e3` Register OG-shown-restart: the kept want across a process restart inside the gap (restored vs lost vs whole; bars set before running)
+- 2026-12-05 `9d6bb144` OG-shown-restart SURVIVES: restored state gives the same lives as one process (86.9% first press on food, 93.9% alive); state lost once in the gap: 34.4% / 31.8%; 208 floats a life
+- 2026-12-05 `e45882e5` Register OG-watched: a want taken from another's watched act (three presses, the other's bar answers), bars set before any growth; og_panel mod 3
+- 2026-12-05 `071dc3ff` OG-rehearse-gist result: both miss at 192 beats - felt-chosen fragments 18.9% vs blind 18.4% room seen (bar 25%), panel 86-88%; choosing by felt change does not shrink the record
+- 2026-12-05 `d2b7102a` OG-watched MISS: first press on food 33% -> 50.2% (bar 70%); the rise is carried by the other's outcome and holds for all three positions, but is unstable; register OG-watched-2 (same device from the OG-shown being)
+- 2026-12-05 `aee61474` OG-watched-2 MISS (40.8% first press on food from the OG-shown being; 50.2% from the source being): watched line as built closed after two fails; keeping and restart stand
+- 2026-12-05 `36817748` Register OG-shown-pair: J1a-shaped read (two wants on one start across a restart; restored / lost / swapped state), bars before running
+- 2026-12-05 `77d38bf9` OG-shown-pair MET: 26/32 pairs keep their own shown want across a restart (lost 0/32, swapped state 1/32; 409/512); development read, not the official J1 gate
+- 2026-12-05 `7b731c69` Register OG-carry: a want shown on the panel screen, used in the room (change of host inside one life); price about 30 points; bars before any growth
+- 2026-12-05 `4b1ed6b6` OG-carry KEEPS: a want shown on the panel screen is used in the room (first touch on food 94.9%, alive +29.5 over the blank arm; neutral banner 37.4%, state erased at the switch 38.7%); price: lives worse without the banner; development read, not J4
+- 2026-12-05 `af344a10` Register OG-carry-pair: two wants on one start, process restart on the change of host, bars before running
+- 2026-12-05 `3dc38d7c` OG-carry-pair MET at the bar: 24/32 pairs (395/512) carry their own shown want across a process restart on the change of host; lost 1/32, swapped state 1/32
+- 2026-12-05 `91a61342` Register OG-carry-unseen: the carry read on a host pair never grown on, bars before running
+- 2026-12-05 `76fa43ca` OG-carry-unseen HOLDS: the OG-carry being puts its first press on the shown kind 89.5% on a host pair it never grew on (source 29.5%; neutral 38.6%; state erased 31.5%); lives worse there than the being grown on it
+- 2026-12-05 `09433e98` Register OG-controls (J2 shape): carried want on a host with rewired controls; price about 80 points (0.0% alive on held-out wirings); bars before any growth
+- 2026-12-05 `8129b5c8` OG-controls CUT at 500 (held-out alive 2.7%; old body lost 81% -> 8%); register OG-controls-2: only the two turns swapped (single swaps price 80 points each)
+- 2026-12-05 `ff89f309` OG-controls-2 MET: turns-swapped wiring lived 82.2% (unchanged 80.5%), by beat-to-beat correction, not a held finding (mid-life switch costs nothing); register OG-controls-wide: single swaps never grown on
+- 2026-12-05 `39b2e090` OG-controls-wide MISS (held-out swaps 15.2% alive, bar 40%; grown swaps 48%): controls line stops; register OG-ask (J3 shape: a costly press that brings the banner when it was not shown)
+- 2026-12-05 `52ab159d` OG-ask CUT at 500 (never presses when untold; dropped the press everywhere; touch came back 22.5% -> 51%); register OG-ask-2: press free for the first 500 updates
+- 2026-12-05 `a96fda8c` OG-ask-2 MISS: asked while free (100%, used the answer 87.5%), stopped when it cost; read after: at cost 0.25 the press loses in discounted whole change (-0.307 vs -0.146) - mispriced in survival points; register OG-ask-priced (cost 0.10, one run)
+- 2026-12-05 `386fb4d2` og_ask: stop-rule update as an argument
+- 2026-12-05 `7d6a7645` OG-ask-priced MET (untold asks 100% and uses the answer 94.4%; told asks 0%; press without answer 33.6%); register OG-colleague: asking + restart + change of host + swapped turn in one being, pair read
+- 2026-12-05 `a9ebdae2` OG-colleague MET at the bar: one being asks, keeps the answer across a restart on the change of host and uses it under a swapped turn - 24/32 pairs (393/512); lost 4/32, swapped state 0/32
+- 2026-12-05 `6bf38f03` Register OG-quota: a want with an amount (M touches feed, further touches harm; M shown by the banner's width), bars before any growth
+- 2026-12-05 `e1c02ac8` OG-quota MISS (exact 48.2%, bar 60%; M=4 gives 3.09 touches): amount taken in and kept only roughly; break after the first touch = it stops (exact 4.5%); register OG-quota-2: 2,000 updates more
+- 2026-12-05 `168128ed` OG-quota-2 MISS (exact 47.8%, bar 60%; no growth in 2,000 updates): amount line closed - kind carried fully, amount only as two against more
+- 2026-12-05 `b51b8e6a` OG-aba price (goal of A kept across a stay in B without growth, 85-95% vs 35-50% erased - but nothing is done in B); register OG-aba: a job of its own in B with A's goal kept
+- 2026-12-05 `f4f505a8` Register the J1 first-half exam (one act) on the sealed seeds 7701-7712: frozen being, dev procedure, dev bars, one run
+- 2026-12-05 `587db149` J1 first half (one act) MET on the sealed seeds: 289/384 pairs (bar 288), state zero 23, other's state 3; J1 as a whole not passed (several acts failed on dev)
+- 2026-12-05 `e22bc993` OG-aba CUT (never presses in B; A's goal kept 93%); correct my reading of the quota fail; register OG-turns: an ordered job of two kinds that take turns
+- 2026-12-05 `d405188d` OG-turns MET (due 82.6%, first 86.8% vs neutral 35.1%, second 77.9%, after break kept 78.5% vs erased 37.6%); register OG-turns-pair: the job broken off by a restart
+- 2026-12-05 `1a059b4f` OG-turns-pair: restart in the middle of the job - restored 188/324 (58%), state zero 38, other's state 99 (bar 3 missed: my control; 0/140 where the due kinds differ)
+- 2026-12-05 `e599efa8` OG-turns-aba price (ungrown: place in the job crosses to the panel 83% and back 74%, but it presses in one stay of four); register the growth run
+- 2026-12-05 `10e706f9` Register OG-turns-2nd: the ordered job from another being and seed
+- 2026-12-05 `857d470d` OG-turns-2nd MET (due 78.2%, first 82.0%, second 73.7%, after break 77.5% vs 34.7%) - but the colleague's asking and swapped-turns correction are gone; register OG-whole: both in one being
+- 2026-12-05 `7fa4a02b` OG-turns-aba: job crosses to the panel and back (first press in B due 87.9% vs 40.6% erased; after return 87.3% vs 36.8%); bar 1 missed as registered (0.91 presses a stay, bar 1.0 - set above the room's own pace, my fault)
+- 2026-12-05 `4415f8da` Memory across lives: theory, road M1-M5, OG-days price (own world remembered over a night: +0.21 discounted whole(), alive 19% -> 87%; fast memory carries nothing); register OG-days-1: a slow trace of 64 numbers that alone survives the night
+- 2026-12-06 `c410fa1b` OG-days-1 MET (slow trace of 64 numbers alone survives the night: day-2 first own 83.2% vs 36.6% erased, discounted whole() -0.032 vs -0.217); M2 price: one other world between costs 20 points, fading alone nothing up to two days; register OG-days-2
+- 2026-12-06 `070d2147` OG-whole: asking and correction kept whole beside the ordered job (100% / 72.7%), job 76.9% due; bar 1 missed in one part (first touch 73.3%, bar 75%)
+- 2026-12-06 `ce5befaa` OG-days-2 MISS (cut at 500: two worlds between 57.4%; learning cannot reach the key a day back); register OG-days-3: sparse fixed key (pattern separation), 256 numbers
+- 2026-12-06 `0f116730` M3 price: calling a pending job back after another job is worth +0.10 discounted whole() (first due 55.5% -> 79.5%); the being does not take the second job on at all (36.5%)
+- 2026-12-06 `c2902434` OG-days-3 MISS (cut at 500, 47.9%): one superposed trace closed for M2; cue diagnostic: the picture alone marks neither the boundary nor the world
+- 2026-12-06 `56192e3b` Register OG-job-slots (M3): state stored under the scene it left, put back on a match; four slots, fixed size
+- 2026-12-06 `8b5b41ed` OG-job-slots MET (M3): pending job called back by its world's look 77.6% / -0.082 (by hand 79.5% / -0.065; as it was 52.8%); second job taken on 86.2% (was 37%)
+- 2026-12-06 `5e28efde` Slot organ fits the whole being ungrown (return 65.1% vs 48.5%, colleague unchanged); register OG-whole-slots: one file with asking, correction, ordered job and a pending job held across another
+- 2026-12-06 `e186c1bb` OG-whole-slots MET: one file asks, corrects, does an ordered job (first 92.7%) and holds a pending job across another (return 74.2% / -0.077, job 2 90.4%); return clears its bar by one standard error
+- 2026-12-06 `2f99ce7c` OG-job-many (frozen): slots hold a pending job flat across 1-3 worlds between (78.9/78.0/77.2%), edge at 4; across a night with a write at sleep 80.6% (34.7% without); empty records at waking found and switched off as a variant
+- 2026-12-06 `b53253d9` OG-job-moved price: after the body is moved the stored state is still good (82%) but the scene address fails (44%, below no organ 60%); pooled-picture and fed-thing addresses diagnosed, neither built
+- 2026-12-06 `08ce4d98` OG-job-look price (late recall costs little up to 12 beats; fed-thing address right but late, worth +0.036 unlearned, up to +0.09 with seeking); register OG-job-cue
+- 2026-12-06 `b48f38b5` Reads report the share of counted lives that touch at all (needed by the OG-job-cue bar)
+- 2026-12-06 `d13f3cb1` OG-job-cue NOT MET as registered (moved return first touch 70.8% vs 72%); discounted -0.074 met (was -0.141), lives touching 61.9% -> 90.1%, controls and kept abilities met
+- 2026-12-06 `d7490e34` OG-job-cue check on fresh seeds with 2,048 lives: moved return 71.7% - the miss is real, not noise
+- 2026-12-06 `c03c97e7` OG-job-cue split: state back by a thing in 79% of moved returns at beat 15; cap is the put-back state's worth (75%), not the address; no second run
+- 2026-12-06 `a60ded8c` OG-days-slots price (per-world trace: first own 81.6/77.3/75.8% at 1-3 between vs 62.7/57.4/52.8; little in whole() until the being goes to look); register OG-days-slots
+- 2026-12-06 `3938e3ac` OG-days-slots MET (M2): one slow trace per world, called back by a thing - two between 88.7% / -0.056, three 83.6% / -0.071, wrong record 4.4%, controls 32-34%; edge at four records; old M1 reads slip 4-6 pts
+- 2026-12-06 `9c4b2250` OG-days-keep price (frozen: least-called-for-its-age goes; returned-to worlds outlast passing ones, +0.03..+0.09; design-general); register the no-organ control of OG-days-slots
+- 2026-12-06 `e30a0c12` OG-days-slots control: same growth without the organ 54.0% / -0.096 at two between (organ 88.7% / -0.056) - claim stands; about half of the discounted gain is the lives'
+- 2026-12-06 `4af9681a` M4 prices: merging oldest records only saves the first world (not adopted); one undecayed summed trace falls slowly (54% at six between vs 37%) - records and a sum are complements
+- 2026-12-06 `f64ba198` OG-days-gist price (pushed-out worlds +0.09, worlds in the records -0.04 on the frozen being); register OG-days-gist growth
+- 2026-12-06 `12152586` OG-days-gist CUT at 500 (stop rule): the being did not learn to trust the gist less; device closed, M2 being unchanged
+- 2026-12-06 `cf119488` Toward one file: cross-read price (two separate beings), whole-state records serve the days (-0.003..-0.006); register OG-one
+- 2026-12-06 `a2d3cd0f` OG-one NOT MET: one file keeps old job abilities and learns the night (nothing between 83%), but two worlds between 62% (bar 75) and as-left return 66% (bar 70); asking flips at 500/1000
+- 2026-12-06 `5011a78d` OG-one diagnostic: nights overwrote day records by scene match (24-40%); oldest-goes night on the same frozen file gives 80.9% / -0.068 at two between (design fix, verdict unchanged)
+- 2026-12-06 `916dbcef` Register OG-one2: night writes over the oldest record (one change); asking must hold at every read from 750
+- 2026-12-06 `b7b12f77` Glasses relay test app (CXR-M 1.2.2): find and connect, one line on the display, one photo, 10 s camera stream with frame timing; writes no glasses settings
+- 2026-12-06 `9800bc72` Glasses link: phone app streams camera frames to the laptop and shows the lines that come back; laptop receiver shrinks frames to the being's eye (64x40), self-test 15 fps over loopback
+- 2026-12-06 `83b01434` The being on the glasses' eye (CPU): M2 being steps at 4 beats/s on the newest relayed frame, its act goes back as the glasses line; self-test 16 beats in 4 s, <=56 ms per beat
+- 2026-12-06 `26c18793` OG-one as-left slip diagnostic (CPU, frozen): slow trace held at zero gives back ~3 pts (6 with cue off) - weak evidence the days' trace leaks into the job return
+- 2026-12-06 `83d5d026` Glasses app: connect without the auth file when the SDK has that call (it does not in 1.2.2; 1.0.1 has it but no camera stream), camera close by reflection
+- 2026-12-06 `637f527b` Glasses settings opener: permission-free APK, installed through Hi Rokid, opens Android's device info and developer options so wireless debugging can be turned on by hand (no cable)
+- 2026-12-06 `f914553d` Settings opener 0.2: opens device info and developer options already scrolled to build number / wireless debugging (glasses show only part of a phone screen)
+- 2026-12-06 `19cda17a` ATANOR eye on the glasses: own Camera2 app (no Rokid auth), frames to the laptop over the paired adb link at ~8 fps (jitter ~40 ms); the M2 being lives on it at 4 beats/s, 20 ms per beat on the CPU, its act shown on the display; restore script removes everything added
+- 2026-12-06 `2607d237` The being lives on the glasses alone: Termux + PyTorch 2.15 on the glasses, standalone being_core (identical outputs, 91k weights), 27 ms per beat there, eye app sends head turn/accel/light with each frame, fixed 256x32-beat lived memory (63 MB), night learning while charging (Prophet + fast state; eye held), restore script removes Termux too
+- 2026-12-06 `eaf801a7` restore script: fix a comment
+- 2026-12-06 `dc9d6a03` Glasses: JEPA-style night (EMA target eye, change predictor, collapse guard), light eye app v0.3 (camera 320x240 at 10 fps, 64x40 raw at the beat, no JPEG; gaze box over the view), one torch thread. Heat 64.5->53.6 C CPU, 445->299 mA. Real-memory test: held-out miss 0.102 vs 'nothing changes' 0.081 - not yet better than copying
+- 2026-12-06 `9b0e48f2` Glasses: thermal guard (night pauses at battery 38.0 C / CPU 62 C, resumes at 35.5 / 55; hot days slow the beat), compass heading from the rotation vector (eye app v0.4), heading kept in lived memory, sync head (foretell the next head turn) trained at night, day sync and gaze-sync rates on the display and in the log
+- 2026-12-06 `5b1d81ec` Glasses: adaptive beat - eye app v0.5 sends 10 frames/s for 0.4 s after a fast head turn (>1 rad/s), 4/s otherwise; the being takes a beat per new frame and judges turns by rate, not amount
+- 2026-12-06 `0fe9d5a0` Glasses efficiency: eye app v0.6 sees like saccades (sensor stops streaming when head and light are still, one look a second; any movement restarts it), display black unless the being was surprised (2 s), night at 50% duty. INT8 tried on the laptop: slower (1.80 vs 1.30 ms) - a beat is op overhead, not arithmetic; not used
+- 2026-12-06 `bbc04524` Glasses: a night only after at least 8 new pieces since the last one (no second night on the same memory); first night n1 on the glasses: 300 steps in 12 min, JEPA miss 0.140 -> 0.133, eye spread 0.214 -> 0.219 (no collapse)
+- 2026-12-06 `834e804b` Glasses: gaze box mapped by angle - camera 106.5 deg across (focal 1.53 mm, sensor 4.096 mm), display ~18 deg; outside the display an arrow; measured unplugged on a still scene: ours on 115 mA (battery 29.7 C, CPU 47.7 C) vs ours off 72 mA (28.0 C, 40.7 C)
+- 2026-12-06 `660207ba` Eye app v0.7: crosshair calibration (bright light on the cross, held still -> camera angle behind the display centre, saved), gaze box eased between beats and held on its place in the world by the gyroscope while shown
+- 2026-12-06 `15bfe39b` Eye app v0.8: calibration stillness threshold ~10 deg/s for 1 s (a worn head is never under 3 deg/s)
+- 2026-12-06 `7fc396ce` Eye app v0.10: calibration shows head motion and why it waits; bright patch must be one compact spot (span <= 12% x 16%) instead of a pixel count
+- 2026-12-06 `3f92e2dd` Eye app v0.11-0.12: hand calibration - camera outlines (1280x960 while calibrating) drawn over the world, touchpad swipe moves them, tap switches axis, saved at once; never crash when the camera is refused (glasses asleep), retry
+- 2026-12-06 `f0da64ab` Eye app v0.14: the camera sits turned 270 deg - frames now upright, 90 deg wide (sensor short side), being's 64x40 is the full width; calibration in upright angles with a third axis (display size, half-width deg); gaze sent as the being's column, mapped in the app. Lived memory from the turned frames moved aside (mem_rotated_before_1530), the being keeps its n1 weights
+- 2026-12-06 `2504ac7b` Eye app v0.15: calibration like a photo - slide moves, two fingers or hold-then-slide zooms, tap switches slide to up-down; continuous, saved on lift
+- 2026-12-06 `a59f9de0` Eye app v0.16: calibration zoom by mode (tap switches MOVE/ZOOM; hold-then-slide never fired because the pad jitters), zoom range 3-60 deg half-width
+- 2026-12-06 `f622538a` Eye app v0.17: the being's 64x40 rows are centred on what the display centre sees (calibration: camera points ~15 deg off the eye's view; display ~33 deg across); a show_always file keeps the gaze box on for checking
+- 2026-12-06 `e7fc5bb4` Glasses: gaze sent as the being's column (the earlier edit had not applied), eye app v0.18 draws the whole eye as a strip with the display's share and the gaze
+- 2026-12-06 `6b0e75f8` Glasses fovea: the gaze goes to the column the JEPA foretold worst and holds there until another misses 1.25x more (fixation, the canon's rule), periphery strip shows each column's miss; display line no longer cut at 60 chars
+- 2026-12-06 `b7db90a1` Glasses for going out: eye app v0.20-0.21 (wear detection closes the eye after 30 s still and reopens when worn; being's view levelled against head tilt; gaze box levelled too; step counting), being dozes/wakes with the eye and integrates steps along the compass into a place (2 m cells, kept in lived memory), Termux:Boot starts the being and the eye at boot, PC sync script copies the life log and newest night file when home
+- 2026-12-06 `ca2d88c3` Eye app v0.22: roll sign reversed (wearer: the box turned with the head instead of against it); the being's levelling uses the same corrected sign
+- 2026-12-06 `88758940` Eye app v0.23: the eye runs in a camera foreground service (keeps seeing with the Rokid launcher in front - checked), the activity only draws; display modes cycled by a tap: QUIET (dark unless surprised), GAZE (square fovea, periphery strip), OUTLINE (camera outlines over the world held by the gyroscope, brighter where surprised), STATUS; being always reports its gaze, '!' when surprised
+- 2026-12-06 `cb64bb5a` Home handover: the PC holds the being at home (glasses/home_host.py) - marks host=pc on the glasses, the glasses' being saves itself and rests, the PC copies being + lived memory, lives on through the forwarded eye, renews the mark each minute, copies back every 10 minutes and when it stops; the glasses take the being back themselves 3 minutes after the mark goes stale
+- 2026-12-06 `60928310` home_host: commands to the glasses go in on stdin (the host mark was silently not written; the glasses took the being back after 3 minutes as designed)
+- 2026-12-06 `b7205882` Eye app v0.24: one look every 2 s when still (settable for measuring), accelerometer at 25/s, light/compass/gravity at UI rate, gyroscope stays fast. n2 on the PC (home handover): 600 steps in 1.7 min, JEPA miss 0.171 -> 0.124, spread 0.250 -> 0.264, sync 11.8% -> 79.5% vs always-still 79.2%
+- 2026-12-06 `e4592ca6` V-JEPA recipe (tube masking, variance floor, slowing EMA) tried on held-out lived pieces, 600 steps from the n2 being: next-view miss / nothing-changes 0.1364/0.1441 before; v1 0.1153/0.1213 (0.950), v2 0.1246/0.1284 (0.970); v2 masked miss 0.180 vs fill-from-neighbours 0.152 - not better yet, night stays v1 until watched video gives more data. Watched-experience prep (EPIC-KITCHENS-100 -> 64x40 @8 fps + gyro turns), eye app v0.25 (wear detection switch for measuring)
+- 2026-12-06 `eeb5221b` Watched experience fetcher: EPIC-KITCHENS-100 videos one at a time from the HF mirror (official md5 checked), shrunk to the being's eye with gyro turns, raw deleted; test video P01_102: 4.6 min -> 14.6 MB in 30 s, download 833 MB in 69 s; mirror holds 268 videos, 498 GB (~45 h)
+- 2026-12-06 `8e0c779e` Register the size scan (S 91k / M 0.35M / L 1.3M / XL 4.6M eye+world model on watched video, read on lived pieces; bars written before). Power on the stand, still scene: PC holds 110 / 56 mA (2 s / 1 s looks), glasses hold 80 mA, nothing of ours 106 mA - ours is now below the glasses' own background swings
+- 2026-12-06 `a0292e53` Roadmap for the glasses era: seven stages (body and life loop - passed; seeing eye - now; memory across days and places; wants that arise; sound to speech; JARVIS colleague; others' knowledge and own questions), language path, self markers, cost per stage, next two weeks
+- 2026-12-06 `92fb93ca` Research brief: who sets the wants - evolution fixes a few bedrocks (homeostasis, learning progress, social), the rest is learned; proposal: the founder sets only fitness, bedrock strengths are evolved over generations, specific wants are learned; four checks in order (dark room, body bedrock, evolution, glasses)
+- 2026-12-06 `f5e72cfd` Register the dark-room check (surprise / calm / learning progress as second bedrock; expectations written in the docstring before the run)
+- 2026-12-06 `9f5015b1` Dark-room check v1: surprise -> noise 92%; calm starts in dark then spreads; progress spreads at once (world too easy). Register v2 with a 'drift' place (always something left to learn)
+- 2026-12-06 `00575def` Dark-room check v2 MISS (drift learned at once too): surprise is trapped by noise in both, calm and progress both escape it; toys cannot tell calm from progress - closed after two runs, the difference must be read on the being's slow real-world learning
+- 2026-12-06 `e4e2e490` Watched experience keeps three eyes from one decode: periphery 64x40 @8/s (~1.4 deg/px), middle 128x80 @4/s (~0.7 deg/px), fovea = centre 64x64 at native resolution @4/s (~0.08 deg/px, ~5 deg across) for growing the canon fovea later; videos done before are fetched again to add them
+- 2026-12-06 `44355240` OG-one2 NOT MET at the registered read (asks flipped, alive swapped 17%, as-left 67.6%) though all bars met at 1,250; second miss closes the OG-one line; oldest-first night kept
+- 2026-12-06 `291eb6cf` Register the stage (global workspace) check before its run: none / mix / stage arms of a five-organ being; bars on carrying, cost and ignition at world change vs own turn; codes observe-only (founder: keep room for emergent inner language)
+- 2026-12-06 `a520b579` Stage check NOT MET and uninformative (no organ beat 'nothing changes'; precondition missing from registration), one re-run kept for the size-scan size. Eye app v0.26 HD glance (port 8791) + v0.27 cleaner HUD: slide = mode, tap = hide (counted as a dismissal for the coupling cost), hold = status. Glance power: mode on +20 mA, stills every 5 s / 2 s add nothing measurable
+- 2026-12-06 `0a0800ed` Size scan: size does not matter (L/XL worse than S on lived and held-out video, all lived ratios >= 1.0); carry S; next is the 1-3 s layer and more data; stage re-run waits for its precondition
+- 2026-12-06 `0cf065d0` Register the record-use price per life kind (frozen OG-one2 file and its start, records on vs off)
+- 2026-12-06 `608fd288` Register wants check 2 (body bedrock): heat in whole() should make the being rest when hot by itself, replacing the night's hot-pause and duty rules; curves first on the glasses, then priced on the PC
+- 2026-12-06 `53c494ce` Record use per life kind: days and pending jobs use the records (+22..+49 pts), asking and the swapped body do not; records off does not undo the flip - it is weight drift, so the next design protects learned weights
+- 2026-12-06 `05f60889` Register the weight-blend price (start vs grown OG-one2 weights)
+- 2026-12-06 `7b9d55b4` Weight-blend price: halfway between start and grown OG-one2 weights keeps asking (100%), the swapped body (70%) and the days (79%), and lifts the as-left return to 77.5% - a pull toward learned weights is worth building
+- 2026-12-06 `fd2ce1bf` Register OG-anchor: OG-one2 with every weight pulled halfway back to the start file at each 250-update boundary
+- 2026-12-06 `50fe6b58` OG-anchor MET on every bar: one file keeps days (78%), pending jobs (73%, job 2 89%), ordered job (86%), asking (100% from 750 on) and the swapped body (73%) with a halfway pull to the start weights at each boundary; fixed anchor booked as design-general
+- 2026-12-06 `6391c9e4` Register OG-anchor-move: 1,500 more updates from the met file with the anchor following the consolidated weights
+- 2026-12-06 `6ad24a15` Eye app v0.28 after the outdoor test: taps only (1 hide/show, 2 next mode, 3 status - slide and hold belong to the glasses' system), HUD sized to the display height, a silent being is shown and let go after 60 s, the camera closes 30 s after the being leaves
+- 2026-12-06 `10e8cfd9` Eye app v0.29: the temple touchpad comes as keys - arrows = mode, enter = hide/show, back = hide first and leave only on a second back within 2 s; unknown keys shown; wake the being through Termux RUN_COMMAND when it is gone 45 s; setup script for the approved Termux / SSH changes
+- 2026-12-06 `a245201e` Eye app v0.32: ATANOR orb opening, faint alive pulse (filled = being awake), mode menu (slide opens and chooses, tap enters, back closes), GAZE/OUTLINE stream live at 4/s instead of single looks, keeps wireless debugging on (WRITE_SECURE_SETTINGS granted); being saves every 15 min (device copy patched in place - the device's glass_life.py is an older version than this one)
+- 2026-12-06 `3a19f58b` Eye app v0.33: one slide = one step in the mode menu (450 ms guard, repeats ignored)
+- 2026-12-06 `67483a24` Eye app v0.34: the opening is the prism cube's ATANOR orb (same ribbon formula, glass shell and core as cube-fw / the old HologramVoiceOrb), drawn in the waveguide's green with brightness for depth
+- 2026-12-06 `6d87a1cc` Eye app v0.35: old logo opening back (cube orb kept in Orb.kt, unused); outlines no longer turned by the whole head tilt (only the tilt since they were seen), placed by the head turn since the frame was taken, refreshed 12/s instead of 5/s and redrawn up to 60/s in OUTLINE; gravity read at game rate
+- 2026-12-06 `71e00039` Eye app v0.36: the compass sensor (tdk_rotv) stalled at 22:15 and the being's heading sat at 0 (its step map ran one way); now the gyro-only rotation vector carries on from the last compass reading when it stalls 3 s; status card shows compass ok / gyro only
+- 2026-12-06 `2eacc628` Register the distance check: stage 1 prices whether motion parallax is in the lived 64x40 views (forward vs stay beats, shift then zoom residual)
+- 2026-12-06 `d7dfa196` Distance check stage 1 NOT MET by a hair (walking adds 1.297x residual, bar 1.3; zoom share +0.048, bar 0.05): parallax is barely in reach at 64x40; next is the finer 128x80 eye
+- 2026-12-06 `3ca9239d` Register stage 1b of the distance check: zoom share at the 128x80 eye vs the 64x40 eye on the same watched beat pairs
+- 2026-12-06 `f028a10b` Distance check stage 1b NOT MET: the 128x80 eye sees no more zoom than 64x40 on watched video (-0.003, 1.23x); being-side parallax route waits for a recorded walk with the finer eye
+- 2026-12-06 `d3655dc3` Eye app v0.37: near and far calibrations kept apart (not overwritten), the overlay mixes them by the scene's distance read from rotation parallax (the camera swings further for near things when the head turns; arm ~0.10 m); calibration driven by the temple's keys (slide moves, tap picks left-right / up-down / size, back saves); status shows the scene distance. Display only, the being does not get the number
+- 2026-12-06 `ad498e95` Eye app v0.38: calibration intents work while the app is open (onNewIntent); status shows the parallax reading behind the scene distance. Founder calibrated far (x 9.88, y -26.27, 15.0 deg) and near at 1.5 m (x 5.34, y -28.91) with both eyes
+- 2026-12-06 `98afa37d` Eye app v0.39: CALIBRATE tab in the mode menu - each visit adds a point (distance, left-right, up-down; size shared), never overwrites; the overlay uses shift = a + b/distance fitted over all points (spread shown in STATUS); near/far points kept as the first two
+- 2026-12-06 `d7f65d4f` OG-anchor-move MET on every bar after 3,000 updates in all (days 84%, as-left 74%, job 2 86%, ordered 84%, asks 100% from 750 on, swapped body 75%) with the anchor following the consolidated weights; the moving anchor becomes the design
+- 2026-12-06 `2f1fd387` Register the 1-3 s layer price: foretell the gist of beats t+4..t+12 vs 'like now' on 20.5 h watched and lived pieces
+- 2026-12-06 `00508b2e` 1-3 s layer: amend the baseline before the real run (past gist t-8..t instead of one view; video mean dropped - it leaked the future), found by a 20-update smoke test
+- 2026-12-06 `f886be8e` Register the ear check: 32-band cochlea-like ear in the eye app; stage 1 = can it hear past Rokid's assistant, stage 2 cost, stage 3 the being hears
+- 2026-12-06 `6267097c` Eye app v0.40: a cochlea-like ear (32 log bands 100 Hz-8 kHz, 10/s, last minute kept in memory only, port 8792 for the check); STATUS shows its level. First look: frames arrive past Rokid's assistant
+- 2026-12-06 `ce40b8f0` Ear check stage 1 MET: the eye app hears past Rokid's assistant (~10 frames/s); talking from in front of the stand lifts the speech bands +10.1 dB (bar 10)
+- 2026-12-06 `0cf86d0c` 1-3 s layer NOT MET (gist ratio held 1.14, lived 1.29, seeds disagree); ear stage 2 not decided by current (gauge too slow, +16+-33 mA), CPU shows no measurable cost
+- 2026-12-06 `10b2a646` Register the what-the-gist-misses price (by view third and by head still vs turning)
+- 2026-12-06 `7c1645af` Gist-miss price: no 1-3 s foresight anywhere, worst when the head is still; register the change target (start from the past gist, foretell only the change)
+- 2026-12-06 `51b0aa33` Vision check 2026-12-06: continuous life strongest; ONE MIND broken (two beings); the persistent 4D world is the missing piece behind every real-world foresight miss; order: kept-world price, self marker 1 on real life, one mind onto the glasses, ear, sealed reads
+- 2026-12-06 `dce2df8b` Second sealed seed set (12 seeds from a committed hash), reserved for official J reads; first use = J1 several acts
+- 2026-12-06 `79e35a14` Guard: development tools refuse the sealed seeds (tools/sealed.py; og_one wired)
+- 2026-12-06 `05a3d2fe` Register the kept-world price: does the view seen earlier in the same direction foretell the return better than the last second?
+- 2026-12-06 `70cf589b` Project map 2026-12-06 (lines, organs, blockers to one mind); public roadmap rewritten to the vision check; CURRENT_STATE marked stale; export trailer updated

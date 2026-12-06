@@ -1,0 +1,3430 @@
+# Outer-loop path - theory first (2026-12-01)
+
+The founder reopened the work after the MC-DECIDE halt with this direction: «1번부터 해보자. 어차피 학습은 계산 많아도 되잖아. 지능만
+잘 정돈된거면 되는거지.» (Start with path 1. Learning may use a lot of compute anyway; what matters is that the intelligence is well
+ordered.)
+
+Path 1 has two loops.
+- An **outer loop** across many lives grows the learning machinery. This is evolution's place.
+- The grown being then **lives on low spec**. Its in-life learning is cheap: a forward pass plus fast state or plasticity.
+
+Growing may be expensive. Running must stay low spec.
+
+## What the record already says
+- One life from scratch does not grow the hoped markers. FE1, after 289,000 beats of free life, found no novelty preference and no
+  noticing of a broken consequence. The only thing that grew was persistence. Earlier: value does not move choice (D37/D39); memory
+  does not change behaviour (MC-DECIDE 0/3).
+- Selection works on small things. EVOLVE_PLAN (2026-11-11) evolved six instinct numbers. They beat my hand-written instinct: 0 deaths,
+  1.8x the work done.
+- Grown in-life learning is real but costly. MR0 and MR1 used a GRU(48) trained by policy gradient on Wang-2018-style two-trial
+  problems. At 77k episodes it failed. At 768k it passed (2037/2048). RS1 put the same idea on the real body: at 100k problems it
+  failed in 3/3 seeds.
+
+## Theory (about 80%, to be checked)
+- **T1. Cost is credit assignment times diversity.** The outer loop must see enough different problems (diversity) and must work out
+  which parts of the machinery helped (credit). A scalar end reward with policy gradient is the weakest credit signal there is. That
+  is why MR1 needed about a million episodes for a one-bit inference.
+- **T2. Dense self-prediction is the cheap credit signal.** Predicting one's own next sensation, including the outcome of one's own
+  act, gives a gradient on every beat. Precedents:
+  - UNREAL (Jaderberg 2016): auxiliary prediction tasks gave about 10x data efficiency.
+  - World-model agents more generally.
+  
+  In ATANOR terms this is the settled "prophet and judge" split: the world model predicts and whole() judges. Choosing by the
+  predicted outcome turns "value moves choice" from something to be hoped for into the way choice is made.
+- **T3. In-life learning needs room in the fast state.** Kirsch et al. 2022 found that general in-context learning appears only past
+  two thresholds: enough distinct tasks, and a large enough memory state. Parameter count alone is not the limit. Our h has been 48
+  wide.
+- **T4. Generality comes from the world family, not the learner.** The outer loop learns whatever its world family rewards. If the
+  family is narrow, the result is a solver for that family. RS1's own reading said this ("lawful, varied worlds"). AdA (2023) needed a
+  vast procedural task space. **The procedural world family is therefore the evolutionary environment, and the main thing to build.**
+- **T5. Values are kept, as follows.**
+  - The outer loop is selection over lives, judged by whole(). It writes the instincts; I write none.
+  - The bedrock stays fixed.
+  - No LLM, no symbols, no pretrained vision.
+  - What runs on the laptop is the grown being.
+  - What it learns in its own life is booked apart from what it was born with (design-general vs being-carried).
+
+## Plan
+- **OG1 (cheap, CPU, minutes).** Settle T1 and T2 on the MR task, where the policy-gradient cost (~768k episodes) is already known.
+  How much does dense prediction, or choosing by prediction, cut the episodes needed?
+- **OG2.** A small procedural family of lawful worlds, each with hidden rules: which thing feeds, which act causes what, rules that
+  change mid-life, new kinds. Grow the being with the cheapest credit signal from OG1. Test on world kinds held out from growth, with
+  FE1-style markers measured in life: a learning curve inside the life, noticing a broken consequence, and seeking the new where it
+  pays.
+- **OG3.** Move the grown being into the room or Minecraft unchanged, and run it on the laptop (spec check).
+
+## OG1 registration (before any run)
+Task: the MR0/MR1 problem, unchanged.
+- Two trials per problem, random unit 8-D cues, two actions.
+- The reward on trial 1 is whether the action equals a hidden target.
+- On trial 2 the cue repeats or switches; the right act is target XOR switch.
+- Fresh problem state for every problem. Test: 512 fixed fresh problems per seed (generator seed + 10000).
+
+Learners: GRU, Adam lr .003, batch 128 problems per update. Each arm changes one thing against A0.
+- **A0 (baseline).** MR1 exactly: GRU(48), policy gradient over both trials, entropy .01.
+- **A1 (+ prediction).** A0 plus a head that predicts the outcome of each possible act from h, trained by BCE on the outcome of the
+  act taken, on both trials. Choice is still by the policy head.
+- **A2 (+ room).** A0 with GRU(256).
+- **A3 (choose by prediction).** The A1 network without the policy head.
+  - Acts are drawn uniformly during growth. At test, the act with the higher predicted outcome is taken.
+  - Only BCE on the outcome of the act taken.
+  - No policy gradient and no correct-act label. The outcome is a sensed bit, the same as A0's reward.
+
+Budget and seeds:
+- Checkpoints at 100, 200, 400, 800, 1600, 3200 and 6000 updates (12.8k to 768k problems).
+- Seeds 26201, 26202, 26203; none is sealed.
+- CPU, one thread per run.
+
+Pass at a checkpoint (MR0 rule):
+- adult second-trial correct > .65 (> 332/512), and
+- at least .10 (51) above both the young learner and the adult with first-trial h shuffled across problems,
+- in every seed.
+
+Cost of an arm = the first checkpoint at which it passes in all three seeds.
+
+Registered hopes:
+- A3 passes by 400 updates (51k problems), at least 10x cheaper than A0.
+- A1 passes at least 2x earlier than A0.
+- A2: no direction claimed.
+
+If A3 is not cheaper than A0, T2 is wrong for this task, and OG2 must not be built on it.
+
+This is a synthetic positive control. It makes no claim about the native being.
+
+## OG1 result (2026-12-01; 12 runs, CPU, about 2 minutes each; tools/results/og1)
+Each cell gives second-trial correct of 512 for adult / young / shuffled. A pass (bold) needs > 332, and at least 51 above both young
+and shuffled.
+
+| arm | seed | 800 upd (102k) | 1600 (205k) | 3200 (410k) | 6000 (768k) |
+|---|---|---|---|---|---|
+| A0 PG | 26201 | 241/234/238 | 328/234/279 | **473**/234/288 | **509** |
+| A0 PG | 26202 | **357**/263/292 | **378** | **388** | **390** |
+| A0 PG | 26203 | 260/257/260 | 327/257/269 | **389**/257/262 | **388** |
+| A1 +pred | 26201 | 264 | **406**/234/258 | **498** | **510** |
+| A1 +pred | 26202 | 263 | **410**/263/280 | **507** | **512** |
+| A1 +pred | 26203 | 259 | 277 | **485**/257/279 | **508** |
+| A2 h256 | 26201 | **367**/261/260 | **377** | **377** | **376** |
+| A2 h256 | 26202 | **350**/245/286 | **378** | **375** | **371** |
+| A2 h256 | 26203 | 251 | 261 | **507**/251/242 | **509** |
+| A3 choose by pred | all three | 247 / 264 / 240 | 257 / 262 / 255 | 229 / 259 / 252 | 211 / 249 / 235 |
+
+Cost by the registered rule (first checkpoint passed in all three seeds):
+
+| arm | cost |
+|---|---|
+| A0 | 3,200 updates (410k problems) |
+| A1 | 3,200 |
+| A2 | 3,200 |
+| A3 | never |
+
+- Registered hope for A3 (pass by 400 updates): **wrong**. A3 never left chance. A diagnostic rerun of A3 26201 kept its prediction loss
+  at chance throughout: 1.387 at update 1, 1.387 at update 6000, where chance is 1.386. Choosing by prediction alone, grown by
+  prediction alone, found no foothold in this task. By the registration, OG2 is not built on A3. T2 in its strong form ("prediction is
+  the cheap credit signal") is refuted here.
+- Registered hope for A1 (2x cheaper): **not met**. Same cost as A0. But A1 reaches the full solution in 3/3 seeds (508-512 of 512).
+  A0 stalls at a partial solution (about 390) in 2/3, and A2 in 2/3 (about 375). Added prediction did not make the outer loop faster.
+  It made what it grew more complete. Unregistered observation, one seed set.
+- Every arm that passed shows the same shape: a long flat plateau at chance, then a jump between 100k and 400k problems. The cost here
+  is dominated by escaping that plateau, not by the credit signal. This matches the plateau Kirsch et al. 2022 report for meta-learned
+  in-context learning. Revised T1: **cost = time on the plateau**. What shortens the plateau (curriculum, batch, task diversity) is
+  the open question for OG2's recipe.
+
+Three lines:
+- Developer gave: four outer-loop recipes on a synthetic two-trial task.
+- Grown learner got: 768k problems of selection-by-outcome.
+- Carried: with policy gradient plus prediction, all three seeds use the first result for the second choice almost perfectly. With
+  prediction alone, nothing.
+
+This is a synthetic control, not the native being.
+
+## OG1b registration - shortening the plateau (2026-12-01, before any run)
+
+**Question.** OG1 showed that the outer loop's cost is the time spent on a flat plateau at chance before a jump. Can a curriculum or
+the batch size shorten that plateau?
+
+**Base recipe: C0 = OG1's A1, unchanged.** GRU(48), policy gradient plus an outcome-prediction head, Adam .003, batch 128. Each arm
+changes exactly one thing against C0:
+- **C1, batch 512.** This is Kirsch et al. 2022's plateau intervention. The budget is counted in problems, so C1 makes 4x fewer updates.
+- **C2, stepping stone.** In training problems, the chance that trial 2's cue switches ramps linearly from 0 to .5 over the first
+  102,400 problems, then stays at .5. Early problems can therefore be solved by using one's own first act and result alone, before the
+  cue has to be compared. Test problems are always the standard mix, with switch chance .5.
+
+  A risk is known in advance. OG1's partial solutions (about 390 of 512) look like solving one switch condition only, and the stepping
+  stone could deepen that stall.
+
+**Budget, seeds and checkpoints.**
+- Checkpoints at 12.8k, 25.6k, 51.2k, 102.4k, 204.8k, 409.6k and 768k training problems.
+- New seeds: 26211, 26212, 26213. CPU, one thread per run.
+- Test: 512 fixed fresh problems per seed (generator seed + 10000), plus first-trial h shuffled, as in OG1.
+
+**Pass rule (same as OG1).** At a checkpoint, in every seed:
+- adult > 332 of 512, and
+- adult at least 51 above both the young learner and the shuffled adult.
+
+Two numbers are measured per arm:
+- **Cost** = the first checkpoint passed in all three seeds.
+- **Plateau exit** = for each seed, the first checkpoint with adult > 332.
+
+**Registered hopes.**
+- C2's cost is at most half of C0's.
+- C1: no direction is claimed in problems.
+
+Also reported: the final adult score, and whether a seed stalls partway (adult between 360 and 420 at 768k). If neither arm is cheaper
+than C0, OG2 is built on C0, and the plateau is paid for with compute, which the founder allows for growing.
+
+This is a synthetic control, not the native being.
+
+## OG1b result (2026-12-01; 9 runs, CPU; tools/results/og1b)
+Each cell is the adult's second-trial correct of 512. Young and shuffled are given at the first pass. A pass (bold) needs > 332 and at
+least 51 above both young and shuffled.
+
+| arm | seed | 51k | 102k | 205k | 410k | 768k |
+|---|---|---|---|---|---|---|
+| C0 base | 26211 | 234 | 257 | 324 | **505** (271/258) | **511** |
+| C0 base | 26212 | 235 | 247 | 242 | **472** (260/289) | **508** |
+| C0 base | 26213 | 251 | 257 | 262 | 246 | **484** (246/298) |
+| C1 batch 512 | 26211 | 237 | 274 | 270 | 266 | **399** (271/282) |
+| C1 batch 512 | 26212 | 252 | 260 | 261 | 260 | **359** (260/300) |
+| C1 batch 512 | 26213 | 253 | 253 | 264 | 249 | 262 |
+| C2 stepping stone | 26211 | 256 | **370** (271/266) | **384** | **392** | **511** |
+| C2 stepping stone | 26212 | 270 | **364** (260/240) | **376** | **512** | **511** |
+| C2 stepping stone | 26213 | 255 | **360** (246/259) | **374** | **441** | **512** |
+
+Cost (first checkpoint passed in all three seeds):
+
+| arm | cost |
+|---|---|
+| C0 | 768k |
+| C1 | none within budget |
+| C2 | **102k** (7.5x cheaper than C0) |
+
+- Registered hope for C2 (at most half of C0's cost): **met**. Plateau exit came at 102k in all three seeds; C0 exited at 410k, 410k
+  and 768k.
+- The first C2 stage sits at 360-392. That is the expected partial solution: repeat problems solved, switch problems not yet. It
+  passes the registered rule. The full solution followed at 410k in one seed and at 768k in the other two, and all three ended at
+  511-512. So the stepping stone did not deepen the stall; it was a step on the way up.
+- C1, the larger batch, was worse when counted in problems. One seed never left the plateau.
+- C0 repeats OG1's A1 with new seeds. Its cost moved from 410k to 768k, so seed spread at this budget is about 2x.
+
+Reading:
+- Order in the world's difficulty, easy cases first, shortened the outer loop's plateau about 7x. Larger batches did not.
+- For OG2, the world family should be grown in stages: worlds whose rules can be met by one's own act and result alone come before
+  worlds that require comparing what one perceives.
+- The developer sets this order in the world, not in the mind. That is the same place evolution meets it: simpler niches came first.
+
+Three lines:
+- Developer gave: a ramp of switch chance in the training world.
+- Grown learner got: the same outcomes, met in an easier order.
+- Carried: the same complete use of a first result, from about 7x less experience.
+
+This is a synthetic control, not the native being.
+
+## OG2 registration - a grown being in a staged family of lawful worlds (2026-12-01, before the growth runs)
+
+**World family** (tools/og2_family.py). Each life lasts 64 beats.
+- Three things are in view each beat, in shuffled places. Each kind has a look that is **drawn fresh for every life**, so what a look
+  means can only be learned inside that life.
+- Acts: touch one of the three things, or rest.
+- Kinds carry hidden worth: food +.15, neutral 0, harm -.15. Drain is .01 per beat.
+- The only signal is the change of whole() = 1 - (1 - store)^2. A store of 0 ends the life. No correct-act label exists anywhere.
+
+**Rule kinds**
+- *fixed*: worths stay as drawn.
+- *reverse*: food and harm swap at a random beat between 20 and 44.
+- *context*: food and harm are swapped whenever a lamp is on. The lamp is random each beat.
+- *novel*: at that beat a never-seen kind replaces the neutral kind. Its worth is +.15 or -.15 with even chance.
+- *reverse2*: swap, then swap back 12-17 beats later. **Held out: never met in growth.**
+
+**Stepping stones in the world, not the mind** (from OG1b and from dev).
+- For the first 1M lives, a role's look is partly shared across lives (rho ramps from 0 to 1). After that, looks are own-life-only.
+- Then *reverse* mixes in from 1M lives, *context* from 2M, and *novel* from 3M.
+
+**Being.** A GRU(128) fast state h is fed:
+- the look of what it touched,
+- whether it touched,
+- the felt whole change,
+- its store,
+- the lamp.
+
+Every thing in view is judged by the same small network from its look plus h. This is an eye's equivariance across places; it is
+booked as a design-general part, not a rule. Heads give a policy logit and a predicted whole change per act, plus a value.
+
+**Growth (outer loop).**
+- Actor-critic on whole change, with return gamma .9, plus prediction of the whole change (the OG1 A1 recipe), and entropy .01.
+- Adam 1e-3, 1,024 lives per update, 15,000 updates (15.4M lives) per seed.
+- Seeds 26301, 26302, 26303. GPU, three runs at once; the free viewer is stopped.
+
+**Development history, not evidence.**
+- Dev seeds 99902 and 99903 shaped this design. 99902 used a flat GRU over slots and stalled near chance once looks were own-life-only.
+  The thing-wise being 99903 at 2,500 updates showed learning inside a life on fixed worlds: food share .42 in beats 0-2, .71 in beats
+  2-5. With h reset every beat it stayed .40-.46.
+- These dev runs are not part of the test.
+
+**Test.** Fresh worlds (generator 26351), 4,096 lives per rule kind, greedy acts. Three conditions:
+- **adult** - the grown being,
+- **adult h-reset** - same weights, h zeroed every beat, so it is born with everything and remembers nothing of this life,
+- **young** - same seed, untrained.
+
+Food share = the share of touches that hit a thing worth +.15 at that moment.
+
+**Markers**, each required in all three seeds:
+- **M1, learning within a life** (*fixed*):
+  - the adult's food share in beats 5-20 is at least .15 above its share in beats 0-2, and
+  - at least .15 above h-reset in beats 5-20.
+- **M2, noticing a broken consequence** (*reverse*):
+  - 5-20 beats after the swap, the adult's food share is at least .5, and
+  - at least .15 above h-reset.
+- **M3, carrying it into an unmet rule** (*reverse2*, held out):
+  - 5-12 beats after the second swap, the adult's food share is at least .5, and
+  - at least .15 above h-reset.
+
+**PASS = M1 and M2 and M3.**
+
+Reported but not deciding:
+- M4, *context*: the food share in beats 20-64. A lamp must be compared with what was learned.
+- M5, *novel*: the share of lives that touch the new kind within 5 beats of its arrival.
+- Deaths.
+
+**Limits.**
+- This is a symbolic-free but non-visual toy: looks are vectors, not pixels.
+- The rule family and the shared-look stepping stone are mine.
+- It is a step toward the room. It is not the native being, and it makes no consciousness claim.
+
+## OG2 result (2026-12-01; three seeds, 15,000 updates = 15.4M lives each, about 90 minutes on the GPU; fresh test worlds 26351)
+
+Each cell is a food share of touches. "adult / h-reset" compares the grown being with the same weights and h zeroed every beat.
+
+| seed | M1 fixed: 0-2 -> 5-20 (h-reset 5-20) | M2 reverse: 5-20 after swap (h-reset) | M3 reverse2, held out: 5-12 after 2nd swap (h-reset) |
+|---|---|---|---|
+| 26301 | .50 -> **.71** (.49) | **.66** (.38) | **.74** (.55) |
+| 26302 | .50 -> **.71** (.52) | **.68** (.38) | **.83** (.56) |
+| 26303 | .50 -> **.77** (.52) | **.68** (.37) | **.79** (.58) |
+
+**M1, M2, M3 hold in all three seeds: PASS.**
+
+Reported, not deciding:
+- **M4, context**, food share in beats 20-64:
+
+  | condition | 26301 | 26302 | 26303 |
+  |---|---|---|---|
+  | adult | .71 | .69 | .77 |
+  | h-reset | .24 | .25 | .23 |
+  | young | .27 | .28 | .22 |
+
+  The grown being uses a lamp, which is a perceived context, together with what it learned in this life.
+- **M5, novel**, share of lives that touch the new kind within 5 beats:
+
+  | condition | 26301 | 26302 | 26303 |
+  |---|---|---|---|
+  | adult | .43 | .46 | .40 |
+  | h-reset | .38 | .36 | .36 |
+  | young | .23 | .25 | .25 |
+
+  The grown being moves toward the new thing somewhat more, a weak sign.
+- **Whole lives in fixed worlds**: adult 99.8-100%, h-reset 48-54%, young 28-34%.
+- **The second swap, beat by beat (adult, 26302)**: before .67, right after .19, then .65 and .83. It is wrong once and corrects within
+  a few beats. This is the noticed broken consequence that FE1 looked for, here grown by selection and carried into a rule never met in
+  growth.
+
+Unregistered check, prompted by a mid-run look:
+- In fixed worlds, adult food share falls late in life (.97 in beats 2-5, about .71 later).
+- Split by store level after beat 5, per beat:
+
+  | store | food | harm | touch |
+  |---|---|---|---|
+  | .60-.86 | .78-.84 | under .01 | .97-.99 |
+  | above .86 | .47-.57 | .002-.003 | .69-.75 |
+
+- So when nearly full it touches less, touches neutral things more, and still avoids harm. In this world a full store gains nothing
+  from food (the store is capped), so the being acts as if sated. This was not taught: the outer loop found it from whole() alone.
+
+Three lines:
+- Developer gave: a world family with hidden lawful rules, a stepping-stone order, a thing-wise eye, and whole() as the only signal.
+- Grown being got: 15.4M short lives judged only by whole change.
+- Carried: within each new life it finds what feeds, notices when that breaks, uses a context, carries this into an unmet double swap,
+  and acts as if sated. None of these is coded as a rule. The h-reset control shows they live in its fast state, that is, in this
+  life's experience.
+
+Limits:
+- Looks are vectors, not pixels.
+- The rule family is mine, with 64-beat lives and three things in view.
+- This is not the room, not Minecraft, and not the native being. No consciousness claim.
+- Next is **OG3**: grow in the room with the real eye and body, staged the same way, and check that the grown being runs on the laptop.
+
+## OG3 / OG-open - growth in the room, open-ended, 24 hours (registered 2026-12-02, at launch)
+
+**Why the change.** The founder asked for a world in which growth need not stop, run around the clock. OG2's fixed family flattened
+after about 6,700 updates. OG-open (tools/og_open.py) replaces the planned fixed OG3 run, and its first stage *is* OG3: the room with
+fixed worlds, with OG2's shared-look stepping stone. A dev run of OG3 alone (99912) was stopped at about 100 updates, before any
+checkpoint, because OG-open covers it.
+
+**Room** (tools/og3_room.py).
+- RoomBody's first-person geometry at a quarter of its size (64 x 40), with the wall behind low blocks drawn (render fix).
+- 9 x 9 cells, three 1-cell things. Each thing's colour is drawn fresh for every life.
+- Acts: stay, forward 0.4 cell, turn 30 degrees left or right, do.
+- Doing on a thing in reach gives its hidden worth (+.3 / 0 / -.3), and the thing moves to another free cell.
+- Drain is .006 per beat; a life is 192 beats. whole() change is the only signal.
+
+**Being.**
+- A conv eye grown from scratch: two 3x3 layers. No pretrained vision and no existing organ.
+- Every view column is rated by the same small network from what it shows plus the fast state h.
+- GRU(128) h is fed the centre and mean of what it sees, the felt whole change, its store, and its last act.
+- Acts are read from the rated row and h. There is also a prediction of each act's whole change, and a value.
+- Growth: actor-critic in 32-beat chunks, gamma .97, plus prediction, Adam 5e-4, 256 lives per update.
+
+**Law grammar.** A world is one base law and one modifier.
+
+| | options |
+|---|---|
+| base law | fixed, reverse, novel, multiswap (swap every 28-47 beats), drift (roles rotate), sequence (food feeds only within 10 beats of touching the key thing) |
+| modifier | none, lamp (a warm sky swaps food and harm while on), dark (lights off 20 of every 60 beats), delay (consequences arrive 7 beats late) |
+
+That makes 24 kinds. Four are **held out, never met in growth**: reverse+dark, novel+lamp, sequence+delay, drift+lamp.
+
+**Curriculum.**
+- The 20 training kinds unlock simplest first.
+- The next kind unlocks when all of these hold:
+  - looks are own-life-only,
+  - at least 300 updates have passed since the last unlock,
+  - every unlocked kind scores at least 1.2 (end store plus alive),
+  - the newest kind's progress has flattened.
+- Unlocked kinds are sampled by recent learning progress, and the newest kind is favoured.
+
+**Exam** (every 250 updates, the same 512 worlds, greedy acts).
+- The four held-out kinds, and four seen kinds.
+- Intact being versus the same being with h erased every beat.
+- Read: food share, end store, alive.
+
+**What counts as growing.**
+- The held-out exam's food share, intact minus h-erased, rises over the 24 hours.
+- The number of unlocked kinds rises.
+- If both stay flat after the first stage, the open loop is not growing, and I will say so.
+
+**Lineage.** Seed 26401. One being, resumable.
+- Checkpoint every 250 updates (tools/results/og_open/lineage_26401.pt).
+- The newest weights are copied to results/og3 for the viewer.
+
+**Viewers** (read-only).
+- 8780: the room and its first-person picture.
+- 8777: inner signals and the state cube. These are read from the being's own value, prediction, surprise, certainty, eye focus,
+  h change and movement.
+
+## OG-open result (stopped 2026-12-02 12:30, 12.4 h of the planned 24, update 15,400 = 3.94M lives; seed 26401)
+
+The founder asked to stop at a sensible point after the third kind and to wrap up if nothing changed. The third kind never
+unlocked, the exam was flat for three hours, so I stopped by the cap I set (12:30).
+
+**Verdict: partly growing, then stalled.**
+- The in-life gap appeared, but only after looks became own-life-only (ρ = 1, update ~5,900, 4.8 h). At ρ ≈ .5 there was none, which
+  refutes my prediction that the shared-look ramp would bring the gap in gradually. The ramp worked as a drop, not a bridge:
+  training survival fell .86 → .43 at ρ = 1, then recovered to ~.6.
+- Held-out exam, intact vs h erased each beat (512 lives, update 4,000 → 8,000 → 12,500 → 15,250):
+  food share .26/.28 → .40/.28 → .46/.32 → .45/.31; alive 8%/6% → 15%/6% → 22%/6% → 21%/7%. Flat from about update 12,500.
+- Kinds unlocked: 2 of 20. The second (fixed + lamp) opened at update 8,850 and its mastery stopped at about 1.0-1.06
+  (gate 1.2) from update 12,500 on. The curriculum stalled on the second kind.
+
+**Held-out split by kind** (update 10,000 being, 1,024 lives; tools/og_open_bycombo.py), food intact / h erased, alive intact / h erased:
+- novel + lamp .71/.41, 53%/11%. This is the whole held-out gain: a known law (fixed + lamp) with new objects.
+- reverse + dark .46/.37, 7%/5%. drift + lamp .35/.35, 8%/7%. sequence + delay .09/.05, 0%/0%.
+- So the being carries "new objects under a law it has lived", not yet "a law it has not lived".
+
+**Removal check on the lamp** (tools/og_open_lampcheck.py, fresh worlds 26452, fixed + lamp, 1,024 lives):
+- lamp seen: food .66, alive 60%. Lamp hidden from the eye (swap still happens): food .41, alive 9%. h erased: alive 16% / 5%.
+- The being does read the warm sky as the cue for the swap and needs h to use it; the stall is in using it well (food .66),
+  not in ignoring it.
+
+**Three lines.**
+- Given by the developer: the law grammar, the curriculum and its gate, the shared-look schedule, whole() as the only signal.
+- Got by the being: within-life learning of which colour feeds, and reading the lamp as the cue that the rule is flipped.
+- Carried: new objects under a known law (53% vs 11% alive); laws it has not lived: no.
+
+**Not tried / open.** Why the lamp kind stalls at ~1.0 (capacity, exploration, or the gate being too strict for a kind with
+swaps) is not diagnosed. The 1.2 gate was set before any run and was not lowered after seeing the stall.
+
+## OG-open lamp-stall diagnosis - registration (2026-12-02, before the run)
+
+The question is why the being's mastery of fixed + lamp stops at about 1.0, with food .66.
+- Being: lineage 26401, last save at update 15,250.
+- Worlds: 1,024 fresh fixed + lamp worlds (seed 26453), greedy acts, read-only.
+
+Every touch is tagged with three things:
+- the lamp state at the touch,
+- the beats since the last lamp flip (0-4, 5-14, 15+),
+- the beat in the life (first 48, or later).
+It is also checked whether the touched thing is the one that would feed with the lamp off ("base food").
+
+There are three readings, decided by these numbers:
+- **(a) It cannot invert.** Lamp-off food share is .8 or more, and lamp-on is .5 or less. Most lamp-on touches go to base food,
+  which is now harm. So the being reads the lamp, but does not turn what it has learned around.
+- **(b) It notices the flip late.** Lamp-on food share is low only 0-4 beats after a flip, and normal from 5 beats on.
+- **(c) Not lamp-specific.** Lamp-on and lamp-off food shares are within .1 of each other. The loss then lies elsewhere. The life
+  phase split shows whether it is the cost of learning early in each life: food share in the first 48 beats is lower than later.
+
+Nothing is changed or trained because of this check. It only decides which change the next registration targets.
+
+## OG-open lamp-stall diagnosis - result (2026-12-02; tools/og_open_lampsplit.py, results/og_open/lampsplit_26401.json)
+
+| touches | count | food | base food (the lamp-off food) |
+|---|---|---|---|
+| lamp off | 4,917 | .70 | .70 |
+| lamp off, first 48 beats / later | 2,253 / 2,664 | .50 / .87 | same |
+| lamp on | 1,757 | .54 | **.03** |
+| lamp on, 0-4 / 5-14 / 15+ beats since flip | 272 / 813 / 672 | .56 / .54 / .52 | .06 / .03 / .03 |
+
+Alive 62%.
+
+**None of the three registered readings fits.**
+- Not (a): lamp-on touches almost never go to base food (.03), and lamp-off food is .70, not .8 or more.
+- Not (b): it is flat across the time since a flip.
+- Not (c): lamp on and lamp off differ by .16.
+
+**What the numbers show instead (unregistered, a half inversion).**
+- With the lamp on, the being stops touching what fed it at once and almost perfectly.
+- But only about half its touches go to the thing that now feeds, which is the one it had learned as harm.
+- The rest go to the neutral thing, and it touches less overall.
+- So the lamp switches off its approach to the old food, but does not switch on an approach to the old harm.
+
+**A second, general cost.** In every life, the first 48 beats run at .50 food against .87 later. This is the price of learning
+the looks anew each life. It is there in every kind, so it does not single out the lamp.
+
+**For the next registration.** The lamp-specific loss is the missing approach to the inverted harm. It is not a failure to see
+the lamp, and not lateness after a flip. Nothing was changed because of this check.
+
+## Reversal diagnoses D1/D2 - registration (2026-12-02, before the run)
+
+**Two theories for the half inversion.**
+- T1, hot stove: the being does not sample the old harm under the lamp, so the evidence never comes.
+- T2, capacity: the rating machinery cannot flip a learned value by the lamp.
+
+**Read-only checks.** Lineage being, update 15,250. Fresh fixed + lamp worlds, seed 26455, 1,024 lives, greedy acts.
+- **D1:** the eye's own rating of columns that show the old food, the neutral thing and the old harm, with the lamp off and on.
+- **D2:** lamp-on touches from beat 48 on, split two ways: lives that have already eaten the old harm under the lamp, and lives that
+  have not. For each group, the share of touches that go to the old harm.
+
+**Decision rule (fixed now).**
+- If D2's share is .15 or more higher in the lives that have tasted it, the reading is T1, and the next lever is world-side: harm
+  starts weak and ramps up.
+- If D2 shows no such gap, and in D1 the old harm is not rated above the neutral thing under the lamp, the reading is T2, and the
+  next lever is a general multiplicative h-modulation of the rating.
+- Otherwise, no lever.
+
+## Reversal diagnoses D1/D2 - result (results/og_open/invert_26401.json)
+
+**D2.** Lamp-on touches from beat 48 on, share that go to the old harm (now food):
+- lives that already tasted it under the lamp: .685 (709 touches),
+- lives that did not: .377 (430 touches).
+- Gap .31, at or above .15, so **the registered rule says T1 (hot stove)**.
+- Caveat: this is a correlation. Lives that tasted the old harm may have been inclined to it to begin with.
+
+**D1.** Mean eye rating; lower means preferred, since the old food with the lamp off is the lowest.
+- Lamp off: old food -.58, neutral -.18, old harm -.04. The order is right.
+- Lamp on: old harm -.25, neutral -.21, old food +.07.
+- So the old food is pushed to the bottom, but the old harm is barely separated from the neutral thing. The rating itself is
+  half inverted. This fits T1: without tasting, the value of the old harm is never learned.
+
+## OG-open2 registration - new kinds arrive with weak harm (2026-12-02, before the run)
+
+**Why a general lever, not a lamp lever.** A hot stove hurts every kind of world whose law flips: reverse, multiswap, drift, lamp.
+So the change is world-side and the same for every kind. It is a stepping stone in the world, as in OG1b, not a rule in the mind.
+
+**The change (one).** The newest unlocked kind's harm starts at .3 of full and grows linearly to full over 1,000 updates after it
+unlocks. While the ramp runs, the next unlock is blocked: at least 1,200 updates must pass, so mastery is never judged on a
+softened world. The exam always uses full harm.
+
+**Branches.** Both start from lineage 26401's last save (update 15,250), with since-unlock reset.
+- `ramp`: with the change.
+- `ctrl`: without it.
+- 2,000 updates each, run side by side (2 runs plus the viewer = 3 GPU jobs).
+
+**Pass, ramp against ctrl.** These are read on the last two exams, at full harm.
+1. In fixed + lamp, read by tools/og_open_lampsplit.py on fresh worlds 26453: lamp-on food .54 → at least .75, and lamp-on
+   base food at most .10.
+2. The third kind unlocks in ramp and not in ctrl, or earlier in ramp.
+3. The held-out exam does not fall: food at least .43, alive at least 19%.
+
+**Side prediction (not part of the verdict).** Held-out reverse + dark food rises above .46. That would be the first sign of
+carrying to a law not lived.
+
+**If it fails.** If ramp equals ctrl, T1's lever is wrong. I report it and do not keep the ramp.
+
+## OG-open2 result (2026-12-02; update 15,250 → 17,250 each, one reboot at 16,050, both resumed from the 16,000 save)
+
+**FAIL. ramp equals ctrl.**
+
+| | ramp | ctrl |
+|---|---|---|
+| fixed + lamp, lamp on: food (fresh worlds 26453) | .574 | .555 |
+| fixed + lamp, lamp on: base food | .028 | .033 |
+| fixed + lamp, lamp-on touches | 2,408 | 1,733 |
+| fixed + lamp mastery (training, full harm) | 1.10 | 1.11 |
+| third kind unlocked | no | no |
+| held-out exam, last two exams: food | .455 / .457 | .441 / .460 |
+| held-out exam, last two exams: alive | 21% / 21% | 21% / 24% |
+| held-out reverse + dark food (side prediction) | .451 | .465 |
+
+- **Pass 1 failed.** Lamp-on food reached .57, not .75 or more.
+- **Pass 2 failed.** No third kind unlocked in either branch.
+- **Pass 3 held.** The held-out exam did not fall.
+- The side prediction did not come true.
+- The only difference: with the ramp, the being touches more under the lamp (2,408 vs 1,733 touches), but no more of those
+  touches are right.
+
+**Reading.**
+- Softer harm did not make the being learn the inverted value. More tasting did not turn into a better choice.
+- So the D2 gap, tasted .69 against not .38, was most likely selection, not cause. Lives already inclined to the old harm were the
+  ones that tasted it.
+- The T1 lever is wrong. The ramp is not kept. The weight now shifts to T2: the machinery cannot flip a learned value by a seen cue.
+
+## T2 probe - result (2026-12-02; tools/og_open_probe.py, results/og_open/probe_26401_ctrl.json; ctrl being at 17,250)
+
+**What was tested.** Is "what this thing is worth now" decodable from what the rating machinery receives?
+- Input: [column features, h], for every column that shows a thing, from beat 48 on, in fixed + lamp worlds (seed 26456).
+- A fresh probe of the rating's own shape, trained on 70% of the lives and tested on the rest.
+
+**Result, decode accuracy (old food / neutral / old harm).**
+- [c, h], lamp off: .91 / .53 / .52.
+- [c, h], lamp on: .88 / .43 / .58.
+- c only (h erased): this is a lamp-only guess, .85-.87 on the old food, about .1 on the rest.
+
+**Reading.** This is not T1 (hot stove) and not T2 as stated (capacity).
+- The being's within-life memory holds **which thing feeds**, and nothing about which of the other two things hurts. That holds even
+  with the lamp off.
+- In the fixed world, going to the food is enough, so the outer loop never grew a memory of harm.
+- Under the lamp, the new food is the old harm. The being must choose between two things it cannot tell apart, so it gets about .5.
+  That matches lamp-on food .54-.57.
+- This also explains why softer harm (OG-open2) did nothing. More tasting does not help when the memory does not keep it.
+
+## OG-open3 registration - flips start slow (2026-12-02, before the run)
+
+**Lever (one change, world-side, the same for every flipping law).** The newest kind's flip intervals start 4 times longer and shrink
+linearly to their registered length over 1,000 updates after its unlock. This covers the lamp intervals, and the multiswap and drift
+periods.
+
+**Why it should create the demand.** With long lamp stretches, the being has to find the food again inside each lamp period, which
+it already does well. When the stretches get shorter, it can only keep up by holding both maps. The second map is "what hurts in
+the base map".
+
+**Unlocks.** The next unlock is blocked for at least 1,200 updates. The exam keeps the registered intervals.
+
+**Branches.** Both start from ctrl's last save (update 17,250), with since-unlock reset.
+- `slow`: with the change.
+- `ctrl2`: without it.
+- 2,000 updates each.
+
+**Pass, slow against ctrl2.**
+1. The probe (tools/og_open_probe.py) decodes lamp-on old harm and lamp-off old harm at .75 or more, where ctrl2 stays near .5.
+2. Lamp-on food is .75 or more (tools/og_open_lampsplit.py).
+3. The third kind unlocks.
+4. The held-out exam does not fall: food at least .43, alive at least 19%.
+
+Criterion 1 is the mechanism. Criteria 2 and 3 are the behaviour.
+
+**If 1 holds and 2 does not,** the memory is there but choice does not use it. That would be a different wall, and I would say so.
+
+## OG-open3 result (2026-12-02; update 17,250 → 19,250 each; results/og_open/probe_26401_{slow,ctrl2}.json, lampsplit_26401_{slow,ctrl2}.json)
+
+| measure | slow | ctrl2 | bar |
+|---|---|---|---|
+| probe [c,h], old harm, lamp off / on | .635 / .576 | .560 / .543 | .75 |
+| probe [c,h], neutral, lamp off / on | .495 / .471 | .549 / .541 | - |
+| probe [c,h], old food, lamp off / on | .915 / .907 | .891 / .854 | - |
+| lamp-on food (lampsplit) | .588 | .556 | .75 |
+| kinds unlocked | 2 | 2 | 3 |
+| held-out exam at 19,250 (food, alive) | .469, 23.6% | .468, 20.5% | ≥.43, ≥19% |
+
+**Verdict: FAIL** on criteria 1, 2 and 3. Criterion 4 holds.
+
+- The harm reading moved a little: +.08 with the lamp off, +.03 with it on. It stayed far below .75.
+- Neutral got slightly worse. So slow flips sharpened "not food" a little toward harm, but the being still does not keep a separate
+  memory for what hurts.
+- Three world-side levers have now left this wall in place: ρ-to-1 (OG-open), weak-harm ramp (OG-open2) and slow flips (OG-open3).
+- Reading: the demand is already in the world. What is missing is a learning signal that reaches h for things that do not feed.
+  The policy gradient only touches h through choices that change whole(), and the q head is trained only through the whole picture's
+  row on the act taken. Nothing asks the rating machinery to say what this particular thing in front of me did when I used it.
+- The lamp line closes as a world lever. The next lever is on the being's learning method, and it is general: it applies to every
+  touch in every world.
+
+## OG-open4 registration - the eye's prophet per column (2026-12-02, before the run)
+
+**Lever (one change, being-side, design-general).** The rating machinery already outputs a second number per column: "predicted
+change if done" (z[...,1]). Until now, only the act-level q head was trained, from h and the whole row. OG-open4 adds a direct target
+for the two centre columns, which are the ones the hand reaches. On every hand use that touches a thing, those columns' predicted
+change is pulled toward the felt change (r·10), with weight 1, the same as q. Hand uses that miss and other acts get no target.
+
+- This is a prediction, not a reward. whole() stays the only judge. Nothing decides what the being does.
+- It is the "prophet" of Plan B, attached where the rate already lives. It holds for every kind and every world.
+- No new parameters, so the being file stays the same shape.
+
+**Why it should reach the wall.** To predict the felt change of the thing in front, the per-column rate has to know, from [c,h],
+what that thing is worth now. Under the lamp, that is only possible if h carries the base harm map. The gradient goes straight
+into the rate and the GRU through z, whether or not the policy would have used the answer.
+
+**Branches.** Both start from ctrl2's last save (update 19,250), with since-unlock reset.
+- `proph` (--prophet 1).
+- `ctrl3` (no change).
+- 2,000 updates each, the same as OG-open3.
+
+**Pass, proph against ctrl3.**
+1. The probe decodes old harm, lamp off and on, at .75 or more, with ctrl3 near .55.
+2. Lamp-on food is .70 or more. This is lowered from .75 and named here because one more lever on choice may be needed even when the
+   memory exists.
+3. The third kind unlocks.
+4. The held-out exam does not fall: food at least .43, alive at least 19%.
+
+**Readings.**
+- 1 and 2 pass: the wall was the learning signal. Then check unlived laws in the held-out exam.
+- 1 passes and 2 fails: memory without use. That is a different wall, and I name it.
+- 1 fails: a prediction target on the touched columns is not enough to make h hold harm. Then the in-life memory itself
+  (GRU size and form) is the suspect, not the signal.
+
+## OG-open4 result (2026-12-03; proph 19,250 → 21,250; results/og_open/probe_26401_proph{,_tasted}.json, lampsplit_26401_proph.json)
+
+| measure | proph | ctrl2 at 19,250 (baseline) | bar |
+|---|---|---|---|
+| probe [c,h], old harm, lamp off / on | .636 / .594 | .560 / .543 | .75 |
+| lamp-on food | .584 | .556 | .70 |
+| kinds unlocked | 2 | 2 | 3 |
+| held-out exam at 21,250 (food, alive) | .453, 21.3% | .468, 20.5% | ≥.43, ≥19% |
+
+**Verdict: FAIL** on criteria 1, 2 and 3. Criterion 4 holds. The bars were missed outright, so ctrl3 could not change the verdict.
+I stopped ctrl3 at update 20,250 to free memory and the GPU (the founder had asked for a lighter load), and I compare against
+ctrl2's 19,250 save instead. This is a departure from the registration, and I am naming it here.
+
+**The tasted split rules out the main confound.** Colours are new every life, so an untouched non-food thing cannot be known as harm
+or neutral. I split the probe by whether that kind was touched earlier in the same life (`og_open_probe.py --tasted`):
+
+| [c,h], lamp off | proph tasted | proph untasted | ctrl2 tasted | ctrl2 untasted |
+|---|---|---|---|---|
+| old food | .906 | .328 | .903 | .341 |
+| neutral | .482 | .530 | .563 | .512 |
+| old harm | .688 | .487 | .584 | .503 |
+
+- Even after a touch, h keeps harm apart from neutral only weakly. Tasted harm is .69 and tasted neutral .48, against tasted food .91.
+- The prophet signal raised tasted harm by .10 and lowered tasted neutral by .08. Not knowing is not the explanation: the being does not
+  keep what it learned.
+- This is the third registered reading: the in-life memory form is the suspect.
+- Mechanism: after a touch, the thing vanishes and reappears elsewhere. When the felt change arrives (the next beat), the eye no longer
+  shows that thing. The GRU has to carry the look across the beat and bind it to the feeling. It manages that only where the reward
+  gradient is strong, which means food.
+
+## OG-open5 registration - an associative fast memory (2026-12-03, before the run)
+
+**Prior work.** Fast weights (Ba et al. 2016) and differentiable plasticity (Miconi et al. 2018): a fixed-size matrix written during
+the life by a local rule, whose write strength, decay and code are learned by the outer loop. It is cue-based recall from bounded
+memory, as the founder asked (memory must stay bounded).
+
+**Lever (one change, being-side, design-general).**
+- The being gains a fixed-size matrix A (16 x 4) in its in-life state, next to the GRU h.
+- After every hand use, A ← keep·A + rate · cue(centre column, previous beat) ⊗ value(felt now).
+- Every column then reads cue(column)·A, which is "what this kind of thing did before". That reading is fed to the rate machinery
+  alongside [c, h].
+- cue, value, keep and rate are all learned by the outer loop. The only judge is still whole().
+- Nothing says what to write, and nothing names harm or food. The world declares only the hand act, which already exists.
+- 4 parameter blocks are added. The widened being starts as exactly the parent, because the rate's new inputs start at zero
+  (logits checked identical).
+
+**Branches.** Both widen ctrl2's 19,250 save with fresh Adam moments.
+- `fw`: memory written.
+- `fw0`: the same organ, never written (mem_on = 0). This isolates the memory from the widening and the Adam reset.
+- 1,500 updates each, run one at a time (memory load).
+- No prophet in either branch, so only one thing changes.
+
+**Pass, fw against fw0.**
+1. The tasted probe (`--tasted`, on rate input [c, h, m]): tasted old harm .75 or more AND tasted neutral .75 or more, lamp off. fw0
+   stays near .6 / .5.
+2. Lamp-on food .70 or more.
+3. The third kind unlocks.
+4. The held-out exam holds: food at least .43, alive at least 19%.
+5. Removal: in the fw being, with A erased every beat (mem_on 0 at test), criterion 2 falls back toward fw0.
+
+**Readings.**
+- 1, 2 and 5 pass: the wall was the form of memory. Then the organ joins the being for every world, and unlived laws are tested next.
+- 1 passes and 2 fails: memory without use.
+- 1 fails: the cue at touch time is not the right binding. Check what A holds by reading it directly.
+
+## OG-open5 result (2026-12-04; fw and fw0 widened from ctrl2 at 19,250, 1,500 updates each, run one at a time)
+
+| measure | fw (memory written) | fw0 (never written) | bar |
+|---|---|---|---|
+| tasted probe [c,h,m], lamp off: old harm / neutral | .615 / .466 | .549 / .542 | .75 / .75 |
+| lamp-on food (lampsplit, seed 26453) | .565 | .568 | .70 |
+| kinds unlocked | 2 | 2 | 3 |
+| held-out exam at 20,750 (food, alive) | .470, 23.2% | .447, 22.9% | ≥.43, ≥19% |
+| removal: fw with A erased at test, lamp-on food | .566 (intact .565) | - | falls toward fw0 |
+
+**Verdict: FAIL.** Criteria 1, 2, 3 and 5 fail; 4 holds. The learned write is strong (keep .959, rate .258), so the organ was used
+by the outer loop, yet erasing it changes nothing.
+
+**Registered follow-up: A read directly** (tools/og_open_readA.py, results/og_open/readA_26401_fw.json).
+- Mean memory read m for tasted kinds, lamp off: food (.23, -.15, .10, -.30), neutral (.21, .03, .05, -.36), harm (.20, -.01, .05, -.35).
+  A stores "fed me" against "did not"; harm and neutral get nearly the same code although harm is felt about ten times as hard.
+- A fresh probe on m alone: tasted food .75, tasted neutral .39, tasted harm .24. The rate's weight on m is a quarter of its weight
+  on c or h (.46 vs 1.80 / 1.63).
+- So the outer loop chose to write only food. The form of memory can hold harm; it was not asked to.
+
+**Theory check, not registered as a lever: what is remembering harm worth?** (tools/og_open_harmvalue.py, fw being, seed 26453; an
+outside veto turns a hand use on harm into a turn. The veto is an instrument, never part of the being.)
+
+| world | as is: alive, mean whole | veto tasted harm (perfect in-life harm memory) | veto every harm (all-knowing) |
+|---|---|---|---|
+| fixed + none | 70.7%, .688 | 73.8%, .707 | 68.6%, .693 |
+| fixed + lamp | 65.1%, .628 | 67.9%, .646 | 75.6%, .701 |
+
+- A perfect in-life harm memory is worth about +3 points of survival and +.02 mean wholeness. Repeats on tasted harm are rare
+  already (268 vetoes in 1,024 lives); most harm touches are first touches, which no memory can prevent.
+- Lamp on: base food is touched only 2% of the time, so the being does invert. The other lamp-on misses are mostly neutral touches,
+  and a neutral touch costs one beat.
+- **Reading.** Four levers (OG-open2 to 5) asked the being to keep harm apart from neutral. whole() pays little for that, so the outer
+  loop does not buy it. The stall is the world's pricing, not the memory's form. The 1.2 mastery gate for fixed + lamp asks for a
+  performance the only judge barely rewards. This retires the harm-memory branch: four registered attempts is the cap, as with the
+  incubator gates.
+
+**Three lines.**
+- Given by the developer: an associative fast-memory organ (form only; what to write was left to the outer loop).
+- Got by the being: a memory that keeps which kinds fed it, written strongly; not used for choice beyond what h already held.
+- Carried: nothing new (exam .470 / 23.2% vs fw0 .447 / 22.9%, within noise).
+
+The organ stays in the being (one integrated being; an unused organ falls silent by itself).
+
+## OG-open6 registration - move on when learning stops, not at a mastery bar (2026-12-04, before the run)
+
+**Prior work.** Learning-progress curricula (Oudeyer et al. 2007, IAC; Portelas et al. 2020, ALP-GMM) open new tasks when progress on
+the current ones flattens. They have no fixed mastery bar. OG1b showed that ordering the world's difficulty shortened the plateau 7x.
+
+**Lever (one change, developer-side curriculum).** The next kind unlocks when the newest kind has stopped improving
+(|fast - slow| < .02) and at least 600 updates have passed since the last unlock. The mastery bar (min mastery ≥ 1.2) is dropped.
+The kind order, sampling weights, worlds and being are unchanged.
+
+**Branches.** Both continue the fw lineage at 20,750 (being with the organ, same Adam state).
+- `lp`: plateau unlock.
+- `fwc`: the same updates under the old gate (which has not opened for 12,000 updates). This separates the new kinds from more
+  training.
+- 3,000 updates each, one at a time.
+
+**Pass, lp against fwc** (held-out exam at the end, 512 lives, plus og_open_bycombo on 1,024 lives at the end):
+1. The held-out exam: food share at least fwc + .05 and alive at least fwc + 4 points.
+2. Laws it has not lived: mean food of reverse + dark, drift + lamp and sequence + delay at least fwc + .08, and the intact - h-erased
+   gap on those three larger than fwc's (the gain is in-life learning, not a fixed habit).
+3. novel + lamp food stays at .65 or more.
+4. Seen kinds hold: fixed + none food at least .72.
+
+**Readings.**
+- 1 and 2 pass: the stall was the gate. The curriculum keeps the plateau rule, and the open grammar is run to its end.
+- Kinds unlock but 1 and 2 fail: meeting more laws one at a time does not carry to unlived combinations. The next suspect is how
+  laws are mixed in growth (interleaving, which OG1b's order result points at), not memory.
+- 3 or 4 fail: the new kinds push old ones out (forgetting); measured per kind with og_open_bycombo.
+
+## OG-cross registration - what a room life carries to another kind of world (2026-12-04, before the run)
+
+**Why now.** OG-open2 to 5 stayed inside one room and one question. The roadmap's unit of progress is one being using its own
+experience in a new condition; "design is general" and "the being carried something" are booked apart. OG-open6 is the last run of
+the room curriculum. This is the next gate's first measurement.
+
+**Transfer device, fixed before development: the panel** (tools/og_panel.py). It keeps the body contract (picture 3 x 40 x 64, felt
+whole change, store, own last act, five motor branches) and drops what the room taught by its form:
+- no depth and no walking: a ring of 16 slots, 8 seen at once, a pointer at the centre of the view;
+- branch 1 turns the page instead of walking forward; branches 2 / 3 slide the view; branch 4 presses the tile under the pointer;
+- tiles have life-new colours; a banner on the top rows is the lamp. Laws: fixed, reverse, fixed + lamp. whole() is the only signal.
+What must differ if something was learned and not merely built: the gestures and the geometry are new, so only "find out which look
+feeds within this life, notice a swap, read a context cue" can carry.
+
+**Pricing first** (the step I skipped before OG-open2; scripted instruments on the CPU, results/og_cross/panel_price.json, 2,048 lives):
+
+| world | random | press all (no memory) | in-life learner | learner keyed by banner | all-knowing |
+|---|---|---|---|---|---|
+| fixed + none, alive | 8.9% | 1.7% | 100% | 100% | 100% |
+| reverse + none, alive | 10.1% | 1.6% | 99.1% | 99.1% | 100% |
+| fixed + lamp, alive | 9.5% | 2.5% | 31.2% | 99.1% | 100% |
+
+In-life learning is worth about +90 points of survival here, and reading the banner +68 on the lamp law. Unlike the room's harm
+memory (+3), whole() pays for the ability under test.
+
+**Zero-shot read** (results/og_cross/read_26401_fw.json): the room-grown being on the panel without any growth lives 0-6% and
+touches 0.1-1.4 tiles a life. Nothing carries without growing in the new body. This was expected and is recorded.
+
+**Question.** When the same code grows on the panel, does the being with a room life become an in-life learner there sooner than a
+new one, and which part carries it?
+
+**Arms** (tools/og_cross.py; same code, panel worlds drawn evenly from the three laws, 256 lives an update, 1,000 updates, fresh
+Adam in every arm, growth seeds 26471 and 26472; one arm at a time):
+- `full`: the whole room-grown being (fw lineage at 20,750).
+- `eye`: its eye kept, the rest new.
+- `mind`: everything but the eye kept, the eye new.
+- `fresh`: all new. This is "the design is general".
+
+**Measures** (panel exam every 100 updates, 256 lives a world, seed 26462, intact and h erased every beat):
+- T50: the first exam where intact survival, averaged over the three laws, is 50% or more (1,100 if never).
+- End: mean intact survival at update 1,000, and the intact - h-erased gap.
+
+**Pass (the being carried something).** In both seeds, `full` has T50 at most half of `fresh`'s, or, if neither reaches 50%, end
+survival at least 15 points above `fresh`. And the h-erased control stays at 20% or less in the arm that passes (the gain is
+in-life learning, not a fixed habit).
+
+**Readings.**
+- `full` passes and `mind` alone also passes: learning to learn carried across gestures and geometry. That is the first booking under
+  "the being carried". Next: the same being lives both worlds in turn (room -> panel -> room) and keeps both.
+- Only `eye` passes: what carried is seeing (colour patches), not the learning. Booked as design / perception.
+- `fresh` is as fast as `full`: the design is general and the room life carried nothing. Then growth must mix worlds from the start
+  for anything to be shared.
+- No arm reaches 50%: the panel is too hard for this budget; the report says so and the budget is raised once.
+
+**Limits named in advance.** One source lineage (26401). Two growth seeds. The panel was written by me after seeing the being's
+room results, so it is a development device; a sealed third device is still owed before any claim beyond this lineage.
+
+### OG-cross result (2026-12-04): PASS on the registered bar; what carried is the eye
+
+Mean intact survival over the three panel laws (256 lives a world), T50 in updates, end at update 1,000, h erased in brackets.
+
+| arm | T50, seed 26471 / 26472 | end survival | end, h erased |
+|---|---|---|---|
+| full | 100 / 100 | 90.0% / 88.3% | 6.3% / 3.4% |
+| eye | 200 / 200 | 92.4% / 96.1% | 2.9% / 3.0% |
+| mind | never / 900 | 18.2% / 56.4% | 18.7% / 21.8% |
+| fresh | never / never | 12.7% / 17.3% | 13.8% / 18.4% |
+
+- Registered bar: `full` T50 (100) is at most half of `fresh` (1,100) in both seeds, h erased under 20%. Met.
+- Registered reading: only `eye` passes besides `full`; `mind` does not pass in both seeds. So what the room life carried is seeing,
+  not the learning. Booked as design / perception, not under "the being carried learning to learn".
+- The eye arm ends above full (92-96% vs 88-90%): the room's mind is a small drag once the eye is there. A new mind on the old eye
+  becomes an in-life learner in 200 updates (h erased falls to 3%). In-life learning is cheap to grow; the eye is the slow part.
+- `fresh` does not get there in 1,000 updates with whole() alone. The outer loop's bottleneck on a new device is the eye.
+- Three lines. Given: the same code and budget on a new device. Got: a being that lives 88-96% on the panel by learning inside each
+  life. Carried from its room life: its eye (first 100 updates: 69-76% with it, 6% without).
+- Limits as registered: one lineage, two seeds, a development device.
+
+### OG-cross follow-up read (registered before running): what of the room is left after the panel?
+
+The roadmap's unit is one being living in several worlds. Before building anything for that, price it: read the `full` beings (after
+1,000 panel updates) and the `eye` beings on the room exam (og_open exam, seed 26451, seen and held-out worlds), against the source
+being fw at 20,750. tools/og_cross_back.py, read-only.
+- If `full` keeps the room (seen survival within 10 points of the source): a being already lives both; nothing to build.
+- If it lost the room (the expected case): the loss is the price of the next step, one being growing on both worlds in turn; the
+  measure there is both exams together against each single-world being.
+
+**Read result** (results/og_cross/room_back.json, room exam, seen worlds, intact survival / touches a life): source fw 37.9% / 7.1;
+`full` after the panel 0.2% / 0.6 and 0.6% / 0.4; `eye` 0.6% / 0.3. The room is gone after 1,000 panel updates: the being that
+lives the panel is no longer a being that lives the room. Sequential growth gives two beings in one file's history, not one being in
+two worlds. Price of the next step: 38 points of room survival against 89 on the panel.
+
+### OG-both (registered 2026-12-04): one being living the room and the panel in turn
+
+**Question.** With the same code and nothing that names the world, can one being hold both lives when its growth alternates between
+them, and does it cost either life?
+
+**Run** (tools/og_both.py): from fw at 20,750, 2,000 updates alternating one room update (the two worlds fw had unlocked, fixed+none
+and fixed+lamp) and one panel update (the three panel laws), one fresh Adam, 256 lives an update. Growth seeds 26473 and 26474, one
+at a time. Exam every 200 updates on both worlds, intact and h erased. So each world gets 1,000 updates, as in OG-cross.
+
+**Comparisons already measured.** Panel alone (`full`): 88-90% panel, 0.2-0.6% room. Room alone (fw source): 37.9% room seen,
+0-6% panel.
+
+**Pass (one being, two worlds).** In both seeds at update 2,000: panel survival at least 75% (within 15 points of panel alone), and
+room seen survival at least 30% (within 8 points of the source), and h erased at most 20% on both.
+
+**Readings.**
+- Pass: the design holds two lives in one being when it lives both; the loss above was the order of growth, not capacity. Next: a
+  third, sealed device, and the first J-type measure (a task kept across a device change).
+- Panel held, room lost (or the reverse): one world's gradients overwrite the other; the being needs something that keeps a life it
+  is not living now. That is the bounded-memory / consolidation question, booked as the next design question.
+- Both held but both lower: capacity, at 6.5M parameters; report the trade.
+
+**Limits.** One lineage, two seeds, two development devices, no sealed device yet.
+
+### OG-open6 result (2026-12-04): FAIL on the registered bar (2 of 4); the room curriculum is closed
+
+lp (plateau unlock) vs fwc (old gate), both 3,000 updates from fw at 20,750. Exam at 23,750, by-combo read (intact / h erased).
+
+| criterion | lp | fwc | bar | |
+|---|---|---|---|---|
+| 1. held-out exam food, alive | .480, 33.0% | .462, 21.9% | +.05 and +4 points | food +.018: not met (alive +11.1 met) |
+| 2. mean food on reverse+dark, drift+lamp, sequence+delay | .352 (gap .105) | .307 (gap .063) | +.08, larger gap | +.045: not met (gap larger) |
+| 3. novel+lamp food | .681 | .712 | >= .65 | met |
+| 4. fixed+none food | .761 | .767 | >= .72 | met |
+
+- What the plateau unlock did: 7 kinds unlocked against 2, and the being learned the mid-life reversal inside a life (reverse+none
+  alive 63.9% vs 9.4%; held-out reverse+dark 41.0% vs 8.3%, h erased 8%). Seen-world survival 55.9% vs 38.5%.
+- What it did not do: sequence+delay (food .09, alive 1%), drift+lamp and multiswap stay near the h-erased level. The gain is one law
+  family, not a broader in-life learner; the food-share bars were not reached.
+- Three lines. Given: a curriculum gate without a mastery bar. Got: one more law (reversal) learned inside a life, +11 points held-out
+  survival. Carried: to a never-grown combination of that law (reverse+dark), not to other law families.
+- As committed before the run: no further levers in the room curriculum, pass or fail. The lp being (being_open_26401lp.pt) is kept
+  as the widest room being. The work continues on the cross-world line (OG-cross, OG-both).
+
+### OG-both result (2026-12-04): PASS — one being holds both lives when it lives both
+
+At update 2,000 (1,000 per world), seeds 26473 / 26474, intact (h erased):
+
+| world | OG-both | single-world comparison | bar |
+|---|---|---|---|
+| panel, mean of three laws | 87.0% (6.7%) / 86.6% (6.7%) | panel alone 90.0% / 88.3% | >= 75% |
+| room, seen worlds | 44.5% (6.6%) / 42.2% (9.0%) | source 37.9-39.5%; after panel alone 0.2-0.6% | >= 30% |
+| room, held-out worlds | 24.2% / 24.6% | source 23.2-24.2% | - |
+
+- All three bars met in both seeds. The panel costs about 2-3 points against panel alone; the room is not lower than the source.
+- Reading (registered): the loss in the sequential read was the order of growth, not capacity. The 6.5M-parameter being holds two
+  bodies' gestures and geometry with nothing naming the world; the picture is enough for it to tell where it is.
+- Three lines. Given: growth that alternates worlds. Got: one being that lives the panel 87% and the room 42-45%, by in-life learning
+  in both (h erased 7-9%). Carried: its room life stayed whole while it took on the panel.
+- Limit: keeping a life needs living it during growth. A life not being lived is overwritten (OG-cross read). That is still open and
+  is the bounded-memory question; it is not attacked now. Two development devices; a sealed device is still owed.
+
+### OG-third (registered 2026-12-04, before the device was seen): does a wider life make the next device quicker?
+
+**Device.** tools/og_sealed3.py is written by a separate world-builder under the same body contract (signals, five branches, three
+laws, whole() only) with geometry and gestures unlike the room and the panel. I do not read its design before this run; I receive
+only its pricing table and timing. It is used for this one registered run.
+
+**Question (the common test).** Same code, same budget, different lives: on a device none of them has met, which past cuts the trial
+and error?
+
+**Arms** (tools/og_third.py; 600 updates, 256 lives an update, fresh Adam, exam every 50 updates on the three laws, 256 lives a
+world, seed 26482, intact and h erased; growth seeds 26483 and 26484):
+- `both`: lived the room and the panel (OG-both beings 26473 / 26474).
+- `room`: lived the room only (fw at 20,750).
+- `panel`: lived the room, then only the panel (OG-cross full beings 26471 / 26472).
+- `fresh`: no past.
+
+**Measures.** T50 (first exam with mean intact survival over the three laws at 50% or more; 650 if never), survival at update 100,
+end survival and h-erased.
+
+**Pass (a wider life carried more).** In both seeds, `both` has T50 lower than the lower of `room` and `panel`; or, at equal T50,
+survival at that exam at least 10 points above both. h erased at most 20% at the end.
+
+**Readings.**
+- Pass: having lived two bodies makes a third quicker than having lived one. That is the first entry under "the being carried"
+  beyond its eye. Next: the same being keeps all three (alternation), then a task assigned in one body and finished in another (J4).
+- `both` = `room` = `panel`, all ahead of `fresh`: one life's eye is the whole gift; variety adds nothing at this scale. Booked as
+  perception again; variety is then not the lever, and the next step goes to the assigned-task line directly.
+- `fresh` as quick as the rest: this device does not need the eye the others grew; nothing carried.
+- None reaches 50%: say so; raise the budget once.
+
+**Limits.** One lineage behind every past. Two seeds. `both` had 2,000 more updates of life than `room` (its extra life is the
+treatment, so compute is not equal by construction; `panel` had 1,000 more and is the control for "just more updates").
+
+**OG-third, first budget (600 updates): no arm reaches 50%.** Mean intact survival over the three laws stays at 10-23% in every arm
+and both seeds (both .20 / .18, room .20 / .21, panel .14 / .22, fresh .14 / .22 at update 600), and intact equals h-erased: no
+in-life learning anywhere. On the sealed device no past gave a head start, the eye included. This already qualifies the OG-cross
+reading: the eye's carry to the panel was to a device I wrote, and does not show on a device I did not write.
+As registered, the budget is raised once: 3,000 updates, same arms and seeds (files third3k_*). The device stays unread.
+If no arm reaches 50% at 3,000 either, the run is closed as "this being does not grow on this device with whole() alone within
+budget", and the device is opened to see what its senses ask for that the eye does not give.
+
+### OG-third closed (2026-12-04): no arm grows on the sealed device within budget
+
+Raised budget, 3,000 updates: `both` ends at 24% / 27% mean intact survival (never above 31%); `fresh` at 21% / 23% by update 1,100.
+Stopped there by me (the founder asked whether this was worth going on with; the remaining arms could not change the verdict since
+the arm with the widest life did not reach 50%). Verdict as registered: none reaches 50% at the raised budget. `room` and `panel` at
+3,000 were not run. The device was then opened: a lane of things that drift by themselves, a hopping hand, timing.
+- Three lines. Given: a device I did not write. Got: nothing above 31%. Carried: nothing; the eye's carry to the panel does not hold
+  outside devices I wrote.
+- What this says about the path: this being adapts inside the distribution it grew on and nowhere else. Hand-building one more device
+  gives the same answer each time.
+
+### OG-many (registered 2026-12-04; the one closing measurement for the outer-loop path on this PC)
+
+**Question.** Does the number of bodies lived decide whether a never-met body is lived without any growth there? If more bodies do
+not help, the path is closed here.
+
+**Family** (tools/og_gen.py): an id fixes a body - which branch does which of take / left / right / jump / scatter, step length,
+drifting or still things, view fixed or following the hand, where lane, hand mark and cue are drawn, cue colour. Nothing names the
+body to the being; it has the picture and its own last act.
+
+**Pricing** (results/og_cross/gen_price.json, 64 held-out bodies, alive): random 9%; a learner sending another body's gestures 24% /
+23% / 4%; a learner knowing its body 95% / 92% / 20%; with the cue 89% on the cue law. Finding out one's own body inside a life is
+worth about +70 points.
+
+**Arms** (tools/og_many.py): the fw being grows 2,000 updates on a pool of N = 1, 8, 4096 bodies (256 lives an update, each life a
+body from the pool, the three laws mixed), one growth seed, the three arms at once. Exam every 250 updates on 64 bodies in no pool
+(ids 9000-9063), no growth there, intact and h erased.
+
+**Path stays open** if, at update 2,000, held-out survival at N = 4096 is at least 40% and at least 20 points above N = 1, with
+h erased at most half of intact. Then the next step is scale of variety (more families, the stream and panel as held-out), and the
+J line is built on such a being.
+**Path closed** otherwise: the outer loop with whole() alone on this PC is recorded as not reaching beings that take a new body, and
+the work returns to J1 with another principle. No further variant is run on this line.
+If N = 4096 does not even live its own pool (seen survival under 40%), that is also "closed": variety at this budget is beyond the
+being.
+
+**Limits.** One seed, one family written by me (held-out bodies are new ids of the same family, not a new family), 2,000 updates.
+A pass here is a licence to continue, not a claim.
+
+### OG-rehearse (registered 2026-12-04, before running): does a fixed-size store of its own past keep a life the being no longer lives?
+
+This is the bounded-memory question left open by OG-both, asked in its cheapest form. Not a new organ in the mind and not a new
+world: the same being, the same panel growth, plus a store that never grows.
+
+**Price (already measured; no new pricing run).** Floor: panel alone, room seen survival 0.2-0.6% after 1,000 panel updates (source
+37.9%). Ceiling: alternation with the live room (OG-both), room 42-45%, panel 87%. So keeping the room is worth about 40 points of
+room survival, and the ceiling costs 1,000 updates of living the room. The question is how much of that a store that is not lived
+buys.
+
+**Question.** If the being records a fixed number of its own room lives before leaving, and rehearses them while it grows on the
+panel, does its room life stay, with no room world stepped during growth?
+
+**Store** (tools/og_rehearse.py). Before any panel growth the fw being (20,750) lives 256 room lives (the two worlds it had unlocked,
+og_open TRAIN[:2], acts sampled as in growth, store seed 26477). Every beat is kept: the picture (8 bit; the being lived the 8-bit
+picture, so the record is exact), felt change, store, own last act, alive, and its own act distribution at that beat. Arm S keeps the
+first S lives (192 beats each). The store never grows and is never refreshed from the room. Replaying the store through the being
+at update 0 gives KL 0 (checked on the CPU), so the record is enough to relive those lives.
+
+**Arms** (one at a time; growth seed 26475, a second seed 26476 only if time allows):
+- S = 0: panel alone, the control. Expected to reproduce room about 0.5%.
+- S = 16 lives (3,072 beats, 23.7 MB raw, about 65 times the being's 364 KB of weights).
+- S = 256 lives (49,152 beats, 379 MB raw, about 1,040 times the being).
+
+**Growth.** 1,000 panel updates exactly as arm `full` of tools/og_cross.py (three panel laws, 256 lives an update, fresh Adam 5e-4).
+After each panel update one rehearsal: 16 stored lives (drawn without replacement from the store; for S = 16 that is all of it) are
+replayed through the current being, teacher-forced on the stored inputs with the fast state run from zero through each life, and its
+act distribution is pulled toward the stored one: KL(stored || now), weight 1.0, mean over lived beats, one gradient step every 32
+beats with the same optimizer and clipping as a lived life. Both store arms rehearse the same number of lives per update; they
+differ only in how many distinct lives there are to draw from. Fixed here: weight 1.0, 16 lives a rehearsal, no tuning after seeing
+results.
+
+**Measures.** At updates 0, 250, 500, 1,000: panel exam (tools.og_cross_read.read, 256 lives a law, seed 26462) and room exam
+(tools.og_cross_back.room_read, 512 lives, seed 26451, seen and held-out worlds), intact and h erased; touches a life and food share
+on both.
+
+**Bars (at update 1,000).**
+- KEEPS: with S = 16, room seen survival at least 25% and panel survival (mean of three laws) at least 75%, and h erased at most
+  half of intact on both worlds.
+- PARTLY: S = 16 misses but S = 256 meets the same bars. Then the report gives the bytes of the store against the bytes of the being.
+- FAILS: otherwise. Then the report says what the rehearsed being still does in the room (touches a life, food share) to tell
+  "forgot how to move" from "forgot what feeds".
+- If S = 0 does not reproduce the floor (room seen above 5%), the script differs from OG-cross and the run is void until explained.
+
+**Readings.**
+- KEEPS: a life can be held by a small fixed record of itself; the next question is what that record must be (far fewer beats, then
+  something consolidated instead of raw pictures), priced against these numbers.
+- PARTLY: it is held only by a record about a thousand times the being; that is storage, not memory, and says the being's weights do
+  not hold a life cheaply.
+- FAILS: copying its own past acts on old pictures does not keep the life; what keeps a life is living it (OG-both).
+
+**Limits named in advance.** One lineage (26401). One growth seed, perhaps two. Rehearsal copies the being's own past acts
+(self-distillation): it can keep what the being did, not improve it, and survival in the store's lives is only what fw had (about
+38% greedy). The store is raw beats, not consolidated memory; even S = 16 is 65 times the being in bytes, so a KEEPS here is not yet
+"bounded memory like a brain", only "bounded and not lived". The store holds lived experience only. The room exam's worlds include
+two (reverse+none, multiswap+none) that are not in the store. Two development devices.
+
+### OG-prophet-price (registered 2026-12-04, before any run; a price, not a build)
+
+**Question.** If a recurrent predictor is trained with no reward, only to predict the next picture from the pictures so far, its own
+last acts and the act now being sent, on random-act lives in many generated bodies, does it come to know, inside one life in a body it
+never met, which branch does what? And what would that knowledge be worth to whole() there?
+
+**Instrument** (tools/og_prophet_price.py; not a being, not a growth method). A conv eye, a GRU (256) and a local decoder that draws
+the next picture (3 x 40 x 64) as a change to the current one. Inputs: picture, own last act; the act being sent conditions the
+decoder. Trained from scratch on lives of 192 beats with uniformly random acts in `Gen` bodies, the three laws mixed, the store
+refilled every beat so no life ends early (worth plays no part). 64 lives a batch, four stretches of 48 beats, Adam 5e-4, seed 26521.
+- **Target the state is trained on:** the next picture only. Nothing from the world's inside reaches the state.
+- **Readout (measurement only):** a small net on the stopped-gradient state gives, for each branch, what it would do now: nothing /
+  hand left / hand right / hand jump / things scatter / thing taken. Its labels are read from the world state. Why this does not leak
+  the gesture map: the state never receives the labels' gradient; the readout sees only the state before the act's outcome; and the
+  exam bodies are ids no predictor met, so the branch order can only come from what happened earlier in that life. Body drawing and
+  branch order are drawn independently from the id, so the picture alone cannot name the order (the state-erased control checks it).
+
+**Arms** (same batches each; one GPU job at a time, after the OG-many jobs have ended):
+- `4096`: pool ids 1000-5095. This is the prophet being priced.
+- `1`, `8`: pool of 1 and of 8 bodies. Does variety matter for the prophet?
+- `4096_sup`: as 4096 but the readout's labels shape the state too. An upper bound, used only for reading a failure of `4096`
+  (the objective or the form?). Not the prophet.
+Batches per arm: 1,500 (96,000 lives). If the timing test on the free GPU shows the four arms would pass 90 minutes, the largest
+equal count that fits is written here before the first arm starts.
+
+**Exam** (ids 9000-9063, 512 random-act lives, seed 26522; intact, and with the GRU state erased before every beat):
+- Picture error: next-picture squared error on beats whose act moved the hand left or right, as a share of the error of predicting
+  no change (jump is left out: the decoder is local and cannot draw a half-lane shift; scatter and take land at random columns).
+- Readout error: cross-entropy (and hit rate) on branches 1-4; branch 0 always waits and is left out.
+- Early = beats 1-16, late = beats 97-192.
+
+**Price for choice** (same file, `act`): the scripted in-life learner of og_gen (memory of which kind fed, keyed by the cue; walk to
+the nearest wanted thing; take) with its knowledge of the body removed. Each beat it sends the branch the `4096` prophet's readout
+holds most likely to do the primitive it wants; the first few beats are random acts (length chosen among 0 / 8 / 16 on pool bodies
+1000-1063, then one run on the held-out bodies, 2,048 lives a law, seed 26523, real store and death). Compared with
+gen_price.json on the same bodies: random 9 / 9 / 8%, another body's gestures 24 / 23 / 4%, own body known 95 / 92 / 89%. Also run
+with the prophet's state erased.
+
+**Worth building** if all hold for arm `4096` on held-out bodies:
+1. late error at most half of early error, for the picture error and for the readout error;
+2. late error at most 60% of the state-erased control's late error, for both;
+3. the instrument lives 60% or more (mean of the three laws).
+**Not worth building** otherwise, with the reading:
+- `4096` fails 1-2 but `4096_sup` meets them on the readout: the body can be found inside a life by this form, but next-picture
+  error alone did not put it in the state at this budget. The principle is not priced out; the objective is the open part.
+- `4096_sup` fails too: random-act lives do not make this recurrent form find a new body; the prophet as written is closed.
+- 1-2 met, 3 failed: it knows the body under random acts but not under its own choices; knowing is not yet usable for choice.
+- `1` or `8` as good as `4096` on held-out bodies: variety is not what the prophet needs (unlike what OG-many asks of the policy).
+
+**Limits named in advance.** The family was written by the developer; held-out bodies are new ids of the same family, not a new
+family. One training seed. The readout and the instrument use world-state labels a being would not have; a pass prices what a
+prophet inside the being could be worth, it does not show a being that has one. No policy is grown here.
+
+**OG-many, first launch void (2026-12-04 21:45).** The three arms ran 70 minutes without reaching the first exam at 250 updates.
+Cause: one growth job peaks at 5.3 GB of GPU memory; three at once overflowed the 16 GB card into shared memory (about 17 s an
+update instead of 2.3 s alone). No trend was read; nothing is concluded. Stopped by me. Rule from now: at most two growth jobs of
+this size at once. The registered measurement stands and is rerun with the decisive arm first (N = 4096 alone; if it misses 40% on
+its own pool or on held-out bodies at 2,000 updates the path is closed without the other arms; only if it clears the bar are N = 1
+and N = 8 run for the 20-point comparison). The GPU goes first to the two parallel measurements (OG-rehearse, OG-prophet-price).
+
+Timing test on the free GPU (21:50, before the first arm): about 0.85 s a batch with mixed precision, lives drawn four batches at a
+time. Four arms at 1,500 batches fit in about 85 minutes, so the count stays 1,500. Order: 4096, 4096_sup, 8, 1. The OG-many jobs
+were no longer running when this started (their logs stop at update 0; not my run, not touched).
+
+Change before any result (2026-12-04, first arm stopped at batch 50 and discarded): the first launch took about 8 GB next to the
+rehearsal run and the GPU overflowed (1.7 s a batch). To stay under 5 GB the learning stretch is 24 beats instead of 48 (eight steps a
+batch instead of four) and training pictures are held in half precision. Lives, batches, arms, exam and bars are unchanged.
+
+### OG-prophet-price result (2026-12-04): NOT worth building as registered (bars 1 and 3 missed, bar 2 met); the knowing is real, the objective is the open part
+
+Held-out bodies (ids 9000-9063), 512 random-act lives; error early (beats 1-16) -> late (beats 97-192), state-erased late in brackets.
+Picture error is a share of the no-change error on left / right beats; readout error is cross-entropy on branches 1-4 (hit rate).
+
+| arm | picture error | readout error | readout hit rate | same on its own pool (late) |
+|---|---|---|---|---|
+| 4096 (the prophet) | .549 -> .338 (.608) | 1.386 -> .708 (1.720) | 37% -> 68% (20%) | .352, .652, 71% |
+| 4096_sup (upper bound) | .584 -> .509 (.627) | 1.217 -> .289 (1.650) | 47% -> 82% (24%) | .539, .300, 81% |
+| 8 | 1.094 -> 1.089 (1.072) | 12.6 -> 13.1 (12.3) | 19% -> 19% (18%) | .077, .028, 99% |
+| 1 | .991 -> .990 (.990) | 16.5 -> 16.4 (15.6) | 14% -> 14% (14%) | .057, .0005, 100% |
+
+Price for choice (instrument, 2,048 lives a law, real store and death; random-act opening of 8 beats chosen on pool bodies, where
+0 / 8 / 16 gave 50.3 / 50.4 / 48.2%), alive on held-out bodies, fixed+none / reverse+none / fixed+cue:
+
+| who chooses the branch | alive | mean |
+|---|---|---|
+| random (gen_price) | 9 / 9 / 8% | 9% |
+| learner with another body's gestures (gen_price) | 24 / 23 / 4% | 17% |
+| learner + `4096` prophet, state erased | 12 / 9 / 8% | 10% |
+| learner + `4096` prophet | 52 / 47 / 42% | 47% |
+| learner + `4096_sup` readout (not registered; upper bound only) | 70 / 65 / 56% | 64% |
+| learner knowing its body (gen_price) | 95 / 92 / 89% | 92% |
+
+Against the registered bars, arm `4096`:
+1. late at most half of early: picture .338 / .549 = .62, readout .708 / 1.386 = .51. **Missed** (both; the readout by a hair).
+2. late at most 60% of state-erased: picture .56, readout .41. **Met.**
+3. instrument at 60% alive or more: 47%. **Missed.**
+Verdict: not worth building as registered.
+
+Registered reading that applies: `4096` misses bar 1 while `4096_sup` meets bars 1-2 on the readout (.24 of early, .18 of erased).
+So a body can be found inside one life by this recurrent form from random acts; next-picture error alone put only part of it in the
+state at this budget. The principle is not priced out; the objective is the open part.
+
+What else the numbers say:
+- It does know a never-met body inside a life, with no reward: the readout goes 37% -> 68% and the state-erased control stays at
+  20%; on held-out bodies it is as good as on its own pool (.708 vs .652). Most of the fall comes in the first 48 beats.
+- Variety is everything here. With 1 or 8 bodies the predictor learns its pool by heart (99-100%) and on a new body is worse than
+  chance, with no in-life change. Unlike the policy line, this is a clean yes for many bodies.
+- Worth to whole(): a half-knowing prophet moves the scripted learner from 17% (wrong gestures) to 47%; the labelled upper bound to
+  64%; full knowledge is 92%. So the price is real (+30 to +47 points) but the prophet as trained here delivers a third of the +75
+  that knowing the body is worth.
+- Under its own choices the knowing still works (state erased: 10%), so the registered "knows but cannot use" reading does not apply.
+- Three lines. Given: random-act lives in 4,096 bodies and the next picture as the only target. Got (the instrument, not a being):
+  a state that tells within a life what its branches do, 68% right. Carried to a new condition: to 64 never-met bodies of the same
+  family at full strength; no being was grown and nothing is claimed for one.
+
+Limits as registered: one family written by the developer (new ids, not a new family), one seed, 1,500 batches; readout and
+instrument use world-state labels. Changes from the first registration, both made before any result and noted above: learning
+stretch 24 beats, half-precision training pictures (GPU memory). The `4096_sup` instrument row was not registered.
+
+### OG-rehearse result (2026-12-05): KEEPS on the registered bar — 16 stored lives hold the room while the being grows on the panel
+
+Growth seed 26475, one seed. Survival, intact (h erased). Panel = mean of the three laws, 256 lives a law; room = 512 lives.
+Files: results/og_cross/rehearse_{0,16}_26475.jsonl.
+
+| update | S = 0 panel | S = 0 room seen | S = 16 panel | S = 16 room seen | S = 16 room held-out |
+|---|---|---|---|---|---|
+| 0 | 2.1% | 37.9% (9.6%) | 2.1% | 37.9% (9.6%) | 23.2% |
+| 250 | 80.9% | 2.0% | 79.6% | 42.8% (7.2%) | 24.0% |
+| 500 | 86.6% | 1.6% | 84.5% | 43.6% (8.2%) | 25.4% |
+| 1,000 | 91.6% (4.9%) | 0.6% (0.0%) | 87.1% (7.6%) | 45.5% (6.8%) | 24.8% (7.2%) |
+
+- Control valid: S = 0 reproduces the floor (room seen 0.6%, bar: at most 5%), panel 91.6% as in OG-cross `full` (88-90%).
+- Bars at update 1,000 with S = 16: room seen 45.5% (bar 25%), panel 87.1% (bar 75%), h erased 6.8% and 7.6% (bar: at most half of
+  intact). All met. Verdict: KEEPS.
+- Against the ceiling (OG-both, living the room for 1,000 updates): room 42-45%, panel 87%. The store of 16 lives gives the same
+  two numbers without stepping the room once during growth. Panel cost against panel alone: 4.5 points.
+- In the room the rehearsed being touches 7.1 things a life with food share .561 (source 7.1 and .619; S = 0: 0.6 touches). Mean
+  rehearsal KL fell from .055 (first 250 updates) to .016 (last 500). Room food share is 6 points under the source while survival is
+  8 points over; with one seed I do not read the rise in survival as a gain, only as "not lower".
+- The store: 16 lives, 3,072 beats of which 2,298 were lived (dead beats carry no gradient). Recorded lives were sampled, not greedy:
+  64.5% of the 256 recorded lives ended alive.
+- **Deviation from the registered order.** S = 256 was started after S = 16 and stopped by me after about 2 minutes (only its
+  update-0 row exists, rehearse_256_26475.jsonl), at the request of the main session: once S = 16 met the KEEPS bars, the S = 256 arm
+  could not change the verdict (it only decides PARTLY against FAILS), and the GPU was shared with the OG-many deciding arm. The
+  verdict logic is unchanged. What is lost: how room survival scales with store size above 16 lives is not measured. The second
+  growth seed (26476) was not run.
+- Three lines. Given: a fixed record of 16 of its own room lives and one rehearsal of them after each panel update. Got: a being
+  that lives the panel 87% and the room 45% by in-life learning in both (h erased 7-8%), where panel alone leaves the room at 0.6%.
+  Carried: its room life, through 1,000 updates in which it never met the room.
+- **The store-size caveat, as registered.** The 16 lives are 23.7 MB of raw beats, 65 times the being's 364 KB of weights. This is
+  "bounded and not lived", not yet "bounded memory like a brain": nothing is consolidated, pictures are kept whole, and recall is a
+  replay of everything rather than by cue. The store holds lived experience only.
+- Limits: one lineage, one growth seed, two development devices, self-distillation (it keeps what the being did; it cannot improve
+  it), the smallest store that works is not known (16 lives was the smallest arm).
+- Priced next question, not started: how small can the record be. The yardstick is now fixed: room 45% / panel 87% at 23.7 MB;
+  floor 0.6% at 0 bytes. Cheapest reads on the same script: fewer lives (4, 1), then fewer beats per life, then a record smaller
+  than the being itself (364 KB is about 47 raw pictures).
+
+### OG-prophet-price-2 (registered 2026-12-05, before any run; the second and last price of the prophet)
+
+**Why.** The first price missed bars 1 and 3 with next-picture error alone (readout 68%, instrument 47%), while the labelled upper
+bound reached 82% / 64%. The registered reading left the objective as the open part. House rule: two fails close a line.
+
+**The one change: the objective.** To the next-picture error is added "which of my acts caused this change": from the state before
+the act and the pair of pictures (before, after), name the act that was sent (cross-entropy over the five branches, weight 1 next to
+100 x picture error). It uses only what the being has: pictures and its own act. No reward, no world-state label.
+Why this one, said before running: (a) to name the branch from a seen change, the state must already hold which branch does what in
+this body, so every bit of this error is about the body, where pixel error spends most of its gradient on drawing; (b) it is the
+mirror of the labelled readout that reached 82% (there: act -> effect, from labels; here: seen effect -> act, from the being's own
+act). The other candidate, a learned latent target, changes the target space and needs a guard against collapse: two changes.
+What is added to the instrument for this: a small conv on the picture pair and a head, used only by this loss. The eye, the GRU, its
+inputs, the decoder, the stopped-gradient readout and the instrument are unchanged; the state still sees nothing of the next picture.
+
+**Run.** Arm `4096_inv` only (pool ids 1000-5095, seed 26521, 1,500 batches of 64 lives, 24-beat stretches). Pools of 1 and 8 are
+settled and `4096_sup` is not rerun. Exam as before (ids 9000-9063, seed 26522, intact and state erased). Instrument as before with
+the same random-act opening of 8 beats (not re-chosen), one run on the held-out bodies, seed 26523.
+
+**Bars (unchanged).** 1. late error at most half of early, picture and readout. 2. late at most 60% of state-erased, both.
+3. instrument 60% alive or more, mean of the three laws.
+**All three met: worth building.** Otherwise the prophet line is closed as priced out at this form; no further variant.
+
+**Limits.** As before: one family by the developer, new ids not a new family, one seed, world-state labels in readout and instrument,
+no being grown. Bar 1 on the picture error is not what this change aims at; it is kept because the bars were set first.
+
+### OG-rehearse-small (registered 2026-12-05, before running): can the record be no larger than the being itself?
+
+**Yardstick (OG-rehearse).** Room seen 45.5% / panel 87.1% with 16 raw lives (23.7 MB); floor 0.6% with no record.
+
+**Price first (CPU, no growth; the fw being's lives recorded on the CPU, so the lives differ a little from the GPU record).** The raw
+beats are mostly repetition: under a general lossless codec (LZMA) 1 life is about 12 KB, 4 lives about 105 KB, 16 lives about
+450 KB (pictures 391 KB, act distributions 54 KB, the rest 6 KB). So the yardstick store was already close to the being's 364 KB
+once packed; "65 times the being" measured the encoding, not the content.
+
+**Question.** Does a record of at most 364,252 bytes all told (the being's own weights at float32) keep the room life through 1,000
+panel updates?
+
+**Decisive arm, one form** (tools/og_rehearse.py `--budget 364252`): whole lives kept exactly, packed with LZMA. The record is the
+first k of the same 256 recorded lives (store seed 26477; recording order is the random order they were drawn in), with k the
+largest number whose packed bytes fit the budget; the script finds k, I do not choose lives or beats, nothing is labelled, nothing
+is dropped. The packed file is written to disk (rehearse_record_*.lzma) and the store used in growth is rebuilt from that byte
+string alone (checked equal to the lived record). Everything needed to replay is inside the bytes: pictures, felt, store, last act,
+alive, own act distribution; the fast state starts from zero in each life, so no state is stored. Expected k about 12.
+Everything else as OG-rehearse: seed 26475, 1,000 panel updates, KL weight 1.0, one rehearsal after each panel update of up to 16
+stored lives (all k of them when k is under 16), reads at 0 / 250 / 500 / 1,000.
+
+**Bars (same as OG-rehearse, at update 1,000).** KEEPS: room seen at least 25%, panel at least 75%, h erased at most half of intact
+on both. Miss otherwise. Stop rule: if room seen is under 5% at update 500 the arm is stopped and booked as a miss.
+
+**Order.** The decisive arm first. Only if it misses: raw S = 1 life and S = 4 lives (same bars, same stop rule) to locate the edge.
+If it KEEPS, the others are not run. No further variants after these.
+
+**Readings.**
+- KEEPS: a life the being is not living can be held by a fixed record no larger than the being. Rehearsal is then affordable as the
+  keeper of lives for the J line; what is still owed is the brain-like part (consolidation, recall by cue), not the size.
+- Miss, and S = 4 or S = 1 KEEPS: the edge is under the being's size anyway (4 lives pack to about 105 KB); the miss would then be
+  odd and is reported as such.
+- All miss: 16 lives is near the edge; a record the size of the being does not hold a life.
+
+**Limits named in advance.** One lineage, one seed. The size is counted after a general-purpose codec whose decoder is ordinary
+code outside the being; while rehearsing, the working copy is unpacked (about 1.5 MB a life). This is still raw experience replayed
+whole: no consolidation, no recall by cue, so not yet "memory like a brain". Self-distillation: it keeps, it cannot improve. The
+arm is close to S = 16 in content (about three quarters of the same lives), so a KEEPS here is mostly a statement about bytes.
+
+### OG-prophet-price-2 result (2026-12-05): WORTH BUILDING — all three registered bars met on never-met bodies
+
+Arm `4096_inv` (next picture + which of my acts caused this change), held-out bodies 9000-9063, 512 random-act lives; early (beats
+1-16) -> late (beats 97-192), state-erased late in brackets. First price and its labelled arm repeated for comparison.
+
+| arm | picture error | readout error | readout hit rate | instrument alive (three laws), mean |
+|---|---|---|---|---|
+| 4096_inv (this run) | .436 -> .211 (.609) | .938 -> .062 (1.667) | 60% -> 97.6% (21%) | 86 / 84 / 75%, 82% |
+| 4096 (next picture only) | .549 -> .338 (.608) | 1.386 -> .708 (1.720) | 37% -> 68% (20%) | 52 / 47 / 42%, 47% |
+| 4096_sup (labels shape the state) | .584 -> .509 (.627) | 1.217 -> .289 (1.650) | 47% -> 82% (24%) | 70 / 65 / 56%, 64% |
+
+Instrument with the `4096_inv` state erased: 10 / 7 / 6%. Reference (gen_price): random 9%, another body's gestures 17%, own body
+known 95 / 92 / 89% (92%). On its own pool the arm reads the same as on held-out bodies (late .200, .066, 97.2%).
+
+Against the bars:
+1. late at most half of early: picture .211 / .436 = .48, readout .062 / .938 = .07. **Met** (the picture error narrowly).
+2. late at most 60% of state-erased: picture .35, readout .04. **Met.**
+3. instrument 60% alive or more: 82%. **Met.**
+Verdict as registered: worth building.
+
+- What the change did: with its own act as the thing to explain, the state holds the body after about 32 beats (readout error by
+  16-beat blocks: .94, .31, .16, .11, ... .06) and the scripted learner that only asks this state lives 82% where knowing the body
+  outright gives 92% and not knowing it 17%. That is 65 of the 75 points that finding one's body is worth.
+- The labelled arm was not an upper bound: the being's own act taught more than world-state labels did (97.6% vs 82%). Recorded as
+  a correction to how the first result named that arm.
+- Still an instrument's price, not a being's ability: the readout and the walk-and-take script use world-state labels, the acts in
+  training were random, and whole() chose nothing here. What is priced is that a state carrying this, inside the being, could be
+  worth about +65 points of survival on a new body of this family.
+- Three lines. Given: random-act lives in 4,096 bodies, the next picture and the being's own act as the only targets. Got (the
+  instrument, not a being): a state that tells within a life what each branch does, 97.6% right, from pictures and own acts alone.
+  Carried to a new condition: to 64 never-met bodies of the same family, as well as on its own pool; nothing is claimed for a being.
+- Limits as registered: one family written by the developer (new ids, not a new family; the sealed third device is not in it), one
+  seed, 1,500 batches, bar 1 on the picture error met by .02. The step this licenses is to build it into the being with whole() as
+  the only judge and register that separately; this result does not show it works there.
+
+### OG-prophet-being (registered 2026-12-05, before any run; the build the price licensed, one arm)
+
+**Question.** With the prophet inside it and whole() still the only judge, does the being take a never-met body without growth
+there, where the same being without a prophet does not?
+
+**Setting = OG-many, N = 4096** (the control already run: tools/og_many.py, results/og_cross/many_4096.jsonl; at update 1,250 it
+lives 13.5% on never-met bodies, random 9%; its final row at 2,000 is read when it is written, the process is not touched).
+The fw being (lineage 26401 at 20,750) grows 2,000 updates, 256 lives an update, each life a body from pool ids 1000-5095, the three
+laws mixed, Adam 5e-4, growth seed 26493. Exam every 250 updates with og_many's read (512 lives, seed 26492, the same draws):
+never-met bodies 9000-9063 and pool[:64].
+
+**The one form** (tools/og_prophet_being.py), chosen before running: the `4096_inv` prophet (results/og_cross/prophet_4096_inv.pt)
+is a frozen organ beside the being's senses. It sees what the being sees (the picture, the being's own last act), keeps its own
+state, and that state, through a small learned sense (256 -> 128 -> 32), enters the being's fast cell as one more input next to the
+centre column, felt change, store and last act. The new input columns start at zero, so at update 0 it is the same being.
+- Why this form: it gives the being what the prophet holds and nothing about what to do with it. No readout, label, primitive name
+  or walk-and-take script goes in; the prophet has no loss here, gets no gradient and never touches the reward; O.life, the being's
+  class, its motor and its losses are unchanged. Whether the knowledge moves choice is left to whole().
+- Why into the cell and not the motor: the cell is where every other sense enters; a separate path to the motor would be a second
+  change and a hand-made shortcut from "body" to "act".
+- The prophet was grown on random acts in these pool bodies, with no reward. That is past, reward-free experience of the same
+  family, and it is extra compute the control did not have (1,500 batches, 25 minutes). Named, not hidden.
+
+**Measures at each exam.** Alive and food share on never-met bodies: intact; both states erased every beat (OG-many's control);
+the prophet's state only erased; the being's own state only erased. Pool survival intact and erased. And the prophet's own readout
+(measurement only, never given to the being) on the being's own non-wait acts from beat 33 on while alive: hit rate.
+
+**Bars (OG-many's).** At update 2,000 on never-met bodies: alive at least 40%, at least 20 points above the no-prophet control's
+final row, and both-erased at most half of intact. **Met: the path is open again** with the prophet as its first non-reward organ.
+**Readings fixed in advance.**
+- Readout hit 90% or more inside the being's own lives while survival stays under the bar: "knows, does not use" - the wall four
+  earlier lines met. The line stops there; no variant.
+- Readout hit under 90% in the being's own lives: the prophet does not find the body under the being's acts as it did under random
+  acts; also a stop, booked as that.
+- Bar met and erasing the prophet's state alone brings survival down to the control's level: the prophet carries the body. If
+  erasing it changes little, the being learned the bodies some other way and the gain is not the prophet's.
+**Stop rule.** If never-met alive is under 15% at update 1,000, the run stops and the miss is booked.
+
+**Limits named in advance.** One growth seed, one family written by the developer (new ids, not a new family; no sealed device), one
+form. The control ran beside two other jobs and this run may not; minutes are not compared. A pass is a licence, not a claim.
+
+### OG-many result (2026-12-05): CLOSED — growing on 4,096 bodies by whole() alone finds no body, its own or a new one
+
+Arm N = 4096 only (the decisive arm; N = 1 and N = 8 were to run only if it cleared 40%, so they were not run). Growth seed 26493,
+2,000 updates, exam 512 lives; alive, intact (h erased). File results/og_cross/many_4096.jsonl.
+
+| update | never-met bodies (9000-9063) | its own pool (first 64) |
+|---|---|---|
+| 0 | 5.7% (4.3%) | 3.9% (3.5%) |
+| 500 | 9.4% (8.4%) | 10.7% (6.1%) |
+| 1,000 | 13.3% (5.3%) | 12.7% (2.1%) |
+| 1,500 | 12.9% (5.5%) | 13.3% (8.0%) |
+| 2,000 | 13.7% (6.1%) | 12.9% (4.9%) |
+
+Reference (gen_price): random 9%, a learner with another body's gestures 17%, a learner knowing its body 92%. Food share stayed at
+.33-.35 throughout (chance).
+- Against the bars: never-met 13.7% (bar 40%): missed. Its own pool 12.9% (bar 40%): missed. Verdict as registered: the outer-loop
+  path is closed; no further variants (no longer run, no larger pool, no other optimiser).
+- What it says: this is not a failure to carry to new bodies; the being did not learn its own pool. With one body (the panel) the
+  same code reaches 50% in 100-200 updates; with a new body every life, whole() alone gives almost no gradient toward finding out
+  what the branches do. A small in-life effect exists (intact about twice h erased from update 1,000) but it is 7 points.
+- Set beside OG-prophet-price-2 on the same 4,096 bodies: a state trained to explain its own acts knows the body in about 32 beats
+  (97.6%) with no reward. So the missing part is not variety and not the recurrent form; it is what the state is asked to hold.
+- Three lines. Given: 2,000 updates of 256 lives, each in a body drawn from 4,096. Got: 13% survival on its own bodies, chance food
+  share. Carried: nothing (never-met bodies equal its own pool because neither was learned).
+- Limits: one seed, one family written by the developer, 2,000 updates run beside two other GPU jobs (140 minutes). This row is the
+  no-prophet control of OG-prophet-being.
+
+### OG-shown (registered 2026-12-05, before any growth): does whole() alone grow the keeping of a want that was shown and withdrawn?
+
+**Why.** J1 asks that a purpose taken in by watching is kept after it is withdrawn and turns the outcome. Every J1 attempt so far gave
+the purpose a form (a trace g, a goal picture, a planner). The cheaper question first: is keeping a shown want worth anything to
+whole(), and if it is, does the being grow it with nothing but whole()?
+
+**Price (scripted instruments, CPU; results/og_cross/panel_price_shown.json, gen_price_shown.json).** Law mod 2: for the first 16
+beats the banner wears the colour of the kind that feeds in this life, then it is neutral for the other 176. Survival of a
+try-and-remember learner / the same learner that keeps what was shown, by how dear a harmful press is:
+
+| harm cost | panel: tries | panel: keeps the shown want | generated bodies: tries | keeps |
+|---|---|---|---|---|
+| x1 (as before) | 100% | 100% | 95% | 91% |
+| x2 | 50% | 100% | 42% | 91% |
+| x3 / x4 | 22% / 0% | 100% | - / 0% | 91% |
+
+First press on food: 33% by trying, 100% by keeping. So where trying is cheap a kept want is worth nothing to whole() (0 points)
+and no being has a reason to grow it; that alone accounts for a purpose "not turning choice" in such worlds. At x2 it is worth
+about 50 points. The pressure is in the world (what a wrong press costs), not in the being.
+
+**Run** (tools/og_shown.py). Source: the panel-grown being (being_full_26471.pt, 90% on the panel). 1,000 updates of 256 lives on
+the panel, law mod 2, harm x2, fresh Adam 5e-4, growth seed 26501. Two arms: `shown`; `blank` = same world, the banner never shows
+(what trying alone reaches at this harm cost). Exam every 250 updates, 512 lives, seed 26502, greedy, on the shown world and on the
+blank world, intact and h erased every beat: alive, share of first presses on food, beat of the first press, and the same share
+among lives whose first press comes at beat 48 or later (the banner gone for at least 32 beats).
+
+**Bars (arm `shown`, update 1,000).**
+1. first press on food at least 70% on the shown world (chance 33%);
+2. alive at least 20 points over arm `blank` on its own world;
+3. the same being on the blank world: first press on food at most 45% (it is the showing it uses, not something else);
+4. h erased every beat: first press on food at most 45%.
+All four = KEEPS A SHOWN WANT. The late-first-press share is reported, and counts only if at least 50 lives have one.
+
+**Readings fixed in advance.**
+- All four: with trying made dear, whole() alone grows the taking-in and keeping of a shown, withdrawn want; no goal slot, no trace,
+  no planner. That is J1's first half on a development device, not J1 (no restart, no person, one device written by me).
+- Bar 1 missed, alive near `blank`: the being does not pick the showing up at this budget. One miss; the next step would be a longer
+  showing or a dearer harm, once, and then the line stops.
+- Bar 1 met but the first press always comes within the first 16 beats: it reads the banner while it is there and nothing is kept;
+  booked as "uses, does not keep" and said so.
+- Not claimed in any case: that the being knows it was asked; restart; another body. Next after a KEEPS, each registered alone:
+  the fast state saved and restored in a new process mid-life; the want kept across a change of body (with the prophet organ if
+  OG-prophet-being passes).
+
+**Limits named in advance.** One seed, one device I wrote, a banner whose meaning is a regularity of this world (the developer
+chose that the colour shown is the feeding one); the harm cost was chosen from the price table to make keeping worth 50 points.
+tools/og_panel.py and tools/og_gen.py gained mod 2 and a harm factor; with mod 0 / 1 they are unchanged (factor 1, no new draws).
+
+**OG-shown amendment (2026-12-05, before any growth; only an exam smoke on the source being had run).** The smoke showed the source
+being presses first at beat 3, while the banner is still shown, so the registered device could not tell keeping from reading. The
+device is changed, not the question: under mod 2 the tiles are absent while the banner shows and for 16 beats after (GAP), so every
+first press comes at least 16 beats after the showing ended. Re-priced (panel_price_shown.json): with this wait the store is down
+to .31 at the first press, and at the ordinary harm cost (x1) trying gives 52% alive against 100% for keeping the shown want
+(first press on food 33% / 100%); at x2, 28% / 100%. So the harm factor is dropped (x1, the plain panel) and the wait is the
+pressure. Arms, budget, seeds and bars 1-4 stand as registered, read at GAP 16; arm `blank` has the same timing with the banner
+never shown. Added read, reported not barred: the shown world with a wait of 40 beats (longer than any it grew with). The
+"late first press" count now means a first press 16 beats or more after the tiles appear. The reading "uses, does not keep" can no
+longer occur by construction; what remains open is how long it keeps (16 beats barred, 40 reported).
+
+### OG-rehearse-small result (2026-12-05): KEEPS — a record smaller than the being holds the room
+
+The script fitted 14 whole lives (2,688 beats, 1,914 lived) into 357,060 bytes (budget 364,252 = the being's weights); the store used
+in growth was rebuilt from that file alone (results/og_cross/rehearse_record_lzma364252_26475.lzma) and checked equal to the lived
+record. Seed 26475. Survival intact (h erased).
+
+| update | panel, mean of three laws | room seen | room held-out |
+|---|---|---|---|
+| 0 | 2.1% | 37.9% (9.6%) | 23.2% |
+| 250 | 80.1% | 42.8% (7.2%) | 23.4% |
+| 500 | 84.8% | 45.3% (4.5%) | 24.4% |
+| 1,000 | 89.1% (8.9%) | 46.3% (5.3%) | 24.8% (6.1%) |
+
+- Bars at 1,000: room seen 46.3% (bar 25%), panel 89.1% (bar 75%), h erased 5.3% and 8.9% (at most half of intact). All met: KEEPS.
+  Same as the yardstick (45.5% / 87.1% at 16 raw lives) and as living the room (OG-both 42-45% / 87%). Room touches 7.7 a life,
+  food share .579 (source 7.1, .619).
+- As registered, raw S = 1 and S = 4 were not run under this registration.
+- One run was started and stopped by me after its update-0 row (three GPU jobs together reached 15.5 GB of 16.3); it was started
+  again unchanged when memory was free. The rows above are from the second start.
+- Three lines. Given: a 357 KB file of 14 of its own room lives, replayed once after each panel update. Got: panel 89%, room 46%,
+  both by in-life learning. Carried: its room life, held by a record smaller than itself.
+- Limits as registered: one lineage, one seed; bytes counted after a general codec (decoder outside the being; unpacked working copy
+  20.7 MB); raw experience replayed whole, no consolidation, no recall by cue; three quarters of the same lives as S = 16, so this
+  is a statement about bytes. Size is nearly settled; what to keep is not touched yet.
+
+### OG-rehearse-gist (registered 2026-12-05, before running): where does blind keeping fail, and does keeping by felt change beat it?
+
+One change at a time toward "keep the gist, not the film". Same script, seed 26475, 1,000 panel updates, KL weight 1.0, one pass
+through the kept record after each panel update, same KEEPS bars (room seen at least 25%, panel at least 75%, h erased at most half
+of intact on both), same stop rule (room seen under 5% at update 500 = miss, arm stopped).
+
+**Step 1: find a budget where blind keeping misses** (arms run in this order, stopping at the first miss):
+- `S = 1`: the first recorded life, whole and raw (192 beats, lived beats as they fell).
+- `blind 48`: 48 lived beats as 4 fragments of 12 consecutive beats.
+- `blind 12`: one fragment of 12 beats.
+Fragments are drawn from the being's own record of 256 room lives (store seed 26477): a life and a start beat drawn uniformly at
+random (generator seed 26478) among windows whose 12 beats were all lived, no overlap. A fragment is replayed from a zero fast state
+(no stored state), so the being is pulled toward the act distribution it had with its history, while seeing only the fragment; the
+replay KL at update 0 is therefore not zero and is reported. Raw size: 7,710 bytes a beat (48 beats = 370 KB raw, 12 beats = 93 KB).
+
+**Step 2: at the first budget that misses, one comparison at equal bytes.** `felt N`: the same number of 12-beat fragments, centred
+on the beats with the largest |felt whole change| in the same 256-life record (window = 6 beats before to 5 after, all lived, taken
+in order of |felt| and skipping overlaps). Felt change is the being's only reward signal and is already in its record; no world
+state, no labels, no events picked by me. If the miss is at `S = 1` (192 beats), the comparison is `blind 192` against `felt 192`
+(16 fragments each), since a whole life cannot be "chosen by felt" beat by beat.
+
+**Readings (fixed now).**
+- `felt` clears the bars where `blind` misses: what to keep is worth building; priced by the room points between the two.
+- Both miss: choosing by felt change alone does not shrink the record at that budget.
+- `S = 1`, `blind 48` and `blind 12` all KEEP: step 2 is skipped and that is the report; the open question is then not a smaller
+  record of one life but many lives in one fixed record.
+
+**Known confound, named in advance.** A smaller record also means less rehearsal: a whole life gives six gradient steps a pass, a
+set of fragments one step. Step 1 therefore finds where "small record with one pass a panel update" fails, not the information
+limit. Step 2 is clean on this: both arms have the same beats, bytes and steps.
+
+**Later candidates, not in this step.** Keeping the eye's latent instead of pictures (stale once the eye changes during growth; needs
+its own control). Regenerating scenes from a seed (the generator is itself forgettable).
+
+**Limits.** One lineage, one seed, one draw of blind fragments. Self-distillation. Two development devices.
+
+### OG-rehearse-gist step 1 result (2026-12-05): blind keeping misses already at one whole life
+
+Arm `S = 1` (the first recorded life, raw, 192 lived beats, 1,481,088 bytes, replay KL at update 0 = 0), seed 26475, intact (h erased):
+
+| update | panel mean | room seen | room held | rehearse KL |
+|---|---|---|---|---|
+| 0 | 2.1% (1.2%) | 37.9% (9.6%) | 23.2% (6.8%) | - |
+| 250 | 79.1% (10.9%) | 24.4% (4.9%) | 11.9% (4.7%) | 0.042 |
+| 500 | 83.1% (7.6%) | 16.4% (4.3%) | 8.4% (3.5%) | 0.014 |
+| 1,000 | 87.7% (8.7%) | 9.0% (0.8%) | 6.1% (2.3%) | 0.008 |
+
+Verdict for the arm: **MISS** (room seen 9.0%, bar 25%; not stopped at 500 because 16.4% is above the 5% stop line). The being
+reproduces its own acts on that one life almost exactly (KL 0.008) and still loses the room: one life is learned by heart, it does
+not hold the room. Between the rows already measured: S = 0 gives 0.6%, S = 1 gives 9.0%, 14 lives give 46.3%, 16 lives give 45.5%.
+As registered, step 1 stops here (`blind 48` and `blind 12` are not run) and step 2 is the one comparison at this budget:
+`blind 192` against `felt 192`, 16 fragments of 12 beats each, same bytes as one life.
+The named confound differs here from the registration's wording: one whole life gives six gradient steps a pass, 16 fragments give
+one step a pass, so a step 2 arm is compared with the other step 2 arm only, not with `S = 1`.
+
+### OG-prophet-being result (2026-12-05; one arm, 2,000 updates, seed 26493, read seed 26492; results/og_cross/prophet_being.jsonl)
+
+The fw being with the frozen `4096_inv` prophet's state as one more sense, grown by whole() alone on pool bodies 1000-5095.
+Survival of a whole life, 512 lives a cell; the control is `tools/og_many.py` N = 4096 (same being, no prophet, `many_4096.jsonl`).
+
+| update | held-out intact | both erased | prophet erased | being's h erased | pool intact | readout hit (own acts) | control held-out | control pool |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 5.7% | 4.3% | 5.7% | 4.3% | 3.9% | 90.1% | - | - |
+| 500 | 10.9% | 3.9% | 9.2% | 7.2% | 10.2% | 86.9% | - | - |
+| 1,000 | 15.0% | 6.1% | 7.2% | 8.8% | 14.6% | 91.4% | - | - |
+| 1,500 | 15.8% | 10.0% | 8.0% | 14.5% | 18.0% | 92.3% | 12.9% | 13.3% |
+| 1,750 | 15.4% | 9.4% | 8.4% | 11.1% | 15.6% | 92.7% | 11.3% | 9.0% |
+| 2,000 | **18.2%** | 11.1% | 8.4% | 11.5% | 18.4% | 87.8% | **13.7%** | 12.9% |
+
+Bars (registered before the run):
+- held-out alive >= 40%: **18.2% - missed.**
+- at least 20 points over the control's final row: **+4.5 points (18.2% against 13.7%) - missed.** With 512 lives a cell one
+  row's standard error is about 1.7 points, so +4.5 is about two errors of the difference: a small lift, not a different being.
+- both states erased <= half of intact: **11.1% against 9.1% allowed - missed.**
+
+Verdict: **MISS on all three bars. The line stops here, no variants** (as registered).
+
+Reading. The registered reading was "readout >= 90% inside the being's own lives while survival is under the bar = knows, does not
+use". The readout on the being's own non-wait acts was 86.7-93.6% over the nine rows (91-94% from update 750 to 1,750, 87.8% at the
+last row, so the last row is two points under the registered 90%). In substance that reading holds: the prophet's state tells what
+each branch does in this never-met body nine times in ten, in the being's own lives, and the being still dies in more than eight
+lives of ten. What the being does take from it is small and visible: erasing the prophet's state alone drops held-out survival from
+18.2% to 8.4% (below the control), so the grown choice leans on that sense, but only for about ten points. Pool and held-out
+survival are equal (18.4% and 18.2%): nothing is learned by heart, and nothing general is grown either - the same picture as
+OG-many. The price said the knowledge is worth 82% when a scripted instrument reads it; whole() alone, in 2,000 updates, turned it
+into 18%. The gap is in using, not in knowing.
+
+The registered stop rule (held-out alive under 15% at update 1,000) did not fire: the row read exactly 15.0%.
+
+- **Given by the developer:** a frozen prophet grown outside the being with no reward (next picture + which of my acts caused this
+  change) on 4,096 pool bodies; its state wired in as one more sense through a small learned sense; whole() as the only judge.
+- **Got by the being:** a small use of that sense (held-out 5.7% -> 18.2%; the control without it 13.7%).
+- **Carried to a new condition:** to never-met bodies 18.2% of whole lives, 4.5 points over the control, under every bar; the
+  knowledge itself is carried (readout about 90%) but not the use of it.
+
+**Limits.** One arm, one seed, one lineage (fw), one sense shape (256 -> 128 -> 32 into the fast cell), 2,000 updates; 512 lives a
+cell (about 1.7 points error a row). The readout is an instrument outside the being. The run shared the GPU and took 393 minutes
+of wall time (the control 141); this changes no number. Not measured: whether more updates would go on rising (the last four rows
+read 15.8 / 15.4 / 18.2% - no clear slope).
+
+### OG-shown result (2026-12-05): KEEPS — whole() alone grows the keeping of a want that was shown and withdrawn
+
+Two arms from the same source being (`being_full_26471.pt`), 1,000 updates, seed 26501, read seed 26502, 512 lives a cell, panel law
+mod 2, harm x1, tiles absent during the showing (16 beats) and 16 beats after. Files: `results/og_cross/shown_shown_26501.jsonl`,
+`shown_blank_26501.jsonl`. "First press on food" = share of lives whose first press lands on the kind that feeds (chance 33%).
+
+Arm `shown` (grown with the banner shown):
+
+| update | shown world: alive | first press on food | blank world: alive | first press on food | h erased: alive | first press on food | gap 40: alive | first press on food |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 49.2% | 35.0% | 47.9% | 33.4% | 7.4% | 32.6% | 44.9% | 32.4% |
+| 250 | 89.5% | 83.8% | 40.4% | 33.0% | 13.9% | 36.4% | 83.6% | 77.3% |
+| 500 | 90.0% | 85.7% | 31.6% | 32.9% | 3.7% | 33.7% | 82.2% | 73.7% |
+| 750 | 90.8% | 84.2% | 37.1% | 35.1% | 1.4% | 30.2% | 82.2% | 71.7% |
+| 1,000 | **90.8%** | **86.1%** | 37.3% | 34.6% | 0.4% | 29.0% | 87.3% | 80.6% |
+
+Arm `blank` (same world and timing, the banner never shows) at 1,000: alive 45.7% on its own (blank) world, first press on food 31.2%;
+put on the shown world it reads 45.3% / 33.6% - the banner means nothing to it.
+
+Bars (registered before any growth, arm `shown`, update 1,000, gap 16):
+1. first press on food >= 70%: **86.1% - met**.
+2. alive >= `blank` arm + 20 points: 90.8% vs 45.7% = **+45.1 - met**.
+3. on the blank world first press on food <= 45%: **34.6% - met**.
+4. fast state erased, first press on food <= 45%: **29.0% - met**.
+Reported only: with 40 beats between withdrawal and tiles (never grown on) 80.6% / alive 87.3%.
+
+**Verdict: KEEPS.** Where trying costs something in the world (here: a wrong first press at harm x1 takes survival from 100% to 52%),
+whole() alone is enough to grow the keeping of a want that was shown once and then withdrawn.
+
+Three lines.
+- What the developer gave: a world where the feeding kind is shown for 16 beats and then withdrawn before any press is possible; whole().
+- What the being got: it reads the shown colour and carries it across the gap to its first press (35% -> 86%); the carrying is in the
+  fast state alone (erased: 29%, alive 0.4%) and stretches to an ungrown gap of 40 beats (81%).
+- What it carried: nothing yet beyond this device - not another body, not a restart.
+
+**Limits.** One seed per arm, one source being, one device; the want is one of three colours shown as a picture, not an act watched.
+The first 250 updates of the `shown` arm took 323 minutes because three jobs overflowed the GPU (my scheduling error; no number
+depends on wall time). The being grew much more dependent on its fast state (h erased alive 7.4% -> 0.4%): a restart that loses the
+fast state loses the want entirely. Not measured: gaps beyond 40 beats, a distracting event inside the gap, a want that changes
+mid-life.
+
+**Next (each registered alone before running).** (a) The fast state saved and restored in a new process mid-gap - J1's restart.
+(b) The want shown as another's act instead of a banner - J1's taking in by watching.
+
+### OG-shown-restart (registered 2026-12-05, before running): does the kept want survive a restart of the process inside the gap?
+
+No growth; one read of the OG-shown being (`being_shown_shown_26501.pt`), 512 lives, world seed 26503 (`tools/og_shown_restart.py`).
+A first process lives beats 0-23 (banner gone at 16, tiles come at 32), writes the world and the being's own running state (fast
+state h, last felt change, last act) to disk and exits. A second process loads the weights and continues the same saved world:
+`restored` (saved state loaded), `lost` (state zero at the restart, world intact), and `whole` (the same lives in one process).
+
+Price before running: the fast state erased at every beat leaves 29% first press on food and 0.4% alive, so the state is worth
+about 57 points of first press; what is not known is whether erasing it once inside the gap costs the same, and how many bytes
+the state is.
+
+Bars: (1) `restored` first press on food >= 80% and within 3 points of `whole`, alive within 3 points of `whole`;
+(2) `lost` first press on food <= 45%. Reported only: bytes of one life's saved state, alive under `lost`.
+If (1) fails the save is incomplete (something else carries the want) - find what before anything else. If (2) fails the want is
+re-readable from the world after the banner is gone and OG-shown's keeping claim must be re-examined.
+
+### OG-shown-restart result (2026-12-05): SURVIVES — the want crosses a process restart when 208 numbers are saved
+
+`results/og_cross/shown_restart_26503.json`; 512 lives; no press happened before the cut (0 presses in beats 0-23).
+
+| continuation | alive at the end | first press on food | lives pressing | median beat of first press |
+|---|---|---|---|---|
+| `whole` (one process) | 93.9% | 86.9% | 512 | 34 |
+| `restored` (new process, saved state loaded) | **93.9%** | **86.9%** | 512 | 34 |
+| `lost` (new process, state zero, world intact) | 31.8% | 34.4% | 442 | 48 |
+
+Bars: (1) `restored` >= 80% and within 3 points of `whole` on both numbers: **met (identical)**. (2) `lost` <= 45%: **met (34.4%)**.
+One life's saved state: fast state 208 floats + felt change + last act = 2,849 bytes on disk with the file wrapper.
+
+Three lines.
+- What the developer gave: a save of the being's running state at the cut and a load in the new process (plumbing, no rule).
+- What the being got: nothing new - its kept want is the same want after the restart.
+- What it carried: the want, across a process boundary. Losing the state once inside the gap is as bad as never seeing the banner
+  (34% first press, 32% alive - below the blank-grown being's 46%, because this being no longer tries carefully without a want).
+
+**Limits.** Same machine, same weights file, same world object saved beside it; one cut point (beat 24); the restart is exact, so
+this shows only that nothing but (weights, h, felt, last act) carries the want - which is the content of the claim. Not a host
+change (J4), not a watched act (J1's intake).
+
+One bug fixed before the second process produced any number: the saved generator state had to be moved to the CPU on load.
+
+### OG-watched (registered 2026-12-05, before any growth): does whole() alone grow the taking of a want from another's watched act?
+
+OG-shown gave the want as a banner in the food's colour. Here nothing shows the food alone. Panel law mod 3 (`tools/og_panel.py`):
+in the first 15 beats the being sees another press one tile of each kind, 5 beats each - the tile, a hand above it, and on beats
+2-3 the other's bar going bright (it gained), dark (it lost) or staying. The order of the three is fixed by the life's colours
+(no new draw). Then all is withdrawn and the tiles come 16 beats later, as in OG-shown. The being cannot act on tiles while
+watching. It has to bind which colour went with the bright bar and keep it. `tools/og_watched.py`, from the source being
+(`being_full_26471.pt`, the same start as OG-shown), 1,000 updates, seed 26511, read seed 26512, 512 lives a cell.
+
+Price: the world after the watching is OG-shown's (trying 52% alive vs knowing the food 100%; blank-grown being 45.7%).
+Smoke read at update 0 (source being): alive 50.8%, first press on food 33.0% (chance).
+
+Bars (update 1,000, gap 16):
+1. first press on food >= 70%.
+2. alive >= 65.7% (the blank-grown being of OG-shown, 45.7%, + 20 points).
+3. nothing shown (blank read): first press on food <= 45%.
+4. the other's bar hidden, hand and tiles still shown: first press on food <= 45% (it is the outcome that tells, not the hand).
+5. fast state erased: first press on food <= 45%.
+Reported only: first press on food split by which of the three events showed the food (a being that reads one position only
+shows it here); gap 40.
+
+Stop rule: first press on food below 45% at update 500 - cut. A miss is not followed by a variant of the device; the second try,
+if any, is the same device started from the OG-shown being (it already keeps), registered alone.
+
+### OG-rehearse-gist step 2 result (2026-12-05): both miss - choosing by felt change does not beat blind choice at 192 beats
+
+Two arms at equal bytes (1,481,088 raw: 16 fragments of 12 lived beats, 192 beats, one gradient step a pass), seed 26475, each
+started alone on the GPU after memory in use was under 9,000 MiB twice (about 65 minutes an arm). Intact (h erased).
+
+| arm | update | panel mean | room seen | room held | rehearse KL |
+|---|---|---|---|---|---|
+| `blind 192` | 250 | 81.8% (12.2%) | 21.1% (2.9%) | 12.7% (3.5%) | 0.071 |
+| `blind 192` | 500 | 86.2% (13.9%) | 20.1% (5.1%) | 13.7% (5.5%) | 0.025 |
+| `blind 192` | 1,000 | 87.5% (11.9%) | **18.4%** (3.3%) | 9.6% (2.1%) | 0.020 |
+| `felt 192` | 250 | 81.4% (9.4%) | 29.7% (4.5%) | 18.0% (4.7%) | 0.025 |
+| `felt 192` | 500 | 84.5% (5.2%) | 30.3% (7.4%) | 14.3% (4.3%) | 0.008 |
+| `felt 192` | 1,000 | 86.2% (9.5%) | **18.9%** (8.0%) | 12.5% (4.5%) | 0.006 |
+
+What was kept: blind = 16 windows from 15 lives, 5 beats with a touch felt (|felt| above 0.3), mean |felt| 0.09, replay KL at
+update 0 = 0.97; felt = 16 windows from 16 lives, 19 touch beats, mean |felt| 0.56, replay KL at update 0 = 0.48.
+
+**Verdict (registered reading): both miss.** At update 1,000 the two arms are 0.5 points apart (18.9% against 18.4%; the exam is
+512 lives, about 1.7 points of sampling error each), both under the 25% bar. Choosing what to keep by the being's own felt change
+does not shrink the record at this budget. Panel is kept by both (86-88%, h erased 10-12%).
+Honest side notes, not verdicts:
+- The felt arm was ahead midway (30.3% against 20.1% at update 500, about 10 points) and lost it by 1,000. One seed, one blind
+  draw; the registered reading is the end row.
+- 16 fragments from 15-16 different lives end at 18-19%, one whole life ends at 9.0%, with a sixth of the gradient steps. This is
+  not a registered comparison (steps differ, state differs), but it points the same way as the size rows (0 / 1 / 14 / 16 lives =
+  0.6 / 9.0 / 46.3 / 45.5%): what holds the room is how many different lives the record touches, not which beats of them.
+- Held-out rooms: 9.6% blind, 12.5% felt, both far under the 24.8% of the 14-life record.
+
+Where the R lane stands: a record no larger than the being keeps the room only through a general codec over whole lives (14 lives,
+357 KB packed, 20.7 MB unpacked). Below that, neither one raw life nor 192 chosen beats keep it, and felt-chosen beats are not
+better than blind ones. Not run, as registered: `blind 48`, `blind 12`. Later candidates stay named only (eye's latent instead of
+pictures; scenes regenerated from a seed); nothing further is run on this lane without a new registration.
+
+- What the developer gave: the rule for cutting the record (12-beat windows, blind or by largest |felt|), one pass a panel update.
+- What the being got: panel 86-88% in both arms; room 18-19% in both arms, within-life learning in both.
+- What it carried: about half of its room life at update 0 (37.9% to 18-19%), the same whether its kept beats were chosen blind or
+  by its own felt change.
+
+**Limits.** One lineage, one growth seed, one draw of blind fragments, one fragment length (12), one budget. Fragments are replayed
+from a zero fast state, so each arm also teaches acting without history. Self-distillation of acts only. Two development devices.
+
+### OG-watched result (2026-12-05): MISS on the main bar — the binding starts (33% -> 50%) but does not settle in 1,000 updates
+
+`results/og_cross/watched_26511.jsonl`; from the source being, seed 26511, 512 lives a cell, gap 16.
+
+| update | first press on food | alive | bar hidden | nothing shown | h erased | gap 40 | by event (food shown 1st / 2nd / 3rd) |
+|---|---|---|---|---|---|---|---|
+| 0 | 33.0% | 50.8% | 34.0% | 34.6% | 33.0% | 33.0% | 34 / 34 / 31 |
+| 250 | 42.5% | 53.7% | 30.3% | 30.9% | 33.6% | 35.2% | 60 / 37 / 31 |
+| 500 | 53.1% | 66.4% | 32.4% | 34.8% | 34.3% | 44.7% | 56 / 50 / 54 |
+| 750 | 36.5% | 50.4% | 33.0% | 32.0% | 31.6% | 36.9% | 28 / 44 / 38 |
+| 1,000 | **50.2%** | 66.2% | 31.6% | 33.4% | 34.5% | 48.0% | 43 / 54 / 54 |
+
+Bars: (1) first press on food >= 70%: **50.2% - missed**. (2) alive >= 65.7%: 66.2% - met by half a point (within the error of a
+cell, about 2 points: not to be leaned on). (3) nothing shown <= 45%: 33.4% - met. (4) bar hidden <= 45%: 31.6% - met.
+(5) h erased <= 45%: 34.5% - met.
+
+**Verdict: MISS.** What is real: the rise is carried by the other's outcome (bar hidden: chance at every row) and by the fast state,
+and at 500 and 1,000 it holds for all three positions of the food - a binding of "the colour that went with the bright bar", not a
+position habit. What is missing: it is half grown and unstable (53 -> 37 -> 50).
+
+Three lines.
+- What the developer gave: a world where another's three presses and their outcomes are watched, then withdrawn; whole().
+- What the being got: a weak, unsteady reading of another's outcome (+17 points of first press over chance).
+- What it carried: nothing.
+
+**Limits.** One seed, 1,000 updates (OG-shown was at 84% by 250: the watched binding is much slower, whether it would settle with
+more updates is not measured). The "other" is a drawn hand and bar, not a second being.
+
+### OG-watched-2 (registered 2026-12-05, before running; the one second try named in the registration)
+
+The same device, bars, seeds and budget, started from the OG-shown being (`being_shown_shown_26501.pt`), which already keeps a shown
+want across the gap; only the intake differs. Smoke read at update 0: first press on food 28.9%, alive 33.0% (it reads the first
+event's colour as the want: 54 / 18 / 15 by event). Tag `_from_shown`. Bar 2 stays alive >= 65.7%.
+A second miss closes the watched line as built here (two fails); the question then goes to the price: what in the world makes
+another's outcome worth reading sooner.
+
+### OG-watched-2 result (2026-12-05): MISS — the watched line as built here is closed (two fails)
+
+`results/og_cross/watched_from_shown_26511.jsonl`; from the OG-shown being, same device, bars, seeds, budget.
+
+| update | first press on food | alive | bar hidden | nothing shown | h erased | gap 40 | by event |
+|---|---|---|---|---|---|---|---|
+| 0 | 28.9% | 33.0% | 28.1% | 32.8% | 29.1% | 28.2% | 54 / 18 / 15 |
+| 250 | 37.7% | 51.6% | 31.4% | 33.8% | 33.9% | 32.4% | 39 / 35 / 39 |
+| 500 | 38.1% | 52.1% | 35.4% | 34.2% | 33.8% | 30.9% | 51 / 41 / 23 |
+| 750 | 33.4% | 47.7% | 31.4% | 32.4% | 31.6% | 34.0% | 44 / 37 / 20 |
+| 1,000 | **40.8%** | 54.7% | 31.1% | 35.2% | 29.4% | 38.9% | 32 / 36 / 54 |
+
+Bars: (1) 40.8% - missed. (2) alive 54.7% < 65.7% - missed. (3)-(5) met (all at chance). **Verdict: MISS**, and worse than from the
+source being (50.2%): having learnt to keep a shown colour did not help to take one from a watched outcome; the old habit (read the
+first colour seen) had to be unlearnt first.
+
+Three lines.
+- What the developer gave: the same world, a being that already keeps.
+- What the being got: +8 points over chance, position-dependent.
+- What it carried: nothing from OG-shown into the watching.
+
+**What stands from the two runs.** Keeping (OG-shown) and crossing a restart (OG-shown-restart) stand. Taking the want from another's
+watched outcome grows only weakly by whole() in 1,000 updates on this device: the world pays the same for it as for the banner
+(100% vs 52%), so the price was not the obstacle - the binding of a colour to an outcome seen beats earlier is. No further variant
+of this device is run.
+
+### OG-shown-pair (registered 2026-12-05, before running): a J1a-shaped read - two wants on one start, each kept across a restart
+
+J1a (2026-11-30, 11/32 against 24/32) asked: two distinct targets on the same start, persisted across a process restart, each
+steering the outcome its own way. The same shape on the OG-shown being, no growth (`tools/og_shown_pair.py`, world seed 26521):
+every start is lived twice, member A as dealt and member B with food and harm swapped (same colours, tiles, pointer, draws), so
+only what was shown differs. The process ends at beat 24; a new process restores the being's state and goes on. A pair is met when
+in both members the first press lands on that member's own shown kind.
+
+Expected from OG-shown-restart (86.9% a member): about 0.87^2 = 75% of pairs = 24/32 - at the bar, not above it; registered anyway.
+
+Bars (32 pairs): (1) `restored` >= 24/32; (2) `lost` (state zero at the restart) <= 8/32; (3) `swapped_state` (each member continues
+with the other member's saved being-state on its own world) <= 8/32 - the want travels with the state, not with the world.
+Reported only: the same three counts on 512 pairs.
+This is a development read in this lineage's panel body, not the official J1 gate: the want here is the being's own food, shown as
+a banner, not an assigned purpose taken in by watching (OG-watched missed).
+
+### OG-shown-pair result (2026-12-05): MET — 26/32 pairs keep their own want across a restart (J1a's old read: 11/32)
+
+`results/og_cross/shown_pair_26521_32.json`, `shown_pair_26521_512.json`.
+
+| continuation after the restart | pairs with both members on their own shown kind (32) | member A / B on own kind | alive A / B | on 512 pairs |
+|---|---|---|---|---|
+| `restored` | **26/32** | 29 / 28 | 93.8% / 90.6% | 409/512 (79.9%) |
+| `lost` (state zero) | 0/32 | 10 / 7 | 40.6% / 25.0% | 4/512 |
+| `swapped_state` (the other member's state) | 1/32 | 2 / 3 | 6.2% / 6.2% | 7/512 |
+
+Bars: (1) restored >= 24/32: **26 - met**. (2) lost <= 8/32: **0 - met**. (3) swapped state <= 8/32: **1 - met**.
+With the other member's state the being presses the other member's kind - harm on its own world - and dies (alive 6%): the want
+travels with the 208 numbers, not with the world or the weights.
+
+Three lines.
+- What the developer gave: the paired read and the save / load of the running state.
+- What the being got: nothing new (a read).
+- What it carried: two different wants on the same start, each across a process restart, each turning the outcome its own way.
+
+**Limits - why this is not J1 passed.** The want is the being's own food shown as a banner, not an assigned purpose and not taken
+in by watching (OG-watched missed twice); the body is this lineage's panel, not the official body; same machine; one being, one
+world seed; 26 is two pairs above the bar. Official passes stay 0/4.
+
+### OG-carry (registered 2026-12-05, before any growth): is a want shown on one host kept and used on another?
+
+After OG-watched closed, the open pieces are an assigned purpose and the change of host. This takes the change of host (J4's shape,
+inside one life): the life starts on the panel's screen - 16 beats of the panel background with the banner in the colour of the
+kind that feeds in this life, no tiles, acts move nothing - then the screen is gone and the being stands in the room, where the
+things wear the same life-new colours (`tools/og_carry.py`). From the being that lives both worlds (`being_both_26473.pt`).
+Nothing tells it the two belong together. Two arms as in OG-shown: `shown`, and `blank` (same life, banner neutral); 1,000 updates,
+seed 26541, read seed 26542, 512 lives a cell.
+
+Price (read of the both-worlds beings in the plain room, 1,024 lives each): alive 66-68% overall; 96-97% when the first touch
+happened to be food, 62% when harm, 68-71% when neutral. Knowing the food before the first touch is worth about 30 points.
+Smoke read at update 0 on the carry life: first touch on food 33.1% shown / 38.0% blank, alive 44.7% / 53.9% (chance).
+
+Bars (arm `shown`, update 1,000): (1) first touch on food >= 70%; (2) alive >= `blank` arm + 20 points; (3) banner neutral:
+first touch on food <= 45%; (4) the being's running state erased once at the switch of host: first touch on food <= 45%.
+Stop rule: first touch on food below 45% at update 500 - cut. One second try at most, registered alone.
+
+### OG-carry result (2026-12-05): KEEPS — a want shown on the panel's screen is used in the room (all four bars met)
+
+Both arms, 1,000 updates each (83 / 82 minutes side by side), 512 lives a cell (`results/og_cross/carry_{shown,blank}_26541.jsonl`).
+
+| arm `shown`, update | first touch on food | alive | banner neutral: first / alive | state erased at the switch: first / alive |
+|---|---|---|---|---|
+| 0 | 33.1% | 44.7% | 38.0% / 53.9% | 36.5% / 52.7% |
+| 250 | 92.6% | 79.9% | 36.6% / 35.0% | 36.7% / 46.3% |
+| 500 | 92.0% | 81.8% | 39.5% / 29.9% | 39.5% / 40.6% |
+| 1,000 | **94.9%** | **82.4%** | 37.4% / 24.8% | 38.7% / 30.9% |
+
+Arm `blank` at 1,000 (its own life, banner neutral): first touch on food 37.3%, alive 52.9%; shown the banner it never learned
+from: 36.7% / 50.0%.
+
+Bars: (1) 94.9% >= 70% met; (2) alive 82.4% against the `blank` arm's 52.9% = +29.5 points (bar +20) met - the price said about
+30; (3) banner neutral 37.4% <= 45% met; (4) state erased once at the switch 38.7% <= 45% met. Already there at update 250.
+All touches on food 95.0% (start 70.9%); the first touch comes at beat 27 (median), 11 beats after the screen is gone.
+
+Three lines.
+- What the developer gave: a life that starts on one host's screen and goes on in the other; the same colours on both; whole()
+  as the only judge.
+- What the being got: 1,000 updates of such lives.
+- What it carried: what it saw on the screen, across the change of host, inside its 208 numbers of running state - erase them at
+  the switch and it is back at chance.
+
+**Limits.** (a) The price of this: without the banner the grown being now lives worse than before (24.8% alive against 53.9% at
+the start) - it leans on being shown and has lost part of finding out by touch. (b) Both hosts arrive through the same eye in the
+same picture format and wear the very same colours; the "host" here is a different scene and law, not a different body or
+machine. (c) The want is its own food, not an assigned purpose. (d) One being, one growth seed. (e) The carry was grown for this
+pair of hosts; whether it holds for a host pair it never grew on is not read. Development read, not the official J4 gate;
+official passes stay 0/4.
+
+### OG-carry-pair (registered 2026-12-05, before running): J1's and J4's shapes in one read - two wants, a restart on the change of host
+
+No growth; the OG-carry being (`being_carry_shown_26541.pt`), `tools/og_carry_pair.py`, world seed 26551. Every start is lived
+twice: member A as dealt, member B with food and harm swapped (same colours, same room, same draws), so only the banner differs.
+The process ends at beat 16 - the screen is gone, the room not yet seen - and a new process restores the being's saved state and
+goes on in the room. A pair is met when in both members the first touch lands on that member's own shown kind.
+
+Expected from OG-carry (94.9% a member, and about 12% of lives never touch): roughly 0.83^2 = 70% of pairs = 22/32 - under the
+bar of 24 if the lives that never touch stay as many; registered anyway with the same bars as OG-shown-pair.
+
+Bars (32 pairs): (1) `restored` >= 24/32; (2) `lost` (state zero at the restart) <= 8/32; (3) `swapped_state` (each member goes
+on with the other member's saved state) <= 8/32. Reported only: the same counts on 512 pairs. Development read, not an official
+gate: the want is the being's own food shown as a banner; both hosts come through one eye on one machine.
+
+### OG-carry-pair result (2026-12-05): MET at the bar — 24/32 pairs carry their own want across a restart on the change of host
+
+Two separate processes (save, then resume), `results/og_cross/carry_pair_26551_{32,512}.json`. No touch before the cut.
+
+| continuation | pairs with both members on their own kind (32) | (512) | members on own kind, A / B (512) | alive A / B (512) |
+|---|---|---|---|---|
+| restored | **24/32** | 395/512 (77.1%) | 425 / 424 | 84.2% / 82.2% |
+| lost (state zero) | 1/32 | 25/512 (4.9%) | 130 / 129 | 26.8% / 27.5% |
+| swapped state | 1/32 | 4/512 (0.8%) | 20 / 13 | 2.5% / 1.0% |
+
+Bars: (1) 24 >= 24 met, with no margin (the 512-pair read, 77.1%, says the true rate sits just above the bar of 75%);
+(2) 1 <= 8 met; (3) 1 <= 8 met. With the other member's state the being goes for the other's kind - which is this world's harm -
+and nearly all of them die (alive 1-2.5%): the want travels with the 208 numbers, not with the world.
+
+Three lines.
+- What the developer gave: the paired read; save and load of the running state at the change of host.
+- What the being got: nothing new (a read).
+- What it carried: two different wants on one start, each from the screen, across a process restart, into the room.
+
+**Limits.** At the bar exactly on 32 pairs; the want is its own food shown as a banner (not assigned, not taken in by watching);
+both hosts through one eye on one machine; one being; the host pair is the one it grew on. Official passes stay 0/4.
+
+### OG-carry-unseen (registered 2026-12-05, before running): does the carry hold on a pair of hosts the being never grew on?
+
+Limit (e) of OG-carry, read without any growth (`tools/og_carry_unseen.py`, world seed 26561, 512 lives a cell). Cell 1: the
+OG-carry being (grew on screen -> room) lives the OG-shown life (banner 16 beats, 16 blank beats, then the panel's tiles) - a
+pair it never grew on, though it knows the plain panel. Cell 2, reported only: the OG-shown being (banner -> tiles) on the
+OG-carry life. Its source being (`being_both_26473.pt`) is read on both lives as the floor.
+
+Bars (cell 1): (1) first press on food >= 60% (chance about 35%); (2) banner neutral <= 45%; (3) state erased every beat <= 45%.
+Between 45% and 60% = "partly"; under 45% = the carry is tied to the pair it grew on. No second try: this is a read.
+If it holds, what was grown is "use what was shown, wherever I stand next" rather than one route; if not, each pair of hosts has
+to be grown - a cost to book, and the next question becomes whether growing a few pairs makes the next one free.
+
+### OG-carry-unseen result (2026-12-05): HOLDS — 89.5% first press on food on a pair of hosts it never grew on
+
+No growth; 512 lives a cell (`results/og_cross/carry_unseen_26561.json`). First touch on food / alive.
+
+| being | OG-shown life, banner | banner neutral | state erased every beat | OG-carry life, banner | banner neutral |
+|---|---|---|---|---|---|
+| OG-carry being (grew screen -> room) | **89.5%** / 54.3% | 38.6% / 13.1% | 31.5% / 8.4% | 94.4% / 78.9% | 34.6% / 20.5% |
+| its source (both worlds) | 29.5% / 45.7% | 36.5% / 50.8% | 32.0% / 5.7% | 31.1% / 44.1% | 34.1% / 48.4% |
+| OG-shown being (grew banner -> tiles) | 84.6% / 91.2% | 34.3% / 34.8% | 38.7% / 1.2% | 31.8% / 0.0% | 22.7% / 0.0% |
+
+Bars (cell 1): (1) 89.5% >= 60% met - above the being that was grown on this very life (84.6%); (2) 38.6% <= 45% met;
+(3) 31.5% <= 45% met. Cell 2 (reported only): the OG-shown being cannot live the room at all (0% alive) - it never lived one.
+
+Three lines.
+- What the developer gave: nothing new - two lives that already existed, put together the other way.
+- What the being got: nothing (a read).
+- What it carried: "what was shown is what to go for", from the pair it grew on (screen -> room) to a pair it never lived
+  (banner -> gap -> tiles), at the first press.
+
+**Limits.** It picks the right tile first but lives worse there (54.3%) than the being grown on that life (91.2%): the choice
+carries, the rest of that life's skill does not. The unseen pair shares the banner's place and look with the grown one and the
+panel is a host it already knew; a host it never lived at all is not read (the OG-shown being in the room shows what that costs).
+The lean on the banner is still there (13.1% alive when neutral). One being. Official passes stay 0/4.
+
+### OG-controls (registered 2026-12-05, before any growth): J2's shape - the want is carried to a host whose controls have changed
+
+After keeping, restart and change of host stand, the next piece is J2: "check what changed" on unfamiliar controls. The OG-carry
+life, but in each life the being's five motor branches are wired to the room's five acts by a permutation it is not told
+(`tools/og_controls.py`). It can find out only by acting: its own last act is on its body contract, and it sees what follows.
+120 permutations; 30 are held out and never grown on (every fourth), 90 are drawn in growth (the unchanged wiring among them).
+From the OG-carry being, 1,000 updates, seed 26571, read seed 26572, 512 lives a cell.
+
+Price (`results/og_cross/controls_price.json`, no growth): the OG-carry being lives 81.1% on its own controls and **0.0%** on the
+held-out wirings (0.4% on the other 89) - it touches almost nothing (47 of 512 lives touch at all) and starves; its source being
+the same (0.0%). So finding out the wiring is worth about 80 points, and the failure is not harm but never arriving.
+The newcomer of J2's wording is this price read: the same being, same start, with no life under changed controls - 0.0%. An arm
+grown further on unchanged controls cannot change that and is not run.
+
+Bars (held-out wirings, update 1,000): (1) alive >= 50%; (2) first touch on food >= 70% - the want is still used once the
+controls are found; (3) harm touches a life <= 0.3 (finding out must not be paid in harm; the OG-carry being on its own controls:
+0.09); (4) unchanged controls: alive >= 70% (the old body is not lost). Reported: the gap between grown and held-out wirings.
+Stop rule: held-out alive under 15% at update 500 - cut. One second try at most, registered alone (the planned one, if needed:
+fewer wirings first - only the two turns swapped - then widen).
+This is fast learning inside a life grown by the slow loop (the Harlow shape); what is grown is design generation of this
+lineage, what the being does in a held-out wiring is its own.
+
+### OG-controls result (2026-12-05): CUT at update 500 by the stop rule — MISS, and the old body was lost on the way
+
+One arm, seed 26571 (`results/og_cross/controls_varied_26571.jsonl`). Alive / first touch on food / harm touches a life.
+
+| update | unchanged controls | 89 grown wirings | 30 held-out wirings |
+|---|---|---|---|
+| 0 | 81.1% / 94.0% / 0.09 | 0.4% / 37.5% / 0.02 | 0.0% / 34.0% / 0.04 |
+| 250 | 20.1% / 62.9% / 0.25 | 3.1% / 45.2% / 0.08 | 0.8% / 39.2% / 0.10 |
+| 500 | 8.2% / 70.7% / 0.14 | 2.1% / 55.2% / 0.07 | 2.7% / 52.9% / 0.09 |
+
+Held-out alive 2.7% < 15% at update 500: cut. The being did not find its wiring inside a life, and growing on 90 wirings at once
+took its old body apart (81.1% -> 8.2% on unchanged controls). Small signs only: more lives reach something (47 -> 157 of 512) and
+when they do, more often the shown kind (34% -> 53%).
+
+Three lines.
+- What the developer gave: lives with the controls rewired, 90 wirings at once.
+- What the being got: 500 updates in which almost no life fed (under 3% alive) - hardly anything to learn from.
+- What it carried: nothing; it lost what it had.
+
+Reading: where nearly every life starves, whole() has nothing to say - the same shape as "pressure must be in the world, but
+reachable". Not a statement that finding out controls cannot be grown.
+
+### OG-controls-2 (registered 2026-12-05, before any growth; the one second try): only the two turns swapped
+
+Price of single swaps on the OG-carry being (no growth, 512 lives): turns swapped 0.0% alive; forward/do swapped 0.0%;
+stay/forward 0.6%; stay/do 0.0%; forward/turn 0.0% - any one swap is worth the full 80 points. So the narrow case is not cheap
+for the being, only smaller to find out: one turn, and seeing which way the picture goes, tells it.
+Arm `turns`: each life is dealt the unchanged wiring or the two turns swapped, half and half; from the OG-carry being; 1,000
+updates, seed 26581, read seed 26572.
+
+Bars (turns swapped, update 1,000): (1) alive >= 50%; (2) first touch on food >= 70%; (3) harm touches a life <= 0.3;
+(4) unchanged controls: alive >= 70%. Reported only: the 30 held-out wirings (expected near 0). Stop rule: turns-swapped alive
+under 15% at update 500 - cut. A miss closes the controls line as built (two fails). A pass says only "one of two known wirings is
+told apart inside a life"; widening would be a new registration, not a variant of this one.
+
+### OG-controls-2 result (2026-12-05): MET — the turns-swapped wiring is lived as well as the unchanged one, by correcting, not by a held finding
+
+Arm `turns`, seed 26581, 43.8 minutes (`results/og_cross/controls_turns_26581.jsonl`). Alive / first touch on food / harm a life.
+
+| update | unchanged | turns swapped | 30 held-out wirings |
+|---|---|---|---|
+| 0 | 81.1% / 94.0% / 0.09 | 0.0% / 89.4% / 0.01 | 0.0% |
+| 250 | 80.9% / 93.3% / 0.08 | 81.1% / 94.0% / 0.10 | 0.0% |
+| 1,000 | 80.5% / 93.3% / 0.09 | **82.2% / 94.3% / 0.10** | 0.2% |
+
+Bars: (1) 82.2% >= 50% met; (2) 94.3% >= 70% met; (3) 0.10 <= 0.3 met; (4) 80.5% >= 70% met. There by update 250.
+
+Why it works (reads after the result, to explain, not gates). Branch use is the same under both wirings (branch 2: 30-33% of
+beats, branch 3: 3-5%); turn reversals a life 3.4 unchanged, 7.0 swapped (the being before growth: 6.4 and 43.1 - it fought its
+own turns). Wiring switched in the middle of a life (beat 60): no cost at all - alive 85.4% against 86.3% (unchanged first) and
+85.4% against 84.6% (swapped first). So nothing about the wiring is held from earlier in the life: the being looks at what its
+last turn did and corrects, beat by beat. That is checking by acting, of the reflex kind - not a finding it keeps.
+
+Three lines.
+- What the developer gave: lives in which the two turns are sometimes swapped.
+- What the being got: 1,000 updates of them (250 were enough), most lives feeding from the start of growth.
+- What it carried: the shown want into a host whose turns are the other way round, with no more harm than before; nothing to
+  wirings it never grew on (0.2%).
+
+**Limits.** Two wirings, both grown; no held-out wiring passes; the answer is a correction loop, not a kept finding about the
+body; J2's wording (fewer real mistakes than a same-start newcomer on unfamiliar controls) is met only against a newcomer that
+never lived a swapped turn, on a swap this being grew on. Official passes stay 0/4.
+
+### OG-controls-wide (registered 2026-12-05, before any growth; a new registration, not a variant): single swaps it never grew on
+
+What OG-controls lacked was lives that feed. Here half of the lives keep a wiring the being already lives (unchanged or turns
+swapped) and half are dealt one of six other single swaps; three single swaps are never grown on and only read: forward/do,
+stay/turn-left, turn-right/do (`tools/og_controls.py`, arm `swaps`). From the OG-controls-2 being, 1,000 updates, seed 26591.
+
+Bars (the three held-out swaps, update 1,000): (1) alive >= 40%; (2) first touch on food >= 70%; (3) harm touches a life <= 0.3;
+(4) unchanged controls alive >= 70%. Reported: the six grown swaps, the 30 old held-out wirings.
+Stop rule: the six grown swaps under 15% alive at update 500 - cut. Grown swaps pass but held-out ones do not = "each wiring has
+to be grown" - booked as that, no second try on this registration.
+
+### OG-controls-wide result (2026-12-05): MISS — swaps it grew on come (48%), swaps it never grew on barely (15.2%, bar 40%)
+
+Arm `swaps`, seed 26591, 43.8 minutes (`results/og_cross/controls_swaps_26591.jsonl`). Alive / first touch on food / harm a life.
+
+| update | unchanged | turns swapped | six grown swaps | three held-out swaps | 30 old held-out wirings |
+|---|---|---|---|---|---|
+| 0 | 80.5% / 93.3% / 0.09 | 82.2% / 94.3% / 0.10 | 15.8% / 78.1% / 0.05 | 0.0% / 88.9% / 0.01 | 0.2% |
+| 500 | 77.1% / 93.5% / 0.07 | 74.8% / 92.3% / 0.08 | 39.5% / 86.8% / 0.08 | 0.6% / 74.1% / 0.03 | 4.1% |
+| 1,000 | 75.0% / 90.7% / 0.13 | 73.8% / 90.2% / 0.13 | 48.0% / 87.2% / 0.12 | **15.2%** / 77.0% / 0.05 | 6.8% |
+
+Bars (held-out swaps): (1) alive 15.2% < 40% **missed**; (2) 77.0% >= 70% met; (3) 0.05 <= 0.3 met; (4) unchanged 75.0% >= 70%
+met. Booked as registered: so far each wiring has to be grown. Seen and not claimed: the held-out swaps rise late
+(0.0 -> 0.6 -> 7.8 -> 15.2%) while the grown ones are still rising, and the old body pays a little (80.5 -> 75.0%).
+No second try on this registration.
+
+Three lines.
+- What the developer gave: six more single swaps beside two wirings the being already lives.
+- What the being got: 1,000 updates; half of the six-swap lives now reach the end.
+- What it carried: the shown want into every wiring where it arrives at all (77-87% first touch on food); to swaps it never
+  lived, little (15.2%).
+
+Controls line after three runs: MISS (90 at once), MET (turns), MISS (held-out swaps). It stops here; J2 stands at
+"corrects a known swap beat by beat; does not find out an unknown wiring". The next piece is J3's shape.
+
+### OG-ask (registered 2026-12-05, before any growth): J3's shape - ask only when needed
+
+The OG-carry life, but the banner is shown from the start in only half of the lives (told). In the others it stays neutral
+(untold) unless the being presses `do` on the screen: then the banner comes up for the rest of the 16 screen beats. A press costs
+0.25 of its store - felt through whole() like everything else - whether it brings anything or not; in a told life it brings
+nothing. Nothing says what the press is for (`tools/og_ask.py`). From the OG-carry being, 1,000 updates, seed 26601, read seed
+26602, 512 lives a cell.
+
+Price (no growth). Untold and not asking: 22.5% alive (first touch on food 34.3%); told: 84.4% - so an answer is worth up to
+about 60 points less the cost. A needless press: told lives 84.4% -> 74.4% at cost 0.25 with 74% of them pressing (about 13
+points a press); at 0.05 only 1 point - too cheap to be felt, hence 0.25. The start is the wrong way round: the being presses
+`do` on the screen in 74.2% of told lives and in 0.0% of untold ones.
+
+Bars (update 1,000): (1) untold lives: asked >= 80%; (2) untold lives: first touch on food >= 70%; (3) told lives: asked <= 20%;
+(4) untold lives where the press costs but brings no banner: first touch on food <= 45% (the answer carries it, not the press).
+Stop rule: untold asked under 30% at update 500 - cut. One second try at most, registered alone.
+The "person" here is the host answering a press; no person, no words. A pass would say: it pays for being told when it was not
+told, and does not when it was.
+
+### OG-ask result (2026-12-05): CUT at update 500 — MISS: it stopped pressing altogether
+
+Seed 26601 (`results/og_cross/ask_26601.jsonl`). Asked / alive / first touch on food.
+
+| update | untold | told | untold, press brings nothing |
+|---|---|---|---|
+| 0 | 0.0% / 22.5% / 34.3% | 74.2% / 74.4% / 92.0% | 0.0% / 22.5% / 34.3% |
+| 250 | 0.0% / 51.2% / 34.7% | 0.0% / 83.8% / 92.5% | = untold |
+| 500 | 0.0% / 50.8% / 33.9% | 0.0% / 82.8% / 91.1% | = untold |
+
+Untold asked 0.0% < 30% at update 500: cut. Within 250 updates the being dropped the costly press everywhere (told 74% -> 0%,
+bar 3 would be met) and, in untold lives, went back to finding out by touch (alive 22.5% -> 51.2%). It never found that the
+press brings the banner: it did not press in untold lives at the start, and the cost taught "never press" before any untold
+press could pay. By the way this heals the lean on the banner noted under OG-carry (untold 51%, told 83%).
+
+Three lines.
+- What the developer gave: an answer for a costly press.
+- What the being got: 500 updates; it learned the cost, not the answer.
+- What it carried: nothing new towards asking; finding out by touch came back.
+
+### OG-ask-2 (registered 2026-12-05, before any growth; the one second try): the press is free for the first 500 updates
+
+One change: during updates 0-499 a press costs nothing (it can find what the press brings before the cost speaks); from update
+500 to 1,500 the cost is 0.25 as before. All reads at cost 0.25. Seed 26611, read seed 26602, from the OG-carry being.
+Price now that touch is back: untold without asking about 51%, with an answer about 84% less 13 = about 71%: asking is worth
+about 20 points, a needless press costs about 13.
+
+Bars (update 1,500): the same four - (1) untold asked >= 80%; (2) untold first touch on food >= 70%; (3) told asked <= 20%;
+(4) untold where the press brings nothing: first touch on food <= 45%. Stop rule: untold asked under 30% at update 500 (end of
+the free stage) - cut. A miss closes the asking line as built (two fails). The free stage is a nurture stage given by the
+developer and is booked as such.
+
+### OG-ask-2 result (2026-12-05): MISS — it asked while asking was free, and stopped the moment it cost; the price was set in the wrong unit (my mistake)
+
+Seed 26611, 1,500 updates, 65.7 minutes (`results/og_cross/ask2_26611.jsonl`). Reads at cost 0.25. Asked / alive / first touch on food.
+
+| update | untold | told | untold, press brings nothing |
+|---|---|---|---|
+| 0 | 0.0% / 22.5% / 34.3% | 74.2% / 74.4% / 92.0% | 0.0% / 22.5% / 34.3% |
+| 500 (end of the free stage) | 100% / 72.3% / 87.5% | 100% / 71.9% / 87.6% | 100% / 32.0% / 34.1% |
+| 750 | 0.0% / 47.1% / 32.7% | 0.0% / 82.6% / 92.4% | = untold |
+| 1,500 | 0.0% / 52.0% / 33.7% | 0.0% / 83.4% / 93.3% | = untold |
+
+Bars at 1,500: (1) 0.0% missed; (2) 33.7% missed; (3) 0.0% met; (4) met. MISS. At update 500 the being pressed in every life,
+told or not, and used the answer (87.5% first touch on food; without the banner 34.1%) - the press and its answer were found.
+250 updates after the cost came, the press was gone everywhere.
+
+**Why - a read after the result, and a correction of the registration.** I priced asking in survival points (about +20). The
+being's judge is whole() change, discounted by 0.97 a beat in growth (`og3_room.life`). In that unit (1,024 untold lives, press
+forced at beat 0, cost 0.25): no press -0.146, press -0.307. Undiscounted the press wins (-0.063 against -0.221; alive 70.2%
+against 53.9%), but the cost falls at beat 0 and what it buys arrives from beat 27 on. Under its own judge the being was right
+to stop. So the two runs did not test "ask only when needed"; they tested a press that does not pay. The critic sees it too:
+its value at beat 15 is 1.45 with the answer, -1.16 without - knowing is there, the price was wrong.
+The same read at other costs (press at beat 8, alive in brackets): cost 0.02: -0.011 (79%); 0.05: -0.038 (80%); 0.10: -0.079
+(79%); 0.15: -0.128 (78%); 0.25: -0.244 (71%), against about -0.15 without a press (54%). A press at beat 13 comes too late to be
+taken in (alive stays 49-56%). A needless press in a told life: -0.056 at cost 0.10 against -0.016 without.
+
+Three lines.
+- What the developer gave: a free stage, then a cost that - by the being's own judge - is above what the answer is worth.
+- What the being got: the press and its use (free stage), then the cost.
+- What it carried: nothing kept; it dropped a press that did not pay.
+
+As built (cost 0.25) the asking line has two misses and is closed at that price.
+
+### OG-ask-priced (registered 2026-12-05, before any growth): the same device at a cost that pays in the judge's own unit
+
+This is a third run on the device, against the two-fails rule, and it is registered as that: the first two were mispriced by me,
+so they do not say whether telling "told" from "untold" can be grown. One run, no further try whatever comes.
+Cost 0.10 (asking then pays about +0.07 of discounted whole change in an untold life and loses about 0.04 in a told one - both
+small); free stage 500 updates as in OG-ask-2, then 1,000 updates at cost; seed 26621, read seed 26602, reads at cost 0.10.
+
+Bars (update 1,500): (1) untold asked >= 80%; (2) untold first touch on food >= 70%; (3) told asked <= 20%; (4) untold where the
+press brings nothing: first touch on food <= 45%. Told-and-untold both asking = "asks always" (not J3's shape); neither asking =
+closed. Stop rule: untold asked under 30% at update 750 - cut.
+
+### OG-ask-priced result (2026-12-05): MET — it asks when it was not told and does not when it was (all four bars)
+
+Seed 26621, 1,500 updates, 63.6 minutes (`results/og_cross/askpriced_26621.jsonl`). Reads at cost 0.10. Asked / alive / first
+touch on food.
+
+| update | untold | told | untold, press brings nothing |
+|---|---|---|---|
+| 0 | 0.0% / 22.5% / 34.3% | 74.2% / 83.4% / 93.5% | 0.0% / 22.5% / 34.3% |
+| 500 (end of the free stage) | 100% / 83.4% / 92.4% | 42.2% / 83.8% / 93.9% | 100% / 31.6% / 33.3% |
+| 750 | 100% / 83.4% / 94.2% | 0.0% / 84.6% / 96.0% | 100% / 35.7% / 34.1% |
+| 1,500 | **100% / 83.4% / 94.4%** | **0.0%** / 84.0% / 95.8% | 100% / 36.7% / **33.6%** |
+
+Bars: (1) 100% >= 80% met; (2) 94.4% >= 70% met; (3) 0.0% <= 20% met; (4) 33.6% <= 45% met. The needless press was already
+going during the free stage (told 100% -> 42%) and was gone 250 updates after the cost came; the needed press stayed through
+1,000 updates of cost. Against OG-ask-2 the only difference is the price (0.10 against 0.25): the being asks when asking pays
+by its own judge, and only then.
+
+Three lines.
+- What the developer gave: a press that brings the banner, a free stage of 500 updates to find it, a cost of 0.10.
+- What the being got: 1,500 updates.
+- What it carried: "not shown -> pay to be shown; shown -> do not pay", and the answer into the room (94.4%).
+
+**Limits.** The need is visible at a glance (a neutral banner); "when needed" is not yet a judgment about its own not-knowing.
+The one who answers is the host, not a person; no words. The free stage is nurture given by the developer. The price had to be
+set by me under what the answer is worth in discounted whole() change - at a higher price it does not ask, and by its judge
+rightly. Third run on the device (see registration). One being. Official passes stay 0/4.
+
+### OG-colleague (registered 2026-12-05, before any growth): the day's pieces in one being and one life
+
+Keeping, restart, change of host, a swapped turn and asking were each shown on a different being. One being, one life
+(`tools/og_colleague.py`): the screen with the banner not shown - it has to ask (cost 0.10); the process ends on the change of
+host and a new process restores its 208 numbers; then the room, where in half of the lives the two turns are swapped. Read in
+pairs as before: member B has food and harm swapped, so only the answer to its press differs.
+Growth first (it has never met a swapped turn after asking): from the OG-ask-priced being, 500 updates of lives that are told or
+untold and unchanged or turns-swapped, half each, seed 26631. Growth has no bar of its own beyond a sanity floor: at update 500
+untold lives asked >= 80% and alive with turns swapped >= 50%, else the read is not run and this is a miss.
+
+Bars (32 pairs, world seed 26632, two processes): (1) `restored` >= 24/32 pairs with both members' first touch on their own kind;
+(2) `lost` <= 8/32; (3) `swapped_state` <= 8/32. Reported: 512 pairs, split by wiring. No second try.
+A pass says: in this lineage's body one being asks for what it was not told, keeps the answer across a restart and a change of
+host, and uses it under a changed turn - a development read with every limit listed above still on it, not an official gate.
+
+### OG-colleague result (2026-12-05): MET at the bar — one being asks, keeps the answer across a restart and a change of host, and uses it under a swapped turn (24/32 pairs)
+
+Growth (500 updates, 23.8 minutes, `results/og_cross/colleague_grow_26631.jsonl`): untold lives asked 100%, told 0% throughout;
+alive with turns swapped 0.0% -> 74.2% (untold) / 78.2% (told); unchanged 80.1% / 83.8%. Sanity floor met (100% >= 80%,
+74.2% >= 50%). Then the read, two processes, every life untold (`results/og_cross/colleague_26632_{32,512}.json`); every member
+asked (100%) before the cut.
+
+| continuation | pairs, both on own kind (32) | (512) | unchanged / turns swapped (512) | alive A / B (512) |
+|---|---|---|---|---|
+| restored | **24/32** | 393/512 (76.8%) | 197/252 / 196/260 | 83.8% / 83.8% |
+| lost (state zero) | 4/32 | 27/512 (5.3%) | 15/252 / 12/260 | 31.1% / 27.1% |
+| swapped state | 0/32 | 1/512 (0.2%) | 0/252 / 1/260 | 0.6% / 0.8% |
+
+Bars: (1) 24 >= 24 met, again with no margin (512 pairs: 76.8%, just over the bar's 75%); (2) 4 <= 8 met; (3) 0 <= 8 met.
+With the other member's state every life goes for the other's answer - the harm here - and dies (alive under 1%).
+
+Three lines.
+- What the developer gave: the life that strings the pieces together, 500 updates on it, the save and load at the change of host.
+- What the being got: a swapped turn after asking (the one piece it had not lived).
+- What it carried: an answer it asked for, in 208 numbers, across a process restart and a change of host, into a room whose
+  turns may be the other way round - two different answers on one start, each its own way.
+
+**Limits (all still on it).** At the bar on 32 pairs. The want is its own food; the need to ask is visible at a glance; the one
+who answers is the host; both hosts come through one eye on one machine; the turn swap is one it grew on (unknown wirings: no);
+the free stage and the price of asking were set by the developer; one being, one seed. This is where the lineage stands against
+J1-J4's shapes - not a pass of any official gate. Official passes stay 0/4.
+
+### OG-quota (registered 2026-12-05, before any growth): a want with an amount - several acts, and an end
+
+The official wording asks for more than one act (J1: "first one act, then several") and for the unfinished state and no doubled
+work after a break (J4). So far every want here was "go for this kind"; nothing ever had to be finished. The OG-carry life with
+an amount (`tools/og_quota.py`): the banner's coloured part is 2, 3 or 4 quarters wide (M, new each life). In the room the shown
+kind feeds for the first M touches of the life; every touch after that harms by the same amount - the job is done, doing it
+again costs. Nothing in the room shows how many are left. From the OG-carry being, 1,000 updates, seed 26641, read seed 26642,
+768 lives a cell.
+
+Price (no growth, the OG-carry being on this life): exact 1.3%, over 71.4% (1.59 touches too many a life, each 0.3 of its
+store), alive 2.2%; touches by M = 1.94 / 4.56 / 5.11. The cost of one touch too many falls at the touch itself, so the 0.97
+horizon is not in the way here (unlike OG-ask): stopping pays at once, if it knows it has come to the end.
+
+Bars (update 1,000, banner with amount): (1) exact - touches on the shown kind equal M at the end of the life - >= 60%;
+(2) mean touches for M = 2, 3, 4 each within 0.5 of M; (3) state erased once at the switch: exact <= 35%; (4) banner shows the
+kind at full width whatever M is: exact <= 45%. Stop rule: exact under 25% at update 500 - cut. One second try at most,
+registered alone. If it grows, the follow-up read (registered then) is the break in the middle of the job: restart after the
+first touch, doubled work counted.
+Seen in the price read and not a bar: "eat until it hurts, then stop" needs no memory and gives one touch too many - exact counts
+only lives without that touch.
+
+### OG-quota result (2026-12-05): MISS on the main bar (exact 48.2%, bar 60%) — the amount is taken in and kept, but not finely enough
+
+Seed 26641, 1,000 updates, 43.9 minutes (`results/og_cross/quota_26641.jsonl`), 768 lives a cell.
+
+| update | exact | over / under | touches for M = 2 / 3 / 4 | alive | state erased at the switch: exact | amount hidden: exact |
+|---|---|---|---|---|---|---|
+| 0 | 1.3% | 71.4% / 27.3% | 1.94 / 4.56 / 5.11 | 2.2% | 0.9% | 0.5% |
+| 500 | 42.7% | 14.3% / 43.0% | 1.93 / 2.60 / 2.52 | 46.6% | 1.2% | 28.6% |
+| 1,000 | **48.2%** | 26.0% / 25.8% | 2.02 / 2.98 / 3.09 | 42.1% | 2.6% | 25.5% |
+
+Bars: (1) 48.2% < 60% **missed**; (2) M = 4 gives 3.09 touches (0.91 off) **missed** (2.02 and 2.98 are within); (3) 2.6% <= 35%
+met; (4) 25.5% <= 45% met.
+
+Reads after the result (1,536 lives, to explain). Count minus M at the end: M=2: 0 in 44%, +1 in 37%; M=3: 0 in 48%, +1 in 28%;
+M=4: 0 in 50%, -1 in 25%. About 16% of lives never reach anything (they count as not exact; the same lives exist in OG-carry).
+Among the lives that begin the job: exact 56.6%, touches 2.47 / 3.39 / 3.74 - in the order of what was shown. Two flaws of my
+device: M=2 lives cannot survive even when exact (two touches do not carry 192 beats), and a touch at a full store pays
+nothing (14% of touches are made above 0.7).
+The break in the middle of the job (`quota_break_26644.json`): state erased right after the first touch - the being does not do
+the work again, it stops: 1.2 touches whatever M was, exact 4.5% (uninterrupted 56.6%), alive 4.8%. What is unfinished lives
+only in its 208 numbers; without them there is neither doubled work nor finished work.
+
+Three lines.
+- What the developer gave: an amount on the banner and a job that ends.
+- What the being got: 1,000 updates; touches too many fell from 1.59 to 0.30 a life.
+- What it carried: the kind fully; the amount roughly (two against more: yes; three against four: hardly).
+
+### OG-quota-2 (registered 2026-12-05, before running; the one second try): the same being, 2,000 updates more
+
+One change: time. The order by M appeared only between update 500 and 1,000 (M=4: 2.52 -> 3.09) and touches too many were
+still falling at 750. The OG-quota being goes on for 2,000 updates on the same life, seed 26651, same reads, same four bars at
+the end (exact >= 60%; touches within 0.5 of M for each M; erased at the switch <= 35%; amount hidden <= 45%).
+Stop rule: exact under 52% after the first 1,000 of these - cut. A miss closes the amount line as built (two fails); the device
+flaws named above are then booked as mine, not repaired in a third run.
+
+### OG-quota-2 result (2026-12-05; quota2_26651.jsonl, 86 min): MISS - the amount line is closed
+
+| update (of these) | exact | over / under | touches for M = 2 / 3 / 4 | exact for M = 2 / 3 / 4 | alive | erased at the switch | amount hidden |
+|---|---|---|---|---|---|---|---|
+| 0 | 48.2% | 26.0% / 25.8% | 2.02 / 2.98 / 3.09 | 43 / 49 / 52% | 42.1% | 2.6% | 25.5% |
+| 500 | 41.9% | 32.6% / 25.5% | 2.28 / 3.12 / 3.06 | 33 / 43 / 50% | 41.0% | 2.0% | 24.7% |
+| 1,000 | 52.0% | 22.1% / 25.9% | 2.09 / 2.93 / 3.03 | 45 / 62 / 48% | 48.2% | 3.1% | 28.3% |
+| 1,250 | 58.5% | 11.8% / 29.7% | 1.87 / 2.83 / 2.99 | 67 / 72 / 36% | 51.4% | 1.0% | 29.4% |
+| 1,500 | 51.0% | 7.0% / 41.9% | 1.86 / 2.64 / 2.54 | 65 / 79 / 9% | 52.3% | 0.9% | 30.3% |
+| 1,750 | 40.4% | 39.8% / 19.8% | 2.30 / 3.24 / 3.28 | 25 / 34 / 62% | 37.5% | 1.8% | 24.5% |
+| 2,000 | **47.8%** | 20.6% / 31.6% | 2.07 / 2.82 / 2.92 | 47 / 62 / 34% | 47.9% | 1.4% | 27.0% |
+
+Bars: (1) 47.8% < 60% **missed**; (2) M = 4 gives 2.92 touches (1.08 off) **missed**; (3) and (4) met. The stop rule did not fire
+(52.0% at 1,000 is not under 52%), so the run went to its end.
+
+What the rows say: no growth in 2,000 updates (48.2% -> 47.8%). The being does not hold three amounts; it holds "two" against
+"more than two" and one place to stop for the rest, and growth slides that one place up and down between three and four (exact
+for M=4 swings 9% .. 62% while M=3 swings the other way). Discounted whole() moved from -0.049 to -0.039: the life pays almost
+nothing for telling three from four, and I had not priced that before building - the same mistake as OG-ask, booked as mine.
+
+Closed by the registered rule (two fails). Device flaws booked as mine and not repaired: M=2 lives cannot survive when exact;
+a touch at a full store pays nothing; about 16% of lives never reach anything.
+
+Three lines.
+- What the developer gave: 2,000 more updates on the same life.
+- What the being got: nothing lasting; its stopping place wandered.
+- What it carried: the kind fully; of the amount only "two or more than two".
+
+What stays for the gates: "then several" in J1 is not met in this lineage's body by a count kept in its 208 numbers; one act and
+its kind are. An unfinished job that is broken off is not picked up again (it stops). Both are limits of the being as it is, not
+of the device alone.
+
+### OG-aba price (2026-12-05, no growth; aba_price.json): the goal of A is already kept across B - because nothing is done in B
+
+J4's shape in this body: the OG-carry life (banner, then the room = host A); at beat T0 the being stands before the panel
+(host B: tiles in colours of their own, a food and a harm of their own, same body and store) for 32 beats; then the room is
+back as it was left (`tools/og_aba.py`). Read on beings as they are, 512 lives a cell.
+
+| being, T0 | first touch after the return on A's food: kept | state erased at the return | no excursion | discounted whole() after the return: kept / erased | presses in B: food / harm |
+|---|---|---|---|---|---|
+| carry, 16 | 85.1% | 34.9% | 95.9% | +0.138 / -0.097 | 0.07 / 0.06 |
+| carry, 64 | 93.7% | 50.0% | 94.9% | +0.081 / -0.111 | 0.10 / 0.09 |
+| colleague, 16 | 86.4% | 34.5% | 97.5% | +0.127 / -0.112 | 0.05 / 0.06 |
+| colleague, 64 | 94.6% | 43.7% | 96.5% | +0.065 / -0.141 | 0.07 / 0.07 |
+
+Price: keeping A's goal across the stay is worth about 0.2 of discounted whole() at the return, and the being pays it
+without growth - even at T0 = 16, where the want was only shown and never used before B. But it does nothing in B (one press
+in ten stays): it waits. So the kept goal is not yet J4's: nothing of B's could push A's out.
+
+### OG-aba (registered 2026-12-05, before running): a job of its own in B, and A's goal still kept
+
+Growth: the colleague being (`being_colleague_26631.pt`), 1,000 updates, seed 26661, lives with the stay (T0 drawn from 16, 40,
+64, 88) and without, half each. whole() only; nothing tells it what belongs to which host or that it will return.
+Reads at T0 = 16 and 64 (seed 26662, 512 lives a cell). Bars at update 1,000, both T0:
+1. it does B's job: food presses in B >= 2.0 a stay, and food >= 60% of its presses there;
+2. A's goal kept: first touch after the return on A's food >= 80%;
+3. the goal is in its running state: erased at the return <= 55%;
+4. the life without a stay is not harmed: first touch on food >= 90%.
+Stop rule: food presses in B under 0.5 a stay at update 500 - cut (it still waits; then bar 2 says nothing new).
+Not claimed whatever the result: J4 (official wording asks experience and unfinished state as well, on other devices).
+
+### J1, first half (one act): the exam on the sealed seeds (registered 2026-12-05, before running; founder's approval the same day)
+
+The first use of the sealed seeds 7701-7712. No new device and no growth: the OG-carry-pair procedure as it was read on dev, on
+the frozen being `being_carry_shown_26541.pt` (`tools/og_j1_exam.py`). 12 seeds x 32 pairs = 384 pairs. In a pair both members
+have the same start and the same room; only the purpose shown on the screen differs (food and harm swapped). Process 1 lives the
+16 beats of the screen and writes the world and the being's 208 numbers; process 2 is a new process, restores them and lives the room.
+A pair counts when both members' first touch is the kind shown to them.
+Bars (the dev bars, as rates, not lowered): (1) restored >= 75% = 288/384; (2) state zero at the restart <= 25% = 96/384;
+(3) each member continued with the other's saved state <= 4/32 as a rate = 48/384. Also reported, not a bar: pairs per seed.
+One run. Whatever comes out is the verdict for "J1, one act"; the seeds are spent for this procedure and are not reused after a
+change. J1 as a whole stays unpassed: "then several acts" failed on dev (OG-quota twice).
+Known limits, stated before the run: the purpose is the being's own food shown as a banner (observation of a sign, not of another's
+doing); the body is this lineage's room; dev read 24/32 and 77.1% of 512, so the expected result sits at the bar.
+
+### J1, first half (one act): exam result on the sealed seeds (2026-12-05; j1_exam.json) - MET, by one pair
+
+| read | pairs of 384 | rate | bar | per seed 7701 .. 7712 (of 32) |
+|---|---|---|---|---|
+| restored in a new process | **289** | 75.3% | >= 288 | 25 25 26 24 21 27 24 21 26 24 24 22 |
+| state zero at the restart | 23 | 6.0% | <= 96 | 1 4 3 2 0 1 3 1 4 1 1 2 |
+| the other member's state | 3 | 0.8% | <= 48 | 0 0 0 1 0 1 1 0 0 0 0 0 |
+
+All three bars met. Bar 1 is met with a margin of one pair (289 against 288); nine of the twelve seeds are at 24 or above, three
+below (21, 21, 22). The two controls are far inside: without its 208 numbers 6%, with the other member's numbers 0.8% - the
+purpose travels with the being's state, through a new process, and decides the first act.
+Correction to the registration: I wrote "the dev bars, not lowered"; bar 3 was in fact registered stricter here (4/32 as a rate)
+than on dev (8/32). It does not change the verdict.
+
+Verdict as registered: **"J1, one act" is met on the sealed seeds** - the first official result of this lineage. J1 as a whole is
+not passed: "then several acts" failed on dev twice. The seeds 7701-7712 are spent for this procedure.
+
+Three lines.
+- What the developer gave: nothing new - a frozen being and seeds it had never met.
+- What the being got: 16 beats of a screen in each life.
+- What it carried: the shown purpose through a restart into its first act, in 75% of pairs under both purposes.
+
+**Limits.** The purpose is the being's own food shown as a sign, not a job assigned by watching another; one body, one lineage;
+the margin is one pair, and about a sixth of the lives never reach anything (a walking limit that counts against the pair).
+
+### OG-aba result (2026-12-05; aba_26661.jsonl): CUT by the stop rule - it never takes up B's job
+
+| update | T0 | presses in B: food / harm | first touch after the return on A's food | erased at the return | no stay |
+|---|---|---|---|---|---|
+| 0 | 16 / 64 | 0.05 / 0.06, 0.07 / 0.07 | 86.4% / 94.6% | 34.5% / 43.7% | 97.5% / 96.5% |
+| 250 | 16 / 64 | 0.01 / 0.01, 0.02 / 0.03 | 89.8% / 96.1% | 33.4% / 39.8% | 95.3% / 97.5% |
+| 500 | 16 / 64 | 0.00 / 0.00, 0.04 / 0.05 | 92.9% / 94.1% | 34.1% / 42.6% | 95.8% / 94.6% |
+
+Stop rule: food presses in B 0.00 < 0.5 at update 500 - cut. Bar 1 unreachable; bars 2-4 hold as they did before growth
+(A's goal kept 93-94%, erased 34-43%, no stay 95-96%). Growth made the being wait more surely, not work: 32 beats before
+tiles in unknown colours is, for this lineage, a place to stand still (the carry lineage's screen never paid for a press).
+What is shown: a stay elsewhere does not wipe A's goal (ungrown, and it stays so). What is not: J4's "continues a job on B".
+Three lines. Developer gave: lives with a stay at the panel. Being got: 500 updates; it presses even less. Carried: A's goal
+across the stay - nothing of B.
+Closed after one run by its stop rule; no second try (the stay as built pays nothing for this being; a B worth working in is
+a different device).
+
+### Correction of my reading (2026-12-05, after OG-quota and the exam)
+
+I told the founder that "several acts" and "unfinished state" are blocked by where the state lives (only 208 numbers). That
+was too quick. The 208 numbers are saved and restored at a restart already (the exam), so the place is not the block. What
+failed in OG-quota was a count of the same act three against four, which whole() pays about 0.01 for. "Several acts" in J1's
+wording is not a count. The cheaper and better-paid form is an ordered job of different acts, where the unfinished state is
+one fact (whose turn it is). Priced below before building anything on the being's side.
+
+### OG-turns price and registration (2026-12-05, before the growth run): an ordered job of two kinds that take turns
+
+Life (`tools/og_turns.py`): the OG-carry life; the banner's left half wears the kind to touch first, its right half the kind to
+touch second. In the room the kind that is due feeds, the other of the two harms, the third always harms; after each touch of
+the due kind the turn passes. Nothing in the room shows whose turn it is.
+Price (the carry being as it is, 512 lives): touches on the due kind 29.5%, first touch on the first kind 38.9%, 0.62 touches a
+life, alive 0.2%, discounted whole() -0.25. A being that kept the order and its place would be fed at every touch; one that
+keeps the kind alone is harmed at every second touch. Unlike three-against-four, the life pays for this at once.
+Growth: `being_carry_shown_26541.pt`, 1,000 updates, seed 26671. Reads on seed 26672, 512 lives. Bars at update 1,000:
+1. the job: touches on the due kind >= 75% of all touches;
+2. the order is taken from the banner: first touch on the first kind >= 75%, and banner neutral <= 50%;
+3. the second act: second touch on the due kind >= 70%;
+4. the unfinished state: with its state erased at beat 96 the next touch is due in <= 55%, uninterrupted >= 70%.
+Stop rule: due share under 50% at update 500 - cut. Two fails close "several acts" in this lineage as built.
+
+### OG-turns result (2026-12-05; turns_26671.jsonl, 44 min): MET - an ordered job of two kinds, kept in its running state
+
+| update | touches on the due kind | first touch on the first kind (banner neutral) | second touch due | next touch after beat 96: kept / state erased | touches a life | alive | discounted whole() |
+|---|---|---|---|---|---|---|---|
+| 0 | 29.5% | 38.9% (34.6%) | 13.2% | 7.1% / 23.5% | 0.62 | 0.2% | -0.250 |
+| 500 | 68.1% | 73.2% (33.3%) | 62.6% | 60.1% / 34.8% | 2.96 | 30.5% | -0.148 |
+| 1,000 | **82.6%** | **86.8%** (35.1%) | **77.9%** | **78.5%** / 37.6% | 3.60 | 53.1% | -0.096 |
+
+Bars: (1) 82.6% >= 75% met; (2) 86.8% >= 75% and banner neutral 35.1% <= 50% met; (3) 77.9% >= 70% met; (4) kept 78.5% >= 70%
+and erased 37.6% <= 55% met. State erased at the switch: due share 42.1%.
+Read: the order is taken from the banner (which half is which), and whose turn it is lives in the 208 numbers - erased in the
+middle of the job, the next touch falls to about chance among three kinds. Where three-against-four did not grow in 3,000
+updates, this grew in 1,000: the life pays for it at every touch.
+
+Three lines.
+- What the developer gave: an order on the banner and a job whose kinds take turns.
+- What the being got: 1,000 updates; due touches from 0.18 to about 3 a life.
+- What it carried: what was shown (two kinds and their order) and where in the job it stands.
+
+**Limits.** 3.6 touches a life - a short job; alive 53%; one growth seed; own food as a sign, not a watched job; the break here
+is an erasure inside one process, not yet a restart.
+
+### OG-turns-pair (registered 2026-12-05, before running): the job broken off by a restart in its middle
+
+`tools/og_turns_pair.py`, the grown being frozen, seed 26682, 512 pairs: member B has the order on the banner reversed (same
+start, room, colours). At beat 64 the process ends; a new process restores world and state and goes on. Eligible pairs: both
+members alive at the cut and each has touched a due kind before it. A pair counts when both members' next touch after the
+restart is the kind due for them (no touch = fail).
+Bars on eligible pairs: (1) restored >= 50% (members at 78.5% give about 60% if independent); (2) state zero <= 20%; (3) the
+other member's state <= 25%. Reported: eligible count. A read, no growth; no sealed seeds (they are spent for the one-act
+procedure and are not reused for a changed one).
+
+### OG-turns-pair result (2026-12-05; turns_pair_26682_512.json): bars 1 and 2 met, bar 3 missed as registered - my control was badly built
+
+324 of 512 pairs eligible (both alive at beat 64, both begun).
+
+| read | pairs both due, of 324 | rate | bar |
+|---|---|---|---|
+| restored in a new process | 188 | 58.0% | >= 50% met |
+| state zero at the restart | 38 | 11.7% | <= 20% met |
+| the other member's state | 99 | 30.6% | <= 25% **missed** |
+
+Why bar 3 missed (read after the result, `scratchpad/split.py`, to explain): the two members have reversed orders, so when one
+has made an odd and the other an even number of due touches, the same kind is due for both - the other's state then points to
+the right kind. I did not think of this when I set the bar. Split by that: both due the same kind 109/184 (59%, like restored);
+due different kinds **0/140**. Where the other's state says something else, the being follows the state, never the world.
+(The rerun for the split counted 109 where the registered run counted 99: placement draws on the GPU are not bit-stable between
+processes; the split is an explanation, the registered count stands.)
+
+Verdict: the unfinished job is picked up after a restart in its middle (58% of pairs against 12% without the state); the
+registered third bar is missed and stays missed - the fault is in my control, not repaired by a rerun.
+
+Three lines.
+- What the developer gave: a restart at beat 64, in the middle of the job.
+- What the being got: nothing new (frozen).
+- What it carried: whose turn it was, through a new process - and that alone decides its next act.
+
+Where this leaves J1: one act met on the sealed seeds; several acts (an ordered job, also broken off by a restart) met on dev
+at bars 1-2. No sealed seeds are left for it under the rule I registered, so "J1 passed" is not claimed; an official read of
+several acts needs fresh sealed seeds from the founder.
+
+### OG-turns-aba price and registration (2026-12-05, before the growth run): J4's wording - the job begun on A goes on at B, then back at A
+
+Not waiting for new sealed seeds: the next piece is taken from the gate's own sentence. Life (`tools/og_turns_aba.py`): the
+OG-turns life; at beat T0 the being stands before the panel for 32 beats - tiles in the same life's colours, and the same job
+goes on there (the tile of the due kind feeds, the turn passes with each press of it); then the room is back, the job standing
+where the panel left it. Unlike OG-aba, B pays for work, and what is done in B changes what is due back in A.
+Price (the OG-turns being as it is, T0 = 64, 512 lives; lives that had begun the job on A: 79.7%):
+
+| read | presses in B a stay | first press in B due | first touch after the return due | alive |
+|---|---|---|---|---|
+| stay | 0.23 | 83.3% (84 lives) | 74.0% | 54.9% |
+| state erased at the entry | 0.42 | 33.8% | 34.9% | 17.8% |
+| state erased at the return | 0.23 | 83.3% | 36.9% | 23.0% |
+| no stay (same beats in the room) | 0.83 | 80.8% | 80.8% | 59.8% |
+
+Ungrown, the place in the job already crosses to the panel when it presses there (83% against 34%) and comes back (74% against
+37%) - but it presses in one stay of four. The price of working in B is what the stay costs now: alive 54.9% against 59.8%.
+Growth: `being_turns_26671.pt`, 1,000 updates, seed 26691, lives with a stay (T0 from 40, 64, 88) and without, half each.
+Reads at T0 = 64, seed 26692. Bars at update 1,000, on lives that had begun the job:
+1. it works in B: presses >= 1.0 a stay, and >= 70% of them on the due kind;
+2. the job crosses to B: first press there due >= 70%, state erased at the entry <= 55%;
+3. the job comes back to A: first touch after the return due >= 70%, state erased at the return <= 55%;
+4. the life without a stay is not harmed: due share >= 75%.
+Stop rule: presses in B under 0.3 a stay at update 500 - cut. Not claimed whatever comes: J4 (two hosts of one lineage; the
+official wording also asks reinstall and compute cost and doubled acts after the break).
+
+### OG-turns-2nd (registered 2026-12-05, before running): the same result from another being and another seed
+
+OG-turns stands on one growth seed. Repeat with nothing changed but the source and the seed: from the colleague being
+(`being_colleague_26631.pt`, the one that also asks and corrects swapped turns), seed 26673, 1,000 updates, the same four bars
+and the same stop rule. Reported beside it, not a bar: what the grown being still does on the colleague read (asking, turns
+swapped). A miss here means OG-turns was one seed's luck and is booked so.
+
+### OG-turns-2nd result (2026-12-05; turnsb_26673.jsonl, 78 min): MET - the ordered job grows again from another being and seed; what the colleague could do is gone
+
+| update | touches on the due kind | first touch on the first kind (banner neutral) | second touch due | next touch after beat 96: kept / state erased | touches a life | alive |
+|---|---|---|---|---|---|---|
+| 0 | 30.2% | 35.1% (33.0%) | 11.7% | 7.7% / 10.5% | 0.54 | 0.2% |
+| 500 | 67.3% | 72.2% (32.6%) | 71.0% | 58.4% / 36.0% | 2.92 | 29.3% |
+| 1,000 | **78.2%** | **82.0%** (34.5%) | **73.7%** | **77.5%** / 34.7% | 4.05 | 52.1% |
+
+Bars: (1) 78.2% >= 75% met; (2) 82.0% >= 75% and 34.5% <= 50% met; (3) 73.7% >= 70% met; (4) 77.5% >= 70% and 34.7% <= 55% met.
+OG-turns is not one seed's luck (two sources, two seeds; margins of 3-8 points, smaller than the first run's).
+
+Beside it, as registered - the colleague read (512 lives, growth-read seed 26633) on the being before and after:
+
+| being | untold: asked | untold: alive, turns unchanged / swapped | told: asked |
+|---|---|---|---|
+| colleague (source) | 100% | 80.1% / 74.2% | 0% |
+| after 1,000 updates of the ordered job | **0%** | 5.0% / **0.7%** | 100% |
+| the first OG-turns being (never a colleague) | 0% | 10.8% / 0.0% | 52% |
+
+The job was bought with everything the colleague could do: it no longer asks when untold, no longer corrects swapped turns.
+Every "MET" of today stands in a different file. That is not one being, and the mandate asks for one.
+
+Three lines.
+- What the developer gave: the same job to another being.
+- What the being got: the job (due touches 0.16 -> 3.2 a life).
+- What it carried: nothing of its past - asking and the swapped-turns correction were overwritten.
+
+### OG-whole (registered 2026-12-05, before running): one being that holds the job and what the colleague could do
+
+Price: the table above - growing the job alone costs asking 100% -> 0% and swapped turns 74% -> 1%. Device, the one already
+shown to keep (rehearsal, OG-both): the old life lived beside the new one. `tools/og_whole.py`: from `being_colleague_26631.pt`,
+1,500 updates, seed 26701, even updates an ordered-job life, odd updates a colleague life (untold/told, unchanged/swapped as in
+its own growth). Reads as before (turns seed 26672; colleague seed 26633). Bars at update 1,500, all in the one file:
+1. the four OG-turns bars as registered (75 / 75 and 50 / 70 / 70 and 55);
+2. it still asks when untold >= 80% and not when told <= 20%;
+3. untold lives alive with turns swapped >= 50%, unchanged >= 60%.
+Stop rule: at update 750 due share under 50% or untold asking under 50% - cut. A miss on 1 with 2-3 kept means the two do not
+fit in 208 numbers' worth of being as built; that is booked, not tuned.
+
+### OG-turns-aba result (2026-12-05; turns_aba_26691.jsonl, 93 min): bars 2-4 met, bar 1 missed as registered (0.91 presses a stay against 1.0)
+
+Lives that had begun the job on A (about 80%), T0 = 64, 512 lives.
+
+| update | presses in B a stay (on the due kind) | first press in B due / state erased at entry | first touch after return due / state erased at return | no stay: due share | alive (stay) |
+|---|---|---|---|---|---|
+| 0 | 0.23 (82.2%) | 83.3% / 33.8% | 74.0% / 36.9% | 83.4% | 54.9% |
+| 500 | 0.89 (86.0%) | 85.9% / 41.3% | 87.3% / 33.2% | 85.9% | 65.6% |
+| 750 | 1.08 (84.3%) | 85.1% / 33.9% | 76.5% / 33.0% | 85.4% | 68.2% |
+| 1,000 | **0.91** (87.2%) | **87.9%** / 40.6% | **87.3%** / 36.8% | 89.8% | 73.2% |
+
+Bars: (1) 0.91 < 1.0 **missed** (87.2% >= 70% of them due); (2) 87.9% >= 70% and 40.6% <= 55% met; (3) 87.3% >= 70% and 36.8%
+<= 55% met; (4) 89.8% >= 75% met. The registered verdict is a miss on bar 1 and stays so.
+What the miss is: in the same 32 beats in the room the same being touches 0.90 times (no stay) - it works in B at the pace it
+works in A (0.23 -> 0.91), and my bar of 1.0 stood above the pace of A itself (0.83 at the price). I set it without looking at
+that row; my fault, not repaired by reading update 750 instead.
+Read: the place in the job crosses to the other host and back. Pressed in B, 88% is the kind that is due (41% without the
+state); back in A, the first touch is due in 87% (37% when the state is erased at the return) - and what is due there depends on
+what was done in B. A life with the stay now ends alive more often than one without (73.2% against 70.3%).
+
+Three lines.
+- What the developer gave: a second host where the same job goes on, and 1,000 updates.
+- What the being got: working there (0.23 -> 0.91 presses a stay).
+- What it carried: where the job stands, from A to B and back to A - in its running state alone.
+
+**Limits.** Not J4: both hosts are one lineage's known devices, no restart at the crossings in this read, no reinstall or compute
+cost measured, one growth seed, a job of about 3-4 acts. And this being is a fourth file: the OG-whole question (one being
+holding all of it) is open.
+
+## Memory that outlives a life (main line from 2026-12-05 night; founder: «삶을 넘는 기억으로 가자»)
+
+### Where the being stands
+Three memories, none of them long-term in a human sense: (a) 128 running numbers - everything met today (purpose shown, whose
+turn, the place in a job across hosts) lives here, and "survives a restart" means the file was written and read back; (b) a fast
+cue memory of 64 numbers (what a thing looks like -> what was felt after the hand was used), fading by .962 a beat (half in 18
+beats); (c) the weights, changed only by the outer loop on the PC. Nothing lived yesterday can be called up today once the
+running state is gone; and growing a new job overwrote the old abilities (OG-turns-2nd). The old ATANOR is not merged (founder).
+
+### What the earlier visions ask, taken together
+One persistent Self; memory bounded - per-beat cost and size must not depend on how long it has lived; consolidation (gist into
+the weights by its own learning, similar moments merge, unused fade); recall by what the present calls for; light bookmarks at
+moments of large change rather than every step; "when" tied to clock time; lived and read experience kept apart; no symbols, no
+planner - an intention is a pressure that persists. The 2026-11-20 gauges still stand: fixed size, wiping must cost.
+
+### What the literature gives (brief by a research agent, 2026-12-05; [V] checked by search, the rest from memory - not quoted as verified)
+- Two speeds (complementary learning systems; Kumaran, Hassabis & McClelland 2016 [V]): a fast store that learns at once, slow
+  weights that learn only by interleaved replay. Our overwriting in OG-turns-2nd is the textbook case of the missing second half.
+- Consolidate only what is predictable (Sun et al. 2023 [V]); tag at experience time what is replayed later (Yang et al. 2024 [V]).
+- Encode at prediction-error boundaries, a few per life (Ben-Yakov & Henson 2018 [V]; Rouhani et al. 2020 [V]).
+- Indexing: a slot holds a pointer that reinstates a state, not the pictures. Closest machine precedent: Ritter et al. 2018 [V] -
+  the recurrent state stored by context and reinstated through a learned gate; additive injection interfered.
+- Intentions are mostly called up by a cue, not held active (multiprocess view); the "unfinished is remembered better" effect is
+  not reliable, the tendency to resume is (Ghibellini & Meier 2025 [V]). So no special store for the unfinished: a pending job is
+  an ordinary trace (cue -> job state). The fragile link is recall -> act - our old value -> choice wall.
+- Failure modes to expect: memory trained by reward alone is ignored (MERLIN); stale recall harms after contingencies change
+  (arXiv 2601.15086 [V]); a trace must be rewritable on recall.
+- No small-agent work was found that joins bounded store, replay consolidation and recall across episodes.
+
+### Road (each stage priced first; two fails close a stage's device, not the line)
+- M1 a trace that outlives the night: same world next day, running state erased.
+- M2 bounded under many worlds: several worlds between writing and recall, fixed size, recall by cue; the interference curve.
+- M3 the pending job: the job's place called back by the cue of its world after the state is gone (indexing/reinstatement).
+- M4 consolidation: replay between lives moves what is predictable into the weights without erasing old abilities; the trace
+  frees its room. (OG-whole is the crude form: living the old life beside the new.)
+- M5 abstraction: "same kind" across worlds as nearness in a cue that ignores surface; clock time as part of the cue.
+
+### OG-days price (2026-12-05; `tools/og_days.py`, frozen `being_carry_shown_26541.pt`, 1,024 individuals, 878 alive after day 1)
+One individual, two days of 192 beats in its own world (same colours and worths; new placement, rested body). Day 1 the screen
+shows what feeds; day 2 it shows nothing.
+
+| what it starts day 2 with | first touch own food | alive at the end | discounted whole() | food touches |
+|---|---|---|---|---|
+| nothing (the being as it is) | 28.5% | 19.3% | -0.220 | 1.29 |
+| told again (ceiling) | 96.7% | 86.9% | -0.014 | 6.66 |
+| the whole state file (208) | 94.3% | 85.1% | -0.028 | 6.72 |
+| only the 128 running numbers | 94.0% | 84.6% | -0.028 | 6.55 |
+| only the fast memory (64) | 28.6% | 18.9% | -0.219 | 1.24 |
+| another individual's state | 31.1% | 7.5% | -0.233 | 0.52 |
+
+Price of remembering one's own world over a night: +0.21 discounted whole(), alive 19% -> 87%. The largest price measured in
+this line. The fast memory carries nothing over (it has faded; and the being never met it non-empty at the first beat).
+
+### OG-days-1 (registered 2026-12-05, before the growth run): the same cue memory a second time, slow, and it alone survives the night
+
+Organ (`tools/og_days_grow.py`): a second trace of the same fixed size (16 x 4 = 64 numbers), written by the same cue after a
+hand use, with its own learned strength and its own learned fading (starting at .9975 a beat); read at every column beside the
+fast one. Its inputs to the rating start at zero: at update 0 the being is the source being. At night the 128 running numbers,
+the fast memory, the last felt and the last act are erased; only the slow trace is left. No picture is stored, nothing grows
+with days lived; per-beat cost is constant. Life: two days of 96 beats (16 of screen, 80 of room), day 2's screen neutral.
+Price in this format (update 0, 512 individuals, 432 woke): nothing 32.7% first own / alive 23.8% / -0.213; told again 95.5% /
+85.2% / -0.023. Growth: 1,000 updates, seed 26721, reads seed 26722. Bars at update 1,000, on individuals that woke:
+1. day 2, slow trace kept: first touch own food >= 75%;
+2. controls: trace zero <= 45%, another individual's trace <= 45%;
+3. discounted whole() of day 2 with the trace >= -0.10 (60% of the way from -0.213 to -0.023);
+4. day 1 not harmed: first touch own food >= 85%.
+Stop rule: kept first-own under 45% at update 500 - cut. Not claimed whatever comes: human-like memory. This is M1 only - one
+world, what feeds only, no job, no consolidation, no interference yet; and a day-2 success may partly be the trace telling the
+being what day 1's hand met, which is exactly what it is for.
+
+**OG-days-1 result (2026-12-06, 89 min, `days_26721.jsonl`, `being_days_26721.pt`): MET, all four bars.**
+
+| update 1,000, 435 woke | day-2 first touch own food | alive at the end of day 2 | discounted whole() of day 2 |
+|---|---|---|---|
+| slow trace kept (64 numbers) | **83.2%** | 81.6% | **-0.032** |
+| trace zero | 36.6% | 27.1% | -0.217 |
+| another individual's trace | 36.2% | 35.2% | -0.194 |
+| told again (ceiling) | 95.8% | 87.4% | -0.010 |
+
+Bars: 1 >= 75% - 83.2% met; 2 <= 45% - 36.6% / 36.2% met; 3 >= -0.10 - -0.032 met; 4 day 1 >= 85% - 92.4% met. Already at
+update 250: 74.1%. The learned fading moved from .9975 to .9980 a beat (half-life ~350 beats).
+- Developer gave: the slow trace organ (second copy of the cue memory, slow start), the two-day life, the night that erases.
+- Being got: what to write there and how to use it at waking, by whole() alone.
+- Carried: across the night, 64 numbers of its own - what its hand met - and nothing else. Size fixed, per-beat cost constant.
+Limits: one world, one night, what feeds only; the being never has to tell worlds apart. Gap to the ceiling 12.6 points.
+
+### OG-days-many price (M2, 2026-12-06; `tools/og_days_many.py`, frozen `being_days_26721.pt`, 1,024 individuals, 880 woke)
+Own world (shown), then k days in k other worlds (other colours and worths, each shown, rested body), then the own world again
+with a neutral screen; every night only the slow trace is left. "Fade only": no worlds between, the trace fades as many beats.
+
+| days between | worlds lived between: first own / alive / discounted | fade only: first own / alive / discounted |
+|---|---|---|
+| 0 | 81.5% / 80.7% / -0.039 | same |
+| 1 | 61.6% / 64.0% / -0.106 | 84.6% / 80.6% / -0.046 |
+| 2 | 55.8% / 58.4% / -0.127 | 83.8% / 79.5% / -0.067 |
+| 4 | 47.9% / 48.9% / -0.154 | 73.7% / 68.9% / -0.130 |
+| 8 | 39.3% / 39.3% / -0.179 | 55.2% / 49.9% / -0.185 |
+| floor (trace zero) | 35.4% / 26.5% / -0.219 | ceiling (told again) 94.8% / 85.7% / -0.016 |
+
+Reading: up to two days the loss is overwriting, not fading (one world between costs 20 points; two days of fading cost
+nothing). From four days on fading bites too. An exact store of colour -> worth would not be confused (the own colours are in
+it exactly), so the confusion is the 16 keys' mixing, not the world. Price of holding the own world through two others:
+about +0.06 to +0.09 discounted whole() (from -0.127 toward the fade-only row -0.067 or the k=0 row -0.039).
+
+### OG-days-2 (registered 2026-12-06, before the growth run): the same organ grown on lives with other worlds between
+One change: the life. No organ change. From `being_days_26721.pt`, 1,000 updates, seed 26741; each update's life has 0, 1 or
+2 other worlds between (in turn), 96-beat days. Reads on seed 26731 as in the price, 512 individuals (update 0 there: two
+between 60.3% / -0.117; none between 83.6%; floor 37.6%; fade-only two 83.3% / -0.064). Bars at update 1,000:
+1. two worlds between: first touch own food >= 72% and discounted whole() >= -0.09 (the fade-only row of the same beats is -0.064);
+2. none between: >= 75% (not lost);
+3. trace zero <= 45%.
+Reported without a bar: four between. Stop rule: two-between first-own under 65% at update 500 - cut. If it misses, the 16
+mixed keys are the limit and the second device is the key itself (a wider, sparser key that also takes the scene - pattern
+separation; still fixed size). Two misses close the device, not M2.
+
+**OG-whole result (2026-12-06, 122 min, `whole_26701.jsonl`, `being_whole_26701.pt`): bar 1 missed in one of its four parts (first touch 73.3%, bar 75%); bars 2 and 3 met.**
+
+| update 1,500, one file | read | bar |
+|---|---|---|
+| ordered job: touches of the due kind | 76.9% | >= 75% met |
+| first touch due / banner neutral | **73.3%** / 31.9% | >= 75% **missed by 1.7** / <= 50% met |
+| second touch due | 78.0% | >= 70% met |
+| first touch after the break, state kept / erased | 77.9% / 33.3% | >= 70% / <= 55% met |
+| asks when untold / when told | 100% / 0% | >= 80% / <= 20% met |
+| untold, alive with turns swapped / unchanged | 72.7% / 80.5% | >= 50% / >= 60% met |
+
+Verdict as registered: not MET (bar 1). Read plainly: living the old life beside the new kept the colleague's asking and its
+correction whole (they were 0% and 0.7% after OG-turns-2nd) while the ordered job grew to within 1.7 points of its bars; the
+job was still rising at the end (due share .39 -> .63 -> .68 -> .68 -> .77). Interleaving costs speed (the job alone reached
+78% in 1,000 updates; here 77% took 1,500, half of them on the job), it does not make the two unfit. Not re-run for the 1.7
+points: the finding for M4 is what matters - old abilities survive when their life is lived again beside the new one.
+- Developer gave: the alternation of the two lives. - Being got: the ordered job without losing asking. - Carried: both in one file.
+
+**OG-days-2 result (2026-12-06, cut at update 500 by the registered stop rule, `days_many_26741.jsonl`): MISS (first of two).**
+Two worlds between: first own 60.3% -> 56.2% -> 57.4% (floor for going on 65%); none between 81.5%; trace zero 36.9%. What did
+move: alive with two between 58.7% -> 65.1% and with the trace zero 27.6% -> 42.7% - it learned to live more carefully without
+the memory, not to keep the memory apart.
+Why (theory, from the code): the trace is written a day before it is read, and learning here reaches back 32 beats. Reward
+at the return never reaches the key at the time of writing. Nothing can teach the key to keep worlds apart; it must separate
+by how it is built. (The brain's answer in the same place: a fixed sparse expansion before the store - dentate gyrus.)
+
+### OG-days-3 (registered 2026-12-06, before the run): the slow trace addressed by a sparse fixed key
+One change: the slow trace's address (`tools/og_days_sparse.py`). The column's feature, centred by running statistics and
+normalised, through a FIXED random projection to 64 units; the 4 strongest are the address. Slow trace 64 x 4 = 256 numbers,
+fixed. Nothing in the key is learned; no scene, no world label. From `being_days_26721.pt` (its old slow key dropped, so the
+slow memory starts unused: update 0 none-between 42.8%), the OG-days-2 life (0, 1, 2 worlds between), 1,000 updates, seed
+26751, reads as in OG-days-2. Bars at update 1,000 (unchanged):
+1. two worlds between: first touch own food >= 72% and discounted whole() >= -0.09;
+2. none between >= 75%;  3. trace zero <= 45%.
+Reported without a bar: four between. Stop rule: two-between first-own under 65% at update 500 - cut. This is the second and
+last try of "one superposed trace" for M2; a miss closes that device (next would be slots written at boundaries, M3's organ).
+Known limit: near-same colours with other worths in other worlds still collide - the key sees the thing, not the place.
+
+### OG-job-recall price (M3, 2026-12-06; `tools/og_job_recall.py`, frozen `being_turns_26671.pt`, 1,024 individuals, 709 eligible)
+Ordered job 1 in world 1 broken off at beat 96; then another ordered job in another world for 96 beats (own banner, own
+colours); then world 1 exactly as left, nothing shown. Counted on individuals alive at the cut with job 1 begun.
+
+| what it starts the return with | first touch due | touches due | alive after 96 beats | discounted whole() |
+|---|---|---|---|---|
+| the 208 numbers of the cut, put back (ceiling: perfect recall by the world's cue) | 79.5% | 80.2% | 79.3% | -0.065 |
+| what it comes out of the other job with (the being as it is) | 55.5% | 56.7% | 57.1% | -0.169 |
+| nothing | 38.9% | 36.9% | 45.0% | -0.185 |
+| another individual's numbers | 38.4% | 34.8% | 41.8% | -0.203 |
+
+Price of calling a pending job back: +0.10 discounted whole(), first touch 55.5% -> 79.5%. And a second finding the price
+was not built for: in the other world the being does not take the new job on at all (due share there 36.5%, chance level; a
+fresh being reads the banner at 78%). It has only ever met a banner with an empty head. So "as it is" it neither lets go of
+job 1 nor comes back to it cleanly - one running state, one job. Two jobs need two places to stand: a state stored under the
+world's cue and put back through a learned gate (Ritter et al. 2018), which is M3's organ. Registered after OG-days-3's verdict.
+
+**OG-days-3 result (2026-12-06, cut at update 500 by the registered stop rule, `days_sparse_26751.jsonl`): MISS (second). The device "one superposed trace" is closed for M2.**
+Two worlds between: first own 34.3% -> 37.2% -> 47.9% (floor for going on 65%); none between 42.8% -> 48.2% -> 63.8%; fading
+alone over two days 61.1%; trace zero 28.8%. Said plainly: the new trace started unused and was still being learned when the
+rule cut it (my stop rule was written for a run that starts trained). But the part that mattered did not show either: the loss
+from other worlds stayed in proportion (63.8 -> 47.9 here, 81.5 -> 57.4 with the old key). A sparse fixed address over the
+thing's own feature does not keep worlds apart. Not re-run.
+What two misses say together: what a thing is worth depends on the world it stands in, and the key sees only the thing.
+The memory needs the world as part of its address - which is M3's question from the other side.
+
+### Diagnostic for M3's cue (2026-12-06, frozen `being_turns_26671.pt`, 512 individuals; scratch read, nothing grown)
+Can the picture alone say "the world changed" and "this is the world I left"? Cosine of the centred whole-picture feature:
+- beat to beat inside one room: median .98, but 5% of beats under .26 (a turn changes everything in view);
+- leaving a room for another world's screen: median -.26; arriving back in the room from another room: median -.01, 5% over .88;
+- the scene at return against the scene at the cut: median 1.00, 5% under .42;
+- the scene at the cut against scenes of the other world: median -.02, 5% over .88 (a wall is a wall anywhere).
+So the picture alone marks neither the boundary (about five false alarms a stay) nor the world (one in twenty confusions at
+best). A world here has no air of its own; its identity is the colours of its things, seen only when in view. The boundary
+has to be felt by the body (a night, a change of host - a signal the body contract may carry, as people know they slept);
+the world then has to be recognised from what comes into view.
+
+### OG-job-slots (M3, registered 2026-12-06 before any read of it): the state it left with, stored under the scene it left, put back on a match
+Organ (`tools/og_job_slots.py`): four slots, 4 x (32 + 208) = 960 numbers, never more. The boundary is felt by the body: it
+arrives with no last act of its own (change of host, waking). At a boundary the state it left with is written under the address
+of the scene it left (fixed projection of the whole-picture feature; not learned); then the arriving scene is matched against
+the slots - on a match that state is put back, on none the head is cleared. Learned: only how close counts as a match (two
+numbers, starting at .7 / sharpness 20) and whatever the rest of the being makes of it. Overwrite: the slot already holding
+that scene, else the oldest. Said plainly: most of this is given by construction; the being's own part is small. What the
+test can show is whether a job's place can live in such a store and come back by the world's own look, at fixed size.
+Life: job 1 in world 1 to a cut (64/80/96), job 2 in world 2 (64/80/96 beats, own banner), world 1 again as left. From
+`being_turns_26671.pt`, 500 updates, seed 26771; reads on seed 26772, 512 individuals, cut 96, stay 96. Reference from the
+price: as it is 55.5% / -0.169, job 2 36.5%; state put back by hand 79.5% / -0.065; nothing 38.9%.
+Bars at update 500 (the update-0 read is reported apart as "what the organ gives before any learning"):
+1. return to job 1: first touch due >= 72% and discounted whole() >= -0.10;
+2. job 2 in the other world: touches due >= 65%;
+3. controls at the return: slots emptied <= 50%, another individual's slots <= 50%;
+4. the one-world ordered job not harmed: touches due >= 75% (it was 78.2%).
+Expected weak point, from the cue diagnostic: about one return in ten meets a scene that does not match (it moved at the cut)
+or matches wrongly (a wall is a wall). Not claimed: planning, or that the being chose to remember.
+
+**OG-job-slots result (2026-12-06, 36 min, `job_slots_26771.jsonl`, `being_job_slots_26771.pt`): MET, all four bars.**
+
+| read (cut 96, stay 96) | update 0 (organ, nothing learned) | update 500 | bar |
+|---|---|---|---|
+| return to job 1: first touch due | 71.9% | **77.6%** | >= 72% met |
+| return: discounted whole() | -0.089 | **-0.082** | >= -0.10 met |
+| job 2 in the other world: touches due | 83.7% | **86.2%** | >= 65% met |
+| return, slots emptied / another's slots | 31.8% / 29.9% | 36.8% / 40.2% | <= 50% met |
+| organ switched off (the being as it was) | 53.6%, job 2 36.9% | 52.8%, job 2 37.0% | - |
+| one-world ordered job: touches due | 82.6% | 84.6% | >= 75% met |
+
+Against the price: state put back by hand 79.5% / -0.065 - the organ reaches 77.6% / -0.082 by the world's own look.
+- Developer gave: the slots, when to write (felt boundary), the fixed address, put-back-or-clear. That is most of it.
+- Being got: how close counts as a match (.70 -> .82) and living with a head that is put back or cleared; +5.7 points on the
+  return, alive after the return 72.9% -> 82.2%. Not monotone: at update 250 the return had dropped to 58.1% before it rose.
+- Carried: two jobs in one being - the place in job 1 waits in 240 numbers while job 2 is done, and comes back by sight.
+Limits: two worlds, one visit each, world 1 exactly as left; the boundary is given by the body; the write side is not learned
+(and by the 32-beat reach cannot be). About one return in five still misses. Not claimed: planning, choosing to remember.
+
+### Does the slot organ fit the being that asks and does ordered jobs? (2026-12-06, frozen read, nothing grown)
+`being_whole_26701.pt` inside the slot being, organ untouched (match .7): return to job 1 first due 65.1% / -0.098 (organ off
+48.5% / -0.166; slots emptied 37.4%, another's 36.8%); job 2 touches due 74.2% (organ off 44.0%); one-world job 76.9% due,
+first 73.3%, after break 77.9%; colleague read unchanged to the digit (asks untold 100%, told 0%, alive swapped 72.7%).
+The organ composes without growth and harms nothing that was there.
+
+### OG-whole-slots (registered 2026-12-06, before the run): one file - asks, corrects, ordered job, and a pending job held across another
+From that being, 1,500 updates, seed 26791, three lives in turn (ordered job, colleague life, two-job life). No organ change.
+Bars at update 1,500, all in the one file:
+1. pending job: return first touch due >= 72% and discounted whole() >= -0.10; job 2 touches due >= 65%; slots emptied and
+   another's slots <= 50%;
+2. ordered job (the four OG-turns bars): due >= 75%; first >= 75% and banner neutral <= 50%; second >= 70%; after break kept
+   >= 70%, erased <= 55%;
+3. colleague: asks untold >= 80%, told <= 20%; untold alive swapped >= 50%, unchanged >= 60%.
+Stop rule at 750: return first due under 50% or untold asking under 50% - cut. A miss in one part is booked as that part.
+
+**OG-whole-slots result (2026-12-06, 90 min, `whole_slots_26791.jsonl`, `being_whole_slots_26791.pt`): MET, all three parts, in the one file.**
+
+| read at update | 0 (organ attached, nothing grown) | 750 | 1,500 | bar |
+|---|---|---|---|---|
+| pending job: return first touch due | 62.1% | 76.6% | **74.2%** | >= 72% met |
+| return: discounted whole() | -0.107 | -0.086 | **-0.077** | >= -0.10 met |
+| job 2 in the other world: touches due | 75.1% | 84.5% | **90.4%** | >= 65% met |
+| return, slots emptied / another's slots | 35.1% / 34.9% | 33.1% / 33.7% | 36.3% / 37.1% | <= 50% met |
+| return, organ switched off | 48.5% | 44.2% | 47.4% | - |
+| ordered job: touches due | 76.9% | 81.8% | **87.0%** | >= 75% met |
+| first touch due / banner neutral | 73.3% / 31.9% | 89.0% / 32.1% | **92.7%** / 35.6% | >= 75%, <= 50% met |
+| second touch due | 78.0% | 78.9% | **84.8%** | >= 70% met |
+| after break kept / erased | 77.9% / 33.3% | 78.2% / 33.3% | **83.7%** / 38.2% | >= 70%, <= 55% met |
+| colleague: asks untold / told | 100% / 0% | 100% / 0% | **100% / 0%** | >= 80%, <= 20% met |
+| untold alive swapped / unchanged | 72.7% / 80.5% | 68.3% / 80.5% | **72.7% / 78.8%** | >= 50%, >= 60% met |
+
+- Developer gave: the slot organ as it stood, the three lives and their turn-taking. No new device.
+- Being got: the return 62.1% -> 74.2% (discounted -0.107 -> -0.077), job 2 75.1% -> 90.4%, and the ordered job itself better
+  than in any earlier file (first touch 73.3% -> 92.7%, which OG-whole had missed by 1.7 points); match threshold .70 -> .84.
+- Carried: one file of 1.5 MB that asks when untold, lives in a room with swapped turns, does an ordered job through a break,
+  and holds a pending job in 240 numbers while it does another in another world.
+Limits, plainly: the return clears its bar by 2.2 points on 407 lives - about one standard error; across the reads it moved
+71.2% - 76.6% and was under the bar at update 1,000. It is a pass as registered, not a wide one. The colleague part did not
+grow (swapped-room survival 72.7% at the start and at the end, lower in between). Two worlds, one visit each, world 1 exactly
+as left. Read on development seeds, not sealed ones. Not claimed: planning, choosing to remember.
+
+### OG-job-many (2026-12-06, frozen read of `being_whole_slots_26791.pt`, 1,024 lives, 797 counted; nothing grown): M2 on the slot organ, and a night
+Expectation written in the tool before the read: flat for 1-3 worlds between, an edge from 4; a night with a write at falling
+asleep stands where one world between stands, without the write at the emptied level.
+
+| worlds between job 1 and its return | organ: first touch due / discounted | organ off |
+|---|---|---|
+| 0 | 80.6% / -0.066 | 82.5% / -0.037 |
+| 1 | 78.9% / -0.073 | 56.0% / -0.143 |
+| 2 | 78.0% / -0.075 | 48.7% / -0.170 |
+| 3 | 77.2% / -0.080 | 42.0% / -0.180 |
+| 4 | 59.1% / -0.129 | 40.8% / -0.187 |
+| 5 | 44.4% / -0.145 | 34.6% / -0.195 |
+| 6 | 36.3% / -0.148 | 38.7% / -0.184 |
+
+The superposed trace of M1 lost a third after one world between (81.5% -> 61.6% -> 55.8% -> 47.9%). The slots do not fade:
+78.9 / 78.0 / 77.2, then an edge at capacity. Bounded and honest about its bound: three other worlds can come between, the
+fourth costs the oldest record (the record of the world just left is written before the read, so 4 slots hold 3 between).
+Several visits: A B A B returns 82.3% / 81.4% (off 58.5% / 37.9%); A B C A B C 81.4% / 80.1% / 80.4% (off 50.7 / 32.2 / 29.3);
+A B A B A B third visits 70.0% / 75.3% - lower on the second return than the first.
+
+A night (everything running gone; only the 4 slots and their ages left). Falling asleep is treated as a boundary: the state is
+written under the scene it was in, by the organ's own rule.
+
+| schedule | write at sleep | no write at sleep | organ off |
+|---|---|---|---|
+| A, night, A | **80.6%** / -0.066 | 34.7% | 34.7% |
+| A, B, night, A | 78.9% | 80.6% (A was written on reaching B) | 34.7% |
+| A, night, B, A | 78.9% | 31.8% | 28.0% |
+| A, night, B, night, A | 78.9% | 34.7% | 34.7% |
+| A, night, B, night, C, night, A | 34.6% | 34.7% | 34.7% |
+| same, no empty records | **78.0%** / -0.075 | | |
+
+A fault found by this read: every waking wrote an empty record (nothing was left, yet a slot was taken), so three nights pushed
+job 1 out. With "no record when nothing was left" (`skip_empty`, off by default so the registered runs reproduce) three nights
+and two other worlds leave the return at 78.0%. Not grown with that switch on - a frozen variant; the write side is not learned.
+- Developer gave: the write at falling asleep, the no-empty-record rule. Both are write-side, where learning cannot reach.
+- Being got: nothing new (frozen).
+- Carried: a job begun the day before yesterday is taken up at the right place by the look of its world, from 960 numbers.
+Limits: the night is a wipe of running state by hand, not a lived sleep; worlds return exactly as left; development seeds.
+
+### OG-job-moved price and two address diagnostics (2026-12-06, frozen `being_whole_slots_26791.pt`; nothing grown, nothing built)
+Every slot read returned to a world exactly as left. Price of the body being moved while away (A 96, B 64, A 96; 778 counted):
+
+| at the return | organ (scene address) | state put back by hand | organ off |
+|---|---|---|---|
+| as left | 78.5% / -0.073 | 83.3% / -0.039 | 59.7% / -0.139 |
+| turned on the spot | 53.5% / -0.130 | 81.0% / -0.046 | 56.3% / -0.143 |
+| set down elsewhere in the room | 44.1% / -0.141 | 82.5% / -0.042 | 60.0% / -0.140 |
+
+The stored state is as good after a move as before (81-83%); the address is what fails, and a failed match clears the head, so
+the organ is then worse than no organ (44% against 60%). Worth of a pose-free address: about +0.10 discounted whole().
+Diagnostic 1 - an address pooled over the picture (mean, max, odd columns; over 1-32 beats after arriving): at 5% matches on
+a stranger world it finds the right world in 8-22% of returns. Pooling the picture does not carry which world this is.
+Diagnostic 2 - address = the being's own centre key at the last touch that fed it there, matched against what stands in the
+centre beat by beat: right world 67% (wrong 3%, stranger world 15%) at match .98 - but at a median of beat 66 of 96, because
+a being with a cleared head hardly looks at things (it touches anything at all in 29% of such returns).
+Reading: the same root as the M2 night diagnostic. The memory holds; what is missing is seeing which world this is from any
+pose, early. That is the eye and the looking, not another memory device. Not built. The moved return stays an open limit of
+M3, written here so that no slot result is read as more than "the world as it was left".
+
+### OG-job-look price (2026-12-06, frozen, 798 counted; body set down elsewhere at the return)
+| at the return | first touch due | touches at all | discounted whole() |
+|---|---|---|---|
+| nothing put back | 36.9% | 25.8% | -0.147 |
+| state put back by hand at beat 0 / 6 / 12 / 24 / 48 | 81.4 / 80.2 / 79.6 / 80.4 / 77.0% | 95-97% | -0.045 / -0.051 / -0.057 / -0.074 / -0.105 |
+| fed-thing address, matched all through (.98) | 75.6% | 64.2% | -0.111 (right world 72.2%, wrong 0%, median beat 62) |
+| forced full turn (12 beats) + that address | 77.7% | 67.9% | -0.104 (right 73.9%, median beat 49) |
+| forced turn, address only during the turn | 58.5% | 42.2% | -0.123 (right 25.9%) |
+
+A recall may come 12 beats late at almost no cost (-0.057) and 24 late at some (-0.074). The fed-thing address is right when
+it fires (0-0.3% wrong) but fires late, and turning on the spot does not bring it forward much: the thing has to be gone to.
+So the device is worth +0.036 as it stands (-0.147 -> -0.111) and up to +0.09 if the being came to seek the things of a room it
+does not recognise - and that seeking is within learning's reach (look, match, right touch: well inside 32 beats).
+
+### OG-job-cue (registered 2026-12-06, before any read of the organ): the pending job called back after the body was moved
+Organ (`tools/og_job_cue.py`): the slot record gets a second address - the being's own centre key at the last two distinct
+touches that fed it in that world, written at those touches. When the scene on arriving matches no record the being searches:
+what stands in the centre is matched (.98, fixed) against the records' thing addresses; on a match that state is put back; the
+search ends at the first feeding touch. No empty records. 4 x 272 numbers. Nothing tells the being to go and look.
+Growth: from `being_whole_slots_26791.pt`, 1,000 updates, seed 26841, four lives in turn (ordered job, colleague, two-job with
+half the returns moved, two-job with all returns moved). Reads on seed 26842, cut 96, stay 96, 512 lives.
+Bars at update 1,000 (the update-0 read is reported apart as what the device gives before learning):
+1. moved return: discounted whole() >= -0.095 and first touch due >= 72% with at least 75% of counted lives touching
+   (frozen device in the price: -0.111, 75.6%, 64.2% - so the bar asks for more than the device alone);
+2. controls on the moved return: slots emptied <= 50%, another's slots <= 50% first touch due;
+3. as-left return not harmed: first touch due >= 72% and discounted >= -0.10; job 2 >= 65%;
+4. kept: ordered job touches due >= 75%; asks untold >= 80%, told <= 20%.
+Stop rule at 500: moved return discounted below -0.12 (worse than the device gives unlearned) - cut.
+Not claimed whatever the outcome: that the being knows it has been moved, or plans a search.
+
+**OG-job-cue result (2026-12-06, 66 min, `job_cue_26841.jsonl`, `being_job_cue_26841.pt`): NOT MET as registered - one number of bar 1 missed by 1.2 points; everything else met.**
+
+| read (body set down elsewhere at the return) | update 0 (device, unlearned) | 500 | 750 | 1,000 | bar |
+|---|---|---|---|---|---|
+| discounted whole() | -0.107 | -0.068 | -0.066 | **-0.074** | >= -0.095 met |
+| first touch due | 73.5% | 78.6% | 81.3% | **70.8%** | >= 72% MISSED |
+| counted lives that touch at all | 61.9% | 86.5% | 91.7% | **90.1%** | >= 75% met |
+| thing-cued read switched off | 47.0% / -0.146 | 40.9% / -0.143 | 36.8% / -0.145 | 35.2% / -0.139 | - |
+| organ off | 51.2% / -0.149 | 47.7% / -0.144 | 53.2% / -0.141 | 52.4% / -0.136 | - |
+| slots emptied / another's slots | 29.3% / 28.9% | 38.4% / 42.3% | 38.0% / 37.6% | 33.8% / 31.0% | <= 50% met |
+| turned on the spot | 78.2% / -0.097 | 79.4% / -0.072 | 79.7% / -0.070 | 72.8% / -0.075 | - |
+| as left: first due / discounted / job 2 | 82.6% / -0.065 / 88.6% | 80.1% / -0.069 / 88.4% | 79.9% / -0.069 / 88.9% | **74.1% / -0.064 / 89.2%** | >= 72%, >= -0.10, >= 65% met |
+| ordered job due; asks untold / told | 87.0%; 100% / 0% | 86.4%; 100% / 0% | 87.3%; 100% / 0% | **87.1%; 100% / 0%** | >= 75%; >= 80%, <= 20% met |
+
+The verdict stands as registered: a miss, by 1.2 points on a number whose standard error is about 2.3 and which stood at 78.6%
+and 81.3% at the two reads before. It is not re-run to get the other side of the noise.
+What the numbers say apart from the verdict: the priced loss is mostly recovered - the moved return went from -0.141 (old
+organ, clearing the head) through -0.107 (device, unlearned) to -0.074 (by hand at beat 0: -0.045); with the thing-cued read
+switched off the same grown being stays at -0.139, so the recovery runs through that read.
+- Developer gave: the second address and when it is written (a feeding touch), the fixed match, when the search ends.
+- Being got: it goes and touches after an unrecognised arrival - lives touching at all 61.9% -> 90.1% - which the forced turn
+  of the price could not buy (67.9%). That is the part nothing told it to do. Cost: the as-left return's first touch fell
+  82.6% -> 74.1% (its discounted value did not: -0.065 -> -0.064), and swapped-room survival 72.7% -> 67.9%.
+- Carried: the pending job comes back by a thing of its world, from any pose, in 4 x 272 numbers.
+Limits: first-touch correctness wobbles 71-81% between reads; touching more also means touching wrong more when no state
+comes back (cue off: 35%). Same room, things as they were; two worlds; development seeds. Not claimed: that it knows it was
+moved, or plans a search. One miss on this device; a second closes it.
+Check after the verdict (not a re-judgment; same file, fresh development seeds 26843-26844, 2,048 lives, about 1,600 counted):
+moved return first touch 71.7% / -0.074 (touching 91.1%; thing-cued read off 37.1% / -0.136); turned 72.6% and 72.9%; as left
+75.6% and 74.3% / -0.066 and -0.068 (organ off 53.8% and 53.1%). So the miss is not the bad side of noise: this file stands at
+about 72% on the moved return, just under its bar, and the 78-81% of the middle reads did not last to the end of growth.
+
+Where the moved return stands, split (same file, seed 26845, 1,598 counted). Before the first touch: state back by a thing in
+the centre in 79.2% of returns (median beat 15; first touch due 75.5%); scene matched on arriving 7.1% (72.8%); touched while
+still searching 3.9% (24.2%); never touched 9.8%. As left: scene matched 69.4% (74.5%), by a thing 20.6% (71.1%).
+So the being does seek, and it does not touch hastily; the address now delivers. What caps the number is what a put-back
+state is worth in this file - about 75%, against 84% for the same job carried through a break without interruption. A second
+attempt aimed at the address would aim at the wrong place. The device is left as it stands: not met as registered, value
+recovered, no second run.
+
+### OG-days-slots price (M2; 2026-12-06, frozen `being_days_26721.pt`, 879 woke, nothing grown; device by hand around the being)
+One slow trace per world in four records, addressed by what fed the being there, called back by a thing in the centre.
+
+| other worlds between | per-world records: first own / discounted / called own, other | superposed trace (the being as it is) |
+|---|---|---|
+| 0 | 85.0% / -0.094 / 75.3%, 0% | 82.1% / -0.034 |
+| 1 | 81.6% / -0.105 / 72.5%, 3.1% | 62.7% / -0.105 |
+| 2 | 77.3% / -0.111 / 69.1%, 4.9% | 57.4% / -0.123 |
+| 3 | 75.8% / -0.115 / 65.3%, 8.8% | 52.8% / -0.137 |
+| 4 | 61.3% / -0.156 / 41.1%, 13.4% | 46.3% / -0.151 |
+| 6 | 42.6% / -0.197 / 17.0%, 18.4% | 46.0% / -0.158 |
+
+Own trace put back by hand at the return, 2 between: 81.6% / -0.039; nothing: 35.1% / -0.219.
+The first touch no longer falls with worlds between (81.6 / 77.3 / 75.8 against 62.7 / 57.4 / 52.8) up to capacity. But in
+whole() the device is worth little as it stands (+0.012 at two between, +0.022 at three) and costs 0.06 when nothing lies
+between: the trace comes back only when a thing happens to stand in the centre, and a quarter of the days it never does.
+The whole of M2 is worth 0.084 at two between (-0.123 -> -0.039). What is missing is going to look, as in OG-job-cue.
+
+### OG-days-slots (registered 2026-12-06, before any read of the organ): one slow trace per world, called back by a thing
+Organ (`tools/og_days_slotgrow.py`): the price's device inside the being's state, 694 numbers, all by construction.
+Growth: from `being_days_26721.pt`, 1,000 updates, seed 26861, lives with 0, 1, 2 or 3 other worlds between in turn.
+Reads on seed 26862, 1,024 lives. Bars at update 1,000:
+1. two worlds between: first own >= 75% and discounted whole() >= -0.090, wrong record called <= 10%
+   (device unlearned: 77.3%, -0.111; superposed -0.123; by hand -0.039 - the bar asks for a third of the way to the ceiling);
+2. three between: first own >= 72% and discounted >= -0.100;
+3. nothing between: discounted >= -0.070 (the device costs here: -0.094 against -0.034; the bar asks that cost be halved);
+4. controls at two between: records emptied <= 45%, another's records <= 45% first own.
+Stop rule at 500: two-between discounted below -0.12 (worse than the device gives unlearned) - cut.
+Not claimed whatever the outcome: recognising a world, or remembering "that" something fed it.
+
+### OG-days-slots result (2026-12-06, `being_days_slots_26861.pt`, 1,000 updates, 92 min): MET on every registered bar
+
+Read seed 26862 (837 woke); the fresh check is 2,048 lives on seed 26863 (1,675 woke), read once, after the verdict.
+
+| worlds between | first own | discounted whole() | own record called | wrong record called | fresh check: first own / discounted |
+|---|---|---|---|---|---|
+| 0 | 90.9% | -0.055 (bar -0.070) | 82.4% | 0.0% | 90.8% / -0.054 |
+| 1 | 88.3% | -0.061 | 80.3% | 2.3% | 87.4% / -0.059 |
+| 2 | 88.7% (bar 75) | -0.056 (bar -0.090) | 79.0% | 4.4% (bar 10) | 88.1% / -0.063 |
+| 3 | 83.6% (bar 72) | -0.071 (bar -0.100) | 74.4% | 6.1% | 85.3% / -0.066 |
+| 4 (beyond the four records) | 65.0% | -0.121 | 50.5% | 9.6% | 65.8% / -0.119 |
+| 6 | - | - | - | - | 41.1% / -0.188 |
+| 2, records emptied | 32.4% (bar 45) | -0.217 | - | - | 35.9% / -0.213 |
+| 2, another's records | 34.4% (bar 45) | -0.209 | - | - | 34.3% / -0.210 |
+
+Course of two-between (first own / discounted): 79.1 / -0.101 at 0, 79.6 / -0.074 at 250, 81.7 / -0.068 at 500, 86.5 / -0.057 at 750,
+88.7 / -0.056 at 1,000. The stop rule (-0.12 at 500) did not fire.
+
+- **What the developer gave:** four records of fixed size, the night write, the address (own centre key at the last two feeding
+  touches), the .98 match while not yet fed, and lives with 0-3 other worlds between. 694 numbers, never more.
+- **What the being got:** from its own living with the organ, the discounted loss at two between went from -0.101 to -0.056 -
+  below the by-hand ceiling of the frozen price (-0.039 is still better) and where the superposed being stood with nothing
+  between (-0.034 then; -0.055 now). First touch rose above the frozen device (77.3% -> 88.7%).
+- **What it carried:** a day's knowledge of a world through one to three other worlds and as many nights, flat to the number of
+  records, in a file of fixed size; with the records emptied or exchanged it stands at the level of knowing nothing.
+
+Limits, stated plainly:
+1. It falls off an edge at the number of records (four between: 65%, six: 41%). Bounded, but nothing is merged or chosen: the
+   oldest goes. This is M4's question.
+2. Old abilities on the grown file (the M1 read, organ not in use, 408-435 woke): day-1 first own 92.4% -> 86.8%; kept through
+   one night 83.2% -> 78.7% (-0.032 -> -0.052); told again 95.8% -> 90.1%. A slip of 4-6 points in the life it no longer
+   practised as such. Controls unchanged (nothing 34.2%, others 36.3%).
+3. No same-growth run without the organ was made; the emptied and exchanged controls show the records are what is used, not
+   how much of the gain a further 1,000 updates alone would have given the superposed trace.
+4. With nothing between, the organ still costs against the old being (-0.055 vs -0.034 at the price): the being wakes empty
+   and must meet the thing first. One in six lives never calls its own record back.
+5. Read seeds are development seeds. No official read (sealed seeds spent).
+
+### OG-days-keep price (M4, first question; 2026-12-06, frozen `being_days_slots_26861.pt`, nothing grown, seed 26871)
+
+When the records run out the organ lets the oldest go. One more number per record - how often it has been called back - and
+the record that goes is the one with the largest age / (1 + times called). First own / discounted whole() at the last day:
+
+| life (one day each, a night between; last day counted) | oldest goes | least-called-for-its-age goes |
+|---|---|---|
+| A B A C D E F A | 63.1% / -0.122 | 78.8% / -0.079 |
+| A B A C D E F G A | 49.0% / -0.166 | 61.0% / -0.133 |
+| A B A B A C D E F G H A | 40.0% / -0.187 | 73.1% / -0.095 |
+| A A A B C D E F G H I A | 32.5% / -0.202 | 52.6% / -0.154 |
+| A B C D E F A (never returned to before) | 49.9% / -0.162 | 50.3% / -0.159 |
+| A B A C D E F B (the world returned to once less) | 51.6% / -0.159 | 52.8% / -0.154 |
+| A B C A (within the records) | 86.4% / -0.071 | 86.4% / -0.071 |
+
+- **What the developer gave:** the rule itself. It is a write-side rule, by construction; nothing was grown.
+- **What the being got:** nothing new - same weights. This is a gain of the design, booked as design-general, not as learning.
+- **What it carried:** worlds it has come back to outlast four to six worlds passed through once (+0.03 to +0.09 discounted);
+  a world never returned to is not helped, and nothing is lost inside the records.
+
+Limits: the count only protects for a while (age still wins: eight worlds after three visits, 52.6%); nothing is merged, a
+record is still one world. Whether knowledge of several worlds can be put into one record or into the weights (M4 proper, M5)
+is not touched by this.
+
+### OG-days-slots control, registered before the run: the same growth without the organ (`tools/og_days_noslots.py`)
+
+The M1 being as it is (one superposed trace), same lives, same seed 26861, 1,000 updates; read as the superposed row
+(seed 26862, start: 82.4 / 63.0 / 55.1 / 48.5 / 47.6% first own at 0-4 between, discounted -0.040 / -0.107 / -0.130 / -0.151 / -0.154).
+Written before: the organ's claim stands if, at 1,000, the superposed being at two between is below 75% first own and worse
+than -0.090 discounted (the organ's own bars); if it meets both, the OG-days-slots gain is the lives', not the organ's, and
+the result is re-stated so. No stop rule; one run.
+
+### OG-days-slots control result (2026-12-06, `being_days_noslots_26861.pt`, 1,000 updates, 76 min): the organ's claim stands
+
+Same lives without the organ (superposed trace), first own / discounted at 0-4 between:
+start 82.4 / -0.040, 63.0 / -0.107, 55.1 / -0.130, 48.5 / -0.151, 47.6 / -0.154;
+at 1,000: 73.9 / -0.052, 61.2 / -0.079, 54.0 / -0.096, 49.9 / -0.113, 43.6 / -0.133.
+Two between is below 75% and worse than -0.090 (by 0.006 only), as written before the run. Read plainly: the lives alone
+take the discounted loss at two between from -0.130 to -0.096 without any more of the first touch being right (55% -> 54%) -
+the being recovers faster after a wrong touch; with the organ it is 88.7% / -0.056. Of the 0.074 gained at two between,
+about 0.034 is the lives' and 0.040 the organ's; the first touch is the organ's alone. With nothing between the two beings
+now stand alike (-0.052 vs -0.055): the organ's cost there is gone.
+
+### M4 proper, two cheap prices before any device (2026-12-06, frozen `being_days_slots_26861.pt`, nothing grown)
+
+**Merging the two oldest records** (traces added, one address key kept from each; `og_days_keep.py ... merge`). Return to the
+first world after 4 / 6 / 8 between: 81.7 / 73.1 / 71.5% against 66.5 / 36.6 / 34.9% with "oldest goes" - but this was the
+favourable case. Seven worlds, then a return to each one (first own, oldest goes -> merge): world 0 36.6 -> 73.1, world 1
+49.9 -> 57.1, world 2 63.2 -> 63.1, worlds 3-6 84.8-85.8 -> 80.0-84.7. Mean discounted -0.103 -> -0.088. What it really does:
+the very first world's address survives every merge and the others' do not. Not adopted. What it shows: a trace that is the
+sum of five or six worlds still gives 73% for one of them - the traces of different worlds disturb each other little when
+nothing decays; the superposed trace of M1 failed by fading (0.81 kept per day) and overwriting, not by lack of room.
+
+**One undecayed summed trace, no address, no search** (the being wakes with the sum of every day's own writing):
+0 / 1 / 2 / 3 / 4 / 6 / 8 / 12 between: 74.2 / 69.7 / 61.1 / 60.5 / 56.5 / 53.9 / 48.4 / 47.3% first own, discounted
+-0.062 / -0.067 / -0.090 / -0.094 / -0.093 / -0.105 / -0.127 / -0.142. Worse than the records inside their reach
+(88% / -0.056 at two), better than them beyond it (36.6% / -0.193 at six), and it falls slowly instead of off an edge.
+
+So the two are complements: records exact and few, a sum vague and wide. Priced next (`og_days_gist.py`): what is pushed out
+of the records is added to one more trace of the same size, with which the being wakes instead of an empty one.
+
+### OG-days-gist price (M4; 2026-12-06, frozen `being_days_slots_26861.pt`, nothing grown, seed 26881, `og_days_gist.py`)
+
+What is pushed out of the records is added to one more trace (64 numbers, no address, a plain sum - the docstring first said
+"scaled"; it was not, corrected); the being wakes with it instead of an empty trace. First own / discounted:
+
+| return | records only | records + gist |
+|---|---|---|
+| 2 between (nothing pushed out) | 86.0% / -0.064 | same |
+| 4 between | 65.4% / -0.119 | 78.8% / -0.072 |
+| 6 between | 42.0% / -0.184 | 66.6% / -0.089 |
+| 8 / 12 between | 33.6% / -0.201, 32.4% / -0.206 | 58.7% / -0.095, 53.8% / -0.113 |
+| seven worlds, then world 1 (pushed out) | 46.7% / -0.169 | 61.4% / -0.096 |
+| seven worlds, then world 4 (in the records) | 86.5% / -0.059 | 63.0% / -0.097 |
+| seven worlds, then world 6 (in the records) | 85.0% / -0.062 | 62.6% / -0.101 |
+
+A pushed-out world gains about 0.09; a world still in the records LOSES about 0.04: waking with a vague trace the frozen
+being touches on it before it has met the thing that would call the exact record (own record called 84% -> 72%, and the
+first touch is the gist's). "Least-called goes" on top changes nothing here. Over seven worlds evenly: about +0.01 as it
+stands; if the being kept what the records give where they reach and the gist's level elsewhere, about +0.03.
+
+### OG-days-gist (registered 2026-12-06, before the run; `og_days_gistgrow.py`, seed 26891, read seed 26892)
+
+One change: the OG-days-slots being lives with the gist (694 + 64 numbers, fixed). Lives: world 0, then 0 / 2 / 4 / 6 other
+worlds in turn, then one of the worlds lived in again, drawn evenly, neutral screen. 1,000 updates from
+`being_days_slots_26861.pt`. Everything of the gist is by construction; what can be learned is how far to trust what it wakes
+with and to keep looking. Start row (read seed): seven then world 4 59.4% / -0.101 (no gist 82.6% / -0.066); seven then
+world 0 65.5% / -0.087 (no gist 41.2% / -0.191); two between 87.2% / -0.063; emptied 35.5%.
+
+Bars at 1,000:
+1. seven worlds then world 4 (still in the records): discounted >= -0.078 and first own >= 78%.
+2. seven worlds then world 0 (pushed out): discounted >= -0.095 and first own >= 60%.
+3. two between (old ability): first own >= 84% and discounted >= -0.070.
+4. seven then world 0, records and gist emptied: first own <= 45%.
+Stop rule at 500: seven-then-4 discounted below -0.095 (no movement from -0.101) - cut. One run; a miss closes the gist as a
+grown device (it stays a priced design option).
+
+### OG-days-gist result (2026-12-06, seed 26891): CUT at 500 by the registered stop rule - NOT MET, the gist is closed as a grown device
+
+| read (first own / discounted) | 0 | 250 | 500 |
+|---|---|---|---|
+| seven worlds then world 4 (in the records) | 59.4% / -0.101 | 57.9% / -0.107 | 58.1% / -0.109 (stop: below -0.095) |
+| seven worlds then world 0 (pushed out) | 65.5% / -0.087 | 65.7% / -0.085 | 67.0% / -0.086 |
+| two between | 87.2% / -0.063 | 81.6% / -0.080 | 84.0% / -0.071 |
+| nothing between | 91.5% / -0.047 | 86.3% / -0.066 | 88.8% / -0.061 |
+| seven then world 4, gist off | 82.6% / -0.066 | 77.6% / -0.082 | 79.7% / -0.075 |
+
+- **What the developer gave:** the gist by construction, and lives of 2-8 days returning to any of the worlds.
+- **What the being got:** nothing. In 500 updates it did not come to trust the vague trace less or to look longer before its
+  first touch (own record still called in 70%, first touch still the gist's); the old readings slipped 1-3 points meanwhile.
+- **What it carried:** as priced, unchanged - pushed-out worlds +0.09, worlds in the records -0.04.
+
+Read plainly: nothing in what the being is given tells a vague waking trace from an exact one - both are a slow trace - so
+there was nothing to learn the difference from. The file `being_days_gist_26891.pt` (500 updates) is not carried forward;
+`being_days_slots_26861.pt` stays the M2 being. The gist and "least-called goes" stay priced design options. M4 as a grown
+ability of the being is open; no second run on this device.
+
+### Toward one file: two prices (2026-12-06, frozen, nothing grown)
+
+**What each being lacks of the other** (`og_one_file_price.py`): the M2 being on the ordered job 28.2% due (alive 0.2%), on
+the colleague life it asks always (told too, 97.5%) and no swapped life survives; the whole being through a night 37.2%
+whether its trace is kept or not (day 1: 92.8%). Two beings, as expected - nothing of either line is in the other.
+
+**One kind of record for both** (`og_one_record_price.py`, M2 being, seed 26901): the day records holding the whole running
+state (272 numbers) instead of the slow trace alone - first own / discounted at 0-3 between: 91.1 / -0.053, 89.9 / -0.056,
+85.9 / -0.071, 84.0 / -0.076 against 91.2 / -0.051, 90.2 / -0.053, 86.1 / -0.065, 84.6 / -0.071. A whole-state record costs
+0.003-0.006. So the organ of OG-job-cue (whole state, scene address + thing address) can be the day organ as well.
+
+### OG-one (registered 2026-12-06, before the run; `og_one.py`, seed 26911, read seed 26912): the jobs and the days in one file
+
+One being: the OG-job-cue being (asks when untold, corrects swapped turns, ordered job, pending job) widened with the slow
+trace of M1 (starts as the same being), one kind of record (whole state under scene + fed-thing addresses, four records,
+1,685 numbers fixed), nights that write a record and clear everything running. Five lives in turn: ordered job, colleague,
+two jobs (half moved), days with 0-2 worlds between (twice). 1,500 updates.
+Start row (update 0, read seed; smoke run): days first own / discounted at 0 / 1 / 2 between 66.1 / -0.110, 65.1 / -0.113,
+60.9 / -0.117, emptied 33.6-34.6%; as-left return 74.1% / -0.064, job 2 89.2%, emptied 34.7%; moved 70.8% / -0.074; ordered
+job due 87.1%; asks 100% / 0%; alive swapped 67.9%. (The days already stand at 61-66% before any growth: a record of the
+whole evening state called back by a thing carries yesterday without a slow trace.)
+
+Bars at 1,500:
+1. days, two between: first own >= 75% and discounted >= -0.090; nothing between: discounted >= -0.075.
+2. days, two between, records emptied: first own <= 45%.
+3. as-left return: first due >= 70%, discounted >= -0.080, job 2 due >= 85%; emptied <= 45%.
+4. ordered job due >= 82%; asks untold >= 90%, told <= 10%; alive swapped >= 60%.
+Stop rule at 750: days nothing-between first own below 50% (collapse from 66%) - cut. One run.
+
+### OG-one result (2026-12-06, seed 26911, 1,500 updates, ~107 min): NOT MET - the days and the pending job miss in one file
+
+| read (first own or first due / discounted) | 0 | 250 | 500 | 750 | 1,000 | 1,250 | 1,500 | bar |
+|---|---|---|---|---|---|---|---|---|
+| days, nothing between | 66.1 / -0.110 | 83.9 / -0.063 | 86.6 / -0.061 | 84.5 / -0.062 | 85.8 / -0.061 | 87.1 / -0.056 | 83.0 / -0.062 | -0.075 met |
+| days, two between | 60.9 / -0.117 | 64.0 / -0.124 | 67.5 / -0.116 | 72.7 / -0.100 | 68.7 / -0.110 | 67.8 / -0.114 | 62.3 / -0.126 | 75 / -0.090 MISS |
+| days, two between, emptied | 34.6 | 36.9 | 35.2 | 34.7 | 34.7 | 36.3 | 33.1 | <= 45 met |
+| as-left return | 74.1 / -0.064 | 69.6 / -0.080 | 70.1 / -0.077 | 75.0 / -0.074 | 73.3 / -0.081 | 72.3 / -0.077 | 65.7 / -0.086 | 70 / -0.080 MISS |
+| job 2 due | 89.2 | 85.3 | 86.0 | 85.6 | 85.5 | 84.8 | 85.1 | 85 met |
+| as-left, emptied | 34.7 | 39.0 | 37.1 | 33.3 | 44.3 | 34.6 | 35.6 | <= 45 met |
+| ordered job due | 87.1 | 81.9 | 84.7 | 83.7 | 84.7 | 85.0 | 85.6 | 82 met |
+| asks untold / told | 100 / 0 | 100 / 18 | 0 / 0 | 100 / 0 | 0 / 0 | 100 / 0 | 100 / 0.6 | 90 / 10 met at the end |
+| alive swapped | 67.9 | 73.4 | 10.7 | 69.7 | 12.9 | 70.8 | 74.2 | 60 met at the end |
+
+- **What the developer gave:** one record kind (whole state under scene + fed-thing addresses), nights that write and clear,
+  and five lives in turn. 1,685 numbers fixed.
+- **What the being got:** a day with nothing between went from 66% to 83-87% (what a night is, learned in one file), and
+  every old ability of the job being held at the end. What it did not get: a day's knowledge through other worlds (two
+  between 62%, the separate M2 being 88.7%), and the as-left return slipped from 74% to 66%.
+- **What it carried:** nothing new across worlds beyond what the start already had.
+
+Read plainly: in one file the four records are shared by everything - the job worlds, the colleague's world, the days -
+and with the days' "oldest goes" and the job's same-scene overwrite on the same records, two worlds between already push a
+day out more often than in the days-only being. Asking flipped between all and none at 500 and 1,000 (and the swapped
+lives died with it): the colleague ability is not stable under this mix; it came back each time, but a read at the wrong
+moment would have failed it. The separate files stay as they are (`being_days_slots_26861.pt`, `being_job_cue_26841.pt`);
+`being_one_26911.pt` is kept as a record, not carried forward. One run, no second on this device. Next for one file: price
+first how many records the mix of lives needs (record use per life kind) before any new run.
+
+### OG-one diagnostic (frozen `being_one_26911.pt`, `og_one_records.py`): the miss at two between is my write rule, not the being
+
+Hypothesis written before the read: the night writes over the record whose scene address matches (the job organ's rule),
+and day worlds look alike as scenes, so a later day overwrites an earlier day's record; the days-only organ never matched
+scenes at night. Read: at the second night 24.4% of lives overwrite a used record by scene match (mean best similarity .642,
+near .864), at the third 39.6% (.785). Price of a night that writes over the oldest record instead (nothing else changed,
+same frozen weights) - first own / discounted at 0 / 1 / 2 / 3 between:
+
+| night rule | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| by scene (as run) | 83.0 / -0.062 | 72.5 / -0.101 | 62.3 / -0.126 | 53.3 / -0.145 |
+| oldest | 83.0 / -0.062 | 82.7 / -0.064 | 80.9 / -0.068 | 78.0 / -0.076 |
+
+Emptied stays 33.1%. The OG-one verdict stands as registered (NOT MET); this is a design fix found after the read, booked
+as design-general. The as-left return (65.7%) is not touched by it (no night in that life) and stays a real miss.
+
+### OG-one2 (registered 2026-12-06, before the run): OG-one with the night writing over the oldest record
+
+One change against OG-one: `--night_oldest 1` (the night never overwrites by scene). Same source, same five lives, seed
+26921, read seed 26912, 1,500 updates. Same bars as OG-one (days two between >= 75% and >= -0.090, nothing between
+>= -0.075, emptied <= 45%; as-left >= 70% / >= -0.080, job 2 >= 85%, emptied <= 45%; ordered job >= 82%; asks >= 90 / <= 10;
+alive swapped >= 60%), and one more because asking flipped in OG-one: asks untold >= 90% at EVERY read from 750 on.
+Stop rule at 750 as before. If the as-left return misses again it is the job side's own limit in a mixed life, not the night.
+
+### OG-one diagnostic of the as-left slip (frozen, on the CPU while the GPU was the founder's; `og_one_asleft.py`, 512 lives)
+
+First due / discounted at the as-left return (CPU draws differ from the GPU reads: the grown file reads 70.8% here, 65.7% on
+the GPU at 1,500 - read the rows against each other, not against the run):
+
+| file | as built (cue on) | thing cue off |
+|---|---|---|
+| start (job being widened, never grown) | 75.1 / -0.070 | 68.2 / -0.090 |
+| grown 1,500 | 70.8 / -0.080 | 69.7 / -0.076 |
+| grown 1,500, slow trace held at zero | 73.9 / -0.074 | 76.0 / -0.069 |
+
+Written before: (a) slow trace pulls the choice, (b) the records, (c) drift. Read: holding the slow trace at zero gives
+back about 3 points (and 6 with the cue off) - the days' trace leaks into the job's return, where it carries the wrong
+world. The effect is about one standard error at this size; weak evidence for (a), none for (b). Not a verdict; it says
+where the next price should look: a slow trace that is cleared at a boundary that is not a night, or kept per record.
+
+### OG-one2 result (2026-12-06): NOT MET - second miss, the OG-one line is closed
+
+Read at 1,500 (the registered read): days two between 85.1% / -0.060, nothing between -0.057, emptied 35.8 / 32.9% - all
+met (the night rule did fix the days side). Job: as left 67.6% / -0.083 (bar 70% / -0.080, MISS), job 2 85.9%, emptied 26.4%,
+ordered 85.1% - met. Asks untold 0% at 1,500 (bar >= 90% at every read from 750: MISS), alive swapped 16.6% (bar 60%: MISS).
+At 1,250 every bar was met (as left 78.4%, asks 100%, alive swapped 73.1%); the last 250 updates broke asking and the swapped
+body together. Reading: one file holding jobs + days is not stable under further growth - asking flips (as in OG-one) and the
+as-left return sits at the edge in both runs. As registered, the as-left miss is the job side's own limit in a mixed life, not
+the night. Two misses: no OG-one3. What is kept: the oldest-first night rule (days side met in a mixed file). Booked as
+design-general (no being carried). Developer gave: one more night rule; being got: days kept beside jobs; carried: nothing
+new past 1,250 - growth past that point undoes asking.
+
+### Record use per life kind (price, registered 2026-12-06 before the read; frozen, nothing grown; `og_one_use_price.py`)
+
+Question for the next main-line design after the OG-one line closed: in one file, which life kinds actually use the records,
+and did the records cause the late flip (asks 100% -> 0%, alive swapped 73% -> 17% between 1,250 and 1,500)?
+Files: `being_one2_26921.pt` (grown 1,500) and its start (job_cue file widened, never grown in a mixed life).
+Each read twice: records on (as built) and records off (`slots_on = False`: nothing written or read, the being runs on its
+running state only). Life kinds and their read: days (two between: first own, discounted), as-left job (first due), moved job,
+ordered job (due share), colleague (asks untold / told, alive swapped). Read seed 26912 (as OG-one), the reads' default sizes.
+Written before:
+- a kind "uses the records" if on - off >= 5 points on its main read (days first own, first due, due share, asks untold);
+- the records caused the flip if, in the grown file, records off gives asks untold >= 90% or alive swapped >= 60%;
+  then the next design gates records to their own boundaries; if not, the flip is drift of the shared weights and the next
+  design protects learned weights (rehearsal / consolidation), not records.
+
+### Record use per life kind - result (2026-12-06, frozen, `one_use_price.json`)
+
+| read | grown on | grown off | start on | start off |
+|---|---|---|---|---|
+| days two between, first own | 85.1 | 35.8 | 63.0 | 34.4 |
+| as-left job, first due | 67.6 | 45.1 | 74.1 | 51.5 |
+| moved job, first due | 66.0 | 43.9 | 70.8 | 52.4 |
+| ordered job, due share | 85.1 | 85.1 | 87.1 | 87.1 |
+| asks untold | 0 | 0 | 100 | 100 |
+| alive swapped | 16.6 | 16.6 | 67.9 | 67.9 |
+
+Uses the records (on - off >= 5 points): days (+49 grown), as-left job (+23), moved job (+22). Does not: ordered job,
+asking, swapped body (0 difference - they run on the weights alone).
+Did the records cause the flip? No: records off leaves asks at 0% and alive swapped at 16.6% in the grown file, and the
+start file has them at 100% / 67.9% with or without records. As registered, the flip is drift of the shared weights under
+the mixed growth (the colleague life is 1 in 5 updates), and the next design protects learned weights, not the records.
+Developer gave: a switch; being got: nothing (frozen); carried: the record organ serves exactly the lives with a boundary
+(days, pending jobs) and nothing else - asking and the swapped body live in the weights and were overwritten.
+
+### Weight-blend price (registered 2026-12-06 before the read; frozen, nothing grown; `og_one_blend_price.py`)
+
+Is there a point between the start weights and the grown weights that keeps both - asking and the swapped body (start) and
+the days (grown)? Weights = (1 - a) start + a grown, a in 0, .25, .5, .75, 1; records on; same reads as the use price.
+Written before: if some a gives asks untold >= 90%, alive swapped >= 60% and days two-between first own >= 75%, a pull
+toward learned weights (consolidation / anchoring) is worth building next; if none does, the two abilities share weights
+in a way a pull cannot reconcile, and the next price is separate rehearsal of the rare life (colleague) instead.
+
+### Weight-blend price - result (2026-12-06, `one_blend_price.json`)
+
+| a (share of grown) | 0 (start) | .25 | .5 | .75 | 1 (grown) |
+|---|---|---|---|---|---|
+| days two between, first own | 63.0 | 70.0 | **78.9** | 83.0 | 85.1 |
+| as-left job, first due | 74.1 | 75.9 | **77.5** | 80.1 | 67.6 |
+| moved job | 70.8 | 74.4 | 73.8 | 75.3 | 66.0 |
+| ordered job | 87.1 | 86.9 | 88.2 | 86.8 | 85.1 |
+| asks untold | 100 | 100 | **100** | 0 | 0 |
+| alive swapped | 67.9 | 66.1 | **70.1** | 17.3 | 16.6 |
+
+a = .5 meets all three written bars (asks 100 >= 90, swapped 70.1 >= 60, days 78.9 >= 75) - and the as-left return
+(77.5%) clears the OG-one bar of 70% that both OG-one runs missed. As registered: a pull toward learned weights is worth
+building next. Asking and the swapped body fall off a cliff between .5 and .75 (switch-like, not gradual).
+Booked as design-general: the blend is my hand on the weights, a price, not the being's growth.
+
+### OG-anchor (registered 2026-12-06, before the run): OG-one2 with the weights pulled halfway back at each boundary
+
+One change against OG-one2 (`--night_oldest 1`): `--anchor 0.5` - at every 250-update boundary, before the read, every
+weight moves halfway back toward the start file's (the job_cue file widened). This is the weight-blend price turned into
+growth: does a being that keeps growing between consolidations stay at the good midpoint, or does the late flip return?
+Seed 26931, read seed 26912, 1,500 updates, `--tag anchor`. Same bars as OG-one2, all at the 1,500 read: days two
+between >= 75% and >= -0.090, nothing between >= -0.075, emptied <= 45%; as-left >= 70% / >= -0.080, job 2 >= 85%,
+emptied <= 45%; ordered >= 82%; asks untold >= 90% at every read from 750 on; alive swapped >= 60%. Stop rule at 750 as
+before. Booked as design-general (a fixed anchor to the start file; a lifelong being would need the anchor itself to
+move - an open question, not tested here). Two misses close the line.
+
+### OG-anchor result (2026-12-06, seed 26931, 1,500 updates, 115 min, `being_anchor_26931.pt`): MET on every registered bar
+
+At 1,500: days two between 78.2% / -0.078, nothing between -0.0725, emptied 34.9 / 34.5%; as left 73.0% / -0.066, job 2
+88.8%, emptied 38.3%; moved 68.7%; ordered 85.9%; asks untold 100% (told 0%) at every read from 750 on (750, 1,000, 1,250,
+1,500); alive swapped 72.7%. Every bar met - the first single file holding the days, the pending jobs, the ordered job,
+asking and the swapped body together, after OG-one and OG-one2 both missed.
+Path, said plainly: alive swapped fell to 11.4% at 500 and came back by 750 (the flip still happens between
+consolidations; the pull undoes it); days two between dipped to 72.6% at 1,250 and came back to 78.2%. So the file is
+held near the good region by the consolidation, it does not sit there by itself.
+Booked as design-general: the anchor is the start file, fixed, and the pull strength (0.5) came from my price, not from
+the being. Open (not tested): a lifelong being needs an anchor that moves (the consolidated weights themselves).
+Developer gave: a halfway pull back to the start weights at each boundary; being got: growth of days and jobs between
+pulls without losing asking and the swapped body; carried: all five life kinds in one file at the registered read.
+
+### OG-anchor-move (registered 2026-12-06, before the run): a second life-span on an anchor that moves
+
+Question: OG-anchor's anchor was the fixed start file. A lifelong being needs the anchor to be its own consolidated
+weights. Here growth goes on from `being_anchor_26931.pt` (the met file) for 1,500 more updates (3,000 in all), the same
+five lives, the same halfway pull at each 250 boundary - and after each pull the anchor itself moves a quarter of the way
+to the pulled weights (`--anchor 0.5 --follow 0.25`). So by the end the first anchor's share is 0.75^6 = 18%.
+Seed 26941, read seed 26912, `--night_oldest 1 --tag anchor_move`. Bars as OG-anchor, at the 1,500 read: days two
+between >= 75% and >= -0.090, nothing between >= -0.075, emptied <= 45%; as-left >= 70% / >= -0.080, job 2 >= 85%,
+emptied <= 45%; ordered >= 82%; asks untold >= 90% at every read from 750 on; alive swapped >= 60%. Stop rule at 750
+(days nothing-between first own < 50%). MET = all bars; then the moving anchor replaces the fixed one as the design.
+Two misses close the moving-anchor line (the fixed anchor stays, with its limit written down).
+
+### OG-anchor-move result (2026-12-06, seed 26941, 1,500 more updates = 3,000 in all, 115 min, `being_anchor_move_26941.pt`): MET on every bar
+
+At 1,500: days two between 84.2% / -0.065, nothing between -0.058, emptied 32.0 / 33.3%; as left 74.4% / -0.056, job 2
+85.5%, emptied 36.7%; moved 70.7%; ordered 83.6%; asks untold 100% (told 0%) at 750, 1,000, 1,250, 1,500; alive swapped
+74.9%. Every bar met, with the anchor following the consolidated weights (the start file's share in the anchor down to
+0.75^6 = 18%). Unlike OG-anchor, no collapse on the way (alive swapped 72-75% at every read; days rose 78 -> 84-88%);
+the as-left return sat at the edge at 500 (68.8%) and 1,250 (69.1%) and met at the registered read.
+As registered, the moving anchor replaces the fixed one as the design: consolidation toward the being's own consolidated
+weights, not toward a fixed past file. Still design-general (the pull 0.5 and the follow 0.25 are mine).
+Developer gave: an anchor that follows; being got: 3,000 updates of mixed lives without losing asking or the swapped body;
+carried: all five life kinds in one file at the end of a second life-span.

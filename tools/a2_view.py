@@ -21,7 +21,7 @@ if A3:
 else:
     seed, mirror = map(int, lay.split("_"))
 assert not 7701 <= seed <= 7712
-V2["on"] = True; RoomBody.default_cues = True; RoomBody.default_eye = EYE_H; VIEW.start(); n = 1
+V2["on"] = True; RoomBody.default_cues = True; RoomBody.default_eye = EYE_H; VIEW.start(int(os.environ.get("ATANOR_VIEW_PORT", "8768"))); n = 1   # a second being can be watched beside the first on other ports
 if A3:
     if S5:
         from tools.s5_space import layout_strong
@@ -31,15 +31,30 @@ if A3:
         rows, info, _ = a3_layout()
 else:
     rows, info = t_room(seed, bool(mirror))
-FREE = os.environ.get("ATANOR_FREE", "0") == "1"                        # FREE (founder 2026-11-29): let loose in an open space with nothing asked of it - no lack, no task, a few orbs it can push
+T0 = 0
+if os.path.exists(f"{path}/free_life.json"):                                # beats already lived in the free space by this copy
+    import json as _json0
+    T0 = int(_json0.load(open(f"{path}/free_life.json")).get("free_beats", 0))
+FREE = os.environ.get("ATANOR_FREE", "0") == "1"                      # FREE (founder 2026-11-29): let loose in an open space with nothing asked of it - no lack, no task, a few orbs it can push
 if FREE:
-    g_ = np.full((16, 16), "."); g_[0, :] = g_[-1, :] = g_[:, 0] = g_[:, -1] = "#"
-    g_[1, 1] = "w"; g_[1, 2] = g_[2, 1] = g_[2, 2] = "#"; g_[1, 14] = "f"; g_[1, 13] = g_[2, 14] = g_[2, 13] = "#"      # the world needs its springs to exist; they are walled off
-    rows = ["".join(r) for r in g_]; info = dict(x0=8.5, ys=8.5, layout="free", mirror=False); period = 10 ** 9
+    # founder 2026-11-30 ("애 심심하겠다. 더 다양한 활동 가능하게"): a wider space with places in it (pillars, a half wall with a gap, a nook) and
+    # more kinds of things that behave differently - all world physics, nothing scored, no lack, nothing told; what it does with them is its own
+    g_ = np.full((24, 24), "."); g_[0, :] = g_[-1, :] = g_[:, 0] = g_[:, -1] = "#"
+    g_[1, 1] = "w"; g_[1, 2] = g_[2, 1] = g_[2, 2] = "#"; g_[1, 22] = "f"; g_[1, 21] = g_[2, 22] = g_[2, 21] = "#"      # the world needs its springs to exist; they are walled off
+    for (yy_, xx_) in ((6, 6), (6, 17), (17, 6), (17, 17)):
+        g_[yy_, xx_] = "#"                                                      # four pillars
+    g_[12, 3:10] = "#"; g_[12, 14:21] = "#"                                     # a half wall across the middle with a gap
+    g_[18, 18:22] = "#"; g_[18:22, 18] = "#"; g_[19, 18] = "."                  # a nook in a corner, entered from the side
+    rows = ["".join(r) for r in g_]; info = dict(x0=12.5, ys=8.5, layout="free", mirror=False); period = 10 ** 9
+    from atanor_os.emerge import room3d_gpu as G3_
+    G3_.COLOR = torch.cat([G3_.COLOR, torch.tensor([[0.95, 0.88, 0.40], [0.90, 0.45, 0.75], [0.30, 0.25, 0.50], [1.00, 0.98, 0.80]])])   # 6 light ball, 7 wanderer, 8 lamp off, 9 lamp on
+    G3_.TOYS = (6, 7, 8, 9)                                                     # low things: the wall behind them is drawn (room_body render fix)
 torch.manual_seed(seed * 10 + mirror + 5)
 g = np.array([list(r) for r in rows]); H, W = g.shape
 f0 = tuple(int(v) for v in np.argwhere(g == "f")[0][::-1]); corners = [f0, (1, 1), (W - 2, 1)]
 B = make(rows, n, seed, 0.0 if FREE else V2["drain"]); O, Mi = being(B, n, path); w = B.w; G = Mi.going
+if os.path.exists(f"{path}/life.pt"):                                   # the same being goes on: its lived-but-unsettled memory comes back too
+    print("life restored; not put back:", Mi.load_life(f"{path}/life.pt") or "nothing", flush=True)
 NAME = (["정면 벽 너머 위쪽 (물은 아래쪽)"] * 3 if S5 else ["오른쪽 방 먼 구석 (물은 왼쪽 방 먼 구석)"] * 3) if A3 else ["다리 끝", "왼쪽 위 구석", "오른쪽 위 구석"]
 if A3:
     corners = [f0] * 3
@@ -53,29 +68,57 @@ def put(k):
 
 one = torch.ones(1, dtype=torch.bool, device=DEV); B.w.store[:] = 1.0 if FREE else 0.75; place(B, info); O.reset(one); Mi.begin(one); Mi.prev = None
 put(0); ORBS = []; VEL = []; pushes = 0
+TOY = []; lamp_flips = 0; knocks = 0
 if FREE:
     rs_ = np.random.RandomState(seed)
-    while len(ORBS) < 6:
-        c_ = (int(rs_.randint(3, 13)), int(rs_.randint(4, 13)))
-        if int(w.map[0, c_[0], c_[1]]) == FLOOR and c_ not in ORBS and c_ != (8, 8):
-            ORBS.append(c_); VEL.append(None); w.map[0, c_[0], c_[1]] = 4                      # an orb: a thing in the way that gives when pushed (seen as a green block)
+    # kind, how far a push carries it, whether it bounces off walls, whether it moves by itself, whether it is a lamp
+    KINDS = [(4, 2, False, False, False)] * 3 + [(6, 7, True, False, False)] * 3 + [(7, 3, False, True, False)] * 2 + [(8, 0, False, False, True)] * 2
+    for kd_ in KINDS:
+        while True:
+            c_ = (int(rs_.randint(2, 22)), int(rs_.randint(3, 22)))
+            if int(w.map[0, c_[0], c_[1]]) == FLOOR and c_ not in [d_["c"] for d_ in TOY] and abs(c_[0] - 12) + abs(c_[1] - 8) > 2:
+                break
+        TOY.append(dict(kind=kd_[0], c=c_, vel=None, roll=kd_[1], bounce=kd_[2], wander=kd_[3], lamp=kd_[4], cool=0)); w.map[0, c_[0], c_[1]] = kd_[0]
+    ORBS = [d_["c"] for d_ in TOY]
+CH = {4: "o", 6: "u", 7: "r", 8: "q", 9: "Q"}
 x = O(B.raw()); k = 0; t = 0; deaths = 0; got = [0, 0]; since = -1; waits = []
 while True:
     if t % period == 0:
         k = (t // period) % 3; put(k)
     p_was, h_was = w.pos.clone(), w.head.clone()
     act = Mi.choose(x); al = ~B.dead.clone(); f = B.step(act)
-    if FREE:                                                            # the orbs' own physics, nothing more: pushed by a body that walks or reaches into one, it rolls on a few cells
+    if FREE:                                                            # the things' own physics, nothing more (nothing here is scored or felt as lack)
         hq = float(w.head[0]); dx_, dy_ = int(round(np.cos(hq))), int(round(np.sin(hq))); px_, py_ = int(w.pos[0, 0]), int(w.pos[0, 1]); doing = int(B.hand[act[0]]) == 2 or int(B.legs[act[0]]) in (1, 5)
-        for j_, (ox_, oy_) in enumerate(ORBS):
-            if doing and (dx_ or dy_) and (ox_, oy_) == (px_ + dx_, py_ + dy_):
-                VEL[j_] = [dx_, dy_, 3]; pushes += 1
-            if VEL[j_]:
-                vx_, vy_, left_ = VEL[j_]; nx_, ny_ = ox_ + vx_, oy_ + vy_
-                if int(w.map[0, nx_, ny_]) == FLOOR and (nx_, ny_) != (px_, py_):
-                    w.map[0, ox_, oy_] = FLOOR; w.map[0, nx_, ny_] = 4; ORBS[j_] = (nx_, ny_); VEL[j_] = [vx_, vy_, left_ - 1] if left_ > 1 else None
+        free_ = lambda a_, b_: int(w.map[0, a_, b_]) == FLOOR and (a_, b_) != (px_, py_)
+        at_ = {d_["c"]: d_ for d_ in TOY}
+        for d_ in TOY:
+            d_["cool"] = max(0, d_["cool"] - 1)
+            if doing and (dx_ or dy_) and d_["c"] == (px_ + dx_, py_ + dy_):
+                if d_["lamp"]:                                          # a lamp: walked or reached into, it switches (light <-> dark); it does not move
+                    if d_["cool"] == 0:
+                        d_["kind"] = 17 - d_["kind"]; w.map[0, d_["c"][0], d_["c"][1]] = d_["kind"]; d_["cool"] = 4; lamp_flips += 1
                 else:
-                    VEL[j_] = None
+                    d_["vel"] = [dx_, dy_, d_["roll"]]; pushes += 1
+        for d_ in TOY:
+            ox_, oy_ = d_["c"]
+            if d_["wander"] and d_["vel"] is None and rs_.rand() < 0.12:        # a wanderer drifts by itself now and then - a thing that moves without the body's doing
+                d_["vel"] = [*[(1, 0), (-1, 0), (0, 1), (0, -1)][rs_.randint(4)], 1]
+            if not d_["vel"]:
+                continue
+            vx_, vy_, left_ = d_["vel"]; nx_, ny_ = ox_ + vx_, oy_ + vy_
+            if free_(nx_, ny_):
+                w.map[0, ox_, oy_] = FLOOR; w.map[0, nx_, ny_] = d_["kind"]; del at_[(ox_, oy_)]; d_["c"] = (nx_, ny_); at_[(nx_, ny_)] = d_
+                d_["vel"] = [vx_, vy_, left_ - 1] if left_ > 1 else None
+            elif (nx_, ny_) in at_ and not at_[(nx_, ny_)]["lamp"]:              # knocks into another thing: the motion passes on to it
+                o2_ = at_[(nx_, ny_)]; o2_["vel"] = [vx_, vy_, max(1, min(left_, o2_["roll"]))]; d_["vel"] = None; knocks += 1
+            elif d_["bounce"] and (nx_, ny_) != (px_, py_):                     # a light ball comes back off a wall
+                bx_ = -vx_ if not free_(ox_ + vx_, oy_) else vx_; by_ = -vy_ if not free_(ox_, oy_ + vy_) else vy_
+                if (bx_, by_) == (vx_, vy_):
+                    bx_, by_ = -vx_, -vy_
+                d_["vel"] = [bx_, by_, left_ - 1] if left_ > 1 else None
+            else:
+                d_["vel"] = None
+        ORBS = [d_["c"] for d_ in TOY]
     r = B.raw(); x2 = O(r); died = al & B.dead
     fl = f[0].cpu().numpy().astype(int); got[0] += fl[0]; got[1] += fl[1]
     st = B.w.store[0].cpu().numpy()
@@ -96,7 +139,7 @@ while True:
     lw_ = getattr(Mi, "learned_home", None); trust_ = f"{lw_.w:.2f}" if lw_ is not None else "-"
     if "TV" not in dir():
         from tools import tele_view as TV
-        TV.start()
+        TV.start(int(os.environ.get("ATANOR_TELE_PORT", "8777")))
     ret0 = O.ret[O.img[0]]; att_ = 0.0
     if getattr(ret0, "attend", False) and getattr(ret0, "phi", None) is not None:
         att_ = float(((ret0.phi[0] - ret0.ab) * ret0.aw).sum(-1).clamp(min=0).sum() > 0)
@@ -134,6 +177,14 @@ while True:
             Mi.rest()                                                      # RL1: the rest - what the waking beats owed is learned now
         with torch.enable_grad():
             Mi.wo.learn(n=max(1, 2500 // max(1, getattr(Mi.wo, "per_call", 1))))
+        KEEP = os.environ.get("ATANOR_KEEP", "")                         # founder 2026-11-30: the free life counts as its experience - kept in its OWN copy
+        if KEEP and os.path.abspath(KEEP) == os.path.abspath(path):      # (only when the being was started from that copy; the source being is never written)
+            import json as _json
+            Mi.save(f"{KEEP}/mind.tmp"); torch.save(G.state(), f"{KEEP}/going.tmp")
+            Mi.save_life(f"{KEEP}/life.tmp")                                 # what is still being lived: replay ring (filled part), momentum, fast state, trust
+            for nm_ in ("mind", "going", "life"):                            # all three written before any is replaced: a failed write leaves the old matching set
+                os.replace(f"{KEEP}/{nm_}.tmp", f"{KEEP}/{nm_}.pt")
+            _json.dump(dict(free_beats=T0 + t, pushes=pushes, knocks=knocks, lamp_flips=lamp_flips, saved=time.strftime("%Y-%m-%d %H:%M:%S")), open(f"{KEEP}/free_life.json", "w"))
     if True:                                                            # display only: four in-between pictures per beat, at the world's own tempo (a beat = 0.2 s)
         sk = B.w.stock[0].cpu().numpy(); left = period - t % period
         if goal >= 0 and getattr(G, "Pu", None) is not None:
@@ -157,17 +208,18 @@ while True:
             rows_now[fy] = rows_now[fy][:fx] + "f" + rows_now[fy][fx + 1:]      # the map shows where food is now (it moves), not where it started
             if FREE:
                 rows_now = list(rows)
-                for (ox_, oy_) in ORBS:
-                    rows_now[oy_] = rows_now[oy_][:ox_] + "o" + rows_now[oy_][ox_ + 1:]
-                VIEW.push(eye_, rows_now, pos_, hd_, st, None, f"ATANOR - 풀어 둠 (아무것도 시키지 않음), 박자 {t}",
-                          f"모자람 없음 (속이 줄지 않음), 과제 없음, 판정 없음. 구슬 6개 - 걸어 들어가거나 손을 뻗으면 밀려 굴러감. 지금까지 민 횟수 {pushes}" + chr(10) + tele + chr(10)
-                          + "지도의 초록 = 구슬. 존재는 왼쪽의 제 눈만 봄. 무엇을 할지는 제가 고름; 우리는 의미를 주지 않음.")
+                for d_ in TOY:
+                    ox_, oy_ = d_["c"]; rows_now[oy_] = rows_now[oy_][:ox_] + CH[d_["kind"]] + rows_now[oy_][ox_ + 1:]
+                VIEW.push(eye_, rows_now, pos_, hd_, st, None, f"ATANOR {os.path.basename(path)} - 풀어 둠 (아무것도 시키지 않음), 박자 {t}" + (f" (이 공간에서 산 박자 {T0 + t}, 1000박자마다 제 사본에 남김)" if os.environ.get("ATANOR_KEEP", "") and os.path.abspath(os.environ["ATANOR_KEEP"]) == os.path.abspath(path) else ""),
+                          f"모자람 없음, 과제 없음, 판정 없음. 민 횟수 {pushes} | 물건끼리 부딪힘 {knocks} | 등 켜고 끔 {lamp_flips}" + chr(10) + tele + chr(10)
+                          + "지도: 초록 = 무거운 공 (조금 구름) | 노랑 = 가벼운 공 (멀리 구르고 벽에서 튐) | 분홍 = 저 혼자 떠도는 것 | 보라/흰 = 등 (밀면 켜지고 꺼짐). 기둥, 가운데 반쪽 벽, 구석의 작은 굴." + chr(10)
+                          + "존재는 왼쪽의 제 눈만 봄. 무엇을 할지는 제가 고름; 우리는 의미를 주지 않음.")
                 import colorsys                                              # its inner state as one plain block for any display (the cube): nothing here is acted on by the being
                 P16 = np.array(TL["pos"]); act_ = float(np.clip(np.linalg.norm(np.diff(P16, axis=0), axis=1).mean() / 0.4, 0, 1)) if len(P16) > 1 else 0.0
                 think_ = float(np.mean(TL["again"])); new_ = float(row_["unfamiliar"]); whole_ = float(row_["whole"])
                 rgb_ = colorsys.hsv_to_rgb(0.60 - 0.50 * act_, 0.35 + 0.60 * new_, 0.35 + 0.65 * whole_)   # still = blue, moving = warm; the unfamiliar deepens the colour; wholeness lights it
                 with VIEW.LOCK:
-                    VIEW.STATE["vital"] = dict(t=t, activity=round(act_, 3), rethinking=round(think_, 3), unfamiliar=round(new_, 3), wholeness=round(whole_, 3), habit=round(float(row_["habit"]), 3), pushes=pushes,
+                    VIEW.STATE["vital"] = dict(t=t, activity=round(act_, 3), rethinking=round(think_, 3), unfamiliar=round(new_, 3), wholeness=round(whole_, 3), habit=round(float(row_["habit"]), 3), pushes=pushes, knocks=knocks, lamp_flips=lamp_flips, things=[dict(at=list(d_["c"]), kind=CH[d_["kind"]], moving=bool(d_["vel"])) for d_ in TOY],
                                                touching_an_orb=bool(any(abs(ox_ - pos_[0]) < 1.6 and abs(oy_ - pos_[1]) < 1.6 for ox_, oy_ in ORBS)), rgb=[int(255 * v) for v in rgb_], orbs=[list(o_) for o_ in ORBS], me=[round(float(pos_[0]), 2), round(float(pos_[1]), 2), round(hd_, 2)])
                 time.sleep(0.04); continue
             VIEW.push(eye_, rows_now, pos_, hd_, st, sk,

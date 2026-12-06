@@ -1,0 +1,12 @@
+# Sealed seeds, second set (2026-12-06) - founder: "씨앗 저건 너가 알아서 정해봐"
+
+Chosen by a fixed procedure, not by hand: SHA-256 of the text
+"ATANOR sealed J-reads, chosen 2026-12-06 after commit 51b0aa33", taken five hex digits at a time, mapped to 90000 + (v mod
+10000), first twelve distinct values:
+
+90029, 90121, 91344, 91388, 92479, 93815, 93842, 94570, 95040, 96366, 99144, 99893
+
+Rules (as for 7701-7712): never used in development, growth, prices or smoke tests; every tool that takes a seed refuses
+them except the one registered exam script; one registered procedure per use, and a set used for an exam is spent for that
+procedure. First intended use: the official read of J1 "several acts" (an ordered job broken off by a restart), on the
+current one-file design, registered in OUTER_LOOP_THEORY.md before it runs.

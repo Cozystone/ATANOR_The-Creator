@@ -21,8 +21,12 @@ def space():
     return ["".join(r) for r in g], dict(x0=8.5, ys=8.5, layout="free", mirror=False)
 
 
-def live(a, path, beats, seed, start=None, record=True, ckpt_dir=None, ckpt_every=2000):
+def live(a, path, beats, seed, start=None, record=True, ckpt_dir=None, ckpt_every=2000, restore_full=False, block_push_at=None, initial_orbs=None, sticky=False, archive=None):
     rows, info = space(); torch.manual_seed(seed); B = make(rows, 1, seed, 0.0); O, Mi = being(B, 1, path); w = B.w; G = Mi.going; one = torch.ones(1, dtype=torch.bool, device=DEV)
+    if restore_full:
+        missing = Mi.load_life(f"{path}/life.pt")
+        if missing:
+            raise RuntimeError(f"Incomplete life restoration: {missing}")
     B.w.store[:] = 1.0; place(B, info)
     if a.lp:                                                             # DL1: the second bedrock the roadmap names (progress of its own learning), the same for every being of the test
         Mi.lp = a.lp
@@ -30,6 +34,14 @@ def live(a, path, beats, seed, start=None, record=True, ckpt_dir=None, ckpt_ever
     if start is not None:                                                 # a given place and heading to begin from (the next day's first minutes)
         w.pos[0, 0], w.pos[0, 1], w.head[0] = start
     O.reset(one); Mi.begin(one); Mi.prev = None; rs = np.random.RandomState(a.orbs); orbs = []
+    if initial_orbs is not None:
+        if a.noorbs or len(initial_orbs) != a.norbs:
+            raise ValueError("Initial configuration and orb count disagree")
+        for ox, oy in initial_orbs:
+            if int(w.map[0, ox, oy]) != FLOOR:
+                raise ValueError("An orb requires an empty floor cell")
+            orbs.append((ox, oy))
+            w.map[0, ox, oy] = ORB
     while len(orbs) < (0 if a.noorbs else a.norbs):
         c = (int(rs.randint(3, 13)), int(rs.randint(4, 13)))
         if int(w.map[0, c[0], c[1]]) == FLOOR and c not in orbs and c != (8, 8) and (start is None or abs(c[0] - start[0]) + abs(c[1] - start[1]) > 1.5):
@@ -39,6 +51,8 @@ def live(a, path, beats, seed, start=None, record=True, ckpt_dir=None, ckpt_ever
     def save(t):
         if ckpt_dir:
             d = f"{ckpt_dir}/ck_{t}"; os.makedirs(d, exist_ok=True); torch.save(Mi.going.state(), f"{d}/going.pt"); Mi.save(f"{d}/mind.pt")
+    touching = False
+    armed = False
     save(0)
     for t in range(beats):
         act = Mi.choose(x); B.step(act); hq = float(w.head[0]); dx, dy = int(round(np.cos(hq))), int(round(np.sin(hq))); px, py = int(w.pos[0, 0]), int(w.pos[0, 1])
@@ -51,13 +65,20 @@ def live(a, path, beats, seed, start=None, record=True, ckpt_dir=None, ckpt_ever
                 w.map[0, ox, oy] = ORB
         for j, (ox, oy) in enumerate(orbs if yoke is None else []):      # the orbs' own physics, as in the viewer
             if doing and (dx or dy) and (ox, oy) == (px + dx, py + dy):
-                vel[j] = [dx, dy, 3]; pushed = True
+                pushed = True
+                if sticky:
+                    if not touching and armed:
+                        vel[j] = [dx, dy, 3]
+                    armed = True
+                else:
+                    vel[j] = None if t == block_push_at else [dx, dy, 3]
             if vel[j]:
                 vx, vy, left = vel[j]; nx, ny = ox + vx, oy + vy
                 if int(w.map[0, nx, ny]) == FLOOR and (nx, ny) != (px, py):
                     w.map[0, ox, oy] = FLOOR; w.map[0, nx, ny] = ORB; orbs[j] = (nx, ny); vel[j] = [vx, vy, left - 1] if left > 1 else None
                 else:
                     vel[j] = None
+        touching = facing and doing
         rw = B.raw(); x2 = O(rw); H.update(act.cpu().numpy().tobytes()); H.update(x2.detach().cpu().numpy().tobytes())
         if record:                                                        # a copy of what it was given and did; the judge's ledger apart (true places, what it could have done)
             kind, dist = w.cast(w.head[:, None] + B.cols[None], step=0.05); seen = kind[0] == ORB
@@ -74,6 +95,13 @@ def live(a, path, beats, seed, start=None, record=True, ckpt_dir=None, ckpt_ever
                 Mi.wo.learn(n=max(1, 2500 // max(1, getattr(Mi.wo, "per_call", 1))))
         if (t + 1) % ckpt_every == 0 or t + 1 == beats:
             save(t + 1)
+    if archive is not None:
+        from tools.native_being import save_being
+        from tools.pair_fork import PairLifeFork
+        state = dict(B=B, O=O, Mi=Mi, x=x, t=beats, orbs=orbs, velocity=vel,
+                     touching=touching, armed=armed, sticky=sticky)
+        save_being(archive, state, PairLifeFork(state,torch.default_generator,None),np.random.default_rng(seed),
+                   dict(seed=seed, beats=beats, parent=str(path), replay=a.yoke))
     return {k: np.array(v) for k, v in R.items()}, H.hexdigest(), B
 
 

@@ -23,7 +23,7 @@ KIN_H, KIN_R, KIN_COLOR = 1.4, 0.3, (0.35, 0.85, 0.35)         # N1: another bod
 
 def _os_render_fix():
     import os
-    return os.environ.get("ATANOR_RENDER_FIX", "0") == "1"
+    return os.environ.get("ATANOR_RENDER_FIX", "1") == "1"
 
 
 def contract():
@@ -94,7 +94,19 @@ class RoomBody:
         sky, gnd = G.SKY.to(self.dev), G.GROUND.to(self.dev)
         base = torch.where((r < 0)[..., None], sky, gnd).expand(self.n, H, W, 3)
         if _os_render_fix():                                                            # render fix (founder 2026-11-27: "the wall behind the box is open"):
-            kw, dw = w.cast(w.head[:, None] + self.cols[None], step=0.05, through=(G.WATER, G.FOOD, G.MATE))   # a spring (or an orb of the free space) is 1 cell high; the wall behind it
+            # When looking down onto a low block, the visible top extends to
+            # the far edge of its cell. Projecting only the near face leaves a gap.
+            angle = w.head[:, None] + self.cols[None]
+            ray = torch.stack((angle.cos(), angle.sin()), dim=-1)
+            origin = w.pos[:, None, :]
+            cell = (origin + dist[..., None] * ray).floor()
+            far_edge = cell + (ray > 0).to(ray.dtype)
+            exits = torch.where(ray.abs() > 1e-7, (far_edge - origin) / ray, torch.inf)
+            far_z = (exits.amin(dim=-1) * self.cols.cos()).clamp_min(0.05)
+            roof = FY * (eye - SPRING_H) / far_z
+            low_block = (kind != G.WALL) & (kind != G.PIT) & (dist < 90)
+            hit |= low_block[:, None, :] & (r >= roof[:, None, :]) & (r < top[:, None, :])
+            kw, dw = w.cast(w.head[:, None] + self.cols[None], step=0.05, through=(G.WATER, G.FOOD, G.MATE) + tuple(getattr(G, "TOYS", ())))   # a spring (or an orb of the free space) is 1 cell high; the wall behind it
             zw = (dw * torch.cos(self.cols)[None]).clamp(min=0.05)                       # shows above it (before, the ray stopped at the spring: sky)
             topw = -FY * (WALL_H - eye) / zw; botw = FY * eye / zw
             hitw = (r >= topw[:, None, :]) & (r <= botw[:, None, :]) & (dw[:, None, :] < 90) & (kw == G.WALL)[:, None, :]
@@ -115,6 +127,12 @@ class RoomBody:
             zk = (dk * torch.cos(self.cols)[None]).clamp(min=0.05); topk = -FY * (KIN_H - eye) / zk; botk = FY * eye / zk
             m = seen[:, None, :] & (r >= topk[:, None, :]) & (r <= botk[:, None, :])
             colk = torch.tensor(KIN_COLOR, device=self.dev)[None, None] * (1.0 - zk / 14.0).clamp(0.3, 1.0)[..., None]
+            heading = getattr(self, "kin_heading", None)
+            if heading is not None:
+                # Project a fixed light patch on the front surface of the peer.
+                nx, ny = (dk * dxr - ox) / KIN_R, (dk * dyr - oy) / KIN_R
+                forward = nx * heading.cos()[:, None] + ny * heading.sin()[:, None]
+                colk = colk * (0.65 + 0.35 * forward.clamp(0, 1))[..., None]
             img = torch.where(m[..., None], colk[:, None].expand(-1, H, -1, -1), img)
             near = (ox[:, 0] ** 2 + oy[:, 0] ** 2).sqrt() <= 6.0              # S4 (S3_S4_PROTOCOL.md): the other is in view and near enough for its state to be seen
             self.kin_seen = seen.any(1) & near & ~self.dark()

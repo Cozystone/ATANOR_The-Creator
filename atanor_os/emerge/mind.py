@@ -206,6 +206,7 @@ class Earned:
 
 class Mind:
     def __init__(self, organs, contract, n, dev="cuda", far=0.3, worth=2.0, try_p=0.1, harm=1.0, learn_every=50, keep=4000, lp=0.0, lp_every=1000, inner=0, imagine=0.0, horizon=6, rolls=2, value_arm="worth", value_target="max", arbitrate=False):
+        self.sensory_motor = None
         self.o, self.c, self.n, self.dev = organs, contract, n, dev
         combos, C = contract.codes(); self.M = len(combos)
         # R1 이어진 내면 상태 (inner > 0): h = GRU([느낌, 방금 한 몸짓의 부호], h). 앞으로 올 느낌 (1-4걸음 앞)을 내다보며 스스로 배운다 -
@@ -213,15 +214,7 @@ class Mind:
         self.inner = inner; self.Cc = torch.tensor(C, device=dev); self.inner_every = 10
         dxe = organs.dx + inner
         if inner:
-            import torch.nn as nn
-            self.gru = nn.GRUCell(organs.dx + C.shape[1], inner).to(dev)
-            self.HOR = (1, 4, 16, 32)                                                    # 내다보는 거리: 어둠 (20걸음)을 건너야 맞힐 수 있게 (1-4걸음만 보면 기억할 까닭이 없었다, 2026-11-22 진단)
-            # 기억을 바탕에 묶는다 (2026-11-22, 해마의 '어디서 먹었나'): 목표는 앞날의 느낌 전체가 아니라 '앞으로 몸 안이 얼마나 채워질까' (바탕 칸마다, 거리마다).
-            # 몸을 이렇게 하면 몇 걸음 뒤 마시는지 맞히려면 샘의 자리를 들고 있어야 하므로 쓸모 있는 기억만 자란다 (느낌 전체를 맞히면 그것이 묻혔다).
-            self.inner_target = "relief"; self.ni = organs.inside.stop - organs.inside.start
-            self.ahead = nn.Sequential(nn.Linear(inner + organs.dx + C.shape[1], 256), nn.ELU(), nn.Linear(256, len(self.HOR) * (self.ni if self.inner_target == 'relief' else organs.dx))).to(dev)
-            self.iopt = torch.optim.Adam(list(self.gru.parameters()) + list(self.ahead.parameters()), lr=1e-3)
-            self.h = torch.zeros(n, inner, device=dev); self.seq = []
+            self.init_recurrent_state(inner)
         self.net = Core(dxe, self.M, organs.inside, slice(0, 0), codes=C).to(dev); self.net.far = far; self.net.harm_sharp = True
         self.opt = torch.optim.AdamW(self.net.parameters(), lr=1e-3)
         # value_arm (A1 시험, 2026-11-23): 'worth' = 기존 값 (기본, 주 줄기), 'bedrock' / 'aux' = 채널별 앞날 (channel_worth.py, 기본 꺼짐)
@@ -255,11 +248,40 @@ class Mind:
         self.lp, self.lp_every, self.f_old, self.lp_scale = lp, lp_every, None, None
         self.begin(torch.ones(n, dtype=torch.bool, device=dev))
 
+    def enable_experience_choice(self, state=None):
+        from .experience_choice import ExperienceChoice
+        if self.n != 1 or self.wo is None:
+            raise ValueError("experience choice requires an individual mind with whole()")
+        choice = ExperienceChoice(self.net.dx, self.M, self.dev)
+        if state is not None:
+            for name in ("weights", "trace", "history", "error"):
+                getattr(choice, name).copy_(state[name])
+            choice.pending = state["pending"]
+        self.experience_choice = choice
+
+    def init_recurrent_state(self, inner):
+        organs, dev, n = self.o, self.dev, self.n
+        self.inner = inner
+        C = self.Cc
+        import torch.nn as nn
+        self.gru = nn.GRUCell(organs.dx + C.shape[1], inner).to(dev)
+        self.HOR = (1, 4, 16, 32)                                                    # 내다보는 거리: 어둠 (20걸음)을 건너야 맞힐 수 있게 (1-4걸음만 보면 기억할 까닭이 없었다, 2026-11-22 진단)
+        # 기억을 바탕에 묶는다 (2026-11-22, 해마의 '어디서 먹었나'): 목표는 앞날의 느낌 전체가 아니라 '앞으로 몸 안이 얼마나 채워질까' (바탕 칸마다, 거리마다).
+        # 몸을 이렇게 하면 몇 걸음 뒤 마시는지 맞히려면 샘의 자리를 들고 있어야 하므로 쓸모 있는 기억만 자란다 (느낌 전체를 맞히면 그것이 묻혔다).
+        self.inner_target = "relief"; self.ni = organs.inside.stop - organs.inside.start
+        self.ahead = nn.Sequential(nn.Linear(inner + organs.dx + C.shape[1], 256), nn.ELU(), nn.Linear(256, len(self.HOR) * (self.ni if self.inner_target == 'relief' else organs.dx))).to(dev)
+        self.iopt = torch.optim.Adam(list(self.gru.parameters()) + list(self.ahead.parameters()), lr=1e-3)
+        self.h = torch.zeros(n, inner, device=dev); self.seq = []
+
     def begin(self, which):
         if not hasattr(self, "fut"):
             n, d = self.n, self.dev
             self.fut = torch.zeros(n, self.M, device=d); self.s_m = torch.zeros(n, device=d); self.s_v = torch.full((n,), 1e-4, device=d)
             self.cur = torch.zeros(n, dtype=torch.long, device=d); self.prev = None; self.cut = torch.ones(n, dtype=torch.bool, device=d)
+        if self.sensory_motor is not None:
+            self.sensory_motor.reset(which)
+        if getattr(self, "experience_choice", None) is not None and which.any():
+            self.experience_choice.boundary()
         self.fut[which] = 0; self.cut |= which
         if getattr(self, "wo", None) is not None and hasattr(self.wo, "forget"):
             self.wo.forget(torch.nonzero(which)[:, 0])
@@ -480,6 +502,12 @@ class Mind:
         motor_candidate = getattr(self, "motor_candidate", None)
         if motor_candidate is not None:
             pick = motor_candidate(x, pick, again, alw)
+        elif self.sensory_motor is not None:
+            pick = self.sensory_motor.propose(pick, again, alw)
+        reconsider = getattr(self, "motor_reconsider", None)
+        if reconsider is not None:
+            again = again | reconsider(self.cur, pick, again)
+            self.again = again
         self.cur = torch.where(again, pick, self.cur)
         lwh = getattr(self, "learned_home", None)
         if lwh is not None:                                                    # LW1: credit for the homing content in the choices made this beat
@@ -568,6 +596,14 @@ class Mind:
                 again = again | on_; tried = tried & ~on_; self.b0_n = getattr(self, "b0_n", 0) + int(on_.sum())
         # 재는 쪽 기록 (고름을 바꾸지 않음): 이 박자의 몸짓을 누가 정했나 - 0 강한 끌림 (기억·다침·헛됨·값을 더한 점수), 1 값 (끌림이 약할 때 믿음만큼),
         # 2 고른 무작위 (끌림이 약할 때), 3 하던 것 유지, 4 시도
+        experience = getattr(self, "experience_choice", None)
+        if experience is not None:
+            inherited = act
+            act = experience.choose(x, inherited, alw)
+            changed = act != inherited
+            self.cur = torch.where(changed, act, self.cur)
+            self.again = again | changed
+            self.last_inherited_action = inherited.detach().clone()
         src = torch.where(strong, 0, torch.where(usedv, 1, 2)); src = torch.where(again, src, torch.full_like(src, 3)); src = torch.where(tried, torch.full_like(src, 4), src)
         self.src = src
         if getattr(self, "src_count", None) is None or self.src_count.shape[0] != n:
@@ -659,6 +695,14 @@ class Mind:
 
     def after(self, x, act, x2, died, cut):
         """한 걸음의 겪음. died [n] bool: 이 걸음에 죽음. cut [n] bool: 다음 걸음과 잇지 않음 (손이 옮김, 다시 태어남)."""
+        if getattr(self, "experience_choice", None) is not None:
+            self.experience_choice.observe(self, x, act, x2, died, cut)
+        if self.sensory_motor is not None:
+            if hasattr(self.sensory_motor, 'update'):
+                gain = self.wo.whole(x2) - self.wo.whole(x)
+                self.sensory_motor.update(act, x2, gain, died | cut)
+            else:
+                self.sensory_motor.observe(x2, died | cut)
         ins = self.net.inside
         if getattr(self, "going", None) is not None:                           # L1: the going organ keeps its own place memory and ring
             self.going.observe(x, act, x2, died | cut)
@@ -806,10 +850,18 @@ class Mind:
             if xs:
                 self.net.keep_trail(rise[j], torch.stack(xs), torch.stack(aa)); self.trail_last[j] = self.steps
 
+    def install_sensory_motor(self, state):
+        from .sensory_motor import SensoryMotor
+        if state is not None and state['version'] == 2:
+            from .plastic_sensory_motor import PlasticSensoryMotor
+            self.sensory_motor = PlasticSensoryMotor(self.o, state)
+        else:
+            self.sensory_motor = None if state is None else SensoryMotor(self.o, state)
+
     def save(self, path):
         ring = ("bx", "bx2", "br", "bd", "ba", "ba2", "bp", "bi", "bn")          # 값의 되감기 고리 (해마의 단기 겪음)는 존재 파일에 넣지 않는다: 배운 것은 무게에 굳어 있다 (기억은 크기 고정, 가볍게)
         wst = {k: v for k, v in self.wo.state_dict().items() if k not in ring} if self.wo is not None else None
-        torch.save(dict(signature=self.c.signature(), core=self.net.state_dict(), worth=wst,
+        torch.save(dict(signature=self.c.signature(), experience_choice=(self.experience_choice.state() if getattr(self, "experience_choice", None) is not None else None), sensory_motor=(self.sensory_motor.export() if self.sensory_motor is not None else None), core=self.net.state_dict(), worth=wst,
                         worth_oc=(self.wo.oc.cpu() if self.wo is not None else None), organs=self.o.state(), steps=self.steps,
                         inner=(dict(n=self.inner, gru=self.gru.state_dict(), ahead=self.ahead.state_dict()) if self.inner else None)), path)
 
@@ -868,6 +920,8 @@ class Mind:
         for a, b in zip(oi, ni):                                            # 눈의 셈 (z, zf 고르기)도 옮김
             self.o.zs[b].load(st["organs"]["z"].get(a), self.dev); self.o.fs[b].load(st["organs"]["f"].get(a), self.dev)
         self.steps = st.get("steps", 0)                                     # 나이는 잇는다 (하나의 이어지는 존재)
+        self.sensory_motor = None
+        self.experience_choice = None
         return dict(same_body=False, steps=self.steps, eye_dims=int(k), old_dx=odx, new_dx=ndx, moved=moved)
 
     def grow(self, path):
@@ -920,6 +974,8 @@ class Mind:
         if self.wo is not None and st.get("worth") is not None:
             self.wo.load_state_dict(fit(self.wo.state_dict(), st["worth"], "worth"), strict=False)
         self.o.load(st["organs"]); self.steps = st.get("steps", 0)
+        self.sensory_motor = None
+        self.experience_choice = None
         return dict(grown=add, old_dx=odx, new_dx=ndx, tensors=grown)
 
     def load(self, path):
@@ -928,8 +984,70 @@ class Mind:
         self.net.load_state_dict(st["core"], strict=False)
         if self.wo is not None and st["worth"] is not None:
             self.wo.load_state_dict(st["worth"], strict=False)
+        self.experience_choice = None
+        if st.get("experience_choice") is not None:
+            self.enable_experience_choice(st["experience_choice"])
+        self.install_sensory_motor(st.get('sensory_motor'))
         self.o.load(st["organs"])
         if self.inner and st.get("inner"):
             self.gru.load_state_dict(st["inner"]["gru"]); self.ahead.load_state_dict(st["inner"]["ahead"])
         self.steps = st.get("steps", 0)                                    # 존재의 나이 (걸음)를 잇는다 (전에는 불러도 0부터 다시 세어, 저장하면 나이가 줄었다)
         return self.steps
+
+    # founder 2026-11-30 ("경험과 누적 데이터가 중요한데 매번 리빌드하면 이상하다 - 기억도 같이 넣어놔야"): the whole life beside the being file.
+    # save() keeps what is learned (weights); save_life() keeps what is still being lived: the value's replay ring (bounded, fixed size - the
+    # memory does not grow), the learners' momentum, the fast state h, the trust it has earned. Loading both = the same being goes on, no rebuild.
+    RING = ("bx", "bx2", "br", "bd", "ba", "ba2", "bp", "bi", "bn")
+
+    def save_life(self, path):
+        opt = lambda o_: o_.state_dict() if o_ is not None else None
+        wo = self.wo
+        life = dict(signature=self.c.signature(), steps=self.steps,
+                    ring=(self._ring_filled(wo) if wo is not None else None),
+                    opt=opt(self.opt), iopt=opt(getattr(self, "iopt", None)), h=(self.h.detach().clone() if self.inner else None),
+                    wo_opt=opt(getattr(wo, "opt", None)), wo_popt=opt(getattr(wo, "popt", None)), wo_steps=getattr(wo, "steps", 0),
+                    learned_home=getattr(self, "learned_home", None))
+        torch.save(life, path)
+
+    @staticmethod
+    def _ring_filled(wo):
+        """Only the filled part of the replay ring (2026-11-30: saving the whole 300,000-entry capacity wrote ~440 MB of empty rows per
+        being and filled the disk). The memory itself stays the same fixed size; the empty rows are simply not written."""
+        sd = {k: v for k, v in wo.state_dict().items() if k in Mind.RING}
+        n = int(min(int(sd["bn"]), sd["bx"].shape[0]))
+        return {k: (v[:n].clone() if v.dim() > 0 else v.clone()) for k, v in sd.items()} | {"_capacity": sd["bx"].shape[0]}
+
+    def load_life(self, path):
+        """After load(): put back what save_life kept. Returns what could not be put back (empty = all)."""
+        L = torch.load(path, map_location=self.dev, weights_only=False); miss = []
+        assert L["signature"] == self.c.signature(), "다른 몸 계약"
+        wo = self.wo
+        if wo is not None and L["ring"] is not None:
+            R = dict(L["ring"]); R.pop("_capacity", None); cur = wo.state_dict()
+            with torch.no_grad():
+                for k, v in R.items():
+                    buf = getattr(wo, k)
+                    if v.dim() == 0 or v.shape == buf.shape:
+                        buf.copy_(v.to(buf.device))
+                    else:                                                  # filled part only: written into the same fixed-size ring
+                        buf[: v.shape[0]].copy_(v.to(buf.device))
+            wo.steps = L.get("wo_steps", 0)
+        for nm, st, make in (("opt", L["opt"], lambda: self.opt), ("iopt", L["iopt"], lambda: getattr(self, "iopt", None)),
+                             ("wo_opt", L["wo_opt"], lambda: wo.opt if wo.opt is not None else torch.optim.Adam(wo.v.parameters())),
+                             ("wo_popt", L["wo_popt"], lambda: wo.popt if wo.popt is not None else torch.optim.Adam(wo.P.parameters()))):
+            if st is None:
+                continue
+            try:
+                o_ = make(); o_.load_state_dict(st)
+                if nm == "wo_opt":
+                    wo.opt = o_
+                elif nm == "wo_popt":
+                    wo.popt = o_
+            except Exception as e_:                                        # a learner whose shape differs: it re-warms (recorded, not hidden)
+                miss.append(f"{nm}: {type(e_).__name__}")
+        if self.inner and L["h"] is not None and L["h"].shape == self.h.shape:
+            self.h = L["h"].to(self.dev)
+        if L.get("learned_home") is not None and getattr(self, "learned_home", None) is not None:
+            self.learned_home = L["learned_home"]
+        self.steps = L.get("steps", self.steps)
+        return miss

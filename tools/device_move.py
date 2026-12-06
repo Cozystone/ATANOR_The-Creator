@@ -13,6 +13,9 @@ from atanor_os.emerge.body_contract import Channel
 
 
 class MoveBody(LeverBody):
+    rise_delay = RISE_AT
+    fall_delay = FALL_AT
+
     def setup(self, gen):
         n, d = self.n, self.dev; self.gen = gen; self.work = torch.randint(1, 3, (n,), generator=gen).to(d); self.nxt = torch.randint(150, 251, (n,), generator=gen).to(d); self.present = torch.ones(n, dtype=torch.bool, device=d)
         self.pres_left = torch.randint(120, 201, (n,), generator=gen).to(d); self.feel = torch.zeros(n, device=d); self.right_now = torch.zeros(n, dtype=torch.bool, device=d); self.rose = torch.zeros(n, dtype=torch.bool, device=d)
@@ -32,7 +35,8 @@ class MoveBody(LeverBody):
             self.pres_left = torch.where(tg, torch.where(self.present, there, away), self.pres_left)
         press = (hd != 0) & (self.busy == 0) & alive & self.present; right = press & (hd == self.work); self.pressed = torch.where(press, hd, torch.zeros_like(hd)); self.right_now = right
         self.feel = torch.where((hd == 0) | ~self.present, 0.0, torch.where(press, 0.5, 1.0))
-        self.rise_in = torch.where(right, torch.full_like(self.rise_in, RISE_AT), self.rise_in); self.fall_in = torch.where(press & ~right, torch.full_like(self.fall_in, FALL_AT), self.fall_in)
+        self.rise_in = torch.where(right, torch.full_like(self.rise_in, self.rise_delay), self.rise_in)
+        self.fall_in = torch.where(press & ~right, torch.full_like(self.fall_in, self.fall_delay), self.fall_in)
         self.busy = torch.where(press, torch.full_like(self.busy, BUSY), (self.busy - 1).clamp(min=0))
         rise_now = (self.rise_in == 0) & alive; fall_now = (self.fall_in == 0) & alive; self.rose = rise_now
         if bool(rise_now.any()):

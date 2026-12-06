@@ -65,11 +65,14 @@ class EventMemory:
     def _end(self, h):
         return int(self._span(h).max()) + 1
 
-    def _settle(self, o):
+    def _outcome(self, o):
         h = o["h"]; seq = np.zeros(LAGS); seq[:len(o["seq"])] = o["seq"][:LAGS]; n_ = len(o["seq"]); self.prof_n[h - 1] += 1; a = max(0.05, 1.0 / self.prof_n[h - 1])
         self.prof[h - 1, :n_] += a * (seq[:n_] - self.prof[h - 1, :n_])                # the beats seen so far update the profile; the rest are kept as they were
         span = self._span(h); span = span[span < n_]
-        out = float(seq[span].sum()); ev = (o["x"], h, out); self.settled += 1
+        return float(seq[span].sum())
+
+    def _settle(self, o):
+        h = o["h"]; out = self._outcome(o); ev = (o["x"], h, out); self.settled += 1
         x = self._feat(o["x"], h, o["prev"]); self.replay.append((x, out)); self.replay = self.replay[-400:]
         batch = [self.replay[-1]] + [self.replay[i] for i in np.random.randint(0, len(self.replay), 15)]
         X = torch.stack([b[0] for b in batch]); Y = torch.tensor([b[1] for b in batch], device=self.dev, dtype=torch.float32) * 10.0

@@ -1,3 +1,5 @@
+> **Stale since 2026-11-29.** Read `atanor_os/PROJECT_MAP_1206.md` and `atanor_os/VISION_CHECK_1206.md` first.
+
 # ATANOR 현재 상태 (2026-11-27) - 주선 지도
 
 이 절이 지금의 주선이다. 아래의 "이전 상태 (2026-10-26)"는 글 세계 시절 기록으로 그대로 남긴다 (지우지 않음).

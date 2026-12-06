@@ -32,7 +32,9 @@ class World:
             self.due = self.t + D_ANS
         ans = 0
         if self.due == self.t:
-            ans = force_answer if force_answer is not None else (int(self.rng.randint(1, 3)) if self.shuffled else self.work)
+            ans = int(self.rng.randint(1, 3)) if self.shuffled else self.work
+            if force_answer is not None:
+                ans = self.work if force_answer == "current" else force_answer
         took = bool(hand) and self.present and self.busy == 0; right = took and hand == self.work
         feel = 0.0 if (not hand or not self.present) else (0.5 if took else 1.0)
         if took:
@@ -240,7 +242,13 @@ def main():
                 render(flat)
                 for i in idx:
                     for c in (0, 1):
-                        b = tw[i][c]; due = b.w.due == b.w.t + 1; o = b.live(cl, t + s_, force_answer=(None if c == 0 and not b.w.shuffled else b.w.work if c == 0 else lot[i]) if due else None); q = rec[i][c]
+                        b = tw[i][c]
+                        q = rec[i][c]
+                        first_due = b.w.due == b.w.t + 1 and "answer" not in q
+                        override = ("current" if c == 0 else lot[i]) if first_due else None
+                        o = b.live(cl, t + s_, force_answer=override)
+                        if first_due:
+                            q.update(answer=int(o["ans"]), answer_tick=s_, work_at_answer=b.w.work)
                         if s_ > D_ANS and q["q"] is None and b.xd is not None:
                             q["q"] = [round(float(v), 4) for v in b.q]; q["choice"] = [b.g, b.h]
                         if q["first"] is None and o["took"] and s_ >= D_ANS:
@@ -251,7 +259,7 @@ def main():
             for c in flat:
                 c.m.close()
             for i in idx:
-                trials[i].append(dict(lot_was_the_real_one=bool(lot[i] == tw[i][0].w.work), real=rec[i][0], by_lot=rec[i][1]))
+                trials[i].append(dict(fork_version=2, lot_was_the_real_one=(rec[i][0]["answer"] == rec[i][1]["answer"]), real=rec[i][0], by_lot=rec[i][1]))
         acc = lambda i, key: (float(np.mean([bool(q[key]["first"]) for q in trials[i]])) if trials[i] else None)
         m2[k] = dict(splits=[len(x) for x in trials], right_with_real_answer=[acc(i, "real") for i in range(n)], right_with_answer_by_lot=[acc(i, "by_lot") for i in range(n)], took_a_press_real_lot=[int(sum(q["real"]["first"] is not None for x in trials for q in x)), int(sum(q["by_lot"]["first"] is not None for x in trials for q in x))], all_trials=trials)
     d2 = np.array([x - y for x, y in zip(m2["coupled"]["right_with_real_answer"], m2["coupled"]["right_with_answer_by_lot"]) if x is not None]); r2 = dict(readable=bool(len(d2) >= 4))

@@ -7,7 +7,7 @@ import numpy as np
 BUSY, RISE_AT, FALL_AT, RISE, FALL, DRAIN, D_ANS, H, CALL = 16, 8, 14, 0.30, 0.10, 0.003, 3, 100, 0.8
 
 
-def one(rng, store, age, ask, shuffled, c):
+def one(rng, store, age, ask, shuffled, c, *, score_whole=False):
     # the wiring's own clock: changes every 150-250 beats, at a random point of its interval when the hand result was got
     left = rng.randint(1, rng.randint(150, 251) + 1); work = 1; belief = 1; t_ = age
     while t_ >= left:
@@ -46,7 +46,7 @@ def one(rng, store, age, ask, shuffled, c):
             pass
         if pending is not None and t - pending == RISE_AT + 1:      # the press brought no rise: shift
             belief = 3 - belief; pending = None
-        store = max(store, 0.0); total += store
+        store = max(store, 0.0); total += (1 - (1 - store) ** 2) if score_whole else store
     return total / H, bool(first_right)
 
 
