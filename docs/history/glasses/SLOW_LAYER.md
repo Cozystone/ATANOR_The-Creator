@@ -76,3 +76,17 @@ at zero, so it starts at ratio 1.0 exactly and every bit of foresight shows as <
 updates, batch 32 x 32, new seeds 27311 and 27312. Bars as before: ratio <= 0.95 held-out AND <= 0.97 lived (mean of
 seeds). NOT MET twice (this and the first) closes the 1-3 s layer on this eye; then foresight waits for a different
 signal (sound, the being's own acts in the world), not more structure on this view.
+
+### Change target - result (2026-12-06): NOT MET - the 1-3 s layer is closed on this eye
+
+| seed | held-out | lived |
+|---|---|---|
+| 27311 | 0.961 | 1.028 |
+| 27312 | 0.956 | 1.026 |
+| mean | 0.958 (bar 0.95) | 1.027 (bar 0.97) |
+
+(Watched video had grown to 21.9 h by the start; registered as 20.5 h - noted, not material.) Starting from the past gist
+made the head stable (seeds now agree) and it does foresee a little on kitchen video (about 4% better than the past 2 s),
+but nothing on the glasses' own life (2-3% worse). Second miss: as registered, the 1-3 s layer on this eye is closed;
+foresight is sought from other signals (sound, the being's own acts in the world) and from a kept world, not more
+structure on this view. Developer gave: a change target; being got: nothing (a price); carried: nothing.

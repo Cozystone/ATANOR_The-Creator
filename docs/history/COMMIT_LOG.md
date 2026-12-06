@@ -2829,3 +2829,72 @@
 - 2026-12-06 `79e35a14` Guard: development tools refuse the sealed seeds (tools/sealed.py; og_one wired)
 - 2026-12-06 `05a3d2fe` Register the kept-world price: does the view seen earlier in the same direction foretell the return better than the last second?
 - 2026-12-06 `70cf589b` Project map 2026-12-06 (lines, organs, blockers to one mind); public roadmap rewritten to the vision check; CURRENT_STATE marked stale; export trailer updated
+- 2026-12-06 `18d0caa8` ONE MIND step 1: the main-line OneBeing (records, night, moving-anchor file being_anchor_move_26941) ported into the glasses' being_core on CPU - identical to tools/og_one over 64 beats with a boundary and a night (difference 0.0); old core check still 0.0
+- 2026-12-06 `12e7b275` Register ONE MIND A->B->A: room read, five real glasses nights on the same file, room read again; anchor vs none
+- 2026-12-06 `4cac8b22` Glasses: eye app off Doze, phantom-process killer lifted, leftover apps closed; settings and their undo recorded; Rokid package disabling left to the founder
+- 2026-12-06 `eaf0cbd3` Founder keeps Rokid's assistant
+- 2026-12-06 `265f9767` ONE MIND A-B-A: fix the one-view NaN in the ported scene-key statistics; restart before any A2 read
+- 2026-12-06 `e6143d4f` Mouth order added to the vision check and project map (CHIMERA on the glasses, babbling, own vs other sound, then parrot)
+- 2026-12-06 `f4d46ffe` 1-3 s layer change target NOT MET (held 0.958, lived 1.027): second miss closes the 1-3 s layer on this eye
+- 2026-12-07 `13a809ab` Mouth step 1 becomes a light vocal tract rebuilt from CHIMERA (MIT) - physics only, learning carries the finesse
+- 2026-12-07 `3e7fdd95` ONE MIND A-B-A NOT MET by one sub-bar (days discounted -0.095 vs -0.090); anchor keeps the room (as-left 78%, swapped 70%) while real views are learned 26%; without anchor the room collapses (49%, 20%)
+- 2026-12-07 `96f8d777` Research report: how an artificial being could learn spoken language like an infant (sources, stage plan, honest limits)
+- 2026-12-07 `937e3f58` Language focus plan with gates E0-I1; register E0 (can the glasses' ear tell the owner's minimal pairs and a question tune)
+- 2026-12-07 `9dfbc468` Eye app v0.42: a fine ear for gate E0 (64 log bands 80 Hz-8 kHz every 10 ms, last 5 min in memory only, port 8793); ~100 frames/s on the glasses
+- 2026-12-07 `dd81c664` Eye app v0.43: E0 prompter on the display (what to say, dots for each counted utterance, level bar, next item); quiet floor = 10th percentile of the last 3 s; started from the launch intent
+- 2026-12-07 `5d1d9396` E0: stops and vowels told apart 100% (fine and coarse), the question tune not (62.5%); blocked order may inflate - E0b with shuffled prompts registered
+- 2026-12-07 `82926465` Eye app v0.44: prompter takes a shuffled order (indices); E0b order from seed 27501, 60 prompts
+- 2026-12-07 `47acb5c4` E0b MET: in shuffled order the fine ear tells stops (80-87%), vowels (100%) and the question tune (90%); the being's coarse ear loses the tune (30%) - E1 uses the fine ear
+- 2026-12-07 `965a023b` Language focus: OLKAVS as watched AV experience (no transcripts), shared-looking overlay from the being's own attention
+- 2026-12-07 `dfd515b7` Roadmap: shared-looking overlay (joint attention made visible, from the being's own attention only)
+- 2026-12-07 `95c24ccf` E1 price step 1 met: an ear organ for the fine ear costs 0.047 ms a beat, 13k weights, 12.5 MB for 256 kept pieces
+- 2026-12-07 `63c09dc5` OLKAVS shrink (front view only, transcripts never read): eye 64x40 @4/s, mid 128x80, centre fovea 64x64 @25/s, the glasses' fine ear (64 bands / 10 ms); sample: 5 min -> 45 MB. Source: AI Hub 립리딩(입모양) 음성인식 데이터 (한국지능정보사회진흥원 사업결과)
+- 2026-12-07 `88ffcd77` OLKAVS fovea: a fixed zoom on the lower centre (480x480 of 1080p) so the mouth fills ~12 px of the 64x64 fovea - a fixed lens, no face finder (founder's idea)
+- 2026-12-07 `a4f77835` OLKAVS shrink reads a source tar front to back: only front-view mp4+wav pairs are taken out, shrunk and deleted at once (no full extraction); tested on the sample
+- 2026-12-07 `226d88ad` OLKAVS: wait for TS1.tar, shrink the front view to C:, delete the raw tar (founder approved)
+- 2026-12-07 `7c9d2832` Register E1a: does hearing help foretell a speaking mouth (av vs v arms on OLKAVS front view, held-out speakers)
+- 2026-12-07 `c618bfec` E1a: mouth foretold 160 ms ahead (amended before any real run, after a smoke run); script ready for TS1
+- 2026-12-07 `30961928` E1b step 1: OneEarBeing - the one-mind being with an ear organ (13k weights, fine ear of a beat -> 64 numbers into the cell); ear input weights start at zero, so it begins exactly as itself (difference 0.0); OneBeing check still identical
+- 2026-12-07 `a7be8d88` Register choosing what to watch: progress vs random vs surprise over a video library with noise and still traps
+- 2026-12-07 `917e8b4f` Choosing what to watch: script (smoke: surprise already drawn to noise 35%)
+- 2026-12-07 `c9891978` Research report: how humans come to want and to seek knowledge, machine attempts, and staged plans for the three gaps (bedrock, progress as drive, asking)
+- 2026-12-07 `31efdfc0` Founder decision: wanting to know is a bodily state inside whole() (learning progress as a homeostatic level), not a second reward; controllable lacks first
+- 2026-12-07 `6cb56933` Wants check 2 re-registered: whole() over heat and a progress level (founder decision), controllable work/rest; step 1 curves on the glasses
+- 2026-12-07 `6603b64e` Choosing what to watch NOT MET: progress = random within 0.002, the noise trap did not appear (JEPA latent makes noise unsurprising); surprise-chosen learned best (0.976)
+- 2026-12-07 `1c99ebb9` Register M0: a light mouth (a private vocal-tract model reduced tract, physics only, in the eye app) - own-ear distinguishability, speed on the glasses, Kotlin = Python
+- 2026-12-07 `3c68818a` M0: mouth reference (Python) heard apart by its own fine ear 98.3% (6 postures, bar 80%); Kotlin port in the eye app v0.45 with a speed/match test hook (to run after the heat curves)
+- 2026-12-07 `e20b0e34` Voice recording page (local, 127.0.0.1:8799): 100 Korean sentences one by one, space to record, 48 kHz WAV + GPT-SoVITS list saved to C:/atanor-data/tts/voice
+- 2026-12-07 `7f94e53f` Voice recording: 50 longer sentences added (149 in all) for 5-10 min of speech
+- 2026-12-07 `575df394` Voice list keeps only the spoken part after a 'how to say it:' cue
+- 2026-12-07 `3a808fbb` Headless GPT-SoVITS (v2Pro) training on the founder's recorded voice: gain to -3 dBFS, spoken-part list, the WebUI's own prep/train functions
+- 2026-12-07 `7465bd02` Wants check 2 step 1: heat curves on the charger - guard never neared, CPU steady 56 C (tau 40 s), battery flat; step 2 not run (foregone)
+- 2026-12-07 `fa1b2915` Night duty rest removed on the founder's word (heat rules and fuse stay); being restarted from its 02:32 save
+- 2026-12-07 `82d04b28` Caregiver voice: GPT-SoVITS v2Pro trained on the founder's 99 sentences; tts_say.py (eunjeon patched for Py3.12, accelerated t2s backend off - it stopped after 0.7 s, reference silence trimmed); three samples
+- 2026-12-07 `749f02bc` E1a NOT MET: neither arm foretells the mouth 160 ms ahead (1.14 vs copy 1.0); ear helps sound only (0.972); next price = more watched data
+- 2026-12-07 `c71d7111` Memory: measured glasses budget (ours ~300 of 1,880 MB), save-at-once fuse on the device, felt-channel price registered (act must move memory)
+- 2026-12-07 `887e2dce` M0 MET on the glasses: v0.45 mouth renders 1 s in 34 ms, matches Python exactly, app memory unchanged (0.44 kept for rollback)
+- 2026-12-07 `7c4c6a85` Tidy: ignore model files and device copies; keep result logs, viewer edits, voice and data scripts that were left uncommitted
+- 2026-12-07 `d5eeeb9f` README rewritten for 2026-12-07: one continuing being, glasses body, language gates, checks, repo rules
+- 2026-12-07 `42229819` Mirror monitor (founder's idea): feasibility review - contingency before mirrors, live/yoked/delayed reads, about one evening to build
+- 2026-12-07 `be5120c4` Kept-world price: no verdict, 39 beats of 100 needed; where present, recall beats recent (0.78) and elsewhere (0.78)
+- 2026-12-07 `05a4de65` M1 babbling registered (forward model from own babble; aim by imagination probe), before any run
+- 2026-12-07 `1a8e7b25` M1 amended before any run: 1 in 5 babbles holds its sound; script
+- 2026-12-07 `e435ee8e` Health check 12-07: tests 366 pass, smoke 6/6, glasses memory/CPU/fps budget, fixes and one open link bug
+- 2026-12-07 `4dfda18e` Self marker 1 on real life registered before any read (own turn vs world change of the same size; turn-swap control)
+- 2026-12-07 `f2943d59` M1 MET: own ear foretells own mouth (0.048 of baseline); aims at heard postures by imagination 74% (closed lips missed)
+- 2026-12-07 `262346b2` M1b registered: aim at the founder's recorded vowels by own forward model, before any run
+- 2026-12-07 `3c8abd4b` Self marker 1 on real life NOT MET: own turn and world change surprise it alike (0.997), turn input unused (swap +0.2%)
+- 2026-12-07 `69f22f43` Shift diagnostic: own turns shift the view (copy x0.685, r=0.60 with yaw) but the per-column predictor cannot; neighbour-predictor price registered
+- 2026-12-07 `84269c45` Neighbour predictor price NOT MET (overfit: held miss 3x change); self marker 1 line pauses until the mirror monitor
+- 2026-12-07 `edb06d0f` J1 several-acts official read registered on sealed seeds 90029/90121/91344 (fixed control), before any run
+- 2026-12-07 `2c191445` J1 met officially: several acts on sealed seeds 90029/90121/91344 - restored 64.1%, state zero 11.8%, other's state 0.6% (RONATA 1/4)
+- 2026-12-07 `f2f9a2d3` RONATA: J1 met officially (1/4)
+- 2026-12-07 `1e8f5e5b` M1b MET: aims its mouth at the founder's vowels by imagination (0.47 of random distance, beats best random try 93%)
+- 2026-12-07 `bd416a99` OLKAVS waiter: folder as an argument (INNORIX nested the TS2 download one level down)
+- 2026-12-07 `59d5a49f` E1a second read registered on TS1+TS2 (120 clips), same bars, last try
+- 2026-12-07 `61f0ef9a` E1a closed after second miss (8 h: mouth 1.26 vs copy, ear helps sound only 0.82); mouth-sound tie moves to own mouth (M2)
+- 2026-12-07 `fa5521d4` M2 registered (babbling in the real body, real-loop forward model); eye app v0.46 with an off-by-default babble player/recorder; device babble patch
+- 2026-12-07 `57ffd91f` Health: eye app core stopped at 03:03, being blind but safe; needs one app launch by the founder
+- 2026-12-07 `735dc4d2` Mirror monitor PC side: full-screen body moved by UDP acts, live/yoked/delayed with a pose log
+- 2026-12-07 `80e921a8` Public roadmap 12-07: J1 met (1/4), language gates, self marker status, next steps
+- 2026-12-07 `400c0a49` Export: a private vocal-tract model name scrubbed and device settings kept out of the public repo

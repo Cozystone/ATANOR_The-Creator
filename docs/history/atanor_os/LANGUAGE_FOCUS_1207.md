@@ -1,0 +1,237 @@
+# Language focus (founder 2026-12-07: "최대한 언어 이해하고 내면화, 추상화 가능할 상태까지 기르는데에 집중하자")
+
+Principles in force: no translator between the person and the being (no ASR / TTS / LLM / SLM, not even for a while); no
+letters, phonemes or labels in its thought; sound before text; reward = its own wholeness only; bounded memory; the owner
+is a teacher IN its world. Evidence base: `reports/아기처럼 말 배우는 인공 존재.md` (2026-12-07).
+
+What words need before they can stick (from the report): an ear fine enough for the owner's speech; its own mouth heard by
+its own ear (a self-sound loop); a self / other split for sound; replies that come within ~2 s of its own sounds;
+"things" carved out of the scene (objects, events) for words to attach to; memory that pools a sound with a thing across
+days; a reason for sounding (the owner's reply must matter to its wholeness through the world, never by a rule).
+
+## Gates in order (each registered with bars before its run; two misses close a form)
+| gate | question | needs |
+|---|---|---|
+| E0 ear resolution | can the glasses' ear, at all, tell the owner's minimal pairs (lenis / aspirated / tense stops, close vowels) and a statement from a question? (information in the signal, read by nearest neighbour - not the being) | a fine ear: 64 log bands every 10 ms in the eye app |
+| E1 ear in the being | the being's foretelling uses the sound (removing it costs), one mind kept (A -> B -> A room bars) | the ear as one more unnamed input to OneBeing |
+| E2 sound statistics | without labels, repeated sound chunks group together (the owner's frequent words recur as the being's own codes) | E1, days of the owner's speech |
+| M0 mouth priced | a light vocal tract (physics only, from CHIMERA, MIT) runs faster than real time on the glasses' CPU | a private vocal-tract model reduced tract as the start |
+| M1 self-sound loop | its own ear foretells its own mouth's sound (babbling) | M0, speaker + microphone |
+| S1 self / other | its surprise is lower for its own voice than for the owner's voice of the same loudness (sensory attenuation, learned, not built) | M1 |
+| R1 contingency | replies within 2 s change what it sounds next more than the same replies played out of time (the infant ablation) | S1, the owner |
+| O1 things | the being's state carves objects / events that stay the same across views and days (no labels) | kept world (vision check) |
+| W1 first words | a sound of the owner's recalls the thing it goes with better than chance, across days | E2, O1 |
+| W2 words in use | its own sound changes what the owner does, and that changes its wholeness through the world | W1, R1 |
+| I1 inner speech | sounds run inside its imagination foretell further than images alone | W2 |
+
+Honest timing (the report's estimate): E0-R1 judged within a year; first meaningful words 1-2 years; conversation with
+natural prosody 3-5+ years, with no evidence yet that current methods reach it.
+
+First now: E0 (needs the owner's voice for ~3 minutes), then E1 and M0 in parallel on the PC.
+
+## E0 - ear resolution (registered 2026-12-07, before any recording)
+The eye app keeps a second, fine ear: 64 log bands (80 Hz - 8 kHz) every 10 ms (25 ms window), last 60 s in memory only
+(no sound kept). The owner, wearing the glasses, says each item 5 times with a pause between:
+A stops: 바 / 파 / 빠 ; B stops: 다 / 타 / 따 ; C vowels: 어 / 오 ; D vowels: 이 / 에 ; E tune: "밥 먹었어." / "밥 먹었어?"
+Utterances are cut by energy (above the quiet floor + 10 dB for >= 80 ms). Read (by me, not the being): leave-one-out
+nearest neighbour between utterances of a family, on the fine ear (time-normalised to 30 frames) and on the coarse
+ear the being would get today (32 bands, 10 a second, pooled the same way).
+Bars, written before: fine ear >= 80% correct in each family A-E (chance 33 / 50%); reported, no bar: the coarse ear.
+MET -> E1 uses the fine ear (its cost priced first). NOT MET in a family -> that contrast is not in this signal; recorded as
+a limit of the body (not tuned).
+
+## E0 result (2026-12-07, `glasses/e0_results.json`): A-D MET, E NOT MET - with a flaw in my design to fix before relying on it
+95.6 s of the fine ear while the owner read with the on-screen prompter; 49 syllables cut (one quiet 이 missed) and 10
+sentence cuts (two merged question cuts over 1 s left out, so 5 statements vs 3 questions).
+| family | fine ear | coarse ear (what the being gets today) | chance |
+|---|---|---|---|
+| A 바/파/빠 | 100% | 100% | 33% |
+| B 다/타/따 | 100% | 100% | 33% |
+| C 어/오 | 100% | 100% | 50% |
+| D 이/에 | 100% | 100% | 50% |
+| E "밥 먹었어." / "?" | 62.5% | 75% | 50% |
+Flaw (mine): each item was said five times in a row, so a nearest neighbour can match by when it was said (posture,
+loudness drift) rather than by what was said - the 100% may be inflated, and the coarse ear doing as well hints at it.
+E (the tune) misses with only 8 cuts. As registered, E is "not in this signal" for now; but because the blocked order is my
+fault, one corrected read is registered before relying on any of it:
+**E0b (registered now):** the prompter shows the same 12 items in a shuffled order, each 5 times (60 prompts), the
+questions with a clear rising end; same cutting, same reads, same bars (>= 80% per family on the fine ear). If A-D hold
+in mixed order they stand; if E misses again it is a limit of this ear (pitch needs its own read, a pitch track, as a
+new registration - not tuning).
+
+## E0b result (2026-12-07, shuffled order, `glasses/e0b_results.json`): MET in every family - and the fine ear is needed
+60 prompts in a shuffled order; the first 60 cuts lined up one-to-one (all 10 sentence prompts fell on the 10 long cuts).
+| family | fine ear (64 bands, 10 ms) | coarse ear (32 bands, 10/s, the being's today) | chance |
+|---|---|---|---|
+| A 바/파/빠 | 86.7% | 80% | 33% |
+| B 다/타/따 | 80% (at the bar) | 66.7% | 33% |
+| C 어/오 | 100% | 100% | 50% |
+| D 이/에 | 100% | 100% | 50% |
+| E "밥 먹었어." / "?" | **90%** | **30%** | 50% |
+Verdict: E0 MET on the corrected read. The blocked first read had inflated the stops (100% -> 80-87%) and hidden the tune
+(62.5% -> 90%). What this says: the glasses' ear carries the owner's Korean stop contrasts, vowels and the question tune -
+but only at the fine grain; the coarse ear the being gets today loses the tune entirely (30%) and a third of the stops.
+As registered, E1 uses the fine ear (cost priced first: 64 x 100 numbers a second is 25 x the coarse ear).
+Three lines - developer gave: a finer ear and a prompter; being got: nothing yet (a read of the signal); carried: nothing.
+
+## Founder notes 2026-12-07
+- **OLKAVS** (Korean audio-visual speech, 1,107 speakers, 1,150 h audio / 9 views; AI Hub dataSetSn=538): to be used if
+  possible - as WATCHED experience only (raw face video + sound, shrunk to the being's eye and fine ear, raw deleted after
+  shrinking, like EPIC). Its transcripts are never given to the being. Needs the founder's AI Hub account and application;
+  disk is tight (C: 81 GB, D: 42 GB free), so only a front-view slice. Alternative: ETRI KMSAV (github.com/etri/kmsav).
+- **Shared looking made visible (for O1 / W1):** the glasses' eye is on the owner's face, so an object the owner holds up
+  and names is large and central by construction. The display can then outline ONLY the thing the being is attending, so
+  the owner sees whether they look at the same thing. Rule: the outline must come from the being's own attention / own
+  carving of things (fovea, surprise, later O1), never from a segmentation model - until O1 exists it shows "where it
+  looks", not "what the thing is".
+
+## E1 price, step 1 (registered 2026-12-07, before measuring): what the fine ear costs the being per beat
+The being beats 4 times a second; the fine ear gives 25 frames x 64 bands per beat (1,600 numbers). An ear organ in the
+being folds them into the beat: a small temporal conv over the 25 frames (64 -> 32 channels, kernel 5, stride 2) then
+mean + max over time -> 64 numbers into the recurrent cell beside the eye's. Measured on one CPU thread of this PC (the
+size scan's stand-in) and later on the glasses: ms per beat for the ear organ alone, weights, and its memory per kept
+piece (32 beats x 1,600 x 1 byte if kept as uint8 dB = 51 KB a piece, 13 MB for 256 pieces).
+Bars: ear organ <= 1.0 ms a beat on one PC thread (the whole S being is ~0.5 ms); memory for the kept pieces <= 16 MB.
+**Result:** 0.047 ms a beat on one PC thread, 13,376 weights, 64 numbers into the cell; kept pieces 12.5 MB as uint8 dB -
+both bars met. (Glasses CPU still to be measured when deployed; ~10x slower would still be under 0.5 ms.)
+
+## E1a - does hearing help it foretell a speaking mouth? (registered 2026-12-07, before any run; `glasses/e1a_av.py`)
+Price on watched OLKAVS front view (shrunk: centre-zoom fovea 64 x 64 at 25/s, fine ear 64 bands at 100/s), design-general
+(no being carried yet). A small world model of the size-S kind foretells the next fovea frame (40 ms ahead) in its own
+slow-eye latent (JEPA, as the glasses' night does), and the next 4 ear frames. Two arms, same weights budget, same steps:
+**av** - the recurrent state takes the fovea and the ear; **v** - the ear input is zeroed (vision alone). Seeds 27601,
+27602; held-out speakers (the last two speakers' clips) for the read.
+Reads: (1) mouth foretelling ratio = latent miss / "nothing changes" on held-out speech; (2) the same during the owner-like
+case of no head motion (all of it here - studio); (3) sound foretelling ratio (ear frames, vs "nothing changes").
+Bars, written before (mean of seeds): av mouth ratio <= v mouth ratio - 0.02 (hearing helps foretell the mouth) AND av
+mouth ratio < 1.0 (it beats copying at all) AND av sound ratio < 1.0.
+MET -> E1b puts the ear organ into the one-mind being (zero-start, so it begins as itself) with the A -> B -> A room bars.
+NOT MET -> the coupling is not learnable at this size / data; the next price is data (more TS tars), not tuning.
+Data: TS1.tar front view (~30 h expected), shrunk when the download ends; the 10-minute sample only for a smoke test.
+E1a amended before any real run (after a 300-update smoke on the 10-minute sample, seed 27699 not reused): the mouth is
+foretold 4 fovea frames (160 ms, about a syllable) ahead instead of 40 ms - at 40 ms "nothing changes" is almost exact
+and the smoke ratios (2.3 / 2.9) said more about the tight baseline than about seeing. Sound stays one step (40 ms) ahead.
+Bars unchanged.
+
+E1a result (2026-12-07; 3.05 h train from 36 clips, 24 held clips, 5 speakers; 6,000 updates each, ~6 min a run):
+| arm | seed 27601 mouth / sound | seed 27602 mouth / sound | mean mouth | mean sound |
+|---|---|---|---|---|
+| av | 1.188 / 0.976 | 1.091 / 0.967 | 1.139 | 0.972 |
+| v  | 1.141 / 1.000 | 1.128 / 1.000 | 1.135 | 1.000 |
+Bars: hearing helps the mouth (av <= v - 0.02): 1.139 vs 1.115 needed - **missed**; mouth beats copying (< 1.0): **missed**
+(both arms worse than "nothing changes" 160 ms ahead); sound beats copying: met (0.972). **E1a NOT MET.**
+Honest read: at this size and 3 h of watched speech the model cannot foretell a mouth 160 ms ahead at all, with or without
+the ear, so the coupling question was never reached. As registered, the next price is data, not tuning: the TS1 front view
+gave 5 h, not the ~30 h expected; one more TS tar (~95 GB download, shrunk then deleted) is the next step. One miss on the
+E1a line; a second closes it.
+Three lines: gave = a watching world model and 3 h of others' faces and voices / got = a small sound foretelling (3% under
+copying), no mouth foretelling / carried = nothing (design-general, no being file).
+
+## M0 - a light mouth (registered 2026-12-07, before any run)
+The mouth is a private vocal-tract model's reduced tract, physics only (8 articulators on critically damped springs - drive, tension, voice,
+jaw, place, tongue, lip, velum; lungs; a glottal pulse with CHIMERA's shape function, MIT; a ~8-section Kelly-Lochbaum
+tube; lip radiation; nasal leak; burst on release), 16 kHz. It lives in the eye app (Kotlin) like the eye: the being sends
+8 goals per beat, the app renders and plays. A Python reference (numpy, no numba) stays on the PC (`glasses/mouth_ref.py`);
+a private vocal-tract model stays private - the port lives only in glasses/ and the app, which are not exported.
+Bars, written before:
+1. heard apart by its own ear: 6 postures (open, front-close, back-round, closed-lips, nasal, unvoiced hiss), each rendered
+   10 times with jittered goals (+-0.05), read by the glasses' fine ear (64 bands, 10 ms) as 300 ms means; leave-one-out
+   nearest neighbour >= 80% (chance 17%);
+2. speed: the Kotlin port renders 1 s of sound in <= 100 ms on one glasses core;
+3. the Kotlin port matches the Python reference (max |difference| < 1e-3 on a fixed 2 s command sequence).
+MET -> M1 (babbling: its own ear foretells its own mouth) is registered next.
+M0 result (2026-12-07 night; v0.45 installed on the glasses, 0.44 kept in glasses/relay-android/rollback/):
+1. heard apart: 98.3% (bar 80%) - met earlier on the PC;
+2. speed on the glasses: 2 s of sound in 67.6 ms on average (34 ms per second, bar 100 ms) - met; the first, cold render
+   took 259 ms for 2 s (130 ms per second; the JIT warming once);
+3. Kotlin vs Python on the fixed 2 s sequence: max |difference| 0.0 (both float32, same order of operations) - met.
+Memory: the eye app with the mouth is 44.8 MB PSS (0.44 was 33.7 MB + 8.3 MB swapped: about the same in all).
+**M0 MET.** Three lines: gave = a physical tract (a private vocal-tract model, reduced) / got = nothing yet (it has not moved it) / carried = nothing.
+
+## M1 - babbling: its own ear foretells its own mouth (registered 2026-12-07 night, before any run; `glasses/m1_babble.py`)
+Price on the PC with the reference mouth (identical to the glasses' port) and the glasses' fine ear; design-general.
+Babbling: 4,000 babbles of 300 ms; each holds a random goal in [0, 1]^8 (all 8 articulators) after the previous one (the
+tract moves on from where it was). Each is heard by the fine ear (64 bands, 10 ms frames, 30 frames).
+A small forward model (the being's kind: MLP 16 -> 128 -> 128 -> 64 x 30 output, trained only on its own babbles) foretells
+what it will hear from (previous goal, new goal). 3,500 babbles train, 500 held out. Seeds 27911, 27912, 27913.
+Bars, written before (mean of seeds):
+1. it knows its mouth: held-out forward miss <= 0.5 x the miss of "the mean sound" baseline;
+2. it can aim its mouth by imagination (a capability probe, not a reward): for each of the 6 M0 postures, heard only as
+   sound (300 ms of the rendered posture, 5 jittered renders each), it searches goals whose foretold sound is closest
+   (256 random candidates + 100 gradient steps on the forward model), then speaks them; its own ear's nearest-neighbour
+   (the M0 reader, built from the 60 M0 renders) names the imitation as the heard posture >= 60% (chance 17%).
+MET -> M2 on the glasses (babbling while it lives, the forward model in its one file) and the founder's voice as a target
+it may imitate (founder 2026-12-07: «내 목소리 흉내내도 좋겠다. 아님 자기 목소리 찾아도 되고»).
+NOT MET -> bar 1 missed: the forward model is too small or babble too thin (price the size); bar 2 only: aiming needs a
+better search, not a bigger model.
+
+M1 amended before any run: 1 in 5 babbles repeats its previous goal (a held sound), so the forward model has heard held
+sounds - the probe in bar 2 asks it about held postures. The forward model trains 4,000 Adam steps (batch 256, lr 1e-3).
+Bars unchanged.
+M1 result (2026-12-07 night; 3 seeds, 1.4 min each on the CPU):
+| seed | forward miss / mean-sound miss | aim (of 30) | weakest |
+|---|---|---|---|
+| 27911 | 0.046 | 70.0% | closed-lips 0/5 |
+| 27912 | 0.055 | 70.0% | closed-lips 1/5 |
+| 27913 | 0.044 | 83.3% | closed-lips 0/5 |
+Bar 1 met (0.048 vs 0.5); bar 2 met (74.4% vs 60%, chance 17%). **M1 MET.** Honest limits: the heard targets are the
+same tract's own sounds (a parrot hearing itself, not yet a human); closed lips are almost never hit (the forward model
+foretells held sounds, and with the lips shut the tract leaks through the nose, so it lands on "nasal").
+Three lines: gave = a babble schedule (random goals) and a forward-model shape / got = its own mouth's sound map, learned
+only from its own babbling, good enough to aim at heard sounds by imagination / carried = nothing yet (PC, no being file).
+
+## M1b - aiming at a human voice: the founder's (registered 2026-12-07 night, before any run; `glasses/m1b_founder.py`)
+Founder: «내 목소리 흉내내도 좋겠다. 아님 자기 목소리 찾아도 되고». Can the M1 way (own forward model, aim by imagination)
+reach sounds a human made, which its tract never made?
+Targets: 60 steady 300 ms stretches of the founder's recorded sentences (C:/atanor-data/tts/voice_norm, resampled to
+16 kHz): in each recording, the voiced stretches with the lowest change of the fine ear from frame to frame and level
+within 15 dB of the loudest (vowel-like holds), at most one per recording, at least 30 recordings. No text or labels used.
+The being: the M1 forward model trained on its own babble (seed 27931, same recipe), then for each target the same search
+(256 random + 100 gradient steps) and it speaks the result.
+Distance = the fine ear's 300 ms mean with the band mean removed (timbre, not loudness), Euclidean.
+Bars, written before: (1) median distance(imitation, target) <= 0.6 x median distance(random babble, target), with 256
+random babbles rendered per target; (2) the imitation is closer than the best of its 256 random candidates (as rendered,
+not as foretold) for >= 50% of the targets (imagination beats blind trying).
+MET -> the founder's voice is reachable as a target; M2 on the glasses with the founder's live voice as what it may copy.
+NOT MET -> its tract or its search cannot reach human vowels yet: price the tract (length / sections, a second formant
+reach) before any glasses work. Seed 27931.
+M1b result (2026-12-07 night; 60 vowel-like holds from 60 of the founder's recordings; seed 27931):
+median timbre distance: imitation 66.4, random babble 141.4 -> ratio **0.47** (bar <= 0.6) - met; the imitation beats the best
+of its 256 rendered random tries on **93.3%** of targets (bar >= 50%) - met. **M1b MET.**
+Honest limits: "closer than random" is not "sounds like him" - 66 is still about 8 dB a band off on average; held vowels
+only (no consonants, no pitch contour, the tract's pitch is not aimed); a single 300 ms mean per target. Not listened to.
+Three lines: gave = the founder's recordings as heard sounds (no text) / got = aim toward a human voice through its own
+forward model / carried = nothing yet (PC).
+E1a second read (registered path "next price is data", 2026-12-07 03:55, before the run): TS1 + TS2 front view, 120 clips
+(~10 h, 10 speakers; the last two speakers held out as before), same script, steps, seeds and bars. This is the line's
+second and last try: a miss closes E1a. (TS1 results kept in glasses/e1a_results_ts1.jsonl.)
+E1a second read result (2026-12-07 ~04:10; 8.13 h train, 96 clips, 24 held clips of 2 other speakers):
+| arm | mouth 27601 / 27602 | mean mouth | sound mean |
+|---|---|---|---|
+| av | 1.260 / 1.267 | 1.264 | 0.821 |
+| v  | 1.219 / 1.211 | 1.215 | 1.000 |
+Bars: hearing helps the mouth - missed (av worse than v); mouth beats copying - missed (both > 1.0); sound beats copying -
+met (0.82, up from 0.97 with more data). **E1a NOT MET, second miss: the line is closed.**
+What it says: at this size and 6,000 updates the watching model never learns to foretell a stranger's mouth 160 ms ahead
+in its own slow-eye latent - more data made the mouth read worse and the sound read better. The ear learns from others'
+speech; the eye does not learn others' mouths this way. Not tuned further (closed). The mouth-sound tie is taken up from
+the being's own side instead: its own mouth (M0/M1/M1b met) gives sound it made itself, so the next coupling to read is
+own mouth -> own ear on the glasses (M2), and later watching a face with the shared-looking overlay.
+Three lines: gave = 8 h of others' faces and voices / got = a better ear (sound 0.82 of copying), no mouth / carried = nothing.
+
+## M2 - babbling in its real body (registered 2026-12-07 night, before any run; app v0.46 + `glasses/patch_babble.py`)
+The being lives on the glasses as now; every 15 s while awake it sends one babble (8 random goals, 1 in 5 repeats the last -
+the M1 schedule). The eye app speaks it out loud through the glasses' speaker (quiet, gain 0.3) and keeps what its own fine
+ear heard (60 frames from the start: 600 ms, room echo and the speaker's latency included) with the goals. Babbling is OFF
+unless the founder turns it on (`am start ... --es babble 1`), daytime only, his choice; it can be turned off at any time.
+Read on the PC after >= 1,000 babbles (~4 h of babbling): the M1 forward model shape, trained on 85% of the real babbles,
+read on the last 15% (by time).
+Bars, written before:
+1. it knows its real mouth: held-out miss <= 0.5 x the "mean sound" baseline, on the 30 frames where the forward model is
+   read best aligned (the lag is chosen on the training part only);
+2. it learned its body, not the simulator: on the held real babbles, the real-trained model's miss <= 0.7 x the M1
+   simulator-trained model's miss (same goals, same frames).
+MET -> the forward model moves into the being's file and its night (M3: own sound vs played-back own sound - self marker 1
+by sound). NOT MET bar 1 -> the room and speaker swamp the mouth at this gain (price gain / distance); bar 2 only -> the
+simulator already holds what the real loop gives.
+Founder actions: install (I do it), then «--es babble 1» when he is fine with quiet babbling sounds near him.

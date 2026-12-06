@@ -10,3 +10,5 @@ Rules (as for 7701-7712): never used in development, growth, prices or smoke tes
 them except the one registered exam script; one registered procedure per use, and a set used for an exam is spent for that
 procedure. First intended use: the official read of J1 "several acts" (an ordered job broken off by a restart), on the
 current one-file design, registered in OUTER_LOOP_THEORY.md before it runs.
+
+Used 2026-12-07: 90029, 90121, 91344 - J1 several acts (OUTER_LOOP_THEORY.md), MET; spent for that procedure. Nine left.

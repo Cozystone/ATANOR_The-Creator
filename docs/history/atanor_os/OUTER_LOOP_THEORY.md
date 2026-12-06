@@ -3428,3 +3428,26 @@ As registered, the moving anchor replaces the fixed one as the design: consolida
 weights, not toward a fixed past file. Still design-general (the pull 0.5 and the follow 0.25 are mine).
 Developer gave: an anchor that follows; being got: 3,000 updates of mixed lives without losing asking or the swapped body;
 carried: all five life kinds in one file at the end of a second life-span.
+
+### J1 "several acts" official read on sealed seeds (registered 2026-12-07 night, before any run; `tools/j1_several_exam.py`)
+The procedure of OG-turns-pair (the grown `being_turns_26671.pt`, frozen; member B with the banner's order reversed; at beat
+64 the process ends and a new process restores world and state), read on sealed seeds 90029, 90121, 91344 (first use of the
+second set; spent for this procedure after the read). 512 pairs a seed; the save and the resume run as separate processes.
+Eligible pairs as before (both alive at the cut, each begun). The control is fixed as found on dev (registered now, before
+this read): the other member's state is counted only on pairs whose due kinds at the cut differ (where it would point to the
+wrong kind); pairs with the same due kind say nothing about it.
+Bars (pooled over the three seeds): (1) restored: both members' next touch due >= 50% of eligible pairs; (2) state zero <=
+20%; (3) other member's state, on pairs with different due kinds, <= 25%. All three -> **J1 met officially** (one act was met
+on 7701-7712; this is the several-acts half). Any miss -> J1 stays unmet and the miss is reported as it is; no re-read.
+
+### J1 "several acts" official result (2026-12-07 night; `tools/results/og_cross/j1_several_exam.json`): **MET**
+| seed | eligible | restored | state zero | other's state, due kinds differ |
+|---|---|---|---|---|
+| 90029 | 318 | 212 (66.7%) | 43 (13.5%) | 0 of 149 |
+| 90121 | 341 | 214 (62.8%) | 34 (10.0%) | 1 of 183 |
+| 91344 | 329 | 207 (62.9%) | 40 (12.2%) | 2 of 157 |
+| pooled | 988 | **64.1%** (bar >= 50%) | **11.8%** (bar <= 20%) | **0.6%** of 489 (bar <= 25%) |
+With one act met on 7701-7712 (2026-12-05), **J1 is met officially: 1 of 4 RONATA gates.** Seeds 90029, 90121, 91344 are spent
+for this procedure. Limits, as they are: a short job (about 3.6 touches a life), alive about half the time, one growth seed,
+a room world, and the being was grown on dev seeds; the break is a process restart on one PC, not a device change (that is J2).
+Three lines: gave = the exam on sealed seeds / got = nothing (frozen) / carried = whose turn it was, through a new process.

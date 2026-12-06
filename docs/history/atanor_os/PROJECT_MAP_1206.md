@@ -49,4 +49,4 @@ Older plans (`EMERGE_PLAN.md` to 11-29, `CURRENT_STATE.md` 11-27, `tools/creator
 2. Give the glasses body its bedrock (wants check 2: heat / battery in whole()) and its boundaries (taken off, night) -
    without them the main-line memory has nothing to write.
 3. Kept-world price on lived glasses memory (registered, not yet run).
-4. Self marker 1 on real life.  5. Ear into the being after the stand cost.  6. Sealed J1 several-acts read.
+4. Self marker 1 on real life.  5. Ear into the being after the stand cost.  6. Shared-looking overlay (outline only what the being attends, from its own attention / own carving - joint attention made visible).  6b. Mouth on the glasses (CHIMERA priced, babbling, own vs other sound).  7. Sealed J1 several-acts read.
