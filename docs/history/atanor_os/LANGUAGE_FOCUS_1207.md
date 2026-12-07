@@ -413,3 +413,10 @@ First crops: ceiling lights, sharp where the 40x64 eye has a few pixels. Next: l
 before any read), with the same judge-side labelling and the same three comparisons.
 
 (Correction 2026-12-07 13:22: clock times written as "~HH:MM" in today's afternoon entries were my estimates and run several hours late; the true times are the commit times - e.g. J2-dev registered 13:16, J2-dev met 13:18, the official J2 registered 13:20, before its run.)
+
+### M2 started (2026-12-07 21:03, founder: «옹알이 시작해»)
+Eye app 0.55 installed (hd 3: sharp look only on surprise), babbling on (`--es babble 1`, not stored in the app's prefs - it goes off
+if the app restarts). Founder 21:0x: «옹알이 중에는 잠들지 않게 해» -> `glasses/patch_babble_awake.py` patched in place on the
+device: while ~/atanor/babble_on exists, no night starts and babble lines go on without frames (glasses off the face). First
+babbles recorded 21:03 (files/mouth_babble.bin). Read after >= 1,000 babbles as registered above. Noise: steady room sound is fine;
+loud talk, music or TV over the 0.6 s after each babble enters its ear as if it were its own mouth (bar 1 would show it).

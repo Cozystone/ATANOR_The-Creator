@@ -3931,3 +3931,188 @@ Bars: lineage aba meets all four. Lineage turns meets 1, 2, 4 and bar 3 back at 
 my fault). Booked as registered: NOT MET. Costs (both): 0.79-0.84 MB state for 512 lives (the being's part 0.86 KB a life), load
 0.03-0.3 s, B on CPU 125-134 ms a beat for 512 lives, peak 1.30-1.36 GB, no update anywhere. Duplicate work after a crossing:
 12-21% handed over vs 61-70% not handed over.
+
+### C2 price (2026-12-07; `results/og_cross/g2_price_beta.json`): the information weight
+
+No switch, prior 2, lineage A, dev seeds 26601-26603 (alive: unchanged / held-out / mirrored): beta 0 .793/.635/.609; 0.3
+.814/.672/.719; 1 .811/.697/.753; 3 .718/.563/.665; **beta = share of its life still ahead .814/.708/.752** - the best, with no
+constant of mine: information is worth what is left of the life to use it on.
+
+### G2-dev (registered 2026-12-07 15:10, before the run; `tools/g2_dev.py`; ledger C1 + C2)
+
+J2 with no hand switch (C1) and no hand information weight (C2): one score, P(branch does the wanted act) + (share of life ahead) x
+information; the prior confidence that its body is as known = log((1-h)/h) with h = (d+1)/(lives+2), d = its own after-life readings
+'my body was not as known' (posterior > 1/2: the life's evidence against its known body beyond its prior odds). History: 24 lives in
+a row, the body changed (a GROWN wiring, never a test wiring) at rate h_true 0 / 0.1 / 0.3, starting from h = 1/2; history seeds
+27200+. Test: unchanged / held-out / mirrored, dev seeds 26601-26603, 512 lives, against the hand switch (gate -3, beta 1).
+Two lineages: A `being_carry_shown_26541`, B `being_both_26474`. Smoke (A, 128 lives, 6-life histories, seed 27300, before this
+registration): kappa 1.31 / 0.95 / 0.28 by history; held-out .706-.716 vs switch .604; unchanged cost about .07-.09.
+Bars, each lineage:
+1. the being with an occasionally changing past (h_true 0.1): held-out >= switch - 0.02, mirrored >= switch - 0.02, unchanged >=
+   newcomer - 0.05;
+2. its past sets its precision: mean kappa after history 0 > after 0.1 > after 0.3.
+G2-dev MET only if both bars hold in both lineages; then C1 and C2 move to 'removed' in the ledger.
+
+### G2-dev result (2026-12-07 15:23; `results/og_cross/g2_dev.out`, `g2_dev_*.json`): **NOT MET - bar 1 missed on the own-body cost in both lineages; bar 2 met**
+
+alive (dev seeds 26601-26603, 512 lives): unchanged / held-out / mirrored; kappa = its learnt prior after 24 lives.
+| lineage | newcomer | hand switch | history 0: kappa, test | history 0.1: kappa, test | history 0.3: kappa, test |
+|---|---|---|---|---|---|
+| A carry_shown | .852 / .000 / .002 | .830 / .635 / .679 | 1.615: .805 / .694 / .761 | 1.128: **.787** / .713 / .755 | 0.367: .767 / .693 / .745 |
+| B both | .485 / .000 / .001 | .467 / .315 / .325 | 1.429: .420 / .348 / .376 | 0.987: **.417** / .348 / .371 | 0.259: .375 / .351 / .357 |
+Bar 1 (history 0.1): held-out .713 / .348 >= switch - .02 met; mirrored .755 / .371 met; unchanged .787 vs newcomer .852 (cost .065)
+and .417 vs .485 (cost .068) - **over the .05 bar in both: missed**. Bar 2: kappa 1.615 > 1.128 > 0.367 and 1.429 > 0.987 > 0.259
+- met. Verdict as registered: NOT MET; C1 and C2 stay on the ledger as 'priced, not removed'.
+What it shows: without the switch and the fixed weight, the being adapts to never-lived bodies better than with them (+.08 / +.03
+held-out, +.08 / +.05 mirrored) and its past sets its precision in order - the same file grown through a calm past is more sure
+of its body, through a changing past more watchful (and pays for it where nothing changed: .805 -> .767). What it costs: it pays
+6.5-7 points on its own unchanged body against the switch's 2. Why: its own after-life reading 'my body was not as known' raises a
+false alarm in about 1 unchanged life in 6-8, so even a calm past caps its confidence near kappa 1.5 (history 0 plateaus 1.55-1.62
+from life 17 on) - its self-reading, not the score, is what limits it. One second try is allowed; it waits for a better
+self-reading (theory first: which beats carry evidence about its own body), not a retune of the bar.
+
+### C7 price (2026-12-07; `tools/c7_price.py`, `results/og_cross/c7_price.json`, dev seed 26990, 512 lives)
+
+Acting by sampling its own policy (as it lived while it grew) instead of the argmax every read imposed. greedy -> sampled (3 seeds):
+R1 ordered job told: due .811 -> .814-.823, first due .825 -> .819-.837, alive .580 -> .568-.600; R2 one kind untold: asked 100% ->
+100%, first food .922 -> .913-.926, alive .816 -> .811-.826; R3 J3-dev4 demo: full asked 0 -> 1.1-1.4%, first due .858 -> .849-.866,
+partial .731 -> .706-.756, alive .543 -> .553-.572. Nothing lost. G0 (12-07): sampled alpha .377 / CV .455 vs greedy .237 / .353.
+
+### C7-dev (registered 2026-12-07 15:31, before the run): the argmax goes
+
+Fresh dev seeds: reads on 26995 (`tools/c7_price.py --seed 26995`), battery on 27003 (`tools/g0_battery.py --seed 27003`).
+Bars: (1) each read, mean of the three sampled runs >= greedy - 0.03 on its main measure (R1 due share and alive; R2 first food and
+alive; R3 full first due, partial first due, all alive); (2) G0 battery: sampled alpha and CV both closer to the noise control's
+than greedy's are. Met -> C7 'removed' in the ledger: reads report the being's own sampled acting from now on, argmax only as a
+control.
+
+### C7-dev result (2026-12-07 15:33; `results/og_cross/c7_dev_26995.json`, `g0_battery_being_whole_26701_27003.json`): **MET - the argmax goes**
+
+| read (seed 26995) | greedy | sampled, mean of 3 | bar |
+|---|---|---|---|
+| R1 ordered job told: due share / alive | .803 / .533 | .808 / .530 | >= -.03 met |
+| R2 one kind untold: first food / alive | .926 / .805 | .929 / .795 | met |
+| R3 J3-dev4 demo: full / partial first due / alive | .855 / .732 / .520 | .848 / .774 / .525 | met |
+| G0 battery (seed 27003): alpha / CV (noise .506 / .512) | .238 / .345 | .373 / .457 | closer to noise - met |
+Three lines: developer gave nothing new - took away the argmax; the being acts as it lived while it grew; carried: every read
+holds, and its quiet-room behaviour is less machine-like (still more regular than noise: G1/G2 work). C7 moves to 'removed' for
+the PC reads. The glasses' gaze (glass_day.py:140, argmax over rated columns) is the same rule in the live body: to change when
+the glasses are not worn.
+
+### D6-dev (registered 2026-12-07 15:38, before growth; `tools/d6_dev.py`; ledger D6 + C5)
+
+The belief from a demonstration leaves the eyes: no inner banner is painted. A belief port - one linear map, zero at the start -
+adds the belief (expected colour of the wanted kind under its posterior, and the posterior's largest value) to the GRU part of its
+state on the screen beats. My show-or-ask rule (C5) is gone too: the screen stays neutral and the being's own policy decides whether
+to ask (cost 0.10). Growth by whole() only, from `being_askpriced_26621.pt`, 1,000 updates, seed 27011; lives: clear or ambiguous
+(the other's bar hidden on two events) demonstrations, half each; its signature from its own practice before growth (seed 26910).
+Read seed 27012, 512 lives. At update 0 (smoke, same seed): asks 100% in every cell (the port is zero), told first food .962.
+Bars at update 1,000:
+1. clear: asked <= 0.20 and first food >= told - 0.05;
+2. ambiguous: asked within 0.45-0.85 and first food >= told - 0.05;
+3. belief erased: asked >= 0.80 (it is the port that stops the question);
+4. lied belief (bars permuted): first food <= 0.50.
+Stop rule at 500: clear asked > 0.80 - cut. Dev retries allowed for structural changes (founder 12-07), not for retuning.
+
+### D6-dev result (2026-12-07 16:04; `results/og_cross/d6_27011.jsonl`): **CUT at 500 by the registered stop rule - the port was not taken up**
+
+asked / first food / alive: update 0 / 250 / 500 - clear 100% .946 .830 / 100% .945 .809 / 100% .948 .820; ambiguous, erased and lied
+the same (100% asked); told 0% .96. In 500 updates whole() did not make the being use a zero-start port: it asks always, so the
+port changes nothing it does (erased = clear). Read: a brand-new input pathway learnt from nothing by reward is slow - the same
+wall as OG-watched (binding a new signal to meaning by whole() alone). Painting worked at once because it rode a pathway the being
+already had (the banner seen by its own eye). Next structural try (dev retries allowed): give the port a lived start - lives where
+the true banner and the belief come together, then the banner fades - so the meaning is bound while both are there (a child hears
+the word while it sees the thing); or carry the belief in an organ that already writes its own state (the slot organ).
+
+### G2 retry diagnosis (2026-12-07; scratch read, frozen lineage A, seed 27400, 512 lives)
+
+Its after-life self-reading 'my body was not as known', two forms, prior 0 / 2: balance of evidence 20.1% / 14.5% false alarms on
+an unchanged body, 97.1% / 95.5% hits on changed (grown) wirings; best wiring against its own 17.8% / 23.2% false, 94.5% / 99.2% hits.
+The wiring form did not help (smoke: kappa 1.23 after 6 calm lives vs 1.31). About one calm life in five carries real evidence
+against its own known body in both forms: the false alarms are in the evidence (the motion signatures), not in how it is weighed.
+Next: find which branch / act pairs carry the false evidence (blocked forward at walls reading as 'stay' is the first suspect).
+
+### D6-dev2 (registered 2026-12-07 20:54, before growth; structural retry of D6, founder 12-07: dev retries for structure allowed)
+
+One change from D6-dev: a lived start for the port. For the first 600 updates the real banner is shown on the screen beats at
+strength alpha = 1 - update/600 (mixed with the neutral banner) while the belief port carries its belief - meaning can be bound
+while both are there; from update 600 the banner is gone (alpha 0) and only the port and asking remain. Same being, seeds (growth
+27021, read 27012), lives, cost, reads and bars as D6-dev; 1,000 updates. Stop rule at 800 (200 updates without the banner):
+clear asked > 0.80 - cut.
+
+### D6-dev2 result (2026-12-07 21:40; `results/og_cross/d6_27021_dev2.jsonl`): **NOT MET (bars 2 and 3) - but the belief in its own state now carries the job**
+
+asked / first food / alive at update 1,000 (read seed 27012): told 2% / .650 / .641; **clear 0% / .890 / .781**; ambiguous 0% / .569 /
+.615; **erased 0% / .341 / .387**; lied 0% / .336 / .363.
+Bars: (1) clear asked 0 <= .20, first food .890 >= told - .05 - met; (2) ambiguous asked 0% (bar .45-.85), first food .569 < .600 -
+missed; (3) erased asked 0% (bar >= .80) - missed; (4) lied .336 <= .50 - met. Verdict: NOT MET.
+What is real: D6's core works - with no picture painted anywhere, the belief entering its running state through the grown port
+takes it to the wanted kind (.890) where the same being without the belief is at chance (.341) and a lied belief at chance (.336):
+the port is used, and used for what it says. What was lost: asking. While the banner was still there (updates 0-250) asking was
+useless and went from 100% to 0%; after the banner was gone it never came back (without asking it cannot find what asking is
+worth), so where its belief is split or absent it guesses. Also told lives fell (.962 -> .650): it now leans on the port. Next
+structural try: keep asking alive through the fading - mix in lives with no banner and a split or absent belief from the start.
+
+### M2 amendment (2026-12-07 21:40, before any M2 read)
+Findings while checking capture: (a) the glasses' speaker route was at media volume 0 - eye app 0.56 sets it before each babble
+(founder: «볼륨 올려서 해봐»; volume 15, gain 1.0 instead of the registered 0.3); (b) the speaker's sound reaches the ear about 0.45 s
+after the write, so the registered 60-frame window (0.6 s) held only its start - eye app 0.58 keeps 120 frames (1.2 s) in
+files/mouth_babble120.bin; the earlier 60-frame file is not used for M2; (c) heard level: about +4-5 dB over the room in the high
+bands at 0.45-0.8 s (mean of 6), weak - the speakers point at the ears. MIC kept (UNPROCESSED returns silence here; VOICE_RECOGNITION
+and CAMCORDER no better). (d) my no-frame babble path repeated each babble ~15 times until fixed 21:07. M2's bars stand; the read
+uses 120-frame babbles only, the lag chosen on the training part as registered.
+
+### D6-dev3 (registered 2026-12-07 21:41, before growth; structural retry): keep asking alive while the banner fades
+
+One change from D6-dev2: half of the growth lives have no banner at all from the start (alpha 0), and half of those no belief either
+- so asking keeps its worth throughout; the other half are D6-dev2's lives (banner fading over 600 updates, belief on). Same being,
+cost, reads and bars as D6-dev; growth seed 27031, read seed 27012, 1,000 updates, stop rule at 800 (clear asked > 0.80 - cut).
+
+### J4 dev check with enough lives (2026-12-07 21:47; `results/og_cross/j4_n2048_26983.out`, dev seed 26983, 2,048 lives)
+Lineage turns_26671 (the one whose B bar missed on 75 lives): B handed over .793 (276 lives) vs one process .762 (|.031| <= .05),
+not handed over .304; back at A .782 vs .785, not handed over at the return .400. The J4-dev miss was the sample, as judged.
+
+### G2 retry diagnosis 2 (2026-12-07 21:47; scratch, lineage A, seed 27400)
+Where the false evidence against its own body comes from: in false-alarm calm lives the summed evidence is forward -115, left -57
+(calm lives: +42, +61). Its own pressed acts look like: forward -> stay 11% (blocked), left <-> right 13-17%. Using its own
+record of how its acts look as the evidence model (an emission matrix from its own practice lives) does not fix it: false alarms
+14.5% -> 12.1%, hits on changed bodies 95.5% -> 79.7% (worse). The false alarms sit in a few lives with very large negative
+evidence, not spread thin; next look: what those lives have in common (walls all life, early death, the room's symmetry).
+
+### J4 official read (registered 2026-12-07 21:47, before any run on these seeds; `tools/j4_exam.py`)
+RONATA J4: a job begun on host A, carried on and finished at host B, back to A; the same individual's goal, experience and unfinished
+state restored; reinstall / retraining burden, compute and memory, duplicate actions after a break measured. Procedure of J4-dev
+(room A on the GPU -> new CPU process at the panel B -> new GPU process back at A; only world and 214 running numbers a life cross;
+weights from the same file each time; no update anywhere). Lineages `being_turns_aba_26691` (grew with stays at B) and
+`being_turns_26671` (never lived B); sealed seeds 91543, 92093, 92255 (drawn 2026-12-07, never used); 2,048 lives a cell (sized
+from the dev check above).
+Bars, every lineage x seed (6 cells), on lives that had begun the job on A:
+1. B: first press due >= 0.70 with the state handed over; not handed over at the entry <= 0.55;
+2. back at A: first touch due >= 0.70; not handed over at the return <= 0.55;
+3. restarts cost little: |handed over - one process| <= 0.05 at B and back at A;
+4. the same individual: one weight hash across all processes of the cell.
+Reported: bytes crossing, load times, compute and peak memory on B, duplicate work after each crossing.
+J4 official MET only if all four bars hold in all six cells. Not claimed whatever comes: two real devices (both hosts are
+simulations on this PC), the asking colleague as the one being, the glasses as a host.
+Seeds 91543, 92093, 92255 are spent for this procedure once run.
+
+### J4 official result (2026-12-07 21:59; `results/og_cross/j4_official.json`): **MET - all four bars in all six cells; seeds 91543/92093/92255 spent; RONATA 3/4**
+
+first press at B: handed over (lives) / one process / not handed over at entry | first touch back at A: handed over / one process / not handed over at return.
+| lineage | seed | B | back at A | cell |
+|---|---|---|---|---|
+| turns_aba_26691 | 91543 | **0.889** (1002) / 0.887 / 0.313 | **0.844** / 0.859 / 0.364 | met |
+| turns_aba_26691 | 92093 | **0.879** (961) / 0.894 / 0.363 | **0.857** / 0.850 / 0.362 | met |
+| turns_aba_26691 | 92255 | **0.877** (985) / 0.876 / 0.350 | **0.849** / 0.839 / 0.371 | met |
+| turns_26671 | 91543 | **0.793** (309) / 0.773 / 0.375 | **0.791** / 0.782 / 0.395 | met |
+| turns_26671 | 92093 | **0.769** (324) / 0.784 / 0.274 | **0.751** / 0.752 / 0.376 | met |
+| turns_26671 | 92255 | **0.767** (296) / 0.766 / 0.318 | **0.777** / 0.778 / 0.367 | met |
+Every cell: one weight hash across its nine processes, no update anywhere. Costs a cell (2,048 lives): state file 3.1 MB (the
+being's own part 214 numbers = 0.86 KB a life), load 0.03-0.3 s, B on the CPU 557-566 ms a beat for 2,048 lives at once (about
+0.27 ms a life), peak 3.2 GB; no reinstall, no retraining. Duplicate work after a crossing (first touch not due): 11-23% handed
+over vs 61-73% not handed over.
+Three lines. Developer gave: the two hosts, the crossing procedure (what is saved, the new processes, CPU for B). Being got: for
+lineage aba its work at B from growth (OG-turns-aba); lineage turns never lived B. Carried: an unfinished ordered job's place, in 214
+running numbers, across two process ends and a change of compute device, as well as in one process.
+Limits, plainly: both hosts are simulations on this PC; the being is not the asking colleague (that is a separate file); the job is
+3-4 acts; the glasses as a real second device is the next form.

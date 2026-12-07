@@ -2963,3 +2963,18 @@
 - 2026-12-07 `c9ac8121` Register J4-dev (two lineages, real process ends, CPU host B); ledger: founder's removal order C1+C2, C7, D6
 - 2026-12-07 `3b031427` J3 official NOT MET (9/12: the answer asked for carries the job a few points below being told up front); J4-dev NOT MET (lineage 2, bar 3 at B on 75 lives); seeds spent
 - 2026-12-07 `05a7eb2d` Public README and roadmap: 2026-12-07 state (J3 dev met, official 9/12 miss; J4 price; hand-parts ledger; lifelikeness line)
+- 2026-12-07 `1ebd58d4` C2 price (horizon weight best, no constant); register G2-dev: precision from its own history, no switch, no fixed info weight, two lineages
+- 2026-12-07 `5ff8aa48` G2-dev NOT MET (own-body cost .065/.068 over .05) though changed bodies improve and precision follows its past in order; ledger updated
+- 2026-12-07 `3446d979` C7 price (sampling its own policy loses nothing on three reads); register C7-dev
+- 2026-12-07 `30b86c1f` C7-dev MET: the being acts by its own sampled policy in reads - nothing lost, quiet-room behaviour less machine-like; ledger: C7 removed for PC reads
+- 2026-12-07 `d49b3d80` Ledger: two more glasses rules found (gaze hysteresis 1.25, surprise at 2 sd)
+- 2026-12-07 `e8326984` Register D6-dev: belief into the being's state through a zero-start port; the being decides to ask (C5 gone)
+- 2026-12-07 `72665e1f` D6-dev cut at 500 (zero-start belief port not taken up by whole()); G2 retry diagnosis: false alarms live in the evidence, not its weighing
+- 2026-12-07 `c9da7082` Roadmap re-check 12-07: the wall is the being growing its own layers; order D6-dev2 (co-presence start), G2 evidence, J4 official, J3 retake
+- 2026-12-07 `ba192126` Register D6-dev2: the belief port gets a lived start (real banner fades over 600 updates)
+- 2026-12-07 `ba55ce17` M2 babbling started on the glasses (eye 0.55, hd 3); no night while babbling (founder), patched in place; ledger C13/C14
+- 2026-12-07 `c92c6dff` D6-dev2 NOT MET but the belief in its state carries the job (.890 vs erased .341); asking lost in the fade. M2: volume fix (eye 0.56), 1.2 s ear window (0.58), babble repeat bug fixed
+- 2026-12-07 `495b3e30` Register D6-dev3: no-banner and no-belief lives mixed into the fade so asking keeps its worth
+- 2026-12-07 `909787e5` Thinking 12-07 night: scaffold-then-fade (with old lives beside) as the method for removing every hand layer; removal table, breakthroughs, order, unknowns
+- 2026-12-07 `c559ed80` Register the official J4 read (2 lineages x sealed 91543/92093/92255, 2,048 lives); J4 n=2048 dev check; G2 diagnosis 2
+- 2026-12-07 `17aebfe6` J4 official MET 6/6 on sealed 91543/92093/92255: an unfinished job crosses two process ends and a compute device in 214 numbers a life; RONATA 3/4

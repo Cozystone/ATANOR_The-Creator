@@ -29,15 +29,19 @@ meant to stay. Locations are file:line as of commit 6a65b1a2.
 ## C. Behaviour rules and switches (to remove)
 | # | part | where | status / removal path |
 |---|---|---|---|
-| C1 | J2 doubt switch: test once evidence < e^-3 | tools/og_j2_explore.py live_chooser `doubt_at` | **priced 12-07 (G2)**: one score + prior 2 beats it; next: prior learnt from own history |
-| C2 | J2 info weight beta = 1 | same | fold into the learnt precision (G2) |
+| C1 | J2 doubt switch: test once evidence < e^-3 | tools/og_j2_explore.py live_chooser `doubt_at` | G2-dev 12-07 NOT MET: removed, changed bodies +.03-.08, but own-body cost .065-.068 (bar .05) - its self-reading false-alarms; one second try left |
+| C2 | J2 info weight beta = 1 | same | replaced by the share of life ahead in G2-dev (best in price); tied to C1's verdict |
 | C3 | J2 'a branch that fed is the hand' (+5 / -5) and 'no food after do' (-.5) | same, L updates | learn from felt outcome like any other evidence |
 | C4 | J2 'stay and do look alike unless it wants to do' merge | same | should come from its own motion statistics |
 | C5 | J3 show-itself-or-ask rule (expected worth with 3 practiced worths) | tools/j3_price.py, j3_dev*.py `layer` | derived from its own worths, but the rule's form is mine; G2: ask/test as acts in one score |
 | C6 | associative memory writes only after a hand use | tools/og3_room.py:165 | let the write gate be learnt (or write always, decay learnt) |
-| C7 | greedy argmax in every read (and in glasses acting?) | reads in tools/*; glasses being_np | G0 showed greedy is the most machine-like (alpha .24); reads should also report sampling |
+| C7 | greedy argmax in every read; glasses gaze argmax | reads in tools/*; glasses/glass_day.py:140 | **PC reads: removed 12-07 (C7-dev MET)**; glasses gaze: pending, change when not worn |
 | C8 | glasses: night only after 2 min off the face while charging, >= 4 kept, >= 8 new | glasses/glass_day.py:91 | sleep pressure as a bedrock deficit (fatigue = opportunity cost, report G4) |
 | C9 | glasses: glance (sharp look) every fovea_s seconds; eye 0.55 'sharp look only on surprise' (built, not installed) | glass_day.py:165; MainActivity.kt | the being chooses when to look (an act with a cost) |
+| C11 | glasses gaze: fovea moves to the worst-foretold column only if it misses 1.25x more (hysteresis) | glasses/glass_day.py:137-139 | gaze by its own sampling in proportion to the miss, with a learnt stickiness |
+| C12 | glasses 'surprised' = surprise above mean + 2 sd of the last 40 beats (lights the display, eye 0.55 sharp look) | glasses/glass_day.py:143 | from its own precision (G2), not a fixed 2 sd |
+| C13 | M2 babble schedule: one babble every 15 s, 8 random goals, 1 in 5 repeats | glasses/glass_day.py (patch_babble.py) | as M1's; later the being chooses when and what (learning progress) |
+| C14 | no night while babbling is on (founder 12-07) | glasses/glass_day.py (patch_babble_awake.py) | founder's rule for M2; sleep pressure as a felt deficit later (C8) |
 | C10 | glasses fuses: save at low battery / low memory | glass_day.py:152-154 | body guards (OS level) - keep as reflex or make the deficit felt |
 
 ## D. Task knowledge written into layers (the largest debt)
@@ -56,3 +60,4 @@ meant to stay. Locations are file:line as of commit 6a65b1a2.
 |---|---|---|
 | (room) all hand behaviour rules of the room3d being | 2026-11-21 | room graduation |
 | C1 doubt switch - priced only, not yet removed in the main line | G2 price 12-07 | .697/.753 vs .635/.679 without it |
+| C7 argmax in PC reads -> the being's own sampled policy | C7-dev 12-07 | every read within .03 (most equal or better); G0 alpha .24 -> .37, CV .35 -> .46 |

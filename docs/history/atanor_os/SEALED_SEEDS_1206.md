@@ -22,3 +22,7 @@ Drawn 2026-12-07 (secrets module, before any J3/J4 official registration; never 
 Registered 2026-12-07 14:51: 90205, 90553, 91397 - the official J3 read (OUTER_LOOP_THEORY.md), only through tools/j3_exam.py.
 
 Used 2026-12-07 14:57: 90205, 90553, 91397 - official J3 read, NOT MET (9/12 cells); spent. Left: 91543, 92093, 92255 (registered for J4), 93881, 95431, 97630 (spare).
+
+Registered 2026-12-07 21:47: 91543, 92093, 92255 - the official J4 read (OUTER_LOOP_THEORY.md), only through tools/j4_exam.py.
+
+Used 2026-12-07 21:59: 91543, 92093, 92255 - official J4 read, MET 6/6; spent. Left: 93881, 95431, 97630 (spare, J3 retake).
