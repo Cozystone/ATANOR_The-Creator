@@ -2898,3 +2898,31 @@
 - 2026-12-07 `735dc4d2` Mirror monitor PC side: full-screen body moved by UDP acts, live/yoked/delayed with a pose log
 - 2026-12-07 `80e921a8` Public roadmap 12-07: J1 met (1/4), language gates, self marker status, next steps
 - 2026-12-07 `400c0a49` Export: a private vocal-tract model name scrubbed and device settings kept out of the public repo
+- 2026-12-07 `4156f873` Glasses keep-alive: restart loop with rollback, control script, babble patch name clash fixed; 03:03 kill was Rokid's assistant
+- 2026-12-07 `c870bd48` Glasses: eye app reopens itself, Tailscale reach from outside, sync over ssh
+- 2026-12-07 `979d05cb` Settings helper 0.3: Wi-Fi panel and Wi-Fi settings buttons for picking a network on the glasses
+- 2026-12-07 `e7f5156d` Glasses: Tailscale always-on and watched; settings helper 0.3 installed
+- 2026-12-07 `d5f6eb8c` Glasses Wi-Fi: watcher turns Wi-Fi back on after Rokid's assistant; helper 0.6 joins by reading a written password or a Wi-Fi QR
+- 2026-12-07 `fb031eb7` Eye app 0.47 lends the camera; settings helper 0.9 reads Wi-Fi passwords with the screen kept on; being at nice 10
+- 2026-12-07 `fcc33f97` Settings helper 0.14: upright 4:3 picture, tap to capture and read, join result shown
+- 2026-12-07 `9bab6767` Glasses: battery fuse, boot starts the keep-alive loop, nights handed to the PC; memory price (torch 211 MB of ~250)
+- 2026-12-07 `27c3a40e` Device ledger: today's glasses changes with their undo; restore script covers them
+- 2026-12-07 `20ce369a` Glasses day being in numpy: equal to torch (1.8e-5) on 192 lived beats, 27 MB instead of ~376 MB on the glasses
+- 2026-12-07 `927e1d37` Glasses keepers: port and tunnel checks instead of pidof, keeper test script, night only when off, boot-orb icons
+- 2026-12-07 `3ffe5d06` Glasses day without torch: glass_day (numpy being) + night_run (torch only at night); being 32 MB instead of ~250-380 MB
+- 2026-12-07 `15bc32a6` Device ledger: eye 0.49 icons, numpy day loop with its undo, Termux icons cannot be hidden without root
+- 2026-12-07 `1f1def3e` Register S1 and R1 in simulation (progress-valued chooser, founder's recorded voice as caregiver, contingent / yoked / none)
+- 2026-12-07 `950ec339` S1 sim MET (agency sets surprise); R1 sim NOT MET under progress alone (first miss); own-effect bedrock is the founder's call
+- 2026-12-07 `987dd9e2` Founder adds own effect to the bedrock; register R1 form 2 (progress + own effect), seeds 27961-27963
+- 2026-12-07 `b20d86fa` R1 sim MET with own effect (+0.71/+0.22/+0.57); eye app 0.50-0.52: being kept awake, distance from the eye in calibration
+- 2026-12-07 `9bf05a90` Register the mirror in simulation: the R1 chooser unchanged on a seen screen body (live / yoked / 2 s delayed / none)
+- 2026-12-07 `2d6b1d1d` Mirror sim and R1 form 3 fixed before their runs: own effect as information gain, two-path eye, limbs fall back to rest
+- 2026-12-07 `e35faa75` Mirror sim MET 3/3 and R1 form 3 MET: one chooser (progress + information-gain own effect) across sound and a seen body; helper 0.17 QR-only screen built
+- 2026-12-07 `4ab19224` Register DV2: own effect in the J1 being's own choice (causal vs outcome-anyway device pair)
+- 2026-12-07 `1e212775` DV2 form 1 NOT MET (effect told apart, presses not reduced: rest lasted one beat); register form 2: rest held as long as a press
+- 2026-12-07 `fe35f1f4` DV2 form 2 NOT MET (.65/.64 vs bar .6; presses where outcomes come anyway -32%, cause kept, fewer deaths); DV2 closes
+- 2026-12-07 `ec970412` Register E2a: word boundaries from transitional probabilities alone (Saffran stream in the caregiver's voice)
+- 2026-12-07 `81b52927` E2a MET 3/3: surprise marks word boundaries from transitional probabilities alone (1.34/1.26/1.26 vs control ~1)
+- 2026-12-07 `e5e9ffa9` Register W1-sim: cross-situational first words (caregiver's voice, the glasses being's own eye)
+- 2026-12-07 `c6e6e3be` W1-sim MET 3/3: first words across ambiguous scenes (4/6/4 of 6 with unheard takes, control ~chance); amendments recorded
+- 2026-12-07 `09ce0058` Public roadmap: own effect, one chooser across sound and a seen body, DV2, E2a, W1-sim

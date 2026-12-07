@@ -61,3 +61,47 @@ UDP port 8795 takes one byte per act (0 none, 1-8: one joint one way or the othe
 yoked (replays the logged live poses at the same 100 ms timing) and delayed (2 s). Every tick's pose and acts go to
 glasses/mirror_log.jsonl. Smoke-tested on this PC with fake acts (moves, logs). Not yet: the being's random act sender on the
 glasses (a few lines in glass_life, like the babble line) and the eye app's exposure lock - both with the founder present.
+
+## Mirror in simulation, before the hardware (registered 2026-12-07 ~11:05, before any run; PC practice)
+Question: does the ONE chooser that passed R1 by sound (learning progress + own effect, the founder's bedrock) work unchanged
+on a different body and sense - acts that move a body on a screen, seen by an eye? Same chooser code and constants as R1 form 2
+(TEMP .02, EPS .05, K 40/20, 16 candidates, BETA 1.0); only the body and the sense differ.
+World: the plain body of glasses/mirror_body.py (4 joints, an act turns one joint 12 deg one way; 8 acts + "still"), drawn
+into a 40x64 grey picture; the eye's sense of a slot = column means + row means of the picture (104 numbers, standardised).
+The being: W (act class, chosen act's one-hot) -> what the eye sees in the next slot; the class choice (still / act) and the
+act among 8 by progress + effect, exactly as R1 (effect = imagined difference between W after the act and W after still).
+Conditions (3,000 slots, seeds 27971-27973, each in all four):
+- live: the body moves by the being's act at once;
+- yoked: the body moves through the live run's recorded poses, whatever the being does;
+- delayed: the being's act moves the body 2 slots later (infants prefer live to a 2 s delayed self-view: Bahrick & Watson
+  1985; Rochat & Morgan 1995);
+- none: the body never moves.
+  Bar M-sim: late act rate (slots 1,500-3,000) live >= yoked + 0.15 AND live >= delayed + 0.15, in each seed.
+  Reported, no bar: imagined effect per condition; none vs yoked.
+  Theory expectation (before): live effect high -> acting kept; yoked and delayed effect ~0 (W sees only the act of this slot)
+  -> acting like none. NOT MET -> the chooser is sound-specific or the effect needs a longer window; recorded as a miss.
+Amendment before the registered run (smoke on seed 3, not counted): with column + row means the live effect was 0.004 (sound
+R1: ~0.4) - a 12 deg limb move barely shows in 104 averages. The eye's sense is now the picture in 10x16 cells (160 numbers).
+Chooser, constants, conditions, seeds and bars unchanged.
+Final form, fixed before the registered run (2026-12-07 ~11:40). Every change below came from smoke runs on seeds 3 / 4 (never
+the registered seeds) and is recorded so the verdict can be judged against it:
+1. the eye: 10x16 cells (above) **plus a motion path** (what changed in each cell since the last look) - the official
+   two-path vision (magno + parvo, founder 2026-11-22);
+2. **own effect = information gain** of knowing the act: a second model W0 foretells the same without the act; effect =
+   recent mean of (e0 - e) / e0, per act, floored at 0 (Granger-style; zero-centred, so a world that does not answer gives
+   ~0). The imagined-difference form gave spurious effect in yoked/delayed (W is never exact) and acting stayed high;
+3. **the world: limbs fall back 30% toward rest each slot** - with clamped limbs every joint ended at its limit and 0 of 456
+   late acts moved the body (also fixed in glasses/mirror_body.py for the real monitor).
+One chooser: the same information-gain effect is used for R1 again (form 3, consistency, new seeds 27981-27983, same bar
++0.15) so sound and sight share one definition. Mirror seeds 27971-27973, bars as registered above (live >= yoked + .15 and
+live >= delayed + .15 in each seed). These runs decide; no further change before them.
+
+### Mirror sim result (2026-12-07 ~11:50; glasses/mirror_sim_gain_magno_results.jsonl) - **MET 3/3**
+live - yoked = +0.307 / +0.224 / +0.201; live - delayed (2 s) = +0.197 / +0.153 / +0.315 (bar +0.15 each; seed 27972's delayed
+gap is at the edge). Information gain of knowing its act: live 0.19 / 0.23 / 0.21, yoked -0.02 / -0.01 / 0.00, delayed 0.00 /
+0.00 / -0.01. The being acts more only when the body on the screen follows its acts at once; a 2 s late body is not taken as
+answering it (as infants prefer live to delayed self-views). Sim practice; the real monitor run needs the founder's setup.
+R1 form 3 (same information-gain effect, seeds 27981-27983): contingent - yoked = +0.585 / +0.463 / +0.617 -> MET. One chooser,
+two bodies and senses (sound/ear, screen body/eye), no change between them.
+Three lines: developer gave the worlds (tract + founder's vowels; screen body with limbs falling back to rest), the two-path eye,
+and the bedrock's form; the being got: acting where its acts answer, in both; carried: nothing to the glasses yet.

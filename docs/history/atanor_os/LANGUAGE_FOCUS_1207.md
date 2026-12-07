@@ -235,3 +235,139 @@ MET -> the forward model moves into the being's file and its night (M3: own soun
 by sound). NOT MET bar 1 -> the room and speaker swamp the mouth at this gain (price gain / distance); bar 2 only -> the
 simulator already holds what the real loop gives.
 Founder actions: install (I do it), then «--es babble 1» when he is fine with quiet babbling sounds near him.
+
+## S1 and R1 in simulation (registered 2026-12-07 ~10:00, before any run; PC practice, kept apart from lived experience)
+Why now: M2 (the real body babbling) waits for the founder; the sim uses M1's parts (the a private vocal-tract model-reduced tract, the glasses'
+fine ear) and the founder's REAL recorded voice (C:/atanor-data/tts/voice_norm, 149 sentences; steady 300 ms vowel pieces
+cut as in M1b). No TTS, no labels, no reward but the being's own learning progress (the second bedrock decided 2026-12-07:
+"wanting to know" - the progress level in whole() is refilled by its own prediction getting better).
+
+The being (sim): F1 = M1's forward model (own act -> own heard sound, 30 fine-ear frames), learned from 2,000 random
+babbles before the conditions split (same for all), then kept fixed. W = a small world model learned online: (act class,
+own heard sound) -> what it hears in the 2 s after (the reply window: 64-band timbre + level; quiet = the noise floor).
+Every slot it chooses: quiet, or babble. The class is chosen by its learning progress (IAC style: mean W error of the older
+half minus the newer half over that class's last 40 slots; softmax, temperature 0.02, 5% random); a babble's goal among 16
+random candidates by the same progress over the 20 nearest past babbles (in F1's predicted-sound space). Nothing in it
+names a reply, a caregiver or speech.
+
+The world: a caregiver made of the founder's recorded vowel pieces.
+- contingent: after a babble, with p = .8 a reply within the window: the founder piece nearest to the babble's timbre
+  (one of the 3 nearest at random - mothers echo and expand); spontaneous talk at p = .1 per slot either way.
+- yoked: the SAME reply schedule (slot -> piece) recorded from the contingent run of the same seed, replayed regardless of
+  what the being does (same amount, same sounds, no contingency) - the infant ablation (Goldstein, King & West 2003).
+- none: no replies, spontaneous talk only.
+3,000 slots per run, seeds 27951-27953, each seed in all three conditions.
+
+S1 (self / other by sound; also self marker 1 by sound), on F1 + W after the run, 200 trials each: surprise = error
+between what it foretold and what it heard, for (a) its own live babble (act known), (b) a playback of its own earlier
+babble at the same level (no act), (c) a founder piece at the same level (no act).
+  Bar S1: mean surprise (a) <= 0.5 x (b) and <= 0.5 x (c), every seed. Reported, no bar: (b)/(c) (agency, not sound identity,
+  should matter: near 1). Honest scale: in this sim F1 conditions on the act by construction, so S1 here mainly checks that
+  the learned forward model is good; the real S1 comes after M2 on the glasses.
+R1 (contingency): babble rate (babble slots / slots) over slots 1,500-3,000.
+  Bar R1: contingent >= yoked + 0.15, in each of the 3 seeds. Reported, no bar: none vs yoked; vocal matching (distance of a
+  babble to the last reply heard, contingent vs yoked); W's reply error late vs early.
+  If R1 is NOT MET: the progress-valued chooser does not turn contingency into acting - recorded as a miss of this form;
+  second miss closes it.
+Developer gives: tract, ear, the founder's recordings, the progress rule's form (bedrock). The being must get: the difference
+between the conditions in what it does. Carried: none to the glasses yet (sim practice).
+
+### S1 / R1 sim results (2026-12-07 ~10:25; glasses/r1_sim.py, glasses/r1_results.jsonl)
+- **S1 MET** (3/3): own live babble surprise 0.026 / 0.030 / 0.039 vs playback of its own babble 0.98 / 1.00 / 0.93 and a
+  founder piece 1.11 / 1.13 / 1.04 (own/playback 0.03-0.04); playback/founder 0.88 in each - agency, not the sound's
+  identity, sets the surprise. As registered: largely by construction here; the real S1 comes after M2.
+- **R1 NOT MET (first miss of this form):** late babble rate contingent - yoked = +0.251 / -0.279 / +0.055 (bar +0.15 in
+  each). Contingent 0.62 / 0.51 / 0.77, yoked 0.37 / 0.79 / 0.71, none 0.49 / 0.47 / 0.55.
+  Reading (explain only): the echo mapping is learned early (reply error contingent 0.22 -> 0.20, 0.26 -> 0.21, 0.18 -> 0.23),
+  after which learning progress is ~0 in every condition and the near-deterministic chooser (temperature .02) follows noise -
+  yoked babbling reached 0.79 in one seed. Theory gap: progress alone does not keep acting tied to a world that answers
+  once the answer is learned. Infants keep kicking a contingent mobile long after learning it (Watson 1972; Rovee-Collier):
+  the value is in the act's own effect (controllability), which does not decay with learning.
+  Next form needs the founder: adding "own effect" (how much my act changes what follows, compared with not acting) to the
+  bedrock is a bedrock decision. Without it, a second R1 form under progress alone is not expected to pass (do not spend it).
+
+## Bedrock decision (founder 2026-12-07 ~10:35: "Yes, add it") and R1 form 2 (registered before any run)
+Founder added a third bedrock term to whole(): **own effect** - the value of "my act changes the world". Not a rule: nothing
+says what to do; an act is worth more when what follows it differs from what would follow doing nothing.
+Definition (by the being's own world model, imagined, no label): effect(act) = mean squared difference between W's foretelling
+of the reply window after the act and after quiet. Its own sound is the act itself (its body), not counted; only what follows.
+Quiet has effect 0 by definition. Value of a class / candidate = learning progress (as in form 1) + 1.0 x effect (same units).
+One change from form 1: the effect term. Chooser temperature .02, 5% random, K windows, world, caregiver, slots: unchanged.
+New seeds 27961-27963 (each in contingent / yoked / none).
+  Bar R1 (form 2): late babble rate (slots 1,500-3,000) contingent >= yoked + 0.15 in each of the 3 seeds.
+  Reported, no bar: none vs yoked; effect estimates late (contingent vs yoked); vocal matching.
+  NOT MET -> second miss of R1: the line closes until a new idea is priced.
+Theory expectation (written before): contingent -> effect of babbling stays high after learning -> babble rate high;
+yoked -> W(babble) ~ W(quiet) -> effect ~ 0 -> choice by progress only (as form 1, ~random); gap expected >= 0.3.
+
+### R1 form 2 result (2026-12-07 ~10:36; glasses/r1b_results.jsonl) - **R1 MET (sim)**
+Late babble rate contingent - yoked = **+0.706 / +0.215 / +0.565** (bar +0.15 in each of 27961-27963). Contingent 0.98 / 0.97 /
+0.97, yoked 0.28 / 0.76 / 0.41, none 0.60 / 0.68 / 0.46. Imagined own effect late: contingent 0.52 / 0.42 / 0.44 vs yoked
+0.010 / 0.007 / 0.003 - the being finds by itself that its babble changes what follows only when the world answers it.
+S1 MET again on these seeds. Smoke note (before the run): at 300 slots the effect is spurious (too few quiet slots to know
+what follows quiet); at 3,000 it is clean.
+Three lines: developer gave the tract, the ear, the founder's recorded vowels as a world, and the bedrock's form (progress +
+own effect, the founder's decision). The being got: acting more where the world answers its acts, and not where the same
+answers come regardless. Carried: nothing to the glasses yet (sim practice); next is the same chooser on a real body.
+
+## E2a - word boundaries from statistics alone (registered 2026-12-07 ~13:20, before any run; PC practice)
+Precedent: Saffran, Aslin & Newport 1996 - 8-month-olds find the words of a pauseless syllable stream after 2 minutes, from
+transitional probabilities only (within a word 1.0, across words 1/3). No labels, no text, no pauses, no stress.
+World: the caregiver (the founder's trained voice, in the world only) says 12 syllables once each: 바 다 키 / 투 고 라 / 피 모 수 / 네 지 로;
+each token is cut to its first 260 ms from voice onset (10 ms fades) and reused, so a syllable sounds the same wherever it stands. Four
+"words" = those triples. Stream: words in random order, no word twice in a row, no gaps (~6 min, 450 words). Control stream: the same
+syllables in random order (no syllable twice in a row), no words.
+The being's organ: the glasses' fine ear (64 bands / 10 ms) and a small recurrent foreteller (GRU 96) that learns online, one pass in
+order, to foretell the next ear frame; surprise = its miss. Nothing tells it where syllables or words are.
+Test (after learning, no updates; a fresh stream of 150 words): surprise at each syllable's onset = mean miss over its first 50 ms.
+  Bar E2a: mean onset surprise at word-initial syllables >= 1.25 x at word-internal syllables, in each of seeds 27991-27993; and in the
+  control stream (trained and tested the same way, positions counted in threes) the same ratio within 0.85-1.15.
+  Reported, no bar: boundary finding by surprise peaks (precision / recall at syllable onsets).
+Honest scale: this is the statistical prerequisite of words (infants at 8 months), not word meaning; the foreteller is a practice organ
+on the PC, not yet the glasses being's own ear.
+
+### E2a result (2026-12-07 ~13:35; glasses/e2a_results.jsonl) - **E2a MET 3/3**
+Word-initial / word-internal onset surprise: **1.344 / 1.261 / 1.260** (bar >= 1.25); control stream .963 / 1.030 / 1.047 (bar .85-1.15).
+Boundary finding by surprise peaks (top third of onsets): precision .58 / .61 / .73, control .29 / .38 / .41. Margins are thin in two
+seeds (1.26 against 1.25). One unregistered full-length check (seed 6, before the registered run, code unchanged) gave 1.23 / 1.05; its
+line was moved out of the results file (scratchpad) and is reported here.
+Three lines: developer gave the caregiver's syllables and their order (the world) and the foreteller's form; the being got: more surprise
+where one word ends and the next begins, from order alone, in about 6 minutes of listening; carried: nothing into the glasses being yet.
+Next on this line: the same foreteller on the founder's own sentences (no labels): do its surprise peaks fall at syllable onsets of
+natural speech (judged against energy dips, not text), and do recurring chunks across sentences come to look alike inside it.
+
+## W1-sim - first words across situations (registered 2026-12-07 ~13:55, before any run; PC practice)
+Precedent: Smith & Yu 2008 - 12-14-month-olds learn which word goes with which object from scenes that are each ambiguous (two objects
+seen, two words heard, no pointing), by tracking co-occurrence across scenes.
+World: six objects (plain coloured shapes, drawn 40x64) and six words in the caregiver's voice (공 컵 책 곰 차 빵), two takes of each word
+with different synthesis seeds (take a heard while learning, take b only at the test - a word must be known by its sound, not by one
+recording). A scene: two different objects side by side (random sides); the caregiver says both their names, order random, no pointing.
+The being's organs: the glasses being's OWN eye (being_np from its lived file - grown on the glasses, no pretrained vision): a scene's
+look = mean and max of its column features; the fine ear: a word's sound = mean of its voiced frames. One associative map learns online
+by the delta rule to foretell the look from the sound (no labels: nothing says which sound is which object).
+Test (after 30 scenes, no learning): each word's take b alone -> the look it calls up; the object whose look (alone, centred) is nearest
+(correlation) is its answer.
+  Bar W1-sim: at least 4 of 6 words right (chance 1 of 6) in each of seeds 28001-28003; control (same scenes, but the caregiver names two
+  random words, not the objects present): at most 2 of 6.
+Honest scale: a step toward W1 (sound recalls the thing better than chance), in a drawn world with six things; the real W1 needs things
+the being carved from its own days (O1) and the founder's live voice.
+Amendment before the registered run (from diagnostics on seeds 1-3, never 28001-28003): (1) the test compared a recalled look with a
+single centred object, but the being only ever saw two objects side by side and its eye (mean + max of columns) makes those looks
+different - so answers collapsed onto one bright object; the test now compares with what scenes holding each object look like
+(prototype over partners and sides, the kind of look it learned from). (2) A word's sound as one mean spectrum loses when its consonant
+comes; it is now the mean of 4 time parts of the voiced span (256 numbers). (3) The caregiver says a word differently each time: five
+takes (a, c, d, e, f; synthesis seeds 27901, 27978-27981), one chosen at random for each naming; take b (seed 27977) is heard only at the
+test. Bars, seeds, scenes unchanged.
+Second amendment, still before the registered run: (4) the delta rule was unstable at 256 input numbers (rate x input size 5.1 > 2,
+learning diverged); it is now the normalised delta rule (step .5 / |s|^2); (5) what a word calls up is compared after removing what any
+word calls up (the mean over the six), as the objects' looks are centred. Diagnostic seeds 1-3 after both: 3 / 4 / 4 right, control 0 / 0 / 0.
+No further change; the registered run decides.
+
+### W1-sim result (2026-12-07 ~14:30; glasses/w1_results.jsonl) - **W1-sim MET 3/3**
+Words right with an unheard take of each word: **4 / 6 / 4 of 6** (chance 1); control (random names) 1 / 1 / 0. Seed 28002 got all six.
+Read with care: five changes were made after registration and before this run (test against scene looks, 4 time parts, varied takes,
+normalised rule, centred recall) - each from a diagnosed failure on seeds 1-3, none on the registered seeds, all written above.
+Three lines: developer gave six drawn things, the caregiver's six words in six takes, the scenes (two things, both named, no pointing), and
+the associative rule; the being got (with its own lived eye and its ear): a word heard in a new take calls up the look of the scenes its
+thing was in, from co-occurrence alone; carried: nothing into the glasses being yet. What W1 still needs: things the being carved
+itself from its days (O1), the founder's live voice, and the map living in the being's one file.

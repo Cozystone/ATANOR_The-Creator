@@ -7480,3 +7480,59 @@ Calibration threshold .01357 checked 6/12 transfer jobs, cost 78 (7 wrong, 22 pr
 28567: same new ledger, both outcomes correct after k,x. Informative prior yielded zero new demos; previously ambiguous prior asked once, then completed. Both source database hashes unchanged. Two constructed cases, same request identity supplied by user.
 MC-DECIDE final stop/go, CPU. Prior MRB1 measured endpoints only. Same upstream Python port, same snag lesson abc:abd::xyz seed 3852097033. Test ijk:ijl::xyz with fresh seeds 28671,28672,28673, keep vs empty native memory, fresh process per arm; no scheduler replacement. Hash chronological selected codelet types; record terminal reason, answers, count, retention. Continue this unchanged episodic route only if at least two pairs reach identical nonempty answer earlier with retained memory and the selected trace differs. Otherwise close this route, no tuning/retrial. One problem family; this does not decide feasibility of AGI.
 MC-DECIDE result: 0/3. Saved descriptions 2 vs 0 in every pair; codelet-type trace hashes identical within all three pairs, answers/counts xyl/405, wyz/1105, xyl/2036. Close unchanged headless episodic carryover as primary route. No new architecture commissioned.
+
+## DV2: own effect in the being's own choice (registered 2026-12-07 ~12:10, before any run; open development, dev seeds)
+Why: DV1's open hole - with Astra's scene-1 organ the being finds the cause and takes no side where outcomes come anyway, but goes on
+pressing there as much as in the causal device (presses in the last third, median: causal 82 / 82.5, anyway 78 / 77.5) - "pressing
+costs nothing". Today the founder added own effect to the bedrock (an act is worth more when what follows it differs from what would
+follow doing nothing), and one chooser (learning progress + own effect as information gain) passed in two simulations (R1 sound,
+mirror screen body; LANGUAGE_FOCUS_1207.md, glasses/MIRROR_MONITOR.md). DV2 asks: does the same chooser, put into the being that
+passed J1 (s3_e), make it press where its press matters and less where outcomes come anyway - in its own world?
+What is added (tools/device_pair.py --effect): one record a body, beside Astra's organ, unchanged otherwise. At every beat the body
+could press (not busy, alive) it notes what it did - rest / hand 1 / hand 2 - and 16 beats later the change of its own inside lack
+(mean squared deficit of the two inside levels). Own effect = how much knowing which of the three it did explains that change, over its
+last 60 such beats (eta squared, minus the chance level (k-1)/(N-1), floored at 0). Progress = older minus newer half of its error in
+foretelling the change from the act's running mean, per class (as in the sims). Whenever the being and its organ pick a press, the press
+stands with p = sigmoid((progress_press + effect - progress_rest) / .02) (5% coin flip), else the same move with the hand at rest.
+Nothing names a device, a cause or a partner.
+Run: s3_e, eye 1.1, --motor own (Astra's organ, as DV1), 24 pairs, 4,000 beats, seeds 9901 and 9902 (good hand 1 / second).
+  Bars, each seed:
+  (1) less pressing where it does not matter: anyway presses in the last third (median) <= 0.6 x causal presses (median);
+  (2) the cause still found: causal device share of the causal hand >= .80 (mean) and >= 20 of 24 bodies at or over .8;
+  (3) no side taken where none matters: anyway bodies one-sided <= 2 of 24;
+  (4) not paid in lives: causal-device deaths <= 27 (DV1 own: 18 / 19, +50%).
+  Reported, no bar: own effect held per device at the end; presses by 500 beats.
+  NOT MET -> first miss of DV2; the second closes this form.
+
+### DV2 result (form 1) - NOT MET, first miss (tools/results/dv2_own_9901.json, dv2_own_9902.json)
+| bar | 9901 | 9902 |
+|---|---|---|
+| (1) anyway / causal presses, last third (<= .6) | 73.5 / 82 = .896 | 72 / 82.5 = .873 - **NOT MET** |
+| (2) causal hand share; bodies >= .8 | .891; 24 of 24 | .894; 24 of 24 - met |
+| (3) anyway one-sided (<= 2) | **3** | 1 |
+| (4) causal deaths (<= 27) | 12 | 20 - met |
+Own effect held at the end: causal .398 / .392, anyway .034 / .013 - the being tells its doing from what comes anyway. But presses did not
+fall. Reading (explain only): a press holds the body 16 beats, a rest held one; a press the gate turned into rest came back the next
+free beat, so with effect ~0 a press was delayed by a beat or two, not given up (kept 9,739, rested 2,326, yet counts barely moved).
+In the sims each slot was one decision of equal length.
+## DV2 form 2 (registered before its run, ~12:40) - the only change: rest is held as long as a press
+When the gate turns a chosen press into rest, the body keeps its hand at rest for the same 16 beats a press would hold it (its move is
+free; only the hand rests). The outcome of that rest is read 16 beats later as before. Everything else, seeds and bars as form 1.
+NOT MET -> second miss: DV2 closes.
+
+### DV2 form 2 result - NOT MET (second miss): DV2 closes as registered (tools/results/dv2b_own_9901.json, dv2b_own_9902.json)
+| bar | 9901 | 9902 |
+|---|---|---|
+| (1) anyway / causal presses (<= .6) | 53 / 81.5 = **.650** | 52.5 / 82.5 = **.636** - NOT MET (near) |
+| (2) causal hand share; bodies >= .8 | .904; 24 of 24 | .901; 24 of 24 - met |
+| (3) anyway one-sided (<= 2) | 0 | 2 - met |
+| (4) causal deaths (<= 27) | 10 | 15 - met (DV1 own 18 / 19) |
+Own effect held: causal .427 / .415, anyway .009 / .001.
+What changed in the being's own behaviour against DV1 (same being, organ, seeds): presses where outcomes come anyway 78 / 77.5 -> 53 /
+52.5 (-32%), where its hand matters 82 / 82.5 -> 81.5 / 82.5 (same); cause still found by every body; fewer deaths. The founder's
+own-effect bedrock moves the J1 being's choice in its own world - but not as far as the bar written before the run (.6), so by the rule
+the form closes. Reading (explain only): with effect ~0 the gate is a coin flip between press and rest, so about half of the organ's
+press proposals still stand; a stronger drop would need rest to be worth something of its own (an energy cost of acting, the first
+bedrock), which is a new idea to price, not a third try of this form.
+Three lines: developer gave the gate's form (the founder's bedrock as in the sims) and the equal length of rest; the being got: pressing a
+third less where its hand changes nothing, the same where it does; carried: nothing yet beyond this run (not in the being file).
