@@ -2926,3 +2926,4 @@
 - 2026-12-07 `e5e9ffa9` Register W1-sim: cross-situational first words (caregiver's voice, the glasses being's own eye)
 - 2026-12-07 `c6e6e3be` W1-sim MET 3/3: first words across ambiguous scenes (4/6/4 of 6 with unheard takes, control ~chance); amendments recorded
 - 2026-12-07 `09ce0058` Public roadmap: own effect, one chooser across sound and a seen body, DV2, E2a, W1-sim
+- 2026-12-07 `61873bbc` Export: scrub device addresses (LAN, Tailscale)

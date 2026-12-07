@@ -64,8 +64,8 @@ Prepared, not installed: eye app v0.46 (babble player, off by default) and `glas
 - Termux holds "display over other apps" (appops SYSTEM_ALERT_WINDOW allow). `life_loop.sh` now runs a watcher: every 30 s,
   if the eye app is gone it reopens it. Test: app force-stopped at 07:15:40, reopened at 07:15:54. PASS.
 - Tailscale 1.106.4 (official package, sha256 checked) installed on the glasses, VPN allowed, founder logged in:
-  glasses2-1312 = 100.126.78.34. ssh and adb (TLS port from `getprop service.adb.tls.port` via Termux) both work over it.
-  The PC was already on the tailnet (100.104.143.51), Remote Desktop on and reachable over it, no sleep on AC.
+  glasses2-1312 = <device-address>. ssh and adb (TLS port from `getprop service.adb.tls.port` via Termux) both work over it.
+  The PC was already on the tailnet (<device-address>), Remote Desktop on and reachable over it, no sleep on AC.
 - `sync_glasses.sh` now uses ssh (home address, then Tailscale) instead of wireless debugging; also copies life.out.
 - 08:05 outside: after the network change the glasses' Tailscale stayed offline until the founder opened its app. Fixed:
   Tailscale is Android's always-on VPN (`settings secure always_on_vpn_app`, no lockdown) and the loop's watcher reopens it if
