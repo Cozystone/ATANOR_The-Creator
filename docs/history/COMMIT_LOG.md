@@ -2978,3 +2978,6 @@
 - 2026-12-07 `909787e5` Thinking 12-07 night: scaffold-then-fade (with old lives beside) as the method for removing every hand layer; removal table, breakthroughs, order, unknowns
 - 2026-12-07 `c559ed80` Register the official J4 read (2 lineages x sealed 91543/92093/92255, 2,048 lives); J4 n=2048 dev check; G2 diagnosis 2
 - 2026-12-07 `17aebfe6` J4 official MET 6/6 on sealed 91543/92093/92255: an unfinished job crosses two process ends and a compute device in 214 numbers a life; RONATA 3/4
+- 2026-12-07 `4ece65c6` M2 read pipeline ready (lag on train only, sim model with a train-fitted level offset); runs at 1,000 babbles
+- 2026-12-07 `0fffef26` G1 price: a near-critical inner generator removes the being's anti-persistence (alpha .376 -> .502) but gives no persistence or individuality by itself; J3-own watched-demo world added
+- 2026-12-07 `2a90b768` Roadmap after J: JARVIS-0 as a measurable intermediate goal; tracks K (own layers), R (real body), L (language, Alex ladder), H (hands on the computer), M, A, S

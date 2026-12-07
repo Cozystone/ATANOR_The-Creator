@@ -4116,3 +4116,12 @@ lineage aba its work at B from growth (OG-turns-aba); lineage turns never lived 
 running numbers, across two process ends and a change of compute device, as well as in one process.
 Limits, plainly: both hosts are simulations on this PC; the being is not the asking colleague (that is a separate file); the job is
 3-4 acts; the glasses as a real second device is the next form.
+
+### G1 price (2026-12-07 22:08; diagnostic; `tools/g1_price.py`, `results/og_cross/g1_price.json`)
+A small recurrent core (64 units, random W at spectral radius rho, a little noise) drives the frozen being's act logits from inside
+(read-out scaled to the logits' spread); quiet room, 256 x 1,024, sampled acting. rho 0 (none) / .5 / .9 / 1.0 / 1.1 / 1.5: DFA alpha
+.376 / .426 / .457 / **.502** / .473 / .481; memory -.127 / -.075 / -.045 / **-.003** / -.025 / -.023; CV .459 / .462 / .441 / .396 /
+.488 / .461; ICC about 0 throughout. Reading: an inner generator near the critical point takes away the being's machine-like
+alternation (anti-persistence gone at rho 1), but it does not by itself give animal-like persistence (alpha > .5) or individuality -
+here each session drew a new generator; in G1 proper the generator belongs to the individual (same W across its sessions) and a slow
+rule of its own holds rho near 1. Priced, nothing built into the main line.

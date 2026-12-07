@@ -420,3 +420,9 @@ if the app restarts). Founder 21:0x: «옹알이 중에는 잠들지 않게 해�
 device: while ~/atanor/babble_on exists, no night starts and babble lines go on without frames (glasses off the face). First
 babbles recorded 21:03 (files/mouth_babble.bin). Read after >= 1,000 babbles as registered above. Noise: steady room sound is fine;
 loud talk, music or TV over the 0.6 s after each babble enters its ear as if it were its own mouth (bar 1 would show it).
+
+### M2 read pipeline (2026-12-07 22:05, before any read; `glasses/m2_read.py`)
+Amendments written before the read: the lag (30 of the 120 frames) is chosen on the train part by a ridge map (prev, goal) ->
+frames, as a cheap stand-in for training the forward model at every lag; bar 2's simulator-trained model gets a per-band level
+offset fitted on the train part (the simulator has no room or microphone gain). Babbles counted 22:04: 163 (about 6-7 a minute
+with the double sends); the read runs at >= 1,000.
