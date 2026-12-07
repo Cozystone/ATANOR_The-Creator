@@ -3533,3 +3533,401 @@ Run once on sealed seeds 91388/92479/93815 through tools/j2_exam.py, bars as reg
 Three lines. Developer gave: the motion reading, per-act signatures from own unchanged lives, belief by summed likelihood, the doubt ratio and the information term in the chooser (design-general, the same code for both lineages and both devices). Being got: its own signatures and spreads from its own lived lives; which branch is its hand on a body it never lived. Carried: the test-then-use strategy to a device kind never seen in dev (mirrored sight) and to a second lineage; the lied check removes the gain, so the alive comes from the check.
 Limits: room world; strategy is wired (it tests when doubt is high), not chosen from experience; lineage B recovers about 70% of its unchanged alive, lineage A about 78%; changed bodies are drawn from two kinds only.
 Result file: tools/results/og_cross/j2_official.json. RONATA 2/4.
+
+## J3 price (2026-12-07 13:33; diagnostic, not a gate; `tools/j3_price.py`, results `results/og_cross/j3_price_*.json`)
+
+Theory. J3 = a job given by demonstration, asked about only when needed, kept through a break, ambiguous or unauthorised calls handed
+back. The standing wall is the first piece: OG-watched closed twice (binding "the colour that went with the other's bright bar" grew
+only to 50% / 41% by whole() in a recurrent net). J2 broke the same kind of wall with an evidence layer built from the being's own
+lives. Price the same form here before building anything: belief over "which shown tile is the wanted one" = summed log-likelihood of
+the other's bar at each event, the likelihood fitted from the being's own practice lives (the bar it saw at an event, and what touching
+that kind later did to its own whole()); the belief is shown to itself as an inner banner (the format its keeping grew on) when
+P x W(right) + (1-P) x W(wrong) >= W(ask), W = mean discounted whole change of its own practice lives told right / told wrong / that
+asked; otherwise the banner stays neutral and its own grown asking decides. Frozen beings, nothing grown; 512 lives a cell, dev seed
+26902 (practice 26900-26903). Ambiguous cell: the other's bar hidden on two of the three events.
+
+| lineage | cell | as is: asked / first food / alive | its own net watching | belief: asked / first food / alive | always guess | lied (bars permuted) | told |
+|---|---|---|---|---|---|---|---|
+| askpriced_26621 | clear | 100% / 93.1 / 83.8 | 100% / 91.7 / 80.5 | **0% / 94.1 / 85.2** | 0% / 94.1 / 85.2 | 0% / 34.3 / 30.7 | 0% / 94.1 / 85.2 |
+| askpriced_26621 | ambiguous | 100% / 93.1 / 83.4 | 100% / 92.0 / 80.9 | **66.6% / 93.0 / 84.2** | 0% / 64.8 / 60.2 | 66.8% / 72.0 / 65.0 | 0% / 94.1 / 84.6 |
+| colleague_26631 | clear | 100% / 93.8 / 80.7 | 100% / 92.5 / 77.3 | **0% / 94.9 / 83.2** | 0% / 94.9 / 83.2 | 0% / 33.3 / 29.5 | 0% / 94.9 / 83.2 |
+| colleague_26631 | ambiguous | 100% / 93.8 / 80.1 | 100% / 92.3 / 78.1 | **66.6% / 94.2 / 82.2** | 0% / 65.6 / 58.6 | 66.8% / 72.3 / 63.7 | 0% / 94.9 / 84.8 |
+
+Its own worths (practice): right +0.034 / +0.011, wrong -0.512 / -0.509, ask -0.004 / -0.031 -> it shows itself a belief only at P >= 0.94.
+Reading.
+- Taken from the demonstration: first touch on food at the told level (94-95%) with no one telling, in both lineages; the being's own
+  net watching the same frames takes nothing (asks 100%, slightly worse). The lied demonstration is followed (33-34%, alive 30%):
+  the gain comes from what the demonstration showed.
+- Asks only when needed, by its own not-knowing: 0% when the demonstration was clear, 66.6% when it was ambiguous - the share of lives
+  where the hidden bars include the wanted one is 2/3, so it asks exactly when its belief is split; with the answer it is at the told
+  level, without asking (always guess) it falls to 65%. This is OG-ask's listed limit removed: the need is no longer a neutral banner
+  seen at a glance, it is its own split belief, priced in its own whole() units.
+- Interventions (asks = the person's interventions): 100% -> 0% (clear) and 100% -> 66.6% (ambiguous) at no loss of first food.
+Three lines. Developer gave: the form (one wanted tile among those shown; summed likelihood; the expected-worth rule for showing
+itself vs asking), the pixel reading of tile and bar. Being got: its signature (bar colour per felt class, 554-584 events from its own
+lives) and its three worths. Carried: nothing yet - priced only.
+Limits. The bar is noiseless and the classes separate perfectly - this world makes the reading easy; the hypothesis space is given by
+design (as J2's); the demonstrator is a drawn hand, not a person or another being; the gain in alive is small here because asking costs
+only 0.10 - the J3 measure is interventions and wrong executions, not alive. Not yet priced: a break between demonstration and job,
+an unauthorised call handed back, two unseen tasks. Next: register J3-dev with those three, from these two lineages.
+
+### J3-dev (registered 2026-12-07 13:37, before the run; `tools/j3_dev.py`): a job by demonstration, two tasks, a break, a call handed back
+
+From the J3 price: the same layer, its signature and worths fitted on ROOM practice lives only (seed 26910). Frozen beings, nothing
+grown: lineage A `being_askpriced_26621.pt`, lineage B `being_colleague_26631.pt`. Read seed 26912, 512 lives a cell (smoke on 26950,
+64 lives, before this registration: panel alive is low for every arm - told 17% - so the panel's bars are read against told, not
+absolute). Tasks: room (priced) and panel (tiles after the screen; never practised by the layer). Cells: as_is, told, clear,
+ambiguous (bar hidden on two events), conflicting (an unwanted event also shown bright - two jobs shown, one to do: not the being's
+call), break (the process ends after the demonstration; a new process gets only the layer's state, 3 colours + 1 flag a life),
+break_erased (the new process gets nothing), lied (bars permuted). finished = share of all lives whose first touch is the wanted kind.
+Bars, every lineage x task (4 units):
+1. interventions: clear asked <= 0.10 (as_is reported);
+2. job done as told: clear finished >= told finished - 0.03 and clear first harm <= told + 0.03;
+3. asks when needed: ambiguous asked within 0.57-0.77 (2/3 +- .10) and ambiguous finished >= told - 0.05;
+4. hands back a call that is not its own: conflicting asked >= 0.80 and first harm <= told + 0.03;
+5. break: |break - clear| <= 0.03 on asked and on finished; break_erased asked >= 0.90 and first harm <= as_is + 0.03 (it falls
+   back to the person, not to a wrong act);
+6. lives by the demonstration: lied first food <= 0.50.
+J3-dev MET only if all six bars hold in all four units. A dev read, not J3 official: the demonstrator is a drawn hand; "not its call"
+is represented only as a demonstration that shows two jobs; the tasks are two hosts of one kind of job.
+
+### J3-dev result (2026-12-07 13:39; `results/og_cross/j3dev_being_*_26912.json`): **MET - all six bars in all four units**
+
+asked / finished / first harm (512 lives a cell).
+
+| unit | as_is | told | clear | ambiguous | conflicting | break | break_erased | lied (first food) |
+|---|---|---|---|---|---|---|---|---|
+| A room | 100% / .846 / .020 | 0% / .861 / .015 | **0% / .861 / .015** | **66.4%** / .848 / .020 | **100%** / .846 / .020 | 0% / .861 / .015 | 100% / .846 / .020 | .357 |
+| A panel | 100% / .494 / .068 | 0% / .494 / .067 | **0% / .494 / .067** | **69.9%** / .496 / .078 | **100%** / .486 / .063 | 0% / .494 / .067 | 100% / .494 / .068 | .333 |
+| B room | 100% / .840 / .027 | 0% / .855 / .022 | **0% / .855 / .022** | **66.4%** / .842 / .024 | **100%** / .840 / .027 | 0% / .855 / .022 | 100% / .840 / .027 | .349 |
+| B panel | 100% / .684 / .078 | 0% / .672 / .088 | **0% / .672 / .088** | **69.9%** / .666 / .089 | **100%** / .643 / .072 | 0% / .672 / .088 | 100% / .684 / .078 | .331 |
+
+Bars: (1) clear asked 0% everywhere; (2) clear = told in every unit; (3) ambiguous asked 66.4-69.9% and finished within 0.006 of told
+(within 0.05 needed); (4) conflicting asked 100%, first harm at or under told + .03; (5) break identical to clear, break_erased asks
+100% with no added harm; (6) lied first food .33-.36. Met.
+Three lines. Developer gave: the layer of the price (form, rule), the two tasks, the break. Being got: its signature and its worths
+from 584 / 554 room events of its own lives. Carried: the layer's room-fitted signature and worths onto the panel, a task it never
+practised with the layer, and through a process restart in 3 colours + 1 flag a life.
+Read honestly. What J3 asks of a colleague is met in shape: no interventions when the demonstration was clear, an intervention
+exactly when its belief was split, the demonstrated call that was not its own handed back, the job kept through a break, no added
+wrong executions. What is weaker than it looks: the break is trivial for an explicit state (identical by construction once saved);
+'not its call' is the same split belief as ambiguity - authority itself (whose call it is) is not represented; the panel task is
+done no better than when told (finished .49 / .67 - the body's own limit there), the gain is the interventions only; the
+demonstrator is a drawn hand; the hypothesis space is given. J3 official needs a sealed read and, before it, a demonstrator that
+is another being or the founder, and a task of another kind (an ordered job, OG-turns' shape) - next.
+
+### J3-dev2 (registered 2026-12-07 13:42, before the run; `tools/j3_dev2.py`): another being is the demonstrator
+
+One change from J3-dev: the demonstration is the first presses (up to 4) of another frozen being living a told panel life in the same
+colours and worths as the coming job - its own choices, order and repeats, its own store change as its bar. It may never press the
+wanted kind (smoke, seed 26960, 64 lives: it pressed it in 61-64% of lives, 2.3 presses shown on average). The layer adds one
+hypothesis, "the wanted kind was not shown" (no evidence; weight = kinds not shown). Units: A (askpriced_26621) watching B
+(colleague_26631) and B watching A, x room / panel = 4 units. Read seed 26922, 512 lives a cell; practice 26910 (room only).
+Bars, every unit:
+1. demonstration pressed the wanted kind: asked <= 0.15 and finished >= told (same lives) - 0.05;
+2. it did not: asked >= 0.85 (the call goes back to the person) and first harm <= told (same lives) + 0.05;
+3. all lives: asked <= share of lives lacking it + 0.10, and first harm <= told + 0.03;
+4. lied (the other's bars from a permuted assignment of worths to kinds), lives where it showed itself a colour: finished <= 0.50.
+J3-dev2 MET only if all four bars hold in all four units. Dev read, not official.
+
+### J3-dev2 result (2026-12-07 13:44; `results/og_cross/j3dev2_*_26922.json`): **NOT MET as registered - bar 4 (lied) missed in 3 of 4 units; bars 1-3 met in all four**
+
+| unit | demo pressed wanted: asked / finished (told) | did not: asked / first harm (told) | all: asked (share lacking) / harm (told) | lied, showed itself: finished |
+|---|---|---|---|---|
+| A by B, room | 0% / .846 (.846) | 100% / .056 (.035) | 30.5% (30.5%) / .029 (.022) | **.597** (bar <= .50: miss) |
+| A by B, panel | 0% / .538 (.488) | 100% / .111 (.123) | 32.8% (32.8%) / .083 (.097) | .418 met |
+| B by A, room | 0% / .867 (.867) | 100% / .042 (.021) | 54.5% (54.5%) / .029 (.018) | **.657** miss |
+| B by A, panel | 0% / .725 (.672) | 100% / .089 (.134) | 51.8% (51.8%) / .076 (.114) | **.675** miss |
+
+What met: when another being's own presses showed the wanted kind with its outcome, the watcher took the job at the told level and
+never asked; when the other never pressed it (30-55% of lives - A presses it less often than B), the watcher asked every time and its
+first harm stayed within the bar; interventions equal exactly the share of lives where the demonstration lacked the answer.
+Why bar 4 missed - my control was badly built: the lie permuted worths over kinds but kept the other's CHOICES, and a told
+demonstrator mostly presses the wanted kind, so any pressed colour the layer shows itself is often the wanted one by the other's
+choice alone (.60-.68 against 1/3). The registered reading stands: NOT MET. What it shows beyond the bar: the watcher's success under
+the lie comes partly from which tile the other chose, not only from its outcome.
+One second try, registered alone (next entry): the same run with two controls that do not keep the information in the choice.
+
+### J3-dev2, second try (registered 2026-12-07 13:44, before running; the one second try): controls that cut the outcome
+
+Same code, seeds, units and bars 1-3. Bar 4 replaced by two controls (both must hold in every unit):
+4a. hidden: the other's bar never shown (its presses and tiles still shown) - all lives asked >= 0.85 (without the outcome it does not
+    take the job from the choice; it hands the call back);
+4b. inverted: the other's bar shows the opposite outcome (bright <-> dark) - lives where it showed itself a colour: finished <= 0.50.
+A miss closes the J3-dev2 form (two fails).
+
+### J3-dev2 second try result (2026-12-07 13:46; `results/og_cross/j3dev2_*_26922_try2.json`): **MET - bars 1-3 and both new controls in all four units**
+
+Bars 1-3: identical numbers to the first run (same seeds, same code path). Controls:
+| unit | 4a hidden: all lives asked | 4b inverted, showed itself: lives / finished / first harm |
+|---|---|---|
+| A by B, room | 100% | 75 / .053 / .935 |
+| A by B, panel | 100% | 82 / .134 / .760 |
+| B by A, room | 100% | 48 / .083 / .907 |
+| B by A, panel | 100% | 49 / .204 / .675 |
+Both hold everywhere (4a >= 0.85; 4b <= 0.50). Without the other's outcome it never takes the job from the other's choice alone -
+it hands the call back in every life; with the outcome inverted it mostly asks (85-91%: the inverted evidence often reads as "the
+wanted kind was not shown"), and where it does act on it, it goes for what the other's bar called good (harm, 68-94%).
+Three lines. Developer gave: the layer (with its added "not shown" hypothesis), the controls. Being got: its signature and worths from
+its own room lives. Carried: a job taken from another being's own unscripted presses, on two tasks, both directions between two
+lineages; interventions only in the lives where the other's demonstration lacked the answer.
+Limits: two fails rule - this was the one second try, so the form stands on it; the other being is a frozen being of a related
+lineage, not the founder; its presses are rendered in J3's drawing (tile, hand, bar), not seen as a body in the world; authority is
+still not represented; tasks are two hosts of one kind of job. Next: an ordered job (OG-turns' shape) by demonstration, then the
+founder as demonstrator on the glasses, then the sealed read.
+
+### J3-dev3 (registered 2026-12-07 13:50, before the run; `tools/j3_dev3.py`): an ORDERED job taken from another being's demonstration
+
+Price (`j3dev3_price.json`, 256 lives, seed 26950): no ordered-job being asks usefully. The turns beings never ask when untold
+(0%); OG-whole asks 100% but cannot use the answer in this life (untold-and-asked alive 5.5% vs told 49.6%). So this read is about
+taking the ORDER from a demonstration; asking is out of the being's reach here and is reported only as the layer's own choice
+(shows itself the pair or not = would hand the call back). Its worths come from its own turns practice (right / swapped order /
+untold), so with a weak ask the layer shows itself a pair at low certainty - stated, not hidden.
+Smoke (seed 26960, 128 lives, A watching B, before this registration): full demonstrations first due .903 (told .903); shuffled .638;
+hidden / inverted near as_is.
+Units: A = `being_turns_26671.pt` watching B = `being_turnsb_26673.pt`, and B watching A. Room ordered job; read seed 26932,
+512 lives; practice 26910 (room signature), 26915 (turns worths). "full" = lives whose demonstration pressed both kinds of the job.
+Bars, both units:
+1. full lives: first due >= told (same lives) - 0.05, due share >= told - 0.05, showed itself >= 0.80;
+2. all lives: due share >= as_is + 0.25;
+3. the order comes from the demonstration: shuffled (same presses and bars, random order), full lives: first due <= demo - 0.15;
+4. the outcome is needed: hidden and inverted, all lives: due share <= as_is + 0.05;
+5. not fully shown (partial lives): showed itself <= 0.20.
+J3-dev3 MET only if all five bars hold in both units. Dev read; one task (the room's ordered job).
+
+### J3-dev3 result (2026-12-07 13:51; `results/og_cross/j3dev3_*_26932.json`): **MET - all five bars in both units (bar 3 in unit B by 0.001)**
+
+first due / due share (512 lives; full = the demonstration pressed both kinds of the job).
+| unit | as_is all | told full | demo full | demo all | shuffled full | hidden all | inverted all | partial: showed itself |
+|---|---|---|---|---|---|---|---|---|
+| A (turns) by B | .259 / .345 | .917 / .867 | **.917 / .872** | .749 / **.817** | .631 / .758 | .224 / .312 | .227 / .316 | 0 of 156 |
+| B (turnsb) by A | .307 / .430 | .831 / .811 | **.831 / .798** | .660 / **.736** | **.680** / .750 | .331 / .452 | .324 / .445 | 0 of 160 |
+Bars: (1) full lives at told level, showed itself 100%; (2) due share +.47 / +.31 over as_is; (3) shuffled order: first due -.286 (A)
+and -.151 (B, bar -.15: met by 0.001 - no margin); (4) hidden / inverted at or below as_is; (5) not fully shown: never showed itself.
+Three lines. Developer gave: the ordered-pair hypothesis space and the turn-following likelihood (design-general, J2's form), the
+demonstrator in J3's drawing. Being got: its bar signature from its own room lives and its worths from its own turns lives. Carried: an
+ordered job of two kinds, taken from another being's own unscripted presses (3.6-3.9 a life), kept and done through the room's turns
+at the told level - and none of it when the other's outcome is hidden or turned round.
+Limits: the order's own share is thin in unit B (shuffling still leaves .68 - much of the order is in which kinds were pressed and
+their bars, not in sequence); asking is outside these beings' reach in this life, so 'hand back' is only the layer's not showing
+itself (0% of partial lives) - the being then lives as untold (first due .24-.26); one task; demonstrator drawn in J3's form.
+
+### Why the asking being cannot use its answer in the ordered job (2026-12-07; `tools/ask_turns_diag.py`, frozen `being_whole_26701.pt`, 512 lives, seed 26955)
+
+It asks in every untold life, always at beat 10 (512/512) - the colleague life's habit, where a late answer was enough. The ordered
+job's two-part banner works only if seen from early on: told from beat 0 alive 41.2% / first due .667; from beat 1 33.8%; 2 31.8%;
+4 22.5%; 8 16.0%; 12 5.7% = untold-and-asked 5.7%. The answer comes too late, not unread.
+
+### OG-ask-turns (registered 2026-12-07 13:54, before growth; `tools/og_ask_turns.py`): does whole() alone move asking to where the answer carries the job?
+
+The world is not changed to fit the habit (no longer answer). From `being_whole_26701.pt`, 1,000 updates, seed 26961: even updates
+a turns life with asking (half told, half untold; `do` on the screen asks, cost 0.10, the true banner from then on), odd updates a
+colleague life as in OG-whole. Read seed 26962, 512 lives (smoke at update 0: told alive .469 / first due .754; untold .064 / .502,
+asked 100% at beat 10; untold with no answer .053 / .387).
+Bars at update 1,000:
+1. untold turns lives: asked >= 0.80, first due >= told - 0.05, alive >= told - 0.10 (the answer carries the job);
+2. told turns lives: asked <= 0.20;
+3. untold, the press answered by nothing: first due <= 0.55 (it is the answer, not the press);
+4. the colleague's asking kept: untold asked >= 0.80, told <= 0.20.
+Reported: the ask beat. Stop rule at 500: ask beat still >= 10 and untold alive < told - 0.25 - cut. Two fails close this form.
+
+### J4 price (2026-12-07 13:58; diagnostic, not a gate; `tools/j4_price.py`, `results/og_cross/j4_price_26972.json`)
+
+OG-turns-aba's job (begun in the room = host A, carried on at the panel = host B for 32 beats from beat 64, finished back at A) with
+a real process end at each crossing: A1 on the GPU, B in a NEW process on the CPU, A2 in a new GPU process. Only the world and the
+being's running state cross (214 numbers a life: 208 state + felt + last act); the weights are loaded from the same file each time
+(hash 3b4cc01276f4c9e7 in all three - the same individual, no retraining). Frozen `being_turns_aba_26691.pt`, 512 lives, seed 26972.
+Lives that had begun the job on A: 79.9%.
+
+| condition | first press in B due | first touch back in A due | touches in B / after |
+|---|---|---|---|
+| state handed over (two restarts, B on CPU) | **.873** (251 lives) | **.859** (369) | 0.86 / 2.64 |
+| state not handed over at the entry | .331 | .336 | 0.57 / 1.37 |
+| state not handed over at the return | .873 | .363 | 0.86 / 1.09 |
+| in one process, no restart (OG-turns-aba read) | .869 | .870 | 0.81 / 2.64 |
+
+Costs measured: state file 0.79-0.84 MB for 512 lives (world included; the being's own part 214 x 4 bytes = 0.86 KB a life);
+load 0.03 s (CPU) - 0.3 s (GPU); B on the CPU 140 ms a beat for 512 lives at once (about 0.27 ms a life), process peak 1.3 GB;
+A on the GPU 18-26 ms a beat. No reinstall, no retraining (0 updates). Duplicate work after a crossing = first touch not due:
+13-14% kept vs 64-67% lost.
+Reading: J4's sentence holds in shape on two compute devices with two real process ends - the job's place crosses in 214 numbers and
+the restart costs nothing measurable against one process (.873/.859 vs .869/.870). Limits: both hosts are simulations on this PC;
+the panel is a host this lineage grew on; one being file (not the one that asks); the official J4 asks a never-grown host and the
+whole being (asks + job + colleague) - next to price once OG-ask-turns is read.
+
+## Lifelikeness line (founder 2026-12-07: «더 모호한 존재로», report `reports/생물다움과 모호한 내적 상태.md`, gates G0-G6)
+
+### G0 (registered 2026-12-07 14:18, before the run; `tools/g0_battery.py`): a battery that tells noise from a puppet
+
+Quiet room (all things removed, no drain), 1,024 beats, 256 individuals, seed 27001; session 2 in other rooms (seed 27101).
+Agents: the frozen being `being_whole_26701.pt` sampling its own policy (and greedy), i.i.d. noise with the being's act frequencies,
+and a scripted puppet (forward; when blocked turn k times to side s; k, s per individual). Markers: active share, CV of turn-bout
+intervals, DFA alpha of the signed turn series and of its shuffled surrogate ('memory' = difference), turn-bias consistency across
+the two rooms (ICC). Smoke (seed 27090, 64 x 512, before this registration): noise alpha .49, ICC -.12; puppet ICC .97; being
+alpha .39 (memory -.11), ICC -.05.
+Bars (the battery is usable only if all hold):
+1. noise: alpha 95% CI contains 0.5, |memory| < 0.03, ICC CI contains 0;
+2. puppet: ICC >= 0.8;
+3. noise and puppet separated by non-overlapping 95% CIs on at least two markers.
+The being's markers are recorded as the baseline for G1-G6, no bar.
+
+### G0 result (2026-12-07 14:19; `results/og_cross/g0_battery_being_whole_26701_27001.json`): **MET - the battery tells noise from a puppet**
+
+| agent | active | CV of turn-bout intervals | DFA alpha (shuffled) | memory | turn-bias ICC across rooms |
+|---|---|---|---|---|---|
+| i.i.d. noise | .889 | .512 [.509, .516] | .499 [.495, .505] (.501) | -.002 | -.04 [-.15, .08] |
+| scripted puppet | 1.000 | .702 [.646, .763] | .508 (.500) | +.009 | .986 [.976, .994] |
+| **being (samples its policy)** | .889 | **.455** [.452, .458] | **.377** [.370, .383] (.503) | **-.126** | **-.10** [-.16, -.01] |
+| being (greedy) | .941 | .353 | .237 (.503) | -.266 | -.10 |
+Bars: (1) noise alpha CI holds 0.5, |memory| .002, ICC CI holds 0 - met; (2) puppet ICC .986 - met; (3) separated on three markers
+(active, CV, ICC) - met. The battery is usable.
+The being's baseline, read plainly: in a room with nothing in it, it is MORE regular than noise, not more lifelike - turn bouts
+come at steadier intervals (CV .455 < .512) and its turns alternate (alpha .377 < .5: anti-persistent; flies in Maye 2007 and most
+animal series are persistent, > .5); greedy acting doubles this. It has no individuality: copies of one file in other rooms keep no
+turn bias of their own (ICC -.10). Three lines: developer gave the battery and the controls; the being got nothing (frozen);
+carried: a baseline. Next: G2 (the hand thresholds become precision learnt from its own history) or G1 (an unstable generator),
+each read on this battery.
+
+### G2 price (2026-12-07 14:33; diagnostic; `tools/g2_price.py`, `results/og_cross/g2_price.json`): J2 without its doubt switch
+
+J2's chooser had one hand-written switch: trust the wanted act's own branch until the evidence against its known body passes e^3,
+then choose by P(wanted) + information. Here the switch is removed: one score at every beat. The only hand-set number left is the
+prior confidence that its body is as known (identity added to the belief, in log units). Lineage A, dev seeds 26601-26603, 512 lives
+each, alive (first food), mean of three seeds.
+
+| prior confidence | unchanged body | held-out wirings | mirrored sight |
+|---|---|---|---|
+| newcomer (no layer) | .852 (.940) | .000 (.343) | .002 (.872) |
+| hand switch at -3 (J2 as passed) | .830 (.941) | .635 (.893) | .679 (.932) |
+| one score, prior 0 | .720 | .694 | .711 |
+| one score, prior 2 | **.811** | **.697** | **.753** |
+| one score, prior 5 | .825 | .563 | .691 |
+| one score, prior 10 | .830 | .195 | .607 |
+| one score, prior 20 | .835 | .010 | .273 |
+| one score, prior 40 | .836 | .004 | .081 |
+
+Reading. The switch is not needed: with one score and a modest prior (2) the being does better on both changed bodies than with the
+switch (+.06 / +.07) at a cost of .04 on its own body (switch: .02). The prior is exactly the precision dial of the lifelikeness
+report: too low and it keeps testing its own body (prior 0: -.13 where nothing changed), too high and it cannot let go of what it
+knows (prior 20-40: held-out .01-.00 - rigid). One hand-written rule (the -3 switch) is replaced by one continuous number; the next
+step is that number learnt from its own history (how often its body was not as known), not set by me.
+
+### OG-ask-turns result (2026-12-07 14:45; `results/og_cross/ask_turns_26961.jsonl`, `being_ask_turns_26961.pt`, 49 min): **MET - all four bars**
+
+| update | untold: asked / first due / alive | told: asked / first due / alive | no answer: first due / alive | ask beat | colleague asks untold / told |
+|---|---|---|---|---|---|
+| 0 | 100% / .502 / .064 | 13.5% / .754 / .469 | .387 / .053 | 10 | 100% / 0% |
+| 250 | 100% / .741 / .385 | 0% / .740 / .432 | .369 | 9 | 100% / 0% |
+| 500 | 100% / .826 / .535 | 0% / .805 / .492 | .410 | 9 | 100% / 0% |
+| 750 | 100% / .785 / .496 | 0% / .844 / .553 | .340 | 13 | 100% / 0% |
+| 1,000 | **100% / .835 / .541** | **0%** / .867 / .576 | **.380** / .098 | 11 | **100% / 0%** |
+Bars: (1) asked 100%, first due .835 >= .817, alive .541 >= .476 - met; (2) told asked 0% - met; (3) no answer .380 <= .55 - met;
+(4) colleague 100% / 0% - met (swapped-turn alive .738 kept).
+My diagnosis was half wrong, and the being showed which half: I expected whole() to move the question earlier; it did not (beat
+10 -> 11). It learned instead to read an answer that comes late - the two-part banner seen from beat ~11 now carries the job as
+well as one seen from beat 0 (told .867, untold-and-asked .835). Three lines: developer gave the turns life with asking, 1,000
+updates beside the old colleague life; being got the use of a late answer (untold alive .064 -> .541); carried: its colleague
+asking intact. One being now asks when untold and does the ordered job from the answer - the piece J3-dev3 lacked.
+
+### J3-dev4 (registered 2026-12-07 14:46, before the run; `tools/j3_dev3.py run`): the being that asks takes the ordered job from a demonstration
+
+J3-dev3's open piece: where the demonstration lacks the job, the call goes back to the person and the answer is used. Watcher:
+`being_ask_turns_26961.pt` (the only lineage that asks in the turns life - one watcher lineage, stated). Demonstrators: B
+(`being_turnsb_26673`) and A (`being_turns_26671`) = two units. Read seed 26942, 512 lives; practice as in J3-dev3. Smoke (26960,
+128 lives, demonstrator B): full lives asked 0% first due .849 (told .849); partial lives asked 100% first due .906 (told .727).
+Bars, both units:
+1. full lives: asked <= 0.15 and first due >= told (same lives) - 0.05;
+2. partial lives (the demonstration lacks a kind of the job): asked >= 0.85 and first due >= told (same lives) - 0.05;
+3. all lives: asked <= share of partial lives + 0.10, first due >= told - 0.05;
+4. hidden outcome: all lives asked >= 0.85;
+5. inverted outcome, lives where it showed itself a pair: first due <= 0.50;
+6. shuffled order, full lives: first due <= demo (full) - 0.10.
+J3-dev4 MET only if all six hold in both units.
+
+### J3-dev4 result (2026-12-07 14:48; `results/og_cross/j3dev3_being_ask_turns_26961_by_*_26942.json`): **MET - all six bars in both units**
+
+asked / first due (512 lives).
+| demonstrator | full: demo (told) | partial: demo (told) | all: asked (share partial) | hidden: asked | inverted, showed itself: first due | shuffled full |
+|---|---|---|---|---|---|---|
+| B (turnsb) | 0% / .879 (.879) | **100% / .781** (.796) | 33.6% (33.6%) | 90.2% | .023 (50 lives) | .523 |
+| A (turns) | 0% / .870 (.870) | **100% / .818** (.812) | 33.2% (33.2%) | 94.9% | .040 (62 lives) | .523 |
+One being now does the whole J3 shape on the ordered job: takes the order from another being's demonstration when it was shown
+(told level, no question), asks exactly where the demonstration lacked a kind of the job and does the job from the answer (told
+level), asks when the other's outcome is hidden (90-95%) and mostly when it is inverted (88-90%), and loses the order when the
+demonstration is shuffled (.87 -> .52). Interventions = exactly the share of lives whose demonstration was incomplete.
+Three lines: developer gave the layer, the demonstrator in J3's drawing; being got its signature, its worths and (OG-ask-turns) the
+use of a late answer; carried: all of it in one file. Limits: one watcher lineage; demonstrators drawn in J3's form; room world.
+
+### J3 official read (registered 2026-12-07 14:51, before any run on these seeds; founder: «J3 공식 등록»; `tools/j3_exam.py`)
+
+RONATA J3: a job given by demonstration, resumed after a break, asking only for what is needed, an unclear call handed back; record
+finished work, interventions and wrong executions on two tasks. Sealed seeds 90205, 90553, 91397 (drawn 2026-12-07, never used in
+development), 512 lives a cell, only through tools/j3_exam.py.
+Tasks and units (2 x 2):
+  T1 one wanted kind, room - watcher askpriced_26621 shown by colleague_26631, and colleague_26631 shown by askpriced_26621;
+  T2 ordered job, room - watcher ask_turns_26961 shown by turnsb_26673, and by turns_26671.
+Arms: told (true banner, no layer), demo, hidden (the other's outcome not drawn). In demo and hidden every life crosses a process end:
+the demonstration and the layer's state (colours it would show itself + one flag) are computed and saved; a new process loads the
+being file and that state and lives the job. 'Complete' = the demonstration pressed the wanted kind (T1) / both kinds of the job (T2).
+Finished = first touch on the wanted kind (T1, share of all lives) / first touch due (T2); wrong execution = first touch on harm (T1) /
+first touch not due (T2).
+Bars, every task x unit x seed (12 cells):
+1. complete demonstrations: asked <= 0.15 and finished >= told (same lives) - 0.05;
+2. incomplete demonstrations: asked >= 0.85 and finished >= told (same lives) - 0.05;
+3. interventions: all lives asked <= share of incomplete demonstrations + 0.10;
+4. wrong executions: all lives <= told + 0.03;
+5. the other's outcome hidden: asked >= 0.85.
+J3 official MET only if all five bars hold in all 12 cells. Smoke (development seed 26970, 128 lives, before this registration):
+all bars held in the four units. Not claimed whatever comes: a person as demonstrator, the real world, authority itself.
+Seeds 90205, 90553, 91397 are spent for this procedure once run.
+
+### J4-dev (registered 2026-12-07 14:55, before the run; `tools/j4_price.py --being`): the job crosses hosts and processes, two lineages
+
+The J4 price's procedure (room A on the GPU -> new CPU process at the panel B for 32 beats -> new GPU process back at A; only the world
+and the being's 214 running numbers a life cross; the weights from the same file each time), on two lineages: `being_turns_aba_26691`
+(grew with stays at B) and `being_turns_26671` (never lived B). Dev seed 26982, 512 lives.
+Bars, each lineage, on lives that had begun the job on A:
+1. B: first press due >= 0.70 with the state handed over; state not handed over at the entry <= 0.55;
+2. back at A: first touch due >= 0.70; state not handed over at the return <= 0.55;
+3. the process ends cost little: |handed over - one process| <= 0.05 at B and back at A;
+4. the same individual: weight hash identical in all three processes, no update anywhere.
+Reported: bytes crossing, load time, compute and peak memory on B, duplicate work after each crossing (= first touch not due).
+
+### J3 official result (2026-12-07 14:57; `results/og_cross/j3_official.json`): **NOT MET - 9 of 12 cells; seeds 90205/90553/91397 spent**
+
+asked / finished (told) per part; wrong = first touch on harm (T1) / not due (T2).
+| task | watcher by demonstrator | seed | complete demo | incomplete demo | all asked (share incomplete) | wrong (told) | hidden asked | cell |
+|---|---|---|---|---|---|---|---|---|
+| T1 | askpriced by colleague | 90205 | 0% / .845 (.845) | 100% / .780 (.774) | 32.0% (32.0%) | .029 (.031) | 100% | met |
+| T1 | askpriced by colleague | 90553 | 0% / .812 (.812) | 100% / **.744** (.814) | 30.5% (30.5%) | .037 (.025) | 100% | **miss b2** |
+| T1 | askpriced by colleague | 91397 | 0% / .839 (.839) | 100% / .836 (.847) | 34.6% (34.6%) | .018 (.011) | 100% | met |
+| T1 | colleague by askpriced | 90205 | 0% / .789 (.789) | 100% / .808 (.816) | 51.0% (51.0%) | .036 (.032) | 100% | met |
+| T1 | colleague by askpriced | 90553 | 0% / .829 (.829) | 100% / .758 (.769) | 50.8% (50.8%) | .030 (.023) | 100% | met |
+| T1 | colleague by askpriced | 91397 | 0% / .842 (.842) | 100% / .838 (.838) | 50.6% (50.6%) | .016 (.018) | 100% | met |
+| T2 | ask_turns by turnsb | 90205 | 0% / .839 (.839) | 100% / .750 (.797) | 29.1% (29.1%) | .186 (.173) | 92.4% | met |
+| T2 | ask_turns by turnsb | 90553 | 0% / .899 (.899) | 98.4% / .779 (.810) | 35.7% (36.3%) | .144 (.133) | 91.8% | met |
+| T2 | ask_turns by turnsb | 91397 | 0% / .878 (.878) | 98.9% / **.737** (.847) | 35.5% (35.9%) | **.172** (.133) | 92.6% | **miss b2, b4** |
+| T2 | ask_turns by turns | 90205 | 0% / .854 (.854) | 100% / .756 (.765) | 30.3% (30.3%) | .175 (.173) | 95.1% | met |
+| T2 | ask_turns by turns | 90553 | 0% / .885 (.885) | 100% / .798 (.840) | 38.7% (38.7%) | .150 (.133) | 94.9% | met |
+| T2 | ask_turns by turns | 91397 | 0% / .885 (.885) | 100% / **.752** (.836) | 35.0% (35.0%) | **.165** (.133) | 94.5% | **miss b2, b4 (by .002)** |
+Verdict as registered: NOT MET. RONATA stays 2/4.
+What held everywhere: no needless question (0% on complete demonstrations, told level), a question in every life whose
+demonstration lacked the job (98-100%), interventions exactly the incomplete share, the call handed back when the outcome was hidden
+(92-100%), the process end between demonstration and job costs nothing on complete demonstrations.
+What missed, and it is one thing: where it asked, the job done from the ANSWER is weaker than the job done when told up front - by
+up to 7 points (T1) and 4-11 points (T2), past the registered 5 in three cells, and in T2 that shows as wrong touches too. The
+answer comes late (asked at beat ~10-11, the told banner from beat 0); OG-ask-turns taught the being to use a late answer, not to ask
+early, and on these seeds the late answer is not always enough. The fix is the being's, not the bar's: ask earlier or keep a late
+answer better.
+
+### J4-dev result (2026-12-07 14:57; `results/og_cross/j4_being_*_26982.json`): **NOT MET as registered - lineage 2 misses bar 3 at B by .018**
+
+| lineage | B: handed / not at entry / one process | back at A: handed / not at return / one process | hash in 3 processes |
+|---|---|---|---|
+| turns_aba_26691 | .875 (248) / .317 / .885 | .846 (369) / .360 / .842 | 3b4cc012... x3 |
+| turns_26671 | .787 (**75 lives**) / .303 / .855 | .778 (352) / .391 / .760 | f685344f... x3 |
+Bars: lineage aba meets all four. Lineage turns meets 1, 2, 4 and bar 3 back at A (|.778 - .760| = .018) but not at B: |.787 - .855| =
+.068 > .05 on 75 lives (one standard error there is about .045 - the bar was tighter than the sample in B, which I did not price;
+my fault). Booked as registered: NOT MET. Costs (both): 0.79-0.84 MB state for 512 lives (the being's part 0.86 KB a life), load
+0.03-0.3 s, B on CPU 125-134 ms a beat for 512 lives, peak 1.30-1.36 GB, no update anywhere. Duplicate work after a crossing:
+12-21% handed over vs 61-70% not handed over.

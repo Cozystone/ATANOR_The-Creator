@@ -16,3 +16,9 @@ Used 2026-12-07: 90029, 90121, 91344 - J1 several acts (OUTER_LOOP_THEORY.md), M
 Registered 2026-12-07 13:20 (true commit time): 91388, 92479, 93815 - the official J2 read (OUTER_LOOP_THEORY.md), only through tools/j2_exam.py.
 
 Used 2026-12-07 13:25: 91388, 92479, 93815 - official J2 read (tools/j2_exam.py), MET 12/12 cells; spent. Six left: 93842, 94570, 95040, 96366, 99144, 99893.
+
+Drawn 2026-12-07 (secrets module, before any J3/J4 official registration; never used in development): 90205, 90553, 91397, 91543, 92093, 92255, 93881, 95431, 97630 - for the official J3 and J4 reads, three each, three spare. Same rules as above.
+
+Registered 2026-12-07 14:51: 90205, 90553, 91397 - the official J3 read (OUTER_LOOP_THEORY.md), only through tools/j3_exam.py.
+
+Used 2026-12-07 14:57: 90205, 90553, 91397 - official J3 read, NOT MET (9/12 cells); spent. Left: 91543, 92093, 92255 (registered for J4), 93881, 95431, 97630 (spare).

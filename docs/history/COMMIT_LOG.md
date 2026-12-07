@@ -2939,3 +2939,27 @@
 - 2026-12-07 `51b77301` Correct estimated clock times in today's notes (commit times are true); eye app 0.55: HD look only on the being's surprise (built, not installed)
 - 2026-12-07 `243d0c6d` J2 official MET 12/12 on sealed seeds 91388/92479/93815: test-then-use recovers changed bodies in two lineages and two device kinds; lied check removes the gain; RONATA 2/4
 - 2026-12-07 `1dc5047d` Public roadmap: J2 met, RONATA 2/4
+- 2026-12-07 `f9601d53` J3 price: a job taken from a demonstration by the J2-shaped belief (told level, 94-95%, no one telling); asks only when its own belief is split (0% clear, 66.6% ambiguous = 2/3); lied demo followed; two lineages
+- 2026-12-07 `2910328c` J3 price: true clock time
+- 2026-12-07 `bb737299` Register J3-dev: demonstration job on room + panel, ambiguous / conflicting demos, a break, lied control; six bars in four units
+- 2026-12-07 `9e19ee26` J3-dev MET in all four units (2 lineages x room/panel): no asks when the demo is clear, asks exactly when its belief is split, hands back a two-job demo, keeps the job through a restart, lied demo followed
+- 2026-12-07 `2deea904` Register J3-dev2: another being demonstrates (its own presses and outcomes); four bars in four units
+- 2026-12-07 `858cb7bb` J3-dev2 NOT MET as registered (lied control kept the other's choices; bars 1-3 met in all units); register the one second try with hidden and inverted controls
+- 2026-12-07 `dd616977` J3-dev2 second try MET in all four units: a job taken from another being's own presses; with its outcome hidden it always asks, inverted it follows the bar
+- 2026-12-07 `d2d5f17a` Register J3-dev3: ordered job taken from another being's demonstration; price shows no ordered-job being asks usefully
+- 2026-12-07 `697a8ab6` J3-dev3 MET in both units: an ordered job taken from another being's demonstration at the told level; shuffled order loses .29/.15, hidden or inverted outcome loses all
+- 2026-12-07 `cef89c0a` Diagnose the late answer (asks always at beat 10; the ordered banner needs early sight); register OG-ask-turns growth
+- 2026-12-07 `d9d99d4a` J4 price: the ordered job crosses A(GPU)->B(new CPU process)->A(new GPU process) in 214 numbers a life; .873/.859 vs one process .869/.870; erased .33/.36; costs measured
+- 2026-12-07 `d50af24e` Research report: lifelikeness and ambiguous inner states (four strands, seven-gate plan G0-G6)
+- 2026-12-07 `71c84d87` Register G0: lifelikeness battery must tell i.i.d. noise from a scripted puppet; the being's markers recorded as baseline
+- 2026-12-07 `356b5724` G0 MET: battery separates noise from puppet; the being is more regular than noise (alpha .377, CV .455) and has no individuality (ICC -.10)
+- 2026-12-07 `2d8a1b78` G2 price: J2 without its doubt switch - one score with prior 2 beats the switch on both changed bodies (.697/.753 vs .635/.679) at .04 own cost; prior is the precision dial (rigid at 20+)
+- 2026-12-07 `123964fb` Draw nine fresh sealed seeds for the official J3 and J4 reads
+- 2026-12-07 `40e885e9` OG-ask-turns MET: one being asks when untold and does the ordered job from a late answer (untold alive .064 -> .541); night host offers the PC only over a fast link
+- 2026-12-07 `0de8ed9c` Register J3-dev4: the asking being takes the ordered job from a demonstration and asks where it lacks
+- 2026-12-07 `04734fec` J3-dev4 MET in both units: one being takes the ordered job from a demonstration and asks exactly where it lacks, using the answer at the told level
+- 2026-12-07 `6a65b1a2` Register the official J3 read: two tasks x two units x sealed seeds 90205/90553/91397, a process end in every demo life, five bars
+- 2026-12-07 `591d8fdc` Hand-written parts ledger: bedrock kept, learning machinery, behaviour switches (C1-C10), task knowledge in layers (D1-D7)
+- 2026-12-07 `c9ac8121` Register J4-dev (two lineages, real process ends, CPU host B); ledger: founder's removal order C1+C2, C7, D6
+- 2026-12-07 `3b031427` J3 official NOT MET (9/12: the answer asked for carries the job a few points below being told up front); J4-dev NOT MET (lineage 2, bar 3 at B on 75 lives); seeds spent
+- 2026-12-07 `05a7eb2d` Public README and roadmap: 2026-12-07 state (J3 dev met, official 9/12 miss; J4 price; hand-parts ledger; lifelikeness line)
