@@ -2927,3 +2927,15 @@
 - 2026-12-07 `c6e6e3be` W1-sim MET 3/3: first words across ambiguous scenes (4/6/4 of 6 with unheard takes, control ~chance); amendments recorded
 - 2026-12-07 `09ce0058` Public roadmap: own effect, one chooser across sound and a seen body, DV2, E2a, W1-sim
 - 2026-12-07 `61873bbc` Export: scrub device addresses (LAN, Tailscale)
+- 2026-12-07 `4a68ec06` Register O1a: recurring things in the being's own lived memory, its eye vs pixels vs an untrained eye
+- 2026-12-07 `59e015f3` O1a judge-side labels, written before any feature is computed
+- 2026-12-07 `711681f8` O1a NOT MET: the being's lived eye groups recurring things no better than an untrained eye (.693 vs .693, pixels .676)
+- 2026-12-07 `f2fedea4` O1 pricing: temporal slowness +3 points only (not built); the limit is the 40x64 eye and 256 pieces - next is the fovea path
+- 2026-12-07 `aa4fa52d` F0: the being keeps sharp fovea crops where it looks (HD glance every 5 s, 256-crop reservoir); eye app 0.54 keeps HD on
+- 2026-12-07 `ab92d908` J2 pricing: test first then use lifts never-lived wirings from 0.2% to 60.5% alive (oracle 85%); strategy still wired, not chosen
+- 2026-12-07 `88f737b4` Register J2-dev: test-and-use by belief and chooser vs same-start newcomer, with a lied-check control
+- 2026-12-07 `a76aec9d` J2-dev MET 3/3: tests when its body is not as known, uses the result (+62..65 points on never-lived wirings), lied check removes the gain
+- 2026-12-07 `6310c6af` Register the official J2 read: two devices (held-out wirings, mirrored sight), two lineages, sealed seeds 91388/92479/93815
+- 2026-12-07 `51b77301` Correct estimated clock times in today's notes (commit times are true); eye app 0.55: HD look only on the being's surprise (built, not installed)
+- 2026-12-07 `243d0c6d` J2 official MET 12/12 on sealed seeds 91388/92479/93815: test-then-use recovers changed bodies in two lineages and two device kinds; lied check removes the gain; RONATA 2/4
+- 2026-12-07 `1dc5047d` Public roadmap: J2 met, RONATA 2/4

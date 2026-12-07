@@ -3451,3 +3451,85 @@ With one act met on 7701-7712 (2026-12-05), **J1 is met officially: 1 of 4 RONAT
 for this procedure. Limits, as they are: a short job (about 3.6 touches a life), alive about half the time, one growth seed,
 a room world, and the being was grown on dev seeds; the break is a process restart on one PC, not a device change (that is J2).
 Three lines: gave = the exam on sealed seeds / got = nothing (frozen) / carried = whose turn it was, through a new process.
+
+### J2 pricing: test first, then use - on wirings never lived (2026-12-07 ~17:00; tools/og_j2_explore.py, results/og_cross/j2_explore_price.json)
+Diagnostic, not a gate. The OG-carry being on the OG-controls world (its five branches rewired by a permutation it is not told), 512 lives,
+read seed 26582. What it brings: how its own acts move its view on its own body (the magno path's reading of a beat: sideways slide,
+change beyond the slide, change at all), from lives on the unchanged wiring.
+| arm | unchanged wiring alive | 30 held-out wirings alive (first food) |
+|---|---|---|
+| as it is (policy straight to branches) | .850 | **.002** (.41) |
+| test first, then use (always) | .619 | **.605** (.86) |
+| test only when its acts look unlike themselves | .779 | .209 (.75) |
+| oracle (true inverse wiring) | .850 | .850 (.95) |
+Finding out the wiring is worth ~85 points; testing then using reaches 60 of them on wirings it never lived - the place J2 stood still
+("corrects a known swap; does not find out an unknown wiring"). Testing when not needed costs 23 points on its own body; the
+surprise trigger as built notices too late (21%). Two earlier forms of the same pricing failed and were fixed before this: mean picture
+change (scene-dependent, cancels) -> the motion reading; correlation (blind to "nothing moved") -> distance.
+Honest limit: the strategy is mine (least-tried branch first; one branch one act - a one-to-one match; "do" and "stay" look alike, so
+when it wants "do" it alternates the still branches until one has fed). Each is a form of "do first what would teach most" (learning
+progress + own effect), but here it is wired, not chosen by the being. So this prices J2's path; it does not pass J2. Next: the same
+test-and-use with the choice of what to test made by the chooser that passed R1 / the mirror (expected information gain per branch from
+its own effect estimates), and the trigger as a comparison of its own predictions (my body as known vs changed), then a registered
+J2-dev against a same-start newcomer before any sealed seed.
+
+### J2-dev (registered 2026-12-07 ~17:50, before any run; development read on fresh read seeds, not sealed)
+The pricing above with the wired strategy replaced (tools/og_j2_explore.py live_chooser): the being keeps a belief of what each branch does
+(summed log-likelihood of each beat's motion under each act's lived motion, a branch that fed = the hand, one branch one act by Sinkhorn);
+doubt = the summed likelihood ratio "my body as known" against "any act" (tests past e^3 against); while in doubt it presses the branch of
+highest P(does the wanted act) + information (entropy of its belief about that branch over what this moment can tell apart) - the R1 /
+mirror chooser's use + information, 1:1. Trusting, the wanted act's own branch. Pricing on seed 26582 (not counted): unchanged .832
+(15% of lives ever doubt), held-out .631 (96% doubt, median beat 16); newcomer .850 / .002; oracle .850 / .850.
+J2's wording (RONATA.md): fewer mistakes and costs than a same-start newcomer; changing the check's result changes the gain.
+Arms, read seeds 26601-26603 (512 lives each), the OG-carry being (being_carry_shown_26541.pt), its act motions as lived (signatures and
+spread from seeds 26583 / 26585, unchanged wiring):
+  newcomer - the same being as is (policy straight to branches);
+  check - live_chooser;
+  lied check - the same, but what a press showed is booked to a random branch (its check misleads it).
+  Bars, each seed: (1) held-out wirings alive: check >= newcomer + .40; (2) unchanged wiring alive: check >= newcomer - .05;
+  (3) held-out alive: lied check <= check - .30.
+  Reported: first food, food touches, lives in doubt and when.
+Honest scale: a development read in the room world on one being file; the official J2 asks a new device and an independent lineage
+on sealed seeds (nine left) after this.
+
+### J2-dev result (2026-12-07 ~18:30; results/og_cross/j2_dev.json) - **J2-dev MET 3/3**
+| seed | held-out alive: newcomer -> check | unchanged: check - newcomer | held-out: lied check |
+|---|---|---|---|
+| 26601 | .000 -> **.633** | -.018 | .008 |
+| 26602 | .000 -> **.621** | -.016 | .002 |
+| 26603 | .000 -> **.652** | -.033 | .012 |
+Bars: gain >= .40 (met: .63 / .62 / .65); own-body cost >= -.05 (met); lied check drop >= .30 (met: .63 / .62 / .64). Lives that ever
+doubted: unchanged 15 / 15 / 11%, held-out 96 / 95 / 94%. The being tests where its body is not as known, uses what it found, and
+when what it found is falsified the gain is gone - it lives by its own check, not by luck or a hidden route.
+Three lines: developer gave the room, the rewired controls, the motion reading (magno path) and the belief's form (likelihoods, one
+branch one act, a fed branch is the hand); the being got (from its own lived acts): what its acts look like, the doubt that its body has
+changed, and which branch to try - by use + information (the founder's own-effect bedrock as in R1 / the mirror); carried: its lived act
+motions (signatures) into every new body. Not yet: the official J2 (new device, independent lineage, sealed seeds).
+
+### J2 official read (registered 2026-12-07 ~19:00, before any run) - sealed seeds 91388, 92479, 93815
+RONATA J2: "when senses or controls change, test first when needed and use the result; fewer mistakes than a same-start newcomer; changing
+the check's result changes the gain; confirmed on a new device and an independent lineage."
+Pricing on dev seed 26582 (not counted): lineage A (being_carry_shown_26541): unchanged .850 -> .832, held-out wirings .002 -> .631,
+mirrored sight .000 -> .689; lineage B (being_both_26474, grown separately from seed 26474; A grew from 26473): unchanged .445 -> .453,
+held-out .000 -> .314, mirrored .004 -> .395.
+Devices: (D1) controls - the 30 held-out wirings never grown on; (D2) a NEW device, never used in development of the J2 machinery: sight
+left-right flipped once in the room (prism goggles), controls as they are. Lineages: A and B. The machinery is fixed as in J2-dev
+(tools/og_j2_explore.py live_chooser; signatures / spread from the being's own unchanged lives on seeds 26583 / 26585).
+Script: tools/j2_exam.py (the only tool that accepts these seeds; every other tool refuses 90000-99999). 512 lives per cell.
+  Bars, for each lineage x device x seed (2 x 2 x 3 = 12 cells):
+  (1) recovers: check alive - newcomer alive >= 0.5 x that lineage's newcomer alive on its own unchanged body (same seed);
+  (2) costs little where nothing changed: unchanged check alive >= newcomer alive - .05 (per lineage and seed);
+  (3) lives by its check: lied-check alive <= check alive - 0.5 x (check - newcomer).
+  J2 official MET only if every cell meets (1) and (3) and every lineage x seed meets (2).
+Seeds 91388, 92479, 93815 are spent for this procedure once run, whatever the result.
+
+(Correction 2026-12-07 13:22: clock times written as "~HH:MM" in today's afternoon entries were my estimates and run several hours late; the true times are the commit times - e.g. J2-dev registered 13:16, J2-dev met 13:18, the official J2 registered 13:20, before its run.)
+
+## J2 official read - MET (2026-12-07 13:25)
+
+Run once on sealed seeds 91388/92479/93815 through tools/j2_exam.py, bars as registered above. 12/12 cells (2 lineages x 3 seeds x 2 devices) meet bars (1) and (3); all 6 lineage x seed pairs meet bar (2).
+- Lineage A (being_carry_shown_26541): newcomer 0.000-0.004 on changed bodies; check 0.568-0.609 on held-out wirings, 0.652-0.680 on mirrored sight; lied check 0.004-0.010. Unchanged body: check 0.775-0.824 vs newcomer 0.811-0.842 (cost <= 0.036).
+- Lineage B (being_both_26474): newcomer 0.000-0.008; check 0.293-0.336 held-out, 0.338-0.361 mirrored; lied 0.000-0.010. Unchanged: check 0.418-0.479 vs newcomer 0.426-0.490 (cost <= 0.028).
+Three lines. Developer gave: the motion reading, per-act signatures from own unchanged lives, belief by summed likelihood, the doubt ratio and the information term in the chooser (design-general, the same code for both lineages and both devices). Being got: its own signatures and spreads from its own lived lives; which branch is its hand on a body it never lived. Carried: the test-then-use strategy to a device kind never seen in dev (mirrored sight) and to a second lineage; the lied check removes the gain, so the alive comes from the check.
+Limits: room world; strategy is wired (it tests when doubt is high), not chosen from experience; lineage B recovers about 70% of its unchanged alive, lineage A about 78%; changed bodies are drawn from two kinds only.
+Result file: tools/results/og_cross/j2_official.json. RONATA 2/4.

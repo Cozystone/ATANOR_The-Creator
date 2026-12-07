@@ -7536,3 +7536,5 @@ press proposals still stand; a stronger drop would need rest to be worth somethi
 bedrock), which is a new idea to price, not a third try of this form.
 Three lines: developer gave the gate's form (the founder's bedrock as in the sims) and the equal length of rest; the being got: pressing a
 third less where its hand changes nothing, the same where it does; carried: nothing yet beyond this run (not in the being file).
+
+(Correction 2026-12-07 13:22: clock times written as "~HH:MM" in today's afternoon entries were my estimates and run several hours late; the true times are the commit times - e.g. J2-dev registered 13:16, J2-dev met 13:18, the official J2 registered 13:20, before its run.)

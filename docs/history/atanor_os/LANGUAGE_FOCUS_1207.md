@@ -371,3 +371,45 @@ Three lines: developer gave six drawn things, the caregiver's six words in six t
 the associative rule; the being got (with its own lived eye and its ear): a word heard in a new take calls up the look of the scenes its
 thing was in, from co-occurrence alone; carried: nothing into the glasses being yet. What W1 still needs: things the being carved
 itself from its days (O1), the founder's live voice, and the map living in the being's one file.
+
+## O1a - the same thing across views, in the being's own lived memory (registered 2026-12-07 ~15:10, before any labelling or run)
+Why: real first words need things the being carved from its own days, not drawn shapes (W1-sim's honest limit). Today's school day gave
+lived memory where the same kinds of thing recur at other times and angles (laptop and keyboard, handwritten paper, people, ceiling
+lights, a lunch tray, a hallway).
+Data: the glasses being's memory (256 kept pieces, copied 12:42), the middle frame of every piece. Judge-side labels only (never shown to
+the being): I look at each frame and give one of: keyboard-laptop / paper / person-close / people-room / ceiling-floor / hallway-door /
+food / dark / other. Labels are written to a file before any feature is computed.
+The being's code of a frame: its own eye (being_np from its newest lived file, grown on the glasses by its nights): column features ->
+mean and max (48 numbers). Baselines: raw pixels (10x16 RGB, 480 numbers); the same eye with untrained weights (fresh init, seed 0).
+Read: leave-one-out nearest neighbour (correlation) among labelled frames of the classes with at least 8 frames, excluding frames of the
+same piece and of pieces within 2 of it in memory order? - no: memory slots are not time-ordered; only the same piece is excluded.
+  Bar O1a: the being's eye nearest-neighbour accuracy >= raw pixels + 10 points AND >= untrained eye + 10 points AND >= 2 x chance
+  (chance = share of the largest class).
+  Reported, no bar: per-class recall; the confusion of person-close with people-room.
+Honest scale: the being's eye was grown on these very days (its nights learned from this memory), so this asks whether what it grew
+groups recurring things - the seed of O1, not O1 itself (O1 needs the same thing kept across days and views in its state).
+
+### O1a result (2026-12-07 ~15:40; glasses/o1a_results.json) - NOT MET (first miss)
+Nearest-neighbour "same thing" accuracy over 238 lived frames, 6 classes (chance .433): **being's eye .693**, untrained eye .693,
+raw pixels .676. Per class (being / untrained / pixels): paper .82 / .77 / .65; people-room .31 / .19 / .13; person-close .15 / .08 / .23;
+keyboard-laptop .84 / .85 / .85; dark 1.0 / 1.0 / .88. The being's eye groups scenes about as well as the same eye with fresh weights:
+14 nights of foretelling the next frame have not yet grown "the same thing" beyond what its untrained convolution gives.
+Next idea, priced before any form 2 (diagnostic only): temporal slowness - frames seconds apart in one memory piece are mostly the same
+things, frames of other pieces mostly not; an eye trained to bring a piece's frames together and push other pieces apart (time-contrastive,
+no labels, its own memory) - trained on half the pieces, judged on the other half's frames.
+Pricing of temporal slowness (glasses/o1_tcl_price.json; diagnostic, not a gate): trained on the even memory pieces, judged on the odd
+pieces' 116 labelled frames (chance .422): lived eye .647, untrained .655, after 200 / 400 / 600 time-contrastive steps .578 / .629 / .681.
++3 points, within the noise of 116 frames - not worth a form 2 at this scale. Reading: the limit is more the eye's resolution and the
+amount of lived experience than the rule: the memory keeps 40x64 frames (a face or a cup is a few pixels; "person-close" is grouped by no
+eye) and 256 pieces. Next on O1: give the glasses being its official second visual path (the fovea, from the eye app's HD glance) and let
+the days add up; price O1 again on fovea crops once the memory keeps them.
+
+## F0 - the second visual path's memory on the glasses (2026-12-07 ~16:10; design step, no gate)
+glass_day.py keeps a fovea memory: every ~5 s, if the eye app has a new HD still (eye app 0.54 keeps hd = 2 across restarts, one still
+every 5 s), it is cut around the being's own gaze column into a 64x64 crop and kept in a fixed reservoir (256 crops, 3.1 MB:
+mem_fovea.u8 + mem_fovea.json with time, gaze, place), off the beat (its own thread). PC test with a fake eye and a fake HD server:
+7 crops in 32 s, the crop's colour follows the gaze column. On the glasses: crops are kept, no error, MemAvailable 856 MB unchanged.
+First crops: ceiling lights, sharp where the 40x64 eye has a few pixels. Next: let days add up, then O1b on fovea crops (registered
+before any read), with the same judge-side labelling and the same three comparisons.
+
+(Correction 2026-12-07 13:22: clock times written as "~HH:MM" in today's afternoon entries were my estimates and run several hours late; the true times are the commit times - e.g. J2-dev registered 13:16, J2-dev met 13:18, the official J2 registered 13:20, before its run.)

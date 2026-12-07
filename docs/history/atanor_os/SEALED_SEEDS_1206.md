@@ -12,3 +12,7 @@ procedure. First intended use: the official read of J1 "several acts" (an ordere
 current one-file design, registered in OUTER_LOOP_THEORY.md before it runs.
 
 Used 2026-12-07: 90029, 90121, 91344 - J1 several acts (OUTER_LOOP_THEORY.md), MET; spent for that procedure. Nine left.
+
+Registered 2026-12-07 13:20 (true commit time): 91388, 92479, 93815 - the official J2 read (OUTER_LOOP_THEORY.md), only through tools/j2_exam.py.
+
+Used 2026-12-07 13:25: 91388, 92479, 93815 - official J2 read (tools/j2_exam.py), MET 12/12 cells; spent. Six left: 93842, 94570, 95040, 96366, 99144, 99893.
