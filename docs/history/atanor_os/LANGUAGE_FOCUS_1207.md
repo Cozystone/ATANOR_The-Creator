@@ -426,3 +426,40 @@ Amendments written before the read: the lag (30 of the 120 frames) is chosen on 
 frames, as a cheap stand-in for training the forward model at every lag; bar 2's simulator-trained model gets a per-band level
 offset fitted on the train part (the simulator has no room or microphone gain). Babbles counted 22:04: 163 (about 6-7 a minute
 with the double sends); the read runs at >= 1,000.
+
+### M2 amendment 2 (2026-12-07 22:28, before any read; founder: «꼭 15초 간격으로 ... 연속적으로 중얼중얼 하는게 더 빠른거 아니야?»)
+Babble interval 15 s -> 2 s (device glass_body.py BABBLE_S, patched in place, backup glass_body.py.bak_babble_2s): about 40 babbles a
+minute (each 0.3 s sound, then 1.2 s of listening; the app queue holds at most 2). Echo is not a problem at 2 s: each babble's
+listening window ends before the next sound starts. The glasses stay on the charger tonight (founder); learning and the read run on
+the PC. The read takes the 120-frame babbles from 21:39 on, both rates together, time-ordered as registered.
+
+### M2 result (2026-12-07 22:46; `glasses/m2_results.json`, 1,016 babbles of 120 frames, 21:39-22:44): **NOT MET - bar 1 missed**
+Lag chosen on the train part: frames 90-120 (the edge of the range; ridge r2 only .043 at its best). Held-out miss: forward model
+93.03 vs the mean sound 93.00 (bar <= 0.5x: missed - it foretells its own sound no better than the room's average); simulator model
+2,106 (bar 2 met only because the simulator knows nothing of this room). Registered reading: the room and the speaker swamp the
+mouth at this level - the glasses' speakers point at the wearer's ears and the microphone hears its own babble only ~1-5 dB over the
+room. The learning is not what failed; the body's loop is too weak. Next (founder's call, as registered): move the mouth to a near
+speaker (a phone or the PC beside the glasses) so its own sound reaches its own ear, or keep the glasses' mouth for speaking to the
+founder and learn the mouth from a louder loop.
+
+### M2b - the mouth on the PC's speaker (registered 2026-12-07 22:51, before any read; founder: «이 PC 스피커로 옮겨. 모니터에서 소리날거야»)
+Eye app 0.59: each babble's goals go to the PC (glasses/pc_mouth.py, the same mouth model, its tract going on from the last sound,
+gain 1.0, the monitor's speaker below which the glasses lie); the glasses' own speaker is at 0 and they only listen; records in
+files/mouth_babble_pc.bin. First minute (40 babbles): heard +18.3 dB over the rest of the window at 0.28-0.58 s, 88% of babbles
+over +3 dB (the glasses' own speaker: about +1 dB). Read with glasses/m2_read.py on >= 1,000 of these babbles, the same bars as M2
+(1: held-out miss <= 0.5 x the mean sound; 2: <= 0.7 x the simulator-trained model with a train-fitted level offset).
+Honest scale: the mouth is now outside the head (a body part beside it, like a voice heard through the air); the M1 forward model
+and the M2 read are unchanged.
+
+### M2b result (2026-12-07 23:17; `glasses/m2b_results.json`, 1,075 babbles spoken by the PC's speaker and heard by the glasses, 22:49-23:16): **MET**
+Lag chosen on the train part: 31 frames (0.31 s - the sound's measured arrival 0.28 s; ridge r2 .61). Held-out miss: its forward model
+**39.4** vs the mean sound 137.8 (**0.29x**, bar <= 0.5: met); vs the simulator-trained model with a level offset 1,488 (bar 2 met -
+but that model knows nothing of this room, so bar 2 is weak). Three lines: developer gave the babble schedule, the mouth model, the
+loop (PC speaker -> glasses microphone); being got a forward model of its own real mouth as heard in this room (913 babbles, 4,000
+steps); carried: its mouth's sound foretold on 162 babbles it never trained on, at 0.29 of the room's average miss.
+Limits: the mouth is a PC speaker beside the glasses (a body part outside the head); one room; the model lives on the PC, not yet in
+the being's file; nothing aimed yet (random goals). Next as registered: the forward model into the being's file and its night, and M3
+(its own sound vs its own sound played back: self-marker 1 by sound); M1b's aim at the founder's voice with the real loop.
+
+### M2 babbling off (2026-12-07 23:19, founder: «옹알이 소리 더 안나게 해줘»)
+App babble off, PC mouth stopped, ~/atanor/babble_on renamed babble_on.off (nights may run again).

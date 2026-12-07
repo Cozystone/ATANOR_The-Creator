@@ -1,3 +1,5 @@
+> **Superseded for order by [ROADMAP_RECHECK_1208.md](ROADMAP_RECHECK_1208.md)** (2026-12-08: debugging and integration phase D, growth first). Kept as history; the vision parts still hold.
+
 # JARVIS 로드맵
 
 현재 개발 계열의 이름은 **RONATA**다. 목표, 관문, 실험 근거는 [RONATA 로드맵](RONATA.md)에 이어서 기록한다.

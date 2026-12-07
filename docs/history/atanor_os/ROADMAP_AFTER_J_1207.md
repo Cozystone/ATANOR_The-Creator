@@ -1,3 +1,5 @@
+> **Superseded for order by [ROADMAP_RECHECK_1208.md](ROADMAP_RECHECK_1208.md)** (2026-12-08: debugging and integration phase D, growth first). Kept as history; the vision parts still hold.
+
 # After the J series: the road to a JARVIS-like colleague (2026-12-07 night)
 
 ## The intermediate goal, stated so it can be measured

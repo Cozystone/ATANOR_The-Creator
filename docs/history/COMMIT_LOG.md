@@ -2981,3 +2981,43 @@
 - 2026-12-07 `4ece65c6` M2 read pipeline ready (lag on train only, sim model with a train-fitted level offset); runs at 1,000 babbles
 - 2026-12-07 `0fffef26` G1 price: a near-critical inner generator removes the being's anti-persistence (alpha .376 -> .502) but gives no persistence or individuality by itself; J3-own watched-demo world added
 - 2026-12-07 `2a90b768` Roadmap after J: JARVIS-0 as a measurable intermediate goal; tracks K (own layers), R (real body), L (language, Alex ladder), H (hands on the computer), M, A, S
+- 2026-12-07 `721c9e7b` L acceleration plan: ear from other people's hours (10 h in 0.7 min), TTS caregiver world at speed, his real voice multiplied, watched AV corpora, nights as replay; price 1 (test at ceiling)
+- 2026-12-07 `b1669eb7` Register L-acc-3 v0: the caregiver world - a want given by a word in the founder's voice, ear port, scaffold-fade with old lives beside
+- 2026-12-07 `40104957` M2: babble every 2 s instead of 15 s (founder), about 40 a minute; registration amended before any read
+- 2026-12-07 `30596ccc` D6-dev3 cut at 800: asking kept but the port not learnt; with asking cheap and always there, asking every time is its best answer
+- 2026-12-07 `557eb929` Register D6-dev4: answers come in only half the lives, so knowing is worth more than asking
+- 2026-12-07 `13737805` M2 NOT MET (bar 1): 1,016 real babbles, its forward model foretells its sound no better than the room's average - the speaker is too faint at its own microphone
+- 2026-12-07 `2bc0d697` M2b registered: the mouth on the PC's speaker (eye 0.59 sends goals, pc_mouth.py speaks), heard +18 dB at the glasses (was ~1 dB)
+- 2026-12-07 `a0ef11a9` Research report: how infants carve objects (motion first, hands as context), staged plan for the being's eye
+- 2026-12-07 `b82da163` Register eye G0: the visual diet survey on today's kept pieces
+- 2026-12-07 `38c94ed1` Eye G0 met: 38% of today's kept pieces show the founder's hands or a near thing (about 12,300 frames a day by estimate); sample bias stated
+- 2026-12-07 `44d21a58` Register eye G1: the being's own turn-taking foreteller read on its kept pieces; G0 sample is a reservoir (uniform over days)
+- 2026-12-07 `b44f2908` Eye G1 NOT MET (its JEPA ignores the head turn); register G1b: a turn-taking foreteller grown from scratch on its kept pieces
+- 2026-12-07 `aaba1e1f` Eye G1b: a grown foreteller uses the head turn (.68 of shuffled, held-out) but its leftover does not yet pick out hand pieces (AUC .54)
+- 2026-12-07 `18b7e8cd` Register eye E-magno: a magno path (turn-taking pixel foreteller) on the glasses, gaze drawn in proportion to what the head did not explain
+- 2026-12-07 `b7108691` E-magno deployed on the glasses (30 ms a frame); ledger C11 pending verdict
+- 2026-12-07 `60241ea0` M2b MET: with its mouth on the PC speaker, its forward model foretells its own real babbles at 0.29x the room's average miss (held out)
+- 2026-12-07 `4c7f4c94` E-magno: body-cost bar added before any read (temperature, battery per worn hour)
+- 2026-12-07 `cc3dab8a` Gaze learning design: looking chosen by its own learning progress plus what its head did not explain; fixation, inhibition of return and Goldilocks expected to emerge; bars written
+- 2026-12-07 `1c1f2e5c` M2 babbling off (founder)
+- 2026-12-07 `b88c75b3` Register the gaze price: progress-plus-magno vs magno-only gaze, offline on kept pieces
+- 2026-12-07 `dfde9cee` Gaze price NOT MET: learning progress too small to move the eye; gaze never stays; next: moving costs what staying would still teach
+- 2026-12-07 `f9aef904` Register gaze v2: a move costs the beat it loses
+- 2026-12-07 `3e81e526` Gaze v2: a cost for moving makes fixation and inhibition of return appear (return .27 -> .017) but fixations are 10x too long; not deployed
+- 2026-12-07 `8f95d8fc` Vision biology report (retina, eye movements, cortex, buddy beyond human; stages V0-V7); efficiency: ReLU magno (60 -> 35 ms CPU a beat, prediction as good or better), eye app 0.60 brackets settle faster
+- 2026-12-07 `2c85acf9` Fovea crops upright and from the right place (founder spotted 90-degree turn); one-pass eyes bit-identical (23.3 -> 21.4 ms); caregiver world v0 NOT MET; worn profile waiter
+- 2026-12-07 `04ce2fc3` D6-dev4 NOT MET: port learnt (clear .797 vs erased .326), asking lost
+- 2026-12-07 `b0109ba1` Worn profile: camera price A/B (full-res still surface vs none)
+- 2026-12-08 `ce6a6469` Eye app 0.61: redraw only on visible movement (display was ~45% of device CPU); fovea crops checked upright; peripheral-vision context report
+- 2026-12-08 `3c46ec92` Register periphery P1: slow gist code vs fixed summary statistics
+- 2026-12-08 `98365f38` Periphery P1 NOT MET (gist .406 vs fixed stats .454); register P1b (turn-conditioned prediction)
+- 2026-12-08 `489262e5` Periphery P1b NOT MET (.356); learnt-gist line closed for now, fixed grid P0 is the cheap periphery summary
+- 2026-12-08 `524ddbf9` Display composition check: already one hardware-composed layer; frame count is the lever (0.61)
+- 2026-12-08 `bf983dcd` Night on the glasses: eye batched over the piece (same gradients, 4.47 -> 3.60 s/step); nights stay on the glasses (night_here)
+- 2026-12-08 `3cc45b86` Note: Termux torch is size-built without NEON kernels - the remaining night lever
+- 2026-12-08 `a3792cc4` Price the torch-free night: numpy night same maths (loss equal, grads within L1 kink), 3.23 s/step single thread, matmuls x3 on 4 threads; found the night's GRU has no gradient through time
+- 2026-12-08 `52f56082` Numpy night swapped in (x2.2 on glasses, same night); growth report card pilot: 21 nights, no growth on any measure
+- 2026-12-08 `e4194c80` Roadmap recheck 12-08: debugging and integration phase D; growth is the first gate
+- 2026-12-08 `4b7cf521` Tidy: commit registered-run results, ignore smoke runs, raw action arrays, logs and glasses backups
+- 2026-12-08 `cf8cf609` Docs tidy: README current state (phase D), old roadmaps marked superseded for order, brain-capacity reading added to the 12-08 recheck
+- 2026-12-08 `f0ada278` Public roadmap: phase D (growth first), report card result, position to be re-measured after D3

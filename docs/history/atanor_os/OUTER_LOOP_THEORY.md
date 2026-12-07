@@ -4125,3 +4125,304 @@ A small recurrent core (64 units, random W at spectral radius rho, a little nois
 alternation (anti-persistence gone at rho 1), but it does not by itself give animal-like persistence (alpha > .5) or individuality -
 here each session drew a new generator; in G1 proper the generator belongs to the individual (same W across its sessions) and a slow
 rule of its own holds rho near 1. Priced, nothing built into the main line.
+
+### L-acc-3 v0, the caregiver world (registered 2026-12-07 22:22, before growth; `tools/care_world.py`; L_ACCELERATION_1207.md)
+
+The want given by a WORD in the founder's voice (his TTS clone as a caregiver in the world): six things with stable looks, six words
+(공 컵 책 곰 차 빵; takes a, c, d, e, f in growth, take b only at the test), three things a life, the caregiver says the feeding thing's
+name on the screen beats; the being hears it through its fine ear (4 quarters x 64 bands) via an ear port into its running state (one
+linear map, zero at the start). Scaffold-fade with the old life beside (D6-dev2/3's method): the real banner with the word, fading over
+600 updates; half the lives no banner from the start, half of those no word (asking keeps its worth; `do` on the screen = the full
+banner, cost 0.10). From `being_askpriced_26621.pt`, 1,000 updates, seed 28201, read seed 28202, 512 lives; whole() only.
+Smoke (update 0): asks 100% in every cell (the port is zero), told first food 1.0.
+Bars at update 1,000 (no banner anywhere in the reads):
+1. word (take b, a recording never heard): asked <= 0.20 and first food >= told - 0.05;
+2. no word: asked >= 0.80;
+3. wrong word (another present thing's name): first food <= 0.50;
+4. shuffled (words re-paired to things): first food <= 0.50.
+Stop rule at 800: word asked > 0.80 - cut. PC-grown practice, booked apart from lived experience; the real check is his live voice.
+
+### D6-dev3 result (2026-12-07 22:30; `results/og_cross/d6_27031_dev3.jsonl`): **CUT at 800 by the registered stop rule - asking kept, the port never took over**
+
+asked / first food: update 250 / 500 / 750 - clear 100% .935 / 100% .886 / 100% .935; erased and lied the same (100% asked, .93).
+The old life beside did what it was for: asking stayed at 100% through the fade (D6-dev2 lost it by update 250). But with asking always
+available at 0.10, asking every time is the being's best answer by its own judge: the port can save at most 0.10, and in a quarter of
+its lives there is no word or belief at all. So the port's belief never had to carry anything (erased = clear = lied). The two runs
+together bracket the problem: without old lives the port is learnt and asking is lost; with them asking is kept and the port is not
+learnt. Theory for the next try (structural, not a retune of the bar): asking should be priced by what it costs in the world - an
+answer that arrives late (as in the turns life, where it cost points) or a caregiver who is not always there - so that knowing
+already is worth more than asking. The caregiver world (running) has the same shape and is expected to show the same split; it is
+left to run as registered.
+
+### D6-dev4 (registered 2026-12-07 22:30, before growth; structural retry): the caregiver is not always there
+
+One change from D6-dev3: in growth, an asked question gets an answer in only half of the lives (the caregiver is away in the other
+half: the banner stays neutral after the press, the 0.10 is still paid), drawn per life. Knowing already is then worth more than
+asking. Reads unchanged (an answer always comes in the reads), bars unchanged (D6-dev's four), stop rule at 800 unchanged; growth
+seed 27041, read seed 27012, 1,000 updates.
+
+## The eye line (reports/아기는 어떻게 사물을 가려내나.md; founder: «G0부터 시작»)
+
+### Eye G0, the visual diet (registered 2026-12-07 23:02, before labelling; observation only, nothing learns)
+Sample: today's 256 kept memory pieces (glasses/backups/20261207_eve, 32 frames each, 4 fps); the middle frame of each judged by me
+(the judge's labels, used for the survey only, never for learning): H = a hand visible (the founder's or anyone's); O = a thing large
+and near the centre (roughly a quarter of the view or more); dark/blurred marked apart. Head still = |turn| below the median over the
+piece's frames (mem_turn). Day size: today's beats (25,980 at 09:03 -> 58,545 at 20:54 = about 32,500 frames).
+Bar to go on to G3 (as the report proposes): estimated hand-or-near-thing frames >= 2,000 a day (share in the sample x frames a day).
+Honest limit written before: the kept pieces are not a random sample of the day (the being keeps what its own rule keeps), so the
+share is the kept share; the true day share needs a random sample of frames, which the glasses do not record.
+
+### Eye G0 result (2026-12-07 23:03; `tools/results/eye_g0_labels.json`): **MET as registered - with the sample's bias stated**
+Of today's 256 kept pieces (middle frames, my labels): a hand in view 56 (21.9%); a thing large and near the centre 91 (35.5%); either
+97 (37.9%); dark or blurred 18 (7.0%). Most hand pieces are the founder's own hands on a phone, a pen and paper, a keyboard - writing
+and studying; the near things are notebooks, papers, phones, laptops, bags. About 32,500 frames lived today -> estimated hand-or-thing
+frames about 12,300 a day (bar >= 2,000: met). Head stillness (below the day's median turn) is the same in hand/thing pieces and the
+rest (.503 vs .498) - with a median cut this says little; a real still/moving measure needs the turn in physical units.
+Read honestly: the kept pieces are what the being chose to keep, not a random sample of the day; the share may be higher or lower in
+the day itself. What it shows is enough: the founder's days are full of his hands on near things - exactly the toddler-like views
+the research says teach objects best, and the hand is the context the being can follow. Next: G1 (a forward predictor that takes
+its head turn, its miss = what the world did).
+
+### Eye G0 note (2026-12-07 23:05)
+The kept pieces are a reservoir sample (glass_body Memory.add: a new piece replaces a random kept one with chance 256/seen) - a
+uniform sample of every piece lived since this memory began (2,801 seen, so several days), not a choice by surprise. The G0 shares
+are fair estimates of its lived diet over those days, not of today alone.
+
+### Eye G1 (registered 2026-12-07 23:05, before the read; `glasses/eye_g1.py`): its own foreteller and its head turn
+Not a new organ: the glasses being already foretells its next view from its last state and its head turn (its grown JEPA predictor;
+its surprise while living is this miss). Read on the 256 kept pieces with today's file (being_glass_20261207_1844.npz), nothing
+trained. Labels from G0 (judge's, for reading only).
+Bars (the report's G1, adapted to this organ):
+1. the turn is used: on pieces with no hand in view, miss with its own turn <= 0.7 x miss with a turn from another piece;
+2. the miss says 'the world did it': piece-level miss separates hand pieces from the rest, AUC >= 0.8, and beats the raw frame
+   difference's AUC.
+
+### Eye G1 result (2026-12-07 23:06; `glasses/eye_g1_results.json`): **NOT MET - its own foreteller does not use the head turn**
+Miss with its own turn / with another piece's turn: .999 on pieces without a hand (bar <= .7), .999 overall; hand pieces vs the rest:
+AUC .498 (bar >= .8; raw frame difference .455). Its grown JEPA foretells the next view as if the head never turned: the turn input
+carries nothing, so its surprise is not 'what the world did'. (It also means the glasses' fovea, which goes where it is surprised,
+follows view changes, not things.)
+
+### Eye G1b (registered 2026-12-07 23:06, before the run; `glasses/eye_g1b.py`; structural retry)
+A new small foreteller grown from scratch on its kept pieces: the frame plus the head turn to the next frame (as channels) -> the next
+frame (it learns the change). Train on pieces with index % 5 != 0, read on the other 51 (4,000 steps, seed 28311). Bars: (1) on held-out
+pieces without a hand, miss with its own turn <= 0.7 x miss with another piece's turn; (2) hand pieces vs the rest by mean miss: AUC
+>= 0.8 and above the copy-last-frame baseline's AUC. Reported: miss vs copying the last frame.
+
+### Eye G1b result (2026-12-07 23:07; `tools/results/eye_g1b_results.json`): **NOT MET - bar 1 met, bar 2 missed**
+On 52 held-out pieces: miss with its own turn / another piece's turn on pieces without a hand: **.680** (bar <= .70: met) - the
+grown foreteller uses the head turn; against copying the last frame .635. Hand pieces vs the rest by mean miss: AUC .536 (bar >= .80:
+missed; copy baseline .494). Read: the first organ that separates its own (head) motion from the rest now exists and works on
+pieces it never saw; but what is left over is not yet 'a hand moving a thing' - walking parallax, light and blur, and a label that
+covers a whole 8 s piece by its middle frame (the hand may be still) all land in the miss. G2 needs the miss read where it is (a map,
+not a piece's mean), labels per frame region (the founder marks a few, for reading only), and more pieces than one memory's 256.
+Kept: the turn-taking foreteller is the start of self-marker 1 (own doing vs the world's) in the real body.
+
+### Why the glasses eye ignores its own head (2026-12-07 23:13; `glasses/eye_colfore_price.py`)
+Its foreteller works on the eye's column codes; even a foreteller that sees the neighbouring columns uses the turn barely (own/shuffled
+.984; per-column .998): the eye's code has lost where things are and how they move. At the pixels the turn is used (G1b .680; a light
+6k-parameter version .716, beating copying the last frame by 37%). The being has no magno path (founder 2026-11-22: two visual paths).
+
+### Eye E-magno (registered 2026-12-07 23:13, before deploying; `glasses/magno_np.py`, `glasses/patch_magno.py`)
+A magno path in the living glasses: the light foreteller (frame + head turn -> next frame, 16 channels 3x3, 5,955 numbers, grown so far
+on the 205 training pieces; numpy on the glasses, matching torch to 2e-4, about 2 ms a frame on the PC). Its per-column miss is what
+the head did not explain; the fovea goes to a column drawn in proportion to it (no argmax, no 1.25x threshold - ledger C7/C11 for the
+gaze). Nothing else changes (the being's JEPA, its surprise for the display, its night). Growth at night on the PC: to be added to
+night_host (not tonight - no nights while babbling).
+Bars, read after the first full day of wear with it:
+1. live: the magno miss <= 0.75 x the copy-the-last-frame miss (its minute log, mean over the day);
+2. on pieces lived after deploying (never trained on): own turn / another piece's turn <= 0.75;
+3. its gaze: of 100 fovea crops after vs 100 of the 232 before (my labels, reading only), crops showing a hand or a near thing: after
+   >= before + 0.10;
+4. no harm: frames a second (median) >= 3.5 and the day loop alive all day.
+
+E-magno deployed 2026-12-07 ~23:2x: magno.npz (initial weights) and magno_np.py on the glasses, glass_day.py patched in place (backup
+glass_day.py.bak_magno), being restarted, no errors; 29.6 ms a frame on the glasses' CPU (beat budget 250 ms). The first live read
+comes with the next day of wear.
+
+E-magno amendment (2026-12-07 23:17, before any read; founder: «사양조건 지켜야하고»): bar 4 also asks that the glasses' body is not
+worse - over the first day with it, mean CPU temperature <= the last full day before + 2 C, and battery drain per worn hour <= the day
+before x 1.15 (from the minute logs; same kind of day as far as possible). Magno's own size: 5,955 numbers (24 KB), no growth of
+memory. If bar 4 misses, the path runs every second beat or at a lower size before anything else.
+
+### Gaze price (registered 2026-12-07 23:20, before the run; `glasses/gaze_sim.py`; GAZE_LEARNING_DESIGN_1207.md)
+Offline on the 52 held-out kept pieces (31 beats each, 20 runs): gaze in proportion to the magno miss (E-magno, today) vs gaze in
+proportion to magno miss + its own learning progress at the column (fovea foreteller of 40x16 patches grown on train pieces; fast /
+slow running means of its miss where it looks; slow rate from its own mean fixation so far). Bars (progress arm):
+1. fixation median between 1 and 3 beats (inclusive);
+2. return within 4 beats of leaving a place <= 0.5 x the magno-only arm's;
+3. Goldilocks: gaze density (share / share of columns) on the middle 60% of magno miss > on the lowest fifth and > on the highest fifth.
+
+### Gaze price result (2026-12-07 23:20; `glasses/gaze_sim_results.json`): **NOT MET - the progress term changed nothing**
+magno-only / progress+magno: fixation median 1 / 1 beat (mean 1.09 / 1.09); return within 4 beats .272 / .270 (bar <= .136: missed);
+gaze density low fifth .633 / .634, middle .974 / .976, high fifth 1.446 / 1.437 (Goldilocks bar: missed - it favours the most
+changing columns). Bar 1 holds only trivially (it never stays: median 1 = a new place every beat).
+Read: the failure written before - its own progress at a column is far smaller than the spread of the magno miss, so it does not move
+the eye; and drawing a column afresh every beat over 64 nearly-equal values makes a gaze that never stays. What people have and this
+gaze lacks is a cost to moving: during a saccade the eye takes in little (saccadic suppression), so a move pays only if the new place
+is worth more than what staying would still give. Next try (structural, its own numbers): moving costs one beat of what the fovea would
+have learnt by staying (its own last progress where it is), so staying is the default and fixation, return-avoidance and Goldilocks
+may come from that trade. Not deployed; the glasses keep E-magno's gaze until a gaze version passes.
+
+### Gaze price v2 (registered 2026-12-07 23:22, before the run; structural retry): a move costs the beat it loses
+Same sim; a third arm: a drawn new place (beyond +-2 columns) is taken only if its worth (magno miss + progress) is more than twice
+the worth where the eye is - staying gives this beat and the next, a move gives nothing this beat (taken in little while moving) and
+the new place next; the factor 2 is that accounting, not a tuned number. Same bars 1-3 on this arm.
+
+### Gaze price v2 result (2026-12-07 23:23; `tools/results/gaze_sim_v2_results.json`): **NOT MET - but fixation and inhibition of return appear**
+move-costs-a-beat arm: fixation median **10 beats** (mean 12.9; bar 1-3: missed - far too sticky, people stay 1-1.6 beats at 4 fps);
+return within 4 beats **.017** (bar <= .136: met - from .27); density low / mid / high .361 / .923 / 1.871 (Goldilocks: missed - even
+more on the most changing columns). Read: a cost for moving is what makes gaze stay and not go straight back - both came out of one
+accounting, nothing written for them; but a whole beat is too dear a price (the glasses' fovea moves instantly; a person loses about
+30 ms of 250), so it stays ten times too long, and the worth it moves for is still raw change, not learning. Next: the cost from the
+body's real timing (the fraction of a beat a move loses, measured), and a progress term large enough to count (the fovea foreteller
+grown longer, on more crops). Nothing deployed.
+
+### L-acc-3 v0 caregiver world result (2026-12-07 23:50; `results/og_cross/care_28201.out`): **NOT MET - it stopped asking when it hears a word, but does not use the word**
+
+Update 1,000 (asked / first food / alive): word 0.0 / .422 / .096; none 1.0 / .345 / .398; wrong 0.0 / .316 / .066; shuffled 0.0 / .283 /
+.070; told 0.0 / 1.0 / .861. Bar 1 missed (first food .422 vs told - .05 = .95); bars 2-4 met on their letter, but bar 2's cell itself
+collapsed between 750 and 1,000 (.838 -> .398 alive). The word moved the being off asking (D6-dev2's failure again: no old lives
+beside, so asking is lost the moment any sound comes) while the port carries almost nothing (word .422 vs shuffled .283). Developer gave:
+the world, the ear port (zero at start), the fade. Being got: "a sound = do not ask", not "this sound = that thing". Carried: nothing
+usable. Next (structural): the caregiver-away lesson from D6-dev4, read first; run the word world only after D6-dev4's verdict.
+
+### Fovea crop bug found (2026-12-07 23:47; founder: «이미지들 왜 다 90도씩 돌아가있지») and fixed (`glasses/patch_fovea_upright.py`)
+FoveaMemory.grab cut the gaze column from the HD still in the sensor's own orientation (SENSOR_ORIENTATION 270). Every crop since F0
+(270 seen) was turned 90 degrees AND taken from the wrong place: the column became a height on the upright view, always at the
+horizontal middle. Fixed on the device 23:48 (still turned upright with ROTATE_90 = the eye app's Geo.src, checked on the night's
+crops; size unchanged). Not affected: Eye G0 (it used the 64x40 kept pieces), G1/G1b, gaze sims (kept pieces). Affected: E-magno bar 3
+("fovea crops with a hand or near thing, after >= before + .10") - its "before" crops are from the wrong place, so that bar has no
+valid baseline. Amended before any read: bar 3 compares crops after 23:48 with crops at a uniformly drawn column of the same stills
+(the eye app keeps only the latest still, so the uniform crop is cut by the same grab at the same moment, logged apart). Until that
+is built, bar 3 is not read.
+
+### Efficiency, night 2026-12-07 (founder: «동일한 수준의 성능상에서 최대한 효과적으로»)
+One-pass eyes (being_np.eyes: the being's eye and the Jepa target's eye share im2col and one batched product per layer): bit-identical
+outputs (max abs difference 0.0 on 40 kept frames, PC and glasses), 23.3 -> 21.4 ms a beat on the glasses. Small: the being's whole
+numpy beat is now ~46 ms (forward 14, target 12, predict 3, magno 16.5) = ~16% of one core at 3.5 beats/s, while the being process
+showed 35% worn - the rest is outside the being's arithmetic (frames, memory writes, still decoding). A per-thread profile is taken
+automatically the next time the glasses are worn (glasses/worn_profile.sh) before the next change.
+
+### D6-dev4 result (2026-12-07 23:58; `results/og_cross/d6_27041_dev4.jsonl`): **NOT MET - the port is learnt, asking is lost again**
+Update 1,000 (asked / first food): told .002 / .888; clear 0 / .797; ambiguous 0 / .528; erased 0 / .326; lied 0 / .316. Bar 1 missed
+by .04 (.797 vs .838), bars 2-3 missed (asks nowhere), bar 4 met. The port carries the demonstration (clear .797 vs erased .326, lied
+.316) - the best port so far - but with the caregiver away in half the growth lives asking fell from worth to nothing, the opposite
+side of D6-dev3. Three structural tries bracket it: always-answered asking is kept and the port idles (dev3); asking that may go
+unanswered is dropped entirely (dev2, dev4). Asking stays only if its worth depends on what the being already knows - which needs
+the being's own uncertainty as an input to the choice, not the world's answer rate. Next structural idea (to price first): feed the
+port's own belief spread (entropy) into the chooser, so that asking can be learnt as "when I do not know". Caregiver world waits.
+Developer gave: half-absent caregiver. Being got: a port that reads demonstrations. Carried: no asking.
+
+### Efficiency, 2026-12-08 00:05: the display, not the camera (worn profile, glasses/worn_profile.txt)
+Worn, eye app 0.60 (GAZE mode): eye app 40-54% = main thread 14.7% + RenderThread 8.8-11.7% + eye 6-9%; surfaceflinger ~15.7% and
+the display composer 5-8% on top - drawing was ~45% of the device's CPU. The camera provider was 0-8% when frames were few, 28-37%
+while streaming. Cause: every gyro event redrew the HUD up to 30 times a second even for sub-pixel drift of a still head. Eye app
+0.61: redraw only when what is drawn would move by half a pixel or more (outline mode and calibration unchanged); what is seen is the
+same. First read (head still, being dozing, so not yet a worn comparison): 38 frames drawn a minute, eye app 11-16%, surfaceflinger
+off the list. Camera A/B (full-res still surface in the session vs none): not readable - the stream was mostly idle in both arms.
+Fovea crops after the fix (11, 23:48-00:05): upright, cut where the column points (monitor, clock, notes).
+
+### Periphery P1, a slow gist code (registered 2026-12-08 00:20, before any run; `glasses/gist_p1.py`; reports/주변시야로 맥락을 아는 법.md)
+Founder: «주변야 부분도 사람이 많은 경험으로 대략 인지하듯이 알아야하지 않을까». Theory (report): the periphery keeps a summary,
+the gist is caught from the whole low-resolution frame and is learnt without labels from temporal continuity (slowness: frames close
+in time belong to the same scene). P1 asks only: does a tiny encoder grown on the being's own kept pieces by slowness alone give a
+gist code that knows "which scene am I in" better than fixed summary statistics?
+Data: the 256 kept pieces of glasses/backups/20261207_eve (32 frames, 64x40, ~4 fps). Held out: pieces with index % 5 == 0 (52).
+Encoder: 3 convs (3->16->32->32, stride 2) + mean pool + linear -> g (32 numbers), ~20k weights. Loss: temporal VICReg - frames
+t and t+k (k 1..4) of the same piece pulled together, variance and covariance terms keep g from collapsing. No labels, no turn, no
+pretrained anything; 3,000 steps on the train pieces, seed 28401.
+Baselines: P0 = fixed periphery statistics (4x4 grid: mean colour 48 + gradient energy 16 + colour spread 3 = 67 numbers, z-scored);
+random = the same encoder untrained.
+Bars (all on the held-out pieces; labels used only by the judge):
+1. scene retrieval: query frame t (t < 16) among all held-out frames at t+16; top-1 is its own piece: g >= P0 + .10 and g >= random + .10;
+2. hand-or-near-thing (Eye G0 labels H or O, judged on the middle frame; frames 12-20 of each piece take its label): logistic probe on
+   g, 5-fold by piece, AUC >= P0's AUC + .03;
+3. cost: g's encoder <= the magno foreteller's multiply-adds per frame (it must fit the glasses' day beside magno).
+Met -> P2 (gist as context of prediction). Not met -> the slowness signal is not enough at 4 fps / 32 frames; next structural try is
+turn-conditioned prediction of g (JEPA-like), not more steps.
+
+### Periphery P1 result (2026-12-08 00:27; glasses/gist_p1_results.json): **NOT MET - slowness alone does not beat fixed statistics**
+Held out (retrieval / hand-or-near AUC): gist .406 / .786; P0 fixed statistics .454 / .839; untrained .239 / .360. Bar 1 missed (gist
+below P0), bar 2 missed, bar 3 met (2.5M vs magno 15.1M multiply-adds). The slow code learnt something (far above untrained) but at
+~4 fps and 32 frames, "stay the same over a few frames" is met as well by colour layout as by anything deeper. Developer gave: the
+loss. Being got: a code that knows its scene about as well as a colour grid. Carried: nothing yet.
+
+### Periphery P1b (registered 2026-12-08 00:28, before the run; the structural next try named in P1)
+One change: the teacher is prediction under the being's own head turn (JEPA-like): a predictor takes g_t and the head turn summed
+over t..t+k (mem_turn, k 1..4) and foretells the target encoder's g_{t+k} (target = slow moving average of the encoder, 0.99); the
+VICReg variance and covariance terms on g keep it from collapsing. Same data, split, size, seed, steps, baselines, bars as P1.
+
+### Periphery P1b result (2026-12-08 00:33; glasses/gist_p1b_results.json): **NOT MET - worse than slowness (retrieval .356, AUC .707)**
+Two misses -> the learnt-gist line stops here (price-first rule). Reading both: on 205 train pieces (6.5k frames) a learnt code does
+not beat a fixed colour/edge grid at "which scene" - at 4 fps the scene a piece shows is already told by its colour layout, and the
+data is far too small for a learnt code to find more (the report's own risk: overfitting on small data). What is learnt for the
+design: the periphery's first summary can be the fixed grid (P0 - cheap, 67 numbers, beats both learnt codes), and a learnt gist
+needs many nights of accumulated growth (the slow weights carry across nights; memory stays 256 pieces) before it can be priced
+again - not more steps on one night. Not built into the being; nothing deployed.
+
+### Display composition check (2026-12-08 00:40; founder asked with a Gemini list: one SurfaceView layer, dirty rects, pure black, draw on change)
+ATANOR's window is already ONE layer, composed by the hardware composer (DEVICE, no GPU blending), RGBA_8888_UBWC (compressed), on
+pure black. The panel has a single 60 Hz mode (no lower refresh to ask for). With DEVICE composition SurfaceFlinger's work is per new
+frame, not per pixel, so the one lever left is how many frames are drawn - which 0.61 already ties to visible change (62 frames in a
+minute with the head still; render 50th percentile 14 ms). Dirty rects would save only GPU fill of a 380x480 buffer per frame, which
+is not where the cost is; not done. Rokid's own surfaces untouched. Worn, moving comparison of 0.60 vs 0.61 still to read (day data).
+
+### Night on the glasses (2026-12-08 00:35; founder: «밤학습도 더 빠르고 전력 적게 ... 굳이 PC까지 안 보내도 될 정도로»)
+Already there before tonight: the glasses' own night (same night() as the PC, in place on the fixed 256-piece memory, temperature
+guard pausing when hot, torch held only while asleep) - used only when the PC did not answer. Measured on the device (night_bench.py,
+torch 2.15 CPU, a copy of the being): 4.47 s a step on 1 thread; 2 threads 3.65, 4 threads 4.04 (no gain - small per-frame ops).
+Profile: 60% in aten::_slow_conv2d (this torch build has no fast conv kernels), the eye run frame by frame and twice a frame.
+Change (patch_night_batch_eye.py, deployed with backups *.bak_nightbatch): the eye runs once over the 32 frames as a batch and each
+frame's features go to the recurrent step; same gradients (max relative difference 8.8e-7), 4.47 -> 3.60 s a step (300 steps ~18 min,
+one core, on the charger). Tried and dropped: convs as unfold + matrix product (slower here, 5.43 s). Not done: training only the
+last layers (Gemini's idea) - it changes what is learnt, so it is not an efficiency step. Switch: ~/atanor/night_here exists ->
+the glasses keep their nights, no PC (made 00:34). Energy, estimated not measured: one core ~18 min on the glasses is far below the
+PC's GPU minute plus the Wi-Fi transfer of the memory; the PC night stays available by renaming the file. First own night: to read.
+Why the glasses' torch is slow (00:40): Termux's torch 2.15 is built with -Oz (smallest code, not fastest), "CPU capability usage:
+DEFAULT" (no NEON kernels), no mkldnn, no XNNPACK. The large remaining lever for the night is a speed-built torch (or the night's
+small maths in numpy with its own gradients) - a build job, priced before doing it.
+
+### Price: a faster night on the glasses (2026-12-08 01:00; founder: «값 매겨봐»)
+B, the night in numpy with its own gradients (glasses/night_np.py, prototype built and checked):
+- Same maths: loss equal to 6 digits on three pieces; gradients within 0.6% of torch (the rest is the L1 kink: torch and numpy
+  convolutions round c differently by ~4e-6, flipping a few near-zero residual signs; float32 vs float64 numpy agree to 1e-6).
+- Found on the way (a fact about tonight's night, not changed): the device's DaySlotBeing.forward rebuilds the state under
+  no_grad, so the night's GRU gets no gradient through time - each step learns from its own step only. Kept as is (the night must
+  stay the same); whether the GRU should learn through time is a structural question for later, priced apart.
+- Speed on the glasses, one step (a 32-frame piece): torch 4.47 s (3.60 with tonight's batched eye); numpy 3.23 s single thread.
+  It is ~1.7 G multiply-adds a step, almost all the eye's convolutions; Termux OpenBLAS is a generic ARMv8 build and uses one
+  thread. Split over 4 Python threads the heavy products run x3.0 (0.269 -> 0.089 s). Estimate: ~1.3-1.7 s a step, 300 steps
+  ~7-9 min, with no torch on the glasses at all (330 MB of disk, ~200 MB of RAM during the night freed).
+A, a speed-built torch: Termux's is -Oz without NEON kernels; a real one means proot + an Ubuntu aarch64 wheel (~1 GB, downloads
+need the founder's yes), more RAM on a 1.88 GB device, gain unmeasured. Not recommended while B costs nothing outside the repo.
+Recommendation: B with the 4-thread split, then retire torch from the glasses' night (PC night kept as a check: one night run both
+ways, the two new beings compared on held-out pieces).
+
+### Numpy night swapped in (2026-12-08 00:55; founder: «잘 되면 하고 너무 어거지면 안해도 돼»)
+One full night both ways on the PC from the same being and piece order: miss .0832 -> .0800 both, sync .785 both, every-5th-piece
+miss .09656 (torch) vs .09673 (numpy); weights drift apart a little through the L1 kink, the night's effect is the same. On the
+glasses (20 steps + sync): torch 212 s, numpy 98 s (x2.2), identical summary numbers. Deployed: night_np.py + night_np_run.py,
+night_run.py patched (patch_night_numpy.py, backup night_run.py.bak_numpy), switch ~/atanor/night_numpy. torch is still used to
+read/write the being file. Device code snapshot for review: glasses/device_snapshot_1208/.
+
+### Growth report card, PILOT (2026-12-08 00:50; glasses/report_card.py; Gemini's "night 1 vs night 21" adopted)
+Same pieces for every being (every 5th piece of the 12-07 18:44 memory - learnt by the later beings, so biased toward them):
+| being (nights) | sync vs always-still | scene retrieval | hand AUC | foretell / nothing-changes |
+| start (0)  | -      | .436 | .732 | 1.000 |
+| 12-06 15:06 (1) | - | .434 | .733 | 1.004 |
+| 12-06 16:37 (2) | -.006 | .419 | .728 | 1.074 |
+| 12-06 22:41 (5) | -.023 | .418 | .718 | 1.023 |
+| 12-07 00:50 (8) | .000 | .407 | .697 | 1.014 |
+| 12-07 07:03 (11) | .002 | .401 | .687 | 1.020 |
+| 12-07 09:06 (13) | -.011 | .399 | .677 | 1.007 |
+| 12-07 13:17 (15) | -.001 | .387 | .687 | 1.014 |
+| 12-07 18:44 (18) | -.001 | .382 | .701 | 1.026 |
+| 12-07 20:58 (19) | -.008 | .380 | .704 | .997 |
+| 12-08 00:10 (21) | -.008 | .377 | .711 | 1.002 |
+Read plainly: in 21 nights the glasses being has not grown on any of the four, even on pieces it learnt from. Its foreteller is
+no better than "nothing changes"; its head-turn foretelling is no better than "always still"; its eye's features know the scene
+and the hand a little LESS than the untrained start. Each night's own miss drops a little (e.g. .0832 -> .0800) and nothing of it
+accumulates. This is the founder's unease measured. Next: an independent review of the code for structural causes (one already
+found: the night's GRU has no gradient through time), then the fair read on pieces new since night 21 (memory diff after the next
+wear, before the next night).

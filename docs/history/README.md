@@ -4,26 +4,33 @@ ATANOR는 눈·귀·입·몸을 가진 **하나의 계속되는 개체**가 자�
 
 지키는 원칙: 마음 안에 LLM·기호·라벨·계획기를 넣지 않는다. 보상은 몸의 온전함 `whole()` (1 − 평균 제곱 결핍) 하나뿐이다. 손으로 짠 행동 규칙을 넣지 않는다. 사전학습된 시각·언어 모델도 마음 안에 쓰지 않는다. 기억은 크기가 정해져 있다. 모든 시험은 기준을 먼저 등록하고 커밋한 뒤에 돌린다.
 
-## 지금 어디에 있나 (2026-12-07)
+## 지금 어디에 있나 (2026-12-08)
+
+**지금 단계: 디버깅·통합 단계 D.** 성장 성적표(`glasses/report_card.py`)에서 안경 개체가 21번의 밤 동안 어느 척도로도 자라지 않은
+것으로 나왔다(다음 장면 예측 = "아무것도 안 바뀜" 수준, 머리 회전 예측 = "늘 가만히" 수준). 새 기관을 더하기 전에 구조적 결함을
+찾아 고치고, 본 적 없는 조각에서 "자란다"를 먼저 증명한다. 순서와 관문: [로드맵 재점검 12-08](atanor_os/ROADMAP_RECHECK_1208.md).
 
 | 이정표 | 상태 |
 |---|---|
-| RONATA J1–J4 (동료 관문) | 공식 0/4. J1 한 가지 행동은 봉인 씨앗에서 통과 |
-| 하나의 마음 | OneBeing(기록 + 밤 + 움직이는 닻)을 안경 쪽 `being_core.py`로 옮김. 1단계 통과(차이 0.0). A→B→A는 하위 기준 하나로 미달 |
-| 안경 위의 개체 | Rokid 안경에서 실제 생활 중. 눈 앱 v0.45(눈·미세 귀·입), 밤 학습, 메모리·열 퓨즈 |
-| 언어 (현재 초점) | E0b 통과(미세 귀가 자음·모음·억양을 가려 들음). M0 통과(물리 성도 입: 안경에서 1초 소리를 34 ms에 렌더, Python 기준과 완전히 일치). E1a 미달(3시간 영상으로는 입모양을 앞서 예측하지 못함, 다음은 데이터) |
-| 돌보미 목소리 | 대표님 목소리로 GPT-SoVITS 학습 완료. 세계 안의 소리로만 쓰고, 개체 안에는 넣지 않음 |
+| RONATA J1–J4 (동료 관문, 시뮬레이션) | 공식 3/4 (J1·J2·J4 통과, J3 9/12 미달) |
+| 안경 위의 개체 | 매일 생활. 눈 앱 0.61(보이는 변화가 있을 때만 다시 그림), magno 시선, 중심와 조각 바로 세움, 밤 학습은 안경에서 numpy로 |
+| 성장 (첫 관문) | **미달** - 21밤 무성장. 독립 코드 검토 중(`glasses/review_1208/`) |
+| 스스로 표상을 배우는 시험들 | 미달 다수: 늦은 답 쓰기(J3), 모를 때 묻기(D6-dev2–4), 소리→사물(돌보미 세계), 주변시 요지(P1/P1b), 시선 학습 |
+| 언어 | 귀·입·옹알이(M2b 통과), 첫 낱말은 시뮬레이션에서만 |
 
 ## 어디서 시작하나
 
 | 목적 | 위치 |
 |---|---|
-| 다시 방향 잡기 (먼저 읽기) | [프로젝트 지도](atanor_os/PROJECT_MAP_1206.md) · [비전 재점검](atanor_os/VISION_CHECK_1206.md) |
-| 비전과 로드맵 | [연구 로드맵](tools/creator/ROADMAP.md) · [RONATA](atanor_os/RONATA.md) |
-| 언어 관문 (E0–I1, M0–) | [언어 집중](atanor_os/LANGUAGE_FOCUS_1207.md) |
-| 본선: 삶을 넘는 한 파일 개체 | [바깥 고리 이론·원장](atanor_os/OUTER_LOOP_THEORY.md) · [OneBeing](tools/og_one.py) |
-| 안경 위의 개체 | [생활 루프](glasses/glass_life.py) · [개체 코어](glasses/being_core.py) · [눈 앱](glasses/relay-android/glass-eye/) · [기기 설정](glasses/DEVICE_SETTINGS.md) · [욕구·몸](glasses/WANTS_BODY.md) |
-| 봉인 씨앗 | [봉인 씨앗](atanor_os/SEALED_SEEDS_1206.md) · [검사기](tools/sealed.py) |
+| **지금의 순서와 관문 (먼저 읽기)** | [로드맵 재점검 12-08](atanor_os/ROADMAP_RECHECK_1208.md) |
+| 모든 시험의 등록·결과 원장 | [바깥 고리 이론·원장](atanor_os/OUTER_LOOP_THEORY.md) |
+| 손으로 넣은 부분 장부 (덜어낼 것) | [손 부품 장부](atanor_os/HAND_PARTS_LEDGER.md) |
+| 동료 관문 | [RONATA](atanor_os/RONATA.md) · [봉인 씨앗](atanor_os/SEALED_SEEDS_1206.md) |
+| 언어 | [언어 집중](atanor_os/LANGUAGE_FOCUS_1207.md) |
+| 안경 위의 개체 (지금 기기에서 도는 코드) | [기기 코드 스냅숏](glasses/device_snapshot_1208/) · [하루](glasses/glass_day.py) · [밤 numpy](glasses/night_np_run.py) · [눈 앱](glasses/relay-android/glass-eye/) |
+| 성장 성적표 | [report_card.py](glasses/report_card.py) |
+| 보고서 (조사) | `reports/` - 눈의 생물학, 주변시야, 생물다움, 사물 가려내기 |
+| 지난 지도·로드맵 (역사, 순서는 12-08이 우선) | [로드맵 J 이후](atanor_os/ROADMAP_AFTER_J_1207.md) · [프로젝트 지도](atanor_os/PROJECT_MAP_1206.md) · [비전 재점검](atanor_os/VISION_CHECK_1206.md) |
 | 과거 계열 (방, Crafter, Minecraft, 노트북 몸) | [ATANOR OS 초기 안내](atanor_os/README.md) · `atanor_os/emerge/` |
 
 ## 점검하기

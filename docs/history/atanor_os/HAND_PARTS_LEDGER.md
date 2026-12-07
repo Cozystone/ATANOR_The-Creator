@@ -38,9 +38,9 @@ meant to stay. Locations are file:line as of commit 6a65b1a2.
 | C7 | greedy argmax in every read; glasses gaze argmax | reads in tools/*; glasses/glass_day.py:140 | **PC reads: removed 12-07 (C7-dev MET)**; glasses gaze: pending, change when not worn |
 | C8 | glasses: night only after 2 min off the face while charging, >= 4 kept, >= 8 new | glasses/glass_day.py:91 | sleep pressure as a bedrock deficit (fatigue = opportunity cost, report G4) |
 | C9 | glasses: glance (sharp look) every fovea_s seconds; eye 0.55 'sharp look only on surprise' (built, not installed) | glass_day.py:165; MainActivity.kt | the being chooses when to look (an act with a cost) |
-| C11 | glasses gaze: fovea moves to the worst-foretold column only if it misses 1.25x more (hysteresis) | glasses/glass_day.py:137-139 | gaze by its own sampling in proportion to the miss, with a learnt stickiness |
+| C11 | glasses gaze: fovea moves to the worst-foretold column only if it misses 1.25x more (hysteresis) | glasses/glass_day.py:137-139 | **deployed 12-07 (E-magno)**: gaze drawn in proportion to the magno miss (no threshold, no argmax); verdict after a day of wear |
 | C12 | glasses 'surprised' = surprise above mean + 2 sd of the last 40 beats (lights the display, eye 0.55 sharp look) | glasses/glass_day.py:143 | from its own precision (G2), not a fixed 2 sd |
-| C13 | M2 babble schedule: one babble every 15 s, 8 random goals, 1 in 5 repeats | glasses/glass_day.py (patch_babble.py) | as M1's; later the being chooses when and what (learning progress) |
+| C13 | M2 babble schedule: one babble every 2 s (founder, was 15 s), 8 random goals, 1 in 5 repeats | glasses/glass_day.py (patch_babble.py) | as M1's; later the being chooses when and what (learning progress) |
 | C14 | no night while babbling is on (founder 12-07) | glasses/glass_day.py (patch_babble_awake.py) | founder's rule for M2; sleep pressure as a felt deficit later (C8) |
 | C10 | glasses fuses: save at low battery / low memory | glass_day.py:152-154 | body guards (OS level) - keep as reflex or make the deficit felt |
 

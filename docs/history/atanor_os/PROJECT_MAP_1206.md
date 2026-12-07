@@ -1,3 +1,5 @@
+> **Superseded for order by [ROADMAP_RECHECK_1208.md](ROADMAP_RECHECK_1208.md)** (2026-12-08: debugging and integration phase D, growth first). Kept as history; the vision parts still hold.
+
 # Project map (2026-12-06) - read this first when re-orienting
 
 Founder: "이참에 프로젝트 전체 한번 쫙 훑어. 너도 무한 기억력이 아닐테니까." Governing document: `VISION_CHECK_1206.md`.

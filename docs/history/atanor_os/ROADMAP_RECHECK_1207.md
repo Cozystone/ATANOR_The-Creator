@@ -1,3 +1,5 @@
+> **Superseded for order by [ROADMAP_RECHECK_1208.md](ROADMAP_RECHECK_1208.md)** (2026-12-08: debugging and integration phase D, growth first). Kept as history; the vision parts still hold.
+
 # Roadmap re-check, 2026-12-07 evening
 
 ## Where things stand
