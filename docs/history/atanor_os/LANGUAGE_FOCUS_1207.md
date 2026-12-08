@@ -463,3 +463,176 @@ the being's file; nothing aimed yet (random goals). Next as registered: the forw
 
 ### M2 babbling off (2026-12-07 23:19, founder: «옹알이 소리 더 안나게 해줘»)
 App babble off, PC mouth stopped, ~/atanor/babble_on renamed babble_on.off (nights may run again).
+
+## P1 - the parrot's first step: a heard sound copied with its real body (registered 2026-12-08 14:01, before any run; founder «앵무새 단계 기준 등록하고 진행해»)
+Where the being stands: M2b MET (its forward model foretells its real mouth - the PC speaker beside the glasses - as its own ear hears
+it); nothing heard has been copied in the real body yet (M1b copied the founder's vowels only inside the simulator).
+The parrot stage here = (P1) copy a heard sound with its own mouth; (P2) copy another's voice (the founder's) live, in turn, within 2 s;
+(P3) sound tied to what is there (a sound used for a thing or to get something - W1/W2 real). P1 first.
+**P1-dev (PC, on the real M2b record glasses/backups/20261207_eve/m2/mb_pc_read.bin; no new sound is made):** forward model trained as in
+the M2 read on the earliest 85% of the real babbles. Targets = the heard sounds of the held-out 15% (real sounds in the real room, never
+trained on). For each target the being picks, by imagination only (its forward model's foretold sound closest to the target's timbre),
+one of the acts it really made in the train part; the copy = what its ear really heard when it made that act. Distance = M1b's timbre
+distance (mean over the 30 frames, band mean removed). Ceiling checked first (today's rule): oracle = the train babble whose really
+heard sound is closest. **Met when** the copy beats the median random train babble on >= 80% of targets AND closes >= half of the gap
+between the random median and the oracle (medians over targets), over 3 seeds, verdict on the mean.
+**P1 (real, at the desk beside the PC; needs the glasses powered):** the PC speaker plays >= 40 of the founder's recorded holds (a model
+speaking in the world - never wired into the being); the glasses hear each; the being aims by its real forward model (free goals, the
+M1b search) and its mouth (the PC speaker) answers within 2 s; the glasses hear the answer. Met when the answer's timbre distance to the
+heard target is <= 0.6 x the median of 20 random babbles heard in the same session, on the median over targets, AND each answer is
+closer to its own target than to a shuffled other target on >= 65% (it copies this sound, not one sound for all). The oracle for the
+real read (best of the session's random babbles) is computed and written beside the verdict.
+### P1-dev result (2026-12-08 14:01; glasses/p1_dev.py, glasses/p1_dev_results.json; 913 real acts, 162 held-out heard targets, lag 31)
+Copy (what its ear really heard for the act its imagination picked) vs target: median timbre distance 20.2 / 20.3 / 20.0 (3 seeds);
+random train babble 64.6; oracle 11.4. Beats random on 98.8 / 98.1 / 100% of targets (bar 80%); gap to the oracle closed .835 / .833 /
+.839 (bar .5). **Met on its letter - pending the independent re-read (guard).** Limits written now: it chooses among acts it already
+made (no new act is spoken); targets are its own mouth's sounds, not another voice; the model lives on the PC, not in the being's file.
+P1 tools ready (14:03): glasses/p1_live.py (session at the desk; dry run with a simulated ear goes through end to end - its numbers mean
+nothing, the forward model knows the real room, not the simulator); eye app 0.63 gained port 8795 (the fine ear's last 4 s) before
+its first install. The real read waits for the glasses, powered, beside the PC speaker as in M2b.
+### P1-dev independent re-read (2026-12-08 14:11; glasses/verify_1208/v1-v3, agent given code and data only): HOLDS WITH CAVEATS -> **corrected: not counted as copying a sound's shape**
+No leakage (lag on train only; clean time split; numbers reproduced exactly; shuffled goals = chance on 10 seeds; not explained by
+time proximity). But about half the babbles are silent (goal 0 switches voicing) and loudness explains 87% of my "timbre" distance:
+a picker that matches loudness alone gives the same headline (beats .994, gap .825). Among sounding babbles only: gap .49-.53, beats
+.88-.89; with level regressed out: gap .22, beats .77 (bar .5 / .80 - missed). So the being's forward model knows which of its acts
+sound and how loud, and only weakly (gap ~.2-.3) what they sound like. Also noted: the same goal spoken twice differs by ~13 - the
+oracle (11.4) is at the body's own repeat noise. **Corrected verdict: P1-dev MET only for loud / silent; spectral shape NOT MET.**
+**P1 real read amended (before any real run):** targets are sounding holds; only sounding answers and sounding random babbles count;
+the distance is on level-free shape (each frame minus its own band mean, then the mean over frames; level regressed out on the
+session's random babbles); added control - a level-matched random babble must be beaten on >= 60% of targets. Bars otherwise as
+registered. Expectation written now: with shape this weak in its forward model, the real P1 may well miss; if it does, the next step
+is the mouth's own learning of shape (more babbles with voicing on, the forward model in the being's nights), not a new measure.
+### P1-dev, shape only - ceiling checked first (2026-12-08 15:27; glasses/p1_shape.py)
+Before trying to teach the mouth's model more shape, the ceiling of the proxy itself: among 81 sounding targets and 471 sounding past
+acts, with loudness regressed out, picking the past act whose GOAL is nearest to the target's own goal (information a copier does not
+have) gives beats .80, gap .23; the being's forward model gives beats .77, gap .25 (3 seeds; chance gap -.15). So the model already
+picks as well as knowing the target's goal would: what limits shape copying in this proxy is the retrieval itself (471 acts in an
+8-dimensional mouth; the same goal spoken twice differs by ~13), not the forward model. The proxy is spent; no model variant was
+run. The correction "shape NOT MET" stands for the proxy only. Shape copying can only be read by speaking a new act and hearing
+it: the real P1 at the desk.
+
+### P1 real session 1 (2026-12-08 19:12-19:16, at home; glasses beside the PC speaker, eye app 0.69, ear over adb forward): NOT MET
+Room -57 dB, a test babble -40 dB. 30 of 40 random babbles heard. 44 of the founder's recorded holds played and heard; **the
+being's answer was audible for only 7** (37 answers did not rise 3 dB over the room). On those 7: shape ratio .967 (bar .6), own
+closer than shuffled .43 (bar .65), beats a level-matched babble .29 (bar .6), answers 20 dB quieter than their targets. Too few
+answers for the read (bar: 40) and no sign of copying in the few. Cause seen in the numbers: the aim asked only for the level-free
+shape, and the forward model's nearest "shape" to a voice is mostly a near-silent act - my design choice in the script, not the
+being's. One miss.
+**Second session registered before running (19:16):** one change - the being aims at the whole sound it heard (its frames as heard:
+level and shape together, as an imitator hears loudness too); the read and the bars stay as amended (shape with level regressed
+out, >= 40 answered targets, ratio <= .6, own closer than shuffled >= .65, level-matched control >= .6). If missed again the
+copying line rests (two misses) and the next step is the mouth's own learning of shape, as written before.
+
+### P1 real session 2 (2026-12-08 19:16-19:19; aim at the whole heard sound): NOT MET - second miss, the copying read rests
+32 of 40 random babbles heard; 44 holds heard; 12 answers audible (32 not); on those shape ratio 1.23, own closer than shuffled
+.42, beats a level-matched babble .00; answers 20 dB under their targets. The audible answers' goals sit in corners of the mouth's
+space (1, 0, .96, 0, 0, .99, 0): the aim left what the forward model ever lived and it is wrong there.
+**Why, measured afterwards (ceiling I should have computed before the bar):** the founder's holds arrive at -37 dB; the mouth's
+own babbles in the M2b record at -54 median (90th percentile -42.5), half of them not sounding at all. In level-free timbre the
+holds lie at 203 (median) from the 552 sounding babbles the being has ever made; the NEAREST of all 552 is still 108 away, while
+babbles among themselves are 42 apart (nearest 15) and the founder's holds among themselves 46. **A human voice is nowhere near
+anything this mouth has ever produced as this ear hears it** - no choice among its acts, lived or foretold, can copy it; the best
+any picker could reach (ratio .53) would be "least far", not a copy. The wall is the mouth as a body (mouth_ref's synthesiser,
+its loudness and spectrum through the PC speaker and the room), not the being's learning of it (M2b stands: it knows the mouth it
+has). Three lines - developer gave: the mouth, the aim rule; the being got: nothing new; carried: nothing. Next, a body question
+for the mouth (a designed part, to be registered before changing): its range must reach voice-like sounds at voice-like loudness
+as heard by its own ear - checked first by this very distance (nearest lived babble to a founder hold within the babble-to-babble
+spread) - before any copying read is run again. The founder's ruling stands (its own voice or his; no translator).
+(Note for the founder's question in the session: the recordings sounded cut because only each one's steadiest 0.6 s - the "hold" -
+is played as a target, by design of the read.)
+
+### Mouth v2 - the body question, ceiling first (registered 19:29 2026-12-08, before any babble is collected)
+What the mouth lacks, measured on the PC with no room in between (glasses/mouth_range.py; both through the same fine ear): the
+founder's holds are low-heavy (band groups low -> high: +17, +24, +14, +1, -7, -13, -15, -21), the mouth's sounds flat to bright
+(-6, -2, -2, -1, -4, +1, +5, +9); nearest mouth sound to a hold 105 (median) against the holds' own spread of 56: 1% of holds
+within reach. Also seen: a breath that runs out (drive held high goes silent) - half of uniform babbles are silent by that body
+rule, not by chance. **One physical lack, one correction:** a voice source falls ~12 dB an octave and the lips give 6 back; this
+source had no tilt. With a single pole (-6 dB an octave from 150 Hz, the region of the voice's fundamental) the same mouth
+sounds reach the holds: nearest 49, 81% of holds within the voice's own spread (300 Hz: 69%; -12 dB/oct: 12-19%; -18: 0%).
+**Mouth v2 = mouth_ref.Mouth + that one pole + a fixed loudness (gain 4: its babbles arrive at the ear about as loud as the
+founder's holds - checked: gain 6 gave -33.8 dB against -38.7).** A designed body part (ledger), like a larynx is; nothing
+about which sound to make. Its goals and springs are untouched.
+**Reads, in order, at the desk (glasses/p1_mouth2.py; PC speaker -> room -> the glasses' fine ear):**
+(1) body, as heard: >= 50% of the founder's holds have a heard babble within the holds' own spread (it was 0% with the old mouth:
+nearest 108 vs spread 46); (2) know: the forward model of 700 new babbles (goals drawn uniform, as the being babbles), earliest
+85% -> latest 15%, miss <= .5 x the mean sound's (M2's bar 1); (3) copy: P1 as amended (>= 40 audible answers, shape ratio <= .6,
+own closer than shuffled >= .65, level-matched control >= .6), the aim choosing among goals it has lived. This is a new mouth and
+a first read of it, not a third try of the old one. Ceiling noted before the read: the oracle ratio (best lived babble per hold)
+is printed beside the being's; if the oracle itself is above .6 the copy bar is out of reach and only (1) and (2) are judged.
+
+### Mouth v2 at the desk (2026-12-08 19:28-19:54; 650 babbles through the PC speaker and the room into the glasses' fine ear; the collection stopped at 650 of 700 when the ear's adb link dropped)
+- **(1) Body: MET.** 60 founder holds heard; a heard babble lies within the holds' own spread (49.5) for **68%** of them (nearest
+  44.9 median) - with the old mouth 0% (nearest 108 against 46). 80% of the new mouth's babbles sound (old: 51%); they arrive at
+  -44 dB (old -54; holds -38).
+- **(2) Know: NOT MET by a hair.** Forward model, earliest 85% -> latest 15%: miss 6.04 against the mean sound's 11.91 = .507
+  (bar .5). 552 training babbles; M2b had 913.
+- **(3) Copy: NOT MET.** 33 of 60 answers audible (bar 40); shape ratio .653 (bar .6; the oracle - best lived babble per hold -
+  .43, so the bar is within reach of this mouth); own closer than shuffled .455 (bar .65); beats a level-matched babble .727
+  (bar .6: met); answers 7 dB under their targets (old mouth: 20 dB).
+Reading: the body change did what it was for - a voice is now inside the mouth's range as its own ear hears it, and the being's
+answers moved from "nowhere near" (ratio 1.23, 12 of 44 audible) to "voice-like" (.65, 33 of 60). What is missing is the
+particular sound: its answer to one hold is no closer to that hold than to another (.455) - it answers a voice with a voice, not
+this vowel with this vowel. That is the forward model's reach (it just misses its own bar), not the body any more. Three lines -
+developer gave: the larynx's tilt and loudness (designed part); the being got: a mouth whose babbles cover the founder's voice,
+650 lived babbles of it; carried: nothing yet shown. Next (one thing): the being's knowledge of this mouth - more lived babbles
+(the nightly babble record going on with mouth v2) until bar (2) is met with margin, then the copy read once more.
+
+### Mouth comparison registered (19:58 2026-12-08, before any number; founder: «CHIMERA 원본이랑 비교 등록하고 진행해. 말은 그래도 할 수는 있어야 유의미하지»)
+Three mouths through the same fine ear on the PC, no speaker and no room (glasses/mouth_compare.py): ours as it was (v1), ours
+with the larynx tilt (v2), and the CHIMERA original (ext/chimera, MIT; the value-only wrapper mouth.exe, 48 kHz, 17 articulators
++ source: values in, sound out - no text, no phonemes). 1,500 postures each, drawn uniform over each mouth's own ranges, held
+0.45 s, the last 0.3 s heard. Against the founder's recordings in two forms: the 74 steady holds, and RUNNING SPEECH - 50 ms
+windows across whole recorded sentences (consonants and transitions included; windows within 20 dB of the file's loudest).
+Reads: (a) reach - share of holds / of speech windows with a mouth sound within the voice's own spread (median distance among
+the founder's own sounds of that kind), and the nearest distance; (b) how many of the mouth's postures sound at all; (c) how
+voice-like a typical mouth sound is (mouth -> nearest founder sound); (d) the mouth's own variety (dimensions of its timbre
+spread, participation ratio); (e) cost: share of real time on one PC core. **The mouth carried forward is the one with the
+highest reach on running speech, if it beats v2 by >= .10 there and is not worse on the holds;** otherwise v2 stays. Limit
+stated now: held postures cannot make a stop or a glide - reach on running speech is an upper bound of what steady sounds
+cover, not proof of speaking; speaking needs movement between postures, read after the mouth is chosen.
+
+### Mouth comparison result (20:02 2026-12-08; glasses/mouth_compare_results.json; 1,500 postures each, PC, no room)
+| mouth | postures that sound | holds within reach (74; spread 56) | running-speech windows within reach (2,698; spread 80) | mouth -> nearest speech | own spread | real-time share |
+|---|---|---|---|---|---|---|
+| ours v1 | .48 | .07 (nearest 84) | .44 (84) | 57 | 71 | .058 |
+| ours v2 (larynx tilt) | .49 | **.65** (52) | **.97** (54) | 39 | 75 | .061 |
+| CHIMERA original | **.97** | .61 (55) | .90 (59) | 60 | **99** | .150 |
+**By the registered rule v2 stays** (CHIMERA does not beat it by .10 on running speech: .90 against .97, and is level on the
+holds). What the table also says: the tilt was the whole gap in steady timbre (v1 .07 / .44); CHIMERA sounds on almost every
+posture (ours: half are silent - the breath) and its sounds are more varied (spread 99), at 2.5x the cost. Not measured here, as
+stated at registration: movement - stops, glides, the path through an utterance. Variety in dimensions is alike (4.4-4.8).
+**Next read registered now (the founder: "it should at least be able to speak"): copy-synthesis ceiling (glasses/mouth_speak.py).**
+For three of the founder's recorded sentences, each 50 ms window is given the nearest posture of the mouth's own 1,500 (silence
+where he is silent); the mouth then moves through that sequence with its own springs / dynamics and is heard by the same ear.
+An oracle (it uses the answer; no being): the best this mouth could do if it knew exactly what to do. Reads: heard path against
+the original - median window distance in units of the voice's own speech spread; share of windows where the right order is
+closer than the same postures shuffled in time (does it follow the utterance: chance .5); and the sound files, kept local, for
+the founder's ear. Both v2 and CHIMERA. No bar: a ceiling, to say what "can speak" can mean for each mouth before anything is
+asked of the being.
+
+### Copy-synthesis ceiling (20:05 2026-12-08; glasses/mouth_speak.py; three recordings of ~3 s; an oracle, no being)
+Heard path against the original, in units of the voice's own speech spread (1.0 = as far as two random moments of his speech):
+ours v2 .66 / .74 / .66; CHIMERA .66 / .70 / .71 (the held postures alone, before any movement: .60-.68 for both). The same
+postures shuffled in time: .71-.95. The right order is closer than the shuffled one on 80-87% of windows for both mouths (chance
+50%); 12-31 distinct postures used a sentence. **Both mouths, told exactly what to do, follow the path of an utterance in timbre
+about equally well, at two thirds of the distance between unrelated moments of speech** - a coarse likeness, not shown to be
+intelligible: this ear measures 50 ms timbre, not words, and I cannot listen. The sound files are kept local for the founder's
+ear: glasses/backups/20261208_mouthspeak/s_010|s_025|s_060 _founder / _ours_v2 / _chimera .wav. With both reads level, v2 stays
+(cheaper, and the being already has 650 lived babbles of it). What neither read settles: whether a listener hears words.
+Parrot vocal organ report (agent; 17 sources opened, 8 of them abstracts only): reports/앵무새는 어떻게 사람 말소리를 내나.md - one
+source (a pair of membranes; pressure, tension, gap), formants by tongue height / front-back and beak gape, no lips or velum
+needed; its inference worth testing later: a self-oscillating source would bring its own spectral tilt.
+- 20:07 The founder listened to the copy-synthesis files and judged by ear: **our mouth (v2) sounds more like speech than the CHIMERA
+  original.** With the registered rule and both reads this settles the body: v2 is the being's mouth. Next, as written: the being's
+  knowledge of it (more lived babbles until the "know" bar is met with margin), then the copy read once more.
+- 20:08 Founder's ear, second remark: "not perfect - like speaking with something in the mouth; still better than CHIMERA". Fits what the
+  oracle is: held postures chosen every 50 ms from 1,500 random ones (no bursts, no fast closures), and a tilt that takes the
+  highs down from 150 Hz. Not acted on yet. Before more babbles: the ear now hears the same sounds ~10 dB lower than during the
+  650 (babbles -48.5 against -44, holds -49 against -38) - the glasses or the volume moved; new babbles must not be mixed with
+  the 650 under another placement. Pending: one fixed place for glasses and speaker, then the babble record goes on.
+- 20:12 Founder: collect now. A fresh record at the present placement (babbles and holds both arrive at about -49 dB), not mixed with the
+  650: 700 babbles, mouth v2, gain 4 -> glasses/backups/20261208_m2d/babbles.npz. Then the same three reads (body / know / copy),
+  same bars. If the ear link drops the record stands at what was saved.
+- 20:14 The fresh record was stopped by the founder (the situation did not allow the sound) after ~100 babbles and discarded at his word
+  (glasses/backups/20261208_m2d removed). Nothing read from it. The 650 of 19:28 (m2c) stand. The babble record waits for a time
+  and place the founder names.

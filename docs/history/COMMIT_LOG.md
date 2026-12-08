@@ -3021,3 +3021,134 @@
 - 2026-12-08 `4b7cf521` Tidy: commit registered-run results, ignore smoke runs, raw action arrays, logs and glasses backups
 - 2026-12-08 `cf8cf609` Docs tidy: README current state (phase D), old roadmaps marked superseded for order, brain-capacity reading added to the 12-08 recheck
 - 2026-12-08 `f0ada278` Public roadmap: phase D (growth first), report card result, position to be re-measured after D3
+- 2026-12-08 `c0a70c68` Barrier list 12-08 (wall 1 = growth) and its harness: simulated nights, report card on unseen pieces
+- 2026-12-08 `7f155799` Barriers: time estimates and an audit of what the PASS bias broke, with guards
+- 2026-12-08 `69d750a2` Wall 1: independent review findings (foreteller blind to neighbouring columns; eye collapsing); F1 shift predictor gives the first growth across nights (.967 -> .957, control ~1.0)
+- 2026-12-08 `86053e7a` Wall 1: f1 8 nights foretell .899 (part 1 met) but probes flat (part 2 not met); f1v dropped; founder's five-stage intelligence target recorded
+- 2026-12-08 `c51ecc30` Wall 1: f2 dropped, f2b first eye growth vs start but registered gate not met; gate v2 registered before 3-seed runs
+- 2026-12-08 `7824caed` Night host can run a wall-1 recipe (shift predictor kept in night_state/, glasses file shape unchanged; dry run ok); harness --save
+- 2026-12-08 `11a7b7d9` Register wall 2 read (own-turn use, shuffled vs true turns)
+- 2026-12-08 `81b8eefa` Wall 1 gate v2: f1 and f2b NOT MET (foretelling grows, eye features do not); f3 (pixel teacher) registered
+- 2026-12-08 `d689fbac` f3 recipe (pixel teacher); loaders tolerate the decoder keys
+- 2026-12-08 `9a1e9272` Wall 1 diagnosis: eye has room (hand ceiling .915), temporal contrast teaches hands label-free (.812), current night does not; f4 registered
+- 2026-12-08 `61bb9dbc` Barriers log: correct times from commit clock
+- 2026-12-08 `7966315b` Wall 1: f4 gate v2 NOT MET by letter (scene grows, hand rises within noise); f4 to the glasses' real nights
+- 2026-12-08 `0553a390` Wall 2 read: f4 beings use their own turn (1.24x vs control 1.002); pending independent re-read
+- 2026-12-08 `e7764a84` Day foretells with the night's shift predictor (numpy = torch 1.9e-6); night host sends shift.npz; deployed
+- 2026-12-08 `82c80e86` Register wall 3 read (keeping)
+- 2026-12-08 `4f59ebfc` Wall 3 read: kept on the letter in simulation (scene 6.2, hand 1.28); interference untested, real nights decide
+- 2026-12-08 `0fdd8dbe` Independent re-read: walls 1-2 NOT MET (hand within noise = colour grid; turn ~1.10x in designed shift path, booked in ledger); gate v3 with 5-fold rotation registered
+- 2026-12-08 `8d80e785` Gate v3 harness: 5-fold rotation features and pooled read
+- 2026-12-08 `f7b938fc` Gate v3 NOT MET with power (no recipe adds hand knowledge); powered diagnosis: data per night is the limit; whole-life reservoir starves nights of new experience
+- 2026-12-08 `07aba09c` Barriers: correct the memory-starving overstatement (87 new pieces a full day today, falling as 1/seen)
+- 2026-12-08 `ccb08fd2` Memory keeps half recent, half whole-life (size 256 unchanged); deployed on the glasses
+- 2026-12-08 `b48fbfe0` Fair per-night read tool (new pieces by memory diff, no labels)
+- 2026-12-08 `95f46192` Wall 4 first look: unexplained motion does not mark hands at 64x40; blind spot: the night never learns from the fovea crops
+- 2026-12-08 `47df9678` Register magno night growth price
+- 2026-12-08 `604d8a39` Magno night growth price script (smoke ok); waits for today's memory
+- 2026-12-08 `bdfdfc85` Memory's recent half becomes a uniform sample of the day (ring held only the last ~28 min); fovea night price registered
+- 2026-12-08 `be656098` Fovea night price script (smoke ok on 34 crops) and the day-sample memory deploy script
+- 2026-12-08 `0ea5412e` Fovea contact sheet for the judge's labels (output stays in gitignored backups)
+- 2026-12-08 `136a0c8a` Glasses back online: not worn at school (7 new pieces); day-sample memory deployed
+- 2026-12-08 `dd6c5c86` Magno night growth NOT MET (-.033 vs -.05 bar, no forgetting); no big pulls while worn
+- 2026-12-08 `ea20797c` Register 2-D gaze, located crop and sharp fovea crop
+- 2026-12-08 `c5dbfc60` Deploy 2-D gaze, located wide crop and sharp fovea crop on the glasses
+- 2026-12-08 `775b8660` 2-D gaze first wear: hands in wide crops 8/34; live match failed -> fixed offset + calibration ring
+- 2026-12-08 `30d3b265` Letters: sensor resolves them, the gaze does not go to them (motion-driven); calibration fit script
+- 2026-12-08 `d96827e6` Letters legible at sensor resolution (handout test); the gaze is the limit
+- 2026-12-08 `babe5434` Register second bedrock on the sharp eye (U: where looking sharp would teach) and its price
+- 2026-12-08 `33d17ba5` Second-bedrock price script (smoke ok); stills collector running on the glasses
+- 2026-12-08 `cf1d3d30` Register wearer-centred view (eye app 0.62, geometry port) and no fixed centre weight
+- 2026-12-08 `6f7a0937` Eye app 0.62: view centred on the wearer's straight-ahead, geometry port 8794; crop by formula on the being side
+- 2026-12-08 `d21ca72e` Wireless adb over Tailscale; eye app 0.62 installed; fixed crop offset was ~7 rows high
+- 2026-12-08 `bd902b33` Second-bedrock price NOT MET: U learnt blur edges, the true sharp-eye error sits on text; re-test with other text registered
+- 2026-12-08 `fc913a52` Second bedrock on the 64x40 periphery closed (two misses; blur hides text); finer-periphery line registered
+- 2026-12-08 `6d5d1daf` Finer periphery NOT MET on an unreachable bar (oracle ceiling below 2x); U-true corr .55-.62; check oracle ceilings before registering
+- 2026-12-08 `1a3f9250` Register finer-periphery re-read on fresh stills with an oracle-relative bar
+- 2026-12-08 `65b755c5` Finer-periphery re-read NOT MET on fresh stills; raw sharp-eye error as a pull to text closed (edges win, even for the oracle)
+- 2026-12-08 `be71635d` Register pull by learning progress and its ceiling-first dev read
+- 2026-12-08 `d881de25` Learning-progress ceiling: on text more than elsewhere (thin, seed-dependent); foreteller of progress registered
+- 2026-12-08 `8da01e22` Progress foreteller L script and read set-up (fresh stills3, labels local)
+- 2026-12-08 `8ac9fb06` L read NOT MET: true progress is on printed text on fresh stills (+.139), the being's foreteller of it is not learnt
+- 2026-12-08 `03b4cf63` Register eye app 0.63 (scene distance from the lens focus) and scale as the gaze's third axis
+- 2026-12-08 `d28cc9a4` Eye app 0.63 built (scene distance from lens focus); L second try registered (pooled progress)
+- 2026-12-08 `c5a5bb87` L second try dev read: pooled true progress stable on text (15/15), L does not follow (sign flips with seed)
+- 2026-12-08 `1a1d8c33` Register P1: the parrot's first step (a heard sound copied with the real body), dev read first
+- 2026-12-08 `9e7acd04` P1-dev: copies a heard real sound by imagination (99% beat random, 84% of the gap to the oracle) - pending independent re-read
+- 2026-12-08 `30d4144b` P1 live session script (dry run ok) and the fine ear's 4 s tail port in eye app 0.63
+- 2026-12-08 `13cf155b` Eye app 0.63 installed: lens is fixed-focus (focus check failed); 0.64: parallax distance in normal wear
+- 2026-12-08 `c5038920` Being was down after the power cut (non-atomic fovea notes write): atomic write + fallback, notes restored
+- 2026-12-08 `e4c31767` P1-dev corrected by the independent re-read (loudness, not shape); real P1 amended; being restored after the power cut
+- 2026-12-08 `a20286fe` Eye app 0.65-0.67: still dot (no 5 fps redraw), sensor batching with flush per frame, camera keeper; worn 448 -> 270 mA
+- 2026-12-08 `b7ef1010` Heat target: ~30 C at the shell sensor; hand-data archive note
+- 2026-12-08 `90ec3d1a` Fair per-night read, first point: night 22 improves foretelling on never-lived pieces (-.063 [-.093,-.034]); night 21 did not
+- 2026-12-08 `27a40d88` Register cheaper beat (flat im2col); beat profile script
+- 2026-12-08 `8ff5cbd9` Being's beat 94 -> 67 ms on the glasses (flat im2col), same choices on 96 real beats; deployed
+- 2026-12-08 `d73b35e2` Eye app 0.68: wear detector no longer takes a still reading head for glasses off (.01 rad/s within 90 s)
+- 2026-12-08 `dbd42f54` Register the eye's new night objective (blur foretells the sharp look) and its price
+- 2026-12-08 `3d00b800` Eye's sharp-look objective NOT MET on the hand probe (-.019); 0.68 gyro floor to be confirmed
+- 2026-12-08 `3065a105` Power first: battery facts, power budget by parts registered (script ready)
+- 2026-12-08 `78c28518` Register the PC growth bench (lived vs watched) and its first read on 55 h of watched first-person video
+- 2026-12-08 `26987826` Bench B first read NOT MET (+.015, yardstick too coarse); power budget first pass (Rokid 21 mA, ear ~0)
+- 2026-12-08 `90d13091` Power pass 2 failed (my hang, eye app restored); bench A registered
+- 2026-12-08 `6f8cbde4` Register magno growth from watched experience (same read and bars as the morning's price)
+- 2026-12-08 `0dab3721` Bench B: magno trained on watched video alone gets worse on lived pieces (.99 -> 1.09); another body's view is not its own
+- 2026-12-08 `d845faae` P1 shape proxy: ceiling (nearest true goal) .23 = the model's .25; proxy spent, real P1 decides
+- 2026-12-08 `ac5fbbfe` Bench A first run: every night rule beats the frozen being on never-lived pieces (f1 -.044, f1w -.050); second run registered
+- 2026-12-08 `1370fe99` Bench A: 4x night length brings never-lived foretelling under 1.0 on every step (-.095 vs frozen); cumulative memory does not help
+- 2026-12-08 `84cb3d9d` Bench A third run: three seeds under 1.0 on never-lived pieces with the long f1 night; long night without the shift path stays above 1.0
+- 2026-12-08 `2f47adc2` Ceilings before bars: three content yardsticks have no room; the gyroscope names only 4-19% of the view's shift; price of a true own-motion sense registered
+- 2026-12-08 `52dcd3f1` Shift path for the glasses' own numpy night and day (patch + check against the torch recipe: same loss, gradients within 2e-5); not deployed
+- 2026-12-08 `bac520b8` Eye app 0.69 (built, not installed): head turn cut at the pictures' capture moments from a gyroscope ring; counters and lag on port 8794
+- 2026-12-08 `572ff72d` Price of a true own-motion sense: mixed (-.049 / +.033 on the large steps); the wall is the eye itself
+- 2026-12-08 `803b65a0` Independent re-read of Bench A: core holds (5-9% on non-still never-lived pieces, all from the shift path); three of my statements corrected
+- 2026-12-08 `a2b017e9` Bench A fourth run + standing re-read: f4 (shift + reseed + temporal contrast) foretells moving never-lived scenes 9-11% better and widens the eye; carry registered
+- 2026-12-08 `a5bf2c7c` Device patch extended to f4 (reseed + temporal contrast in numpy, checked against torch: 2.4e-4); bench rule for the numpy engine
+- 2026-12-08 `73d092f6` Carry check 1 met: the glasses' numpy engine reproduces the f4 night (.923 / .912 vs torch .916 / .916 on moving never-lived pieces)
+- 2026-12-08 `e41fe26c` f4 long night: three seeds agree (.90-.92 on moving never-lived pieces, frozen 1.00-1.02)
+- 2026-12-08 `1c8d727d` Register the sealed fifth step (18:16 pull, 136 new pieces) before reading
+- 2026-12-08 `385d3986` f4 night deployed to the glasses (patch adapted to the device's current code, re-checked, applied with backups; being restarted)
+- 2026-12-08 `c7a3d906` Sealed fifth step: NOT MET as registered (63% near-still pieces blow per-piece ratios; pooled f4 .931 vs frozen 1.034, post hoc)
+- 2026-12-08 `3b9029e5` Registered pooled measure built; three large steps agree (f4 .905 / .912 / .908, frozen ~1.00; sealed step post hoc)
+- 2026-12-08 `1852e4f7` Power budget script: timeouts on every dumpsys; a state with the being's thinking paused (prices moving the day's compute to a phone)
+- 2026-12-08 `33da2242` Termux-side price of the being's own thinking (paused vs running, three rounds)
+- 2026-12-08 `40ba0dd9` Register the gaze read (surprise on the world's own change), room checked on the frozen being
+- 2026-12-08 `6b4ead6b` Gaze read: f4 NOT MET on both steps (+.04 r, real but under the bar); column surprise is a poor map of the world's change next to pixel change
+- 2026-12-08 `911ad28a` P1 session script: scoring as amended before any real run (level-free shape, level-matched control, 40 random babbles)
+- 2026-12-08 `c51f563b` P1 real session 1: NOT MET (37 of 44 answers inaudible; aim asked for level-free shape only); session 2 registered (aim at the whole heard sound)
+- 2026-12-08 `91a926d3` P1 real session 2: NOT MET (second miss, read rests); ceiling shows a human voice is far outside everything this mouth has produced - the wall is the mouth as a body
+- 2026-12-08 `86f1e8cc` Eye app 0.69 installed: wear by the glasses' own wear sensor + gyroscope offset tracking, capture-time turn confirmed; first f4 night (PC host); full pull
+- 2026-12-08 `c82eea8d` Mouth v2 registered (one-pole voice-source tilt + loudness; ceiling on the PC: holds within reach 1% -> 81%); desk reads defined before collecting
+- 2026-12-08 `7001769f` Eye app 0.70 (built): the founder's sleep rule - eye closes 3 min off the head on the charger, 10 min without
+- 2026-12-08 `2ddf9e92` iPhone companion, first slice: design + SwiftUI app + ATL1 link package (not compiled - written on Windows)
+- 2026-12-08 `be21a9f3` Mouth v2 at the desk: body MET (holds within reach 0% -> 68%); know .507 (bar .5) and copy .653 (bar .6) NOT MET - voice-like answers, not yet the particular sound
+- 2026-12-08 `b36ce88a` iPhone companion: instrument-panel UI (glasses' green on black, being orb, battery ring, heat dial on the being's own lines) + HTML mockup
+- 2026-12-08 `e5e9c96b` Mouth comparison registered (ours v1 / v2 / CHIMERA original, same ear, holds and running speech); eye app 0.71 (5 min off the head without a charger)
+- 2026-12-08 `6a817e58` Mouth comparison: v2 stays by the registered rule (speech reach .97 vs CHIMERA .90; CHIMERA sounds on 97% of postures, ours 49%); copy-synthesis ceiling registered
+- 2026-12-08 `d8d8c67f` Copy-synthesis ceiling: both mouths follow an utterance's timbre path about equally (.66-.74 of the voice's spread, right order closer on 80-87%); parrot vocal organ report
+- 2026-12-08 `ae302bfc` Founder's ear: mouth v2 sounds more like speech than CHIMERA; v2 is the being's mouth
+- 2026-12-08 `98a32e36` Founder's ear: muffled but more speech-like than CHIMERA; placement changed by ~10 dB, babble record waits for a fixed place
+- 2026-12-08 `ba4f2d61` Register the fresh babble record at the present placement
+- 2026-12-08 `1f56ec34` Fresh babble record stopped and discarded at the founder's word; the 650 stand
+- 2026-12-08 `365db2df` iPhone companion: plain native UI with Korean, and the phone as a go-between for every app
+- 2026-12-08 `a2d2069f` Wi-Fi: a local picker on the glasses needs root (Termux and adb-shell both denied scan/selection); Android auto-join already picks the strongest saved net locally (on <home-wifi>, -48)
+- 2026-12-08 `e3828580` iPhone companion: watch-level power on the glasses - Bluetooth first, pushes not polls, changed tiles only
+- 2026-12-08 `13d30736` Eye app 0.72: glasses join known password Wi-Fi locally via WifiNetworkSuggestion (reads wifi_known.json, no PC/root); pipeline verified wifi_suggested=1
+- 2026-12-08 `0fd2f522` Main line back on the PC: J3 re-read (asks at beat 11 by clock; late banner costs .03-.05); K-width price registered (128 vs 512-unit fast state)
+- 2026-12-08 `bf7a3465` Glasses link bridge built and installed; app faces on the glasses (navigation HUD, notices, calls, music, timer)
+- 2026-12-08 `0790a574` Register ledger-D removal and Core bench C0: the thinking core without a body, every hand part of J3 gone, five sizes
+- 2026-12-08 `b619d68a` Glasses faces rebuilt to Rokid's own AIUI monochrome spec: small, low, centre clear
+- 2026-12-08 `8525f569` Core bench C0: NOT MET at every size (1.9k-822k weights flat at chance; taught the right acts a 64-unit core fits) - structure, not size; C0b (likeness-read memory) registered
+- 2026-12-08 `56bc2288` One path: representation first by foretelling its own stream, whole() only chooses; C0b NOT MET; C0c/C0d registered; everything else parked
+- 2026-12-08 `d9b3a83b` Phone link power measured on the glasses: link cost ~0.3 mA by attribution; whole-device current dominated by the being
+- 2026-12-08 `9868d007` Phone link starts at boot; web test console over Web Bluetooth
+- 2026-12-08 `12be3113` C0c/C0d cut (flat); diagnostic: foretelling alone builds 'same' (right vs wrong press separate 1.41 sd at 3,000); C0e registered (choice by what it foretells, whole() judges)
+- 2026-12-08 `e91b7fca` Web console: iPhone (Bluefy) to glasses connection verified by the founder over the tailnet
+- 2026-12-08 `67682399` Correct the power note: my face captures left the glasses' display on for 2 h 17 min (eye app keeps it on); capture script now restores sleep
+- 2026-12-08 `10f887c7` Gaze marker follows the being's 2-D gaze point (display only): eye app 0.73 + glass_day sends the row
+- 2026-12-08 `b766089e` Gaze marker verified on the glasses after the being's restart; endpoint under a keeper loop
+- 2026-12-08 `df4181ef` C0e: S1 not met as registered (my choice number caps at .667); post hoc the 64-unit core has 'same' (.884) and takes a job from watching (.758 vs .246); C0f registered (sharpness from its own precision)
+- 2026-12-08 `703dd54c` Bridge 0.7: put-on onboarding that opens onto Rokid's home
+- 2026-12-08 `0ee60536` Bridge 0.9: put-on onboarding after the EDITH boot, with sound; starts the moment the glasses go on
+- 2026-12-08 `58aa330f` Bridge 0.10: onboarding sound at Rokid's default volume (9/15) while it plays, louder synthesis; restored after
+- 2026-12-09 `bd667380` Tidy the repository: 193 past documents moved to atanor_os/history (nothing deleted), README rewritten around the one path and the name's meaning (Autonomous Thought And Non-reward Ontology Reasoning)

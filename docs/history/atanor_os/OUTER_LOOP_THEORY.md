@@ -4426,3 +4426,136 @@ and the hand a little LESS than the untrained start. Each night's own miss drops
 accumulates. This is the founder's unease measured. Next: an independent review of the code for structural causes (one already
 found: the night's GRU has no gradient through time), then the fair read on pieces new since night 21 (memory diff after the next
 wear, before the next night).
+
+### Main line back on the PC; J3 first (21:00 2026-12-08; founder: «본선을 PC로 되돌리고 J3부터 진행해. 정말로 인지를 올려야지. 신경망 9만 여 신경들이 너무 작아?»)
+The glasses are a body that brings experience, not the main line; today's device work there was a drift of mine. Facts first.
+**Size.** The J-line being (being_ask_turns_26961) has 91,064 WEIGHTS - not neurons: a fast state of 128 units (the GRU holds
+71,040 of the weights), an eye of 2 x 24 channels, about 170-300 units in all. By units that is a nematode (302 neurons); a
+fruit fly has ~140,000 neurons and ~50 million synapses. So it is very small; whether size is what holds it back is not known -
+it has never been priced. Evidence so far points at what it learns from rather than room to hold it (the same small eye taught
+with labels reaches .87 where it sits at .84; a fresh one of the same size reaches .81 on 256 pieces), but that is the eye, not
+the mind.
+**J3's miss, re-read today** (ask_turns_diag on the asking being, 1,024 lives, seed 26957): ordered job, alive - told from beat 0
+.575; banner appearing at beat 1 / 2 / 4 / 8: .517 / .553 / .531 / .547; untold, asks and is answered: .502, and it asks at
+beat 11 in 1,024 of 1,024 lives. So (a) a late banner costs ~.03-.05 whatever the beat, (b) asking itself costs ~.04 more than
+a banner that simply appears at 8, (c) the moment of asking is a fixed clock habit, not a decision.
+**K-width price registered now, before any run (tools/k_width_price.py):** the asking being goes on growing in the life that
+grew it (even updates the ordered-job life with asking, odd updates the colleague life; whole() alone; 500 updates, seed 27101),
+twice: as it is (128), and with its fast state widened to 512 units (922,807 weights; the new units' outgoing weights start at
+zero - checked: at update 0 both are the same being, told .586 / untold .570 on 256 lives). Read at 0 / 250 / 500 on 2 x 2,048
+lives: told alive, untold-and-asked alive, first due, ask beat; the colleague asking kept (100% / 0%).
+**Width is a lever if** at 500 updates the wide being's told alive OR untold alive is above the 128 being's by >= .04 with the
+colleague asking kept. If neither: at this stage and in this life the size of the fast state is not the wall, and J3's next
+step is the asking itself (when to ask), not a larger being. Limits stated now: one width, one seed, 500 updates may be short
+for new units to be taken up; a miss does not say a larger being would never help.
+
+### The core itself: ledger D removal + Core bench C0 (registered 21:23 2026-12-08, before any run beyond a 0-update smoke)
+Founder: «장부의 D 걷어내기 등록하고 진행해», «핵 자체에 집중해. 대형언어모델이 수억 파라미터인 이유는 다음 텍스트를 예측하는게 빡세서인데
+인간 뇌처럼 사고하는 구조라면 줄을 수 있지 않니». And his correction: I kept returning to eyes and glasses; a thinking being does not
+need an eye. **What stands in the ledger today (stated to him):** removed so far only C7 (PC reads) and C11 (glasses gaze); D1-D7
+and most of C1-C14 are still in; the J-gates passed stand on them. No hand rule for "ask earlier" will be written.
+**The founder's hypothesis, in a form that can be read:** a structure that thinks (holds what it saw, forms its own guess of what a
+job is, knows when it does not know, uses what comes late) may need far fewer weights than one that must foretell all text.
+**Core bench C0 (tools/core_c0.py): the thinking core without a body** - no picture, no eye, no room; 20 numbers a beat. It carries
+exactly what D wrote by hand for J3, with every hand part gone: no hypothesis space (D3), no rule of the job (D4), no reading at
+fixed places (D5), no belief painted into its input (D6), no known number of kinds (D7: 3-5, drawn a life), no rule for asking
+(C5). A life of 48 beats: it watches another's six presses (colour of the pressed kind, and whether it fed or harmed the other;
+the other is right 85% of the time), then kinds come by one a beat and it may pass, press or ask (once, cost .10: the job's two
+colours in order from then on). Colours are new every life, so nothing can be memorised across lives - the job has to be worked
+out within the life. Reward: change of whole(store) only. Core: one GRU cell + policy + value; actor-critic (learning machinery,
+ledger B). Growth mix: 50% shown, 20% outcomes hidden, 30% no demonstration; 15% of lives told. Nothing says when to ask.
+Sizes 16 / 32 / 64 / 128 / 512 units (weights 1.4k / 5k / 17k / 58k / 823k), 4,000 updates x 1,024 lives, seed 27301; read on
+4,096 lives (seed 27391). Ceiling: the told life of the same core (the job given from beat 0).
+**Bars (each core, at 4,000):** (1) it takes the job from watching: shown due share >= told's - .05 with asking <= 20%;
+(2) it knows when it does not know: asking in hidden-outcome lives >= 80% AND in shown lives <= 20%;
+(3) order is used: on shuffled demonstrations either asking rises by >= 20 points over shown, or due share falls by >= .05;
+(4) a late answer is used: no-demonstration lives that ask reach due share >= told's - .05.
+**The read the founder asked for:** the smallest core that meets (1)+(2) - how many weights the worked-out-by-itself form of
+J3's content needs when nothing is written in. If no size meets them, the plain recurrent core is not enough and the question
+becomes structure (fast memory, sparse codes), not size. Limits stated now: one seed; a world of my design, far simpler than
+life; "thinking" here means only these four behaviours; the same must then be shown in the being's own world (tools/k2_j3_own.py,
+written, its growth not yet registered).
+
+### Core bench C0, first run (21:42 2026-12-08): NOT MET at every size - size is not the wall, finding "the same" is
+The world checked with scripted acts: pressing only the due kind ends at store .904 (due share 1.00, all alive); pressing
+everything .056 (due share .26); never pressing dies. Cores, whole() alone, seed 27301: 16 units (1,892 weights, 4,000 updates)
+due share .256 told / .254 shown, store .08, asking 0%; 32 (5,316; 4,000) .254 / .254, .10; 64 (16,772; 3,500) .254; 128
+(58,116; 2,500) .255; 512 (822,276; 500) .254 - every one sits at "press whatever comes", in the TOLD life too (the job's two
+colours on its input from beat 0). No bar is met by any size; asking was dropped everywhere (0%). The larger ones are still
+running; nothing in them moves.
+**Cause, by test (diagnostic with the right acts given - labels, never a way to grow it):** the 64-unit core taught the right
+act every beat in told lives reaches due share .27 at 500 updates, .50 at 1,000, .74 at 1,500 and rising. So it CAN hold the job;
+what whole() alone does not find, at any size, is the first step - that the colour coming by is THE SAME as one it was given.
+In a plain recurrent cell "same as" has to be built out of sums and gates, and until it exists pressing loses on average
+(right 1 time in 4), so nothing rewards the way there. This is the project's recurring miss in its barest form, with no eye and
+no body in it: a representation the being must build itself (here the simplest one there is - sameness).
+**Answer to the founder's question so far:** between 1.9 thousand and 822 thousand weights, size changed nothing. By the
+registration the question is now structure, not size.
+**C0b registered now, before any run - one structural change:** the core gets a fast memory of its own life read by likeness:
+every beat it stores a key and a value made from what it just took in (two small learned maps), bounded at the life's 48 beats;
+each beat it reads that memory by the likeness of the present key to the stored ones (soft, one learned sharpness) and the read
+value, with the strongest likeness, goes into the same recurrent cell. Nothing about colours, kinds, jobs or asking is in it:
+"this is like something I took in before" becomes a native operation instead of something to be assembled from sums (in a brain:
+pattern completion in episodic memory; in machines: attention over its own past - not a new principle, an organ this core
+lacked). Same world, same reward, same sizes, same seed, same four bars and the same read. Also the diagnostic repeated (how
+fast the right acts are fitted). If C0b meets (1)+(2) at some size: the smallest such core is the read. If not: the miss is in
+the signal (whole() alone gives no way in), and the next change is to the learning, not the structure.
+
+### C0b result and the one path (22:09 2026-12-08)
+**C0b (likeness-read memory): NOT MET at every size** - 16 units (3,381 weights; 4,000 updates) told .255 / shown .254, asking 0%;
+32 (7,621; 4,000) .254 / .253; 64 (20,709; 3,500) .255 / .254; 128 (65,317; cut at 2,500) .254; 512 (849,061; cut at 500) .254.
+Its fit diagnostic was no faster than the plain core's (.50 at 1,000 updates). One miss for "a memory organ is what is
+missing". By the registration the next change is to the learning. Room-world width price CUT at 250 updates (see ONE_PATH_1208.md).
+**C0c / C0d registered now, before any run beyond a 500-update smoke (one change: the core foretells its own stream):** from
+its state and its own act the core foretells everything it takes in on the next beat (the 20 numbers; squared miss, weight 1,
+in the same update); policy and value are read from the same state; whole() alone still chooses. C0c = plain core, C0d = with
+the likeness-read memory. Sizes 32 / 64 / 128, seed 27301, 8,000 updates (stated now: read at 4,000 for comparison with C0, and
+at 8,000), same world, same read, same bars; stage S1 first (told due share >= .70). Smoke (64, seed 27300, 500 updates): still
+.256 - nothing yet. If S1 is missed by both at 8,000: foretelling the whole stream is not the way in either; the next and last
+structural question on this bench is what the core is asked to foretell (the consequence of its own act alone), then the path
+is re-thought.
+
+### C0c / C0d cut, the cause found by test, C0e registered (22:44 2026-12-08)
+**C0c (foretelling beside the reward-learnt policy) and C0d (+ memory): flat where read** - C0c 32 units to 6,000+ updates, 64 to
+~5,000, 128 to ~3,000; C0d to 2,000-3,500: told due share .254-.256 everywhere, asking 0%. Cut before 8,000 (stated: the arms
+could not finish soon and the diagnostic below changes the question); booked as NOT MET where they stood, not as a full read.
+**Diagnostic (no reward learning at all; acts drawn at random, half of them presses; told lives; 64 units; foretelling only):**
+the feeling it foretells after a RIGHT press against after a WRONG one separates by itself - 0.0 sd at 500 updates, .24 at 1,000,
+.49 at 1,500, .68 at 2,000, 1.01 at 2,500, **1.41 at 3,000** (foretold +1.14 against -.62; true +1.78 / -.90) and still rising.
+**So foretelling its own stream DOES build "same" - with no label, no reward and nothing written in.** What failed in C0c is the
+other half: a separately learnt policy never came to use it (it had already settled on pressing whatever comes and dropped asking).
+**C0e registered now, before any full run (smoke only: 64 units, seed 27300, flat .258 to 1,500 updates - earlier than where the
+diagnostic took off):** no learnt policy at all. For each act it could take the core foretells what it would feel; the act is
+drawn in proportion to exp(foretold feeling) - whole() is the judge, the foretelling is the only thing learnt (the founder's
+"world model = prophet, wholeness = judge"). While it knows nothing every act looks alike and it acts at random (play); as its
+foretelling sharpens its choices sharpen by themselves - no schedule, no exploration rule. One number is mine and is stated: the
+feeling is counted in the units it is felt in (change of whole x 10), sharpness 1. Limit known beforehand: it judges one beat
+ahead, so asking (a cost now for a gain later) cannot be valued yet - S1 (sameness: told due share >= .70) is what this run can
+pass; S2-S4 need it to look further ahead, which is the next change if S1 is met. Sizes 16 / 32 / 64 / 128, seed 27301, 8,000
+updates, same world and read.
+
+### C0e result (23:24 2026-12-08): S1 NOT MET as registered - and the cause is my choice number; the core itself has it
+Correction first: C0c at 32 and 64 units ran the full 8,000 updates (flat .254 / .255) - my earlier line said they were cut.
+**C0e, registered read (acts drawn in proportion to exp(foretold feeling), sharpness 1), told due share at 8,000 updates:**
+16 units (4,472 weights) .309; 32 (8,920) .541; **64 (22,424) .605**; 128 (67,864; at 6,000) .600. Bar .70: NOT MET.
+Every earlier arm sat at .25 to the end; this one rose from 2,000-4,000 updates on, the larger the earlier - the first time on
+this bench that size matters, once there is a way in.
+**Why it stops at .60 - the ceiling I did not compute before registering (my rule, broken again):** a PERFECT prophet choosing
+by that same rule reaches only .667 (a wrong press is still drawn about one time in five). The bar was all but out of reach of
+the choice rule, not of the core.
+**Post-hoc read, stated as such and no verdict: the same grown cores, the best foretold act taken instead of drawn** -
+64 units: **told .884** (store .746; the right acts give .904), **shown .758, hidden-outcome .626, shuffled .493, no
+demonstration .246**, asking 0% (one beat ahead it cannot value asking); 32 units: told .777, shown .263; 16 units: told .364.
+So in the 64-unit core, with nothing written in and nothing learnt from reward: "same" exists (S1's content), a job is taken
+from WATCHING another (.758 against .246 with nothing to watch), and the order of what it watched matters (.493 when
+scrambled) - S2's content has begun to appear by itself. 32 units hold "same" but take nothing from watching; 16 hold
+neither. The play-only ceiling run (random acts, no choosing) levelled at told .44 with a separation of 1.75 sd: choosing by
+its own foretelling teaches it more than play alone.
+**C0f registered now, before any run - the choice number removed:** how sharply it chooses is no longer mine: the foretold
+feelings are divided by the core's own running miss in foretelling its feeling (root mean square, slow average). Knowing
+nothing it plays; the better it foretells, the more firmly it takes the act it foretells as best. Everything else as C0e.
+Sizes 32 / 64 / 128, seeds 27301 and 27302, 8,000 updates, the registered read and bars: S1 told >= .70; S2 bar 1 (shown >=
+told - .05 with asking <= 20%) and bar 3 (shuffled below shown by >= .05, or asking up by 20 points). Ceiling checked now: the
+right acts give .904 store / 1.00 due share; a prophet of the cores' present quality read with the best act gives told .884.
+A pass is re-read by an independent agent before it is called MET. S3 / S4 (asking) stay out of reach of one beat ahead -
+the next structural change after this read.

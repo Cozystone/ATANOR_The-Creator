@@ -1,4 +1,4 @@
-# World A - a world that asks for what the being lacks (designed with the ideal LOKI, atanor_os/LOKI_IDEAL_SPEC.md; founder 2026-11-26:
+# World A - a world that asks for what the being lacks (designed with the ideal LOKI, atanor_os/history/LOKI_IDEAL_SPEC.md; founder 2026-11-26:
 "A랑 B 같이 설계해서 진행해")
 
 # A2-0 (registered before running): the baseline - the current being in a world where food moves in a fixed cycle
@@ -294,7 +294,7 @@ relief memory, fading .99 as V1b); reached by the breadth-first path over its ow
 weight (the going lean's own weight). s3_b 9104 and s3_a 9101, A2 moving and still, A2-1's seeds, 6,000 beats.
 Gate 1 bars as D47. Readings: met in both rooms -> gate 1 passed (then seeds, MineLand); not met -> gate 1 is not passed within its budget on
 our side: the stop signal is reached for our route, and with Astra's v12.x still below .8 on a real body, the roadmap's rule puts plan B
-(atanor_os/PLAN_B_WORLD_MODEL_CHOOSER.md) to the founder.
+(atanor_os/history/PLAN_B_WORLD_MODEL_CHOOSER.md) to the founder.
 
 ## D48 result: gate 1 met in 9104, missed narrowly in 9101 - the first time the being keeps up with a moving world by itself
 Own belief (relief memory .99) as the goal, breadth-first path over its own lived crossings, homing vector; no judge's help. A2-1 in brackets.
@@ -1197,7 +1197,7 @@ while it lacks an inside and its eye says relief of that kind is in view, the ho
 learned bearing and distance), not where memory places it. Viewer at once. To measure with the three pocket-room conditions.
 Finding to keep: transfer of the seen map to a room of another shape is weak (error .6 -> 3.7) - Astra's second condition is not met yet.
 
-# Links between organs (registered 2026-11-28; founder: "oil these connections"; atanor_os/HUMAN_DIFFERENCES.md #2, #5, #7) - three flags
+# Links between organs (registered 2026-11-28; founder: "oil these connections"; atanor_os/history/HUMAN_DIFFERENCES.md #2, #5, #7) - three flags
 P1 ATANOR_PARALLAX=1: the two eye nets get this picture, how it changed since the last beat, and the own step that changed it (motion
   parallax: depth from its own motion, the same geometry in any room). Eyes regrown in two rooms in turn (9104_0 then 9105_1, 4,000 beats
   each) instead of one. Bar: its eye's error on new stops in a room it was not grown in < 1 cell (without P1: .6 -> 3.7 in the pocket room).
@@ -2201,7 +2201,7 @@ experience) stands against my design here.
 The unpaired arm does not fall to chance (.66-.70 while apart): told nonsense, the organ's sums are near equal and the being's own
 pull decides - that is the level of the being without any organ (.66, .73).
 
-# Astra's third reply (11-28, near midnight; to atanor_os/ASTRA_PARALLEL_1128.md) - decisions
+# Astra's third reply (11-28, near midnight; to atanor_os/history/ASTRA_PARALLEL_1128.md) - decisions
 - Open now, beside the scenes and off the GPU: line 1, "seen and lived". Her first prototype (CPU, 200 starts, synthetic two levers):
   right first press with no showing 46%, a right showing 100%, a wrong showing 0%, a showing whose gesture is ambiguous 46%; presses to
   four right in a row 5 / 4 / 5 / 5 (median); bodies that fail to reach four in a row within 16 presses after a swap 17 / 0 / 27 / 17 of
@@ -4595,7 +4595,7 @@ beats on an unseen sound pair each. Wrong / valid presses and mean wholeness, ol
 13 -> 21, wholeness .790 -> .808 (directions split). Both better in 1 of 4; not adopted. Pre-registered criteria kept on her side.
 Her decision: close the hand-device credit formula; move to HS1's central question - does a being that has lived many problems read
 the meaning of one first experience better in a new problem, and choose better what to check next (Harlow 1949; Wang et al. 2018).
-Her two amendments to HS1 (adopted into the proposal, atanor_os/ASTRA_RESULTS_1130A.md):
+Her two amendments to HS1 (adopted into the proposal, atanor_os/history/ASTRA_RESULTS_1130A.md):
 1. Same being, young and grown checkpoints, the same difficulty of sealed problem; test and restore at each; compare the second choice
    after the first outcome and the first three errors (no test-as-practice). A practice control with the same amount of senses, acts and
    outcomes but no relation reusable across problems - to separate "lived longer" from "learned to learn".

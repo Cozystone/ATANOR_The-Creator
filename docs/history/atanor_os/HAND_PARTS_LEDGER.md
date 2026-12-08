@@ -61,3 +61,5 @@ meant to stay. Locations are file:line as of commit 6a65b1a2.
 | (room) all hand behaviour rules of the room3d being | 2026-11-21 | room graduation |
 | C1 doubt switch - priced only, not yet removed in the main line | G2 price 12-07 | .697/.753 vs .635/.679 without it |
 | C7 argmax in PC reads -> the being's own sampled policy | C7-dev 12-07 | every read within .03 (most equal or better); G0 alpha .24 -> .37, CV .35 -> .46 |
+
+| B-shift | wall-1 f4 (2026-12-08): the foreteller's shift path - 17 horizontal column shifts of the current view, mixed by weights a small net learns from the turn (x20 scale), starting as 'nothing changes' | designed structure (developer); the mapping is learnt | independent re-read 12-08: all of the turn's measured help (~1.10x vs zero turn) lives here |
