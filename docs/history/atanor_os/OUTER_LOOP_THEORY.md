@@ -4559,3 +4559,682 @@ told - .05 with asking <= 20%) and bar 3 (shuffled below shown by >= .05, or ask
 right acts give .904 store / 1.00 due share; a prophet of the cores' present quality read with the best act gives told .884.
 A pass is re-read by an independent agent before it is called MET. S3 / S4 (asking) stay out of reach of one beat ahead -
 the next structural change after this read.
+
+### C0f result (00:35 2026-12-09; the registered read, two seeds): S1 met at 64 and 128 units - pending the independent re-read
+Sharpness from the core's own precision, nothing else changed. Told due share (bar .70; pressing whatever comes .26):
+| core | weights | seed 27301 | seed 27302 |
+|---|---|---|---|
+| 32 units | 8,921 | .419 | .530 |
+| **64 units** | 22,425 | **.835** | **.855** |
+| 128 units | 67,865 | .850 (at 7,500) | .832 (at 7,500) |
+**S1 (sameness): met by the 64- and 128-unit cores on both seeds, not by 32.** The curve is the same shape each time: flat to
+~2,000-4,000 updates, then a climb (64 units: .33 at 4,000, .73-.74 at 6,000, .84-.86 at 8,000).
+The other bars, same read: **bar 3 (order used) met** at 64 and 128 on both seeds - shuffled demonstrations fall below shown
+by .11 / .19 (64) and .18 / .21 (128). **Bar 1 not met:** shown .729 / .795 against told .835 / .855 at 64 units (gaps .106 /
+.060; bar .05), and at 128 units the gap is inside the bar (.035 / .045) but the core asked in 71-88% of shown lives (bar <= 20%).
+**Bars 2 and 4 not met:** it asks about as often whether the watching told it something or not (shown 71-88%, hidden 73-88%, no
+demonstration 80-91%) - asking is not yet a decision; lives with no demonstration that ask reach .54-.57, far under told.
+A confound stated: because it asked in most shown lives, "shown" here mixes what it watched with the answer it got; the clean
+watching-only figure is the post-hoc best-act read of C0e (.758 with no asking), which is not a registered read.
+Three lines - developer gave: the world, the foretelling objective, choice by foretold feeling at its own precision (learning
+machinery; no task content); the core got: sameness, and a use of the order of what it watched; carried: read on 4,096 fresh
+lives with colours never seen. Smallest core passing S1: 64 units, 22,425 weights (32 units / 8,921 do not, in 8,000 updates).
+Not yet: an independent re-read (ordered now); S2 bar 1; S3; S4; anything outside this world.
+
+### Independent re-read of C0f (01:05 2026-12-09; another agent told to break it; own harness, two fresh seeds; nothing in the repo changed)
+**Holds:** no leak (the input has no due index, phase or "is due" bit; the choice uses only the core's own foretelling; the read is
+on fresh lives). The told result reproduces: fresh seeds 27401 / 27402 reach **.871 / .862** at 8,000 updates - 4 of 4 seeds at 64
+units pass the bar. Not a rare-press or after-success trick: it presses 62% of due chances against 4% of others (the right acts:
+100% / 0%; it collects 6.8 of ~11 possible feeds). Behaviour is driven by the banner: another life's banner -> .16-.24; x and y
+swapped -> first press right .03-.06. **The order claim holds with asking removed:** due share shown / hidden / shuffled / no
+demonstration = .64-.76 / .57-.68 / .53-.55 / .29-.37 on the four saved cores (fresh seeds .55-.67 / .50-.59 / .42-.51 / .29) -
+watching alone lifts it from ~.3 to .55-.76, scrambling the order costs .11-.21 in every core.
+**Corrections to what I wrote - the claim is narrower than "it built sameness":**
+(1) What it built is graded NEARNESS of colour inside the range it lived, not an identity relation: colours shifted outside
+that range give .16-.53, near-equal colours chance (.27), and a non-due thing within 0.2 of the due colour is pressed 37-47%
+of the time. The .84 is helped by kinds usually being far apart.
+(2) It does not hold the job in mind: it reads the banner live (banner shown only on beats 0-5: .29-.42) and follows a changed
+banner poorly (.44-.49 after a switch).
+(3) Asking is noise, not a decision: a flat 3-5% chance a beat in every kind of life, higher only where the store is at 0 and the
+cost cannot be felt (a fault of my world: the clamp hides harm at an empty store).
+(4) "Its own precision" is one running number over all training lives, frozen at the read - an annealed temperature, not a
+confidence about the situation it is in.
+(5) "Not learnt from reward" must be said exactly: no policy is trained by reward, but among the 20 numbers it foretells is its
+own feeling, and it softly takes the act whose foretold feeling is best, one beat ahead. That is the registered design (prophet
+foretells, whole() judges); the words "no reward" overstate it.
+(6) Without a demonstration or a banner it learns almost nothing from its own outcomes within a life (.29-.37 against .26).
+Also: the script's docstring still describes an actor-critic; 260 of the counted weights (policy, value) are dead in this arm.
+**Verdict as it now stands:** S1's registered bar (told due share >= .70) is MET at 64 units on four seeds and survives the
+re-read; S1's NAME is only partly earned - nearness within the lived range, not "same" as a relation. Bar 3 (order of what it
+watched is used) MET and confirmed with asking removed. S2 bar 1, S3, S4 not met.
+**What the path needs next (to be registered one at a time, not started here):** (a) sameness as a relation - a read on colours
+outside the lived range and on near-alike kinds, as the bar for the next structure; (b) holding what it was given once the
+banner is gone; (c) asking as a decision - which needs looking past one beat, a confidence about the present situation rather
+than one global number, and a world where harm is felt at an empty store.
+
+### C1 registered (01:06 2026-12-09, before any run): sameness as a relation
+The re-read showed C0f's cores hold nearness inside the lived range, not "same". Two new reads of the told life, added to the
+standing read: **told_far** (the life's colours where it has never lived: +8, so [8, 9]) and **told_alike** (the life's kinds
+all within 0.2 of one another). Where the present cores stand (64 / 64 / 128 units): told .835 / .855 / .838; **told_far
+.219 / .159 / .171; told_alike .326 / .324 / .350** - both at or under pressing whatever comes (.26). Ceiling: the right acts
+give 1.00 on both (they compare exactly).
+Two candidate ways to a relation, one change each against C0f, plus both together; 64 units, seed 27301, 8,000 updates:
+- **C1m - structure:** the likeness-read memory of its own life (C0b's organ), now under the learning that works (foretelling +
+  choice by foretold feeling). It failed under reward learning; it was never tried here. The idea from the human literature:
+  a comparison signal apart from the content compared.
+- **C1v - experience:** every life has its own family of colours (its own offset in [-2, 2] and spread in [.3, 2]) - the
+  infant-and-animal finding that relations come from many different exemplars. World design, booked as "developer gave".
+- **C1mv:** both.
+**Bars:** told >= .70 (kept), told_far >= .60, told_alike >= .60. A relation is claimed only if all three hold; then two more
+seeds and the independent re-read. Stated now: C1v's lived range ends at 4, so [8, 9] is outside it too; told_alike is the
+harder half (it needs resolution, not range). If none passes: what makes "same" a relation is neither this organ nor this
+variety, and the next question is the comparison itself (the core told only how alike two things are, never what they are).
+Also noted, not acted on: night 28 on the glasses went to the PC (1,200 f4 steps, 3.8 min) with the heartbeat fix - no hot
+device night this time.
+
+### C1 result (01:50 2026-12-09): NOT MET on all three arms - neither the memory organ nor variety gives a relation
+64 units, seed 27301, 8,000 updates, the registered read (told / told_far / told_alike; bars .70 / .60 / .60):
+C1m (likeness-read memory, 26,361 weights): **.828 / .260 / .352** - the told life as before, nothing on never-lived colours or
+alike kinds; C1v (a colour family a life): .297 / .258 / .261 - with variety it has barely begun to learn at all by 8,000 (told
+curve .26 -> .30); C1mv: .312 / .259 / .262. No arm passes; the memory organ is closed for this purpose (second miss: C0b, C1m).
+By the registration the next question is the comparison itself.
+**C2 registered now, before any run beyond a 500-update smoke (flat, as every arm is at 500) - a PRICE, and a designed organ,
+said plainly:** what is the least that has to be GIVEN for "same" to be a relation? The body keeps the colours it was shown
+(the six watched presses, the two colours of a given job) and tells the cell only how far the thing now in front is from each
+of them (eight distances) - never what any colour is; colours themselves no longer reach the cell. Everything that is not a
+colour reaches it as before (watched outcomes, flags, feeling, store, last act). This is a comparison organ written by the
+developer (ledger: a designed part, like the eye's "same machinery for every column"); it writes in nothing about jobs, turns,
+which slot matters, or asking - the cell still has to work out from foretelling its own feeling that a small distance to the
+slot whose turn it is means "press". It is NOT a claim that the core built sameness; it measures how much of S1-S2 remains to be
+learnt once comparing is given. Same world, learning, read and bars as C1; 64 units, seeds 27301 and 27302, 8,000 updates.
+If it passes all three bars: the missing piece is named (a comparison apart from content) and the path's next question is
+whether such an organ can be grown rather than given. If it fails on told_alike only: comparing needs a resolution it does not
+have. If it fails outright: the wall is elsewhere.
+**C1v-long registered beside it (one question: does variety give a relation given time?):** C1v continued to 24,000 updates,
+seed 27301, same read. Stated: this is more of the same experience, not a new idea; one run, no further lengthening.
+
+### C2 result (02:19 2026-12-09; comparison organ given; two seeds): NOT MET - told_far fails by a fault in my organ, told_alike falls short
+64 units (22,808 weights), 8,000 updates, told / told_far / told_alike (bars .70 / .60 / .60): seed 27301 **.889 / .264 / .459**;
+seed 27302 **.895 / .263 / .498**. With comparing given the told life is learnt twice as fast (.83-.85 at 3,000 updates; C0f
+needed 6,000-7,000) and a little better (.89 against .84-.86). told_alike rises from C0f's .33 to .46-.50 - not to the bar.
+told_far: chance, with ~40 presses a life (it presses everything) - **cause found in my code, not in the idea:** a slot that
+holds nothing (no demonstration in a told life) still reports a distance, the distance to "nothing" (all zeros), which is ~1 in
+the lived range and ~14 at colours of [8, 9]; the cell is flooded. Other rows: shown .824 / .775 (asking 73-77%), hidden .801 /
+.752, shuffled .619 / .627, no demonstration .564 / .487.
+(C1v-long, seed 27303 - not 27301 as registered, to keep the 8,000-update file: at 8,000 updates .292 / .259 / .259, still running.)
+**C2b registered now, before any run - the organ's fault mended, nothing else:** a slot that holds nothing reports no distance
+(the slot's own "held" flag, and the job flag for the two job colours, gate it). Same world, learning, read and bars; 64 units,
+seeds 27301 and 27302, 8,000 updates. Prediction written now: told_far should then follow told (distances do not change with an
+offset); told_alike is the open one.
+
+### C2b result (02:50 2026-12-09; comparison organ, empty slots silent; two seeds): two bars met, the third on the line
+64 units (22,808 weights), 8,000 updates, told / told_far / told_alike (bars .70 / .60 / .60):
+seed 27301 **.913 / .913 / .607**; seed 27302 **.932 / .932 / .567**.
+The written prediction held: on colours it never lived ([8, 9]) it does exactly as in the lived range - the same number to
+three places, since distances do not move with an offset. Alike kinds: .61 and .57 against C0f's .33 and C2's .46-.50 - one
+seed over the bar, one .033 under. **By the registration a relation is claimed only if all three bars hold: NOT MET** (told_alike
+misses on one of two seeds); stated as it is - range is solved by the organ, resolution is half-way. Other rows: shown .824 /
+.841 (asking 75-79%), hidden .792 / .804, shuffled .671 / .639, no demonstration .435 / .452. Told is learnt by 3,000-4,000
+updates (.79-.90).
+**C1v-long (variety a life, seed 27303) at 18,000 of 24,000 updates:** told .818 (it does learn, three times slower), told_far
+.252, told_alike .341 - living many colour families does not carry to a range outside them, nor sharpen alike kinds. NOT MET;
+the run is left to finish and will not be lengthened.
+**Where S1 stands after tonight, in one place:** (i) left to itself the core builds nearness within the lived range (C0f; four
+seeds; re-read); (ii) variety of experience does not turn that into a relation (C1v, C1v-long); (iii) a memory read by learnt
+likeness does not either (C0b, C1m); (iv) GIVEN a comparison apart from content, the rest is learnt by the core from foretelling
+its own feeling - faster (3,000 updates), better (.91-.93), and indifferent to range - with alike kinds at the edge of the bar.
+So the missing piece is named: comparing apart from content. It is a designed organ here (ledger), not something the core grew.
+**Open, in order, none started:** can that comparison be GROWN instead of given (the honest form of S1); resolution on alike
+kinds; holding what it was given once it is gone from sight; asking as a decision (needs more than one beat ahead and a world
+where harm is felt at an empty store). An independent re-read of C2b before anything is built on it.
+
+**C1v-long, final row (24,000 updates, seed 27303):** told .885, told_far .251, told_alike .417. Variety of experience, given three
+times the time, learns the lived job and gives no relation. Closed; not lengthened.
+
+### C3 registered (2026-12-09 morning, before any growth run): the comparison GROWN, the eye only adapting
+**Question:** C2b needed a comparison organ I designed. Can the cell build the comparison alone if the only thing given is a
+property of the sensor that has nothing of the task in it?
+**Theory:** every sensory receptor reports relative to what it has lately been given (light adaptation, contrast gain). The bench
+fed raw colour numbers, which no eye does. C3 = the plain core of C0f (no organ, no memory; 22,424 weights) whose colours pass
+through one adapting eye: every colour that ARRIVES in the life, on whichever line, adds to one running mean (per channel) and one
+running spread; colours are reported relative to them (`adapt()`, form `arrive`: a standing sight such as the banner counts once).
+**Price read done before this registration (saved C0f cores, never grown with adaptation, fresh read seed 27501):**
+told .874 / .897 (raw .834 / .850), told_far .875 / .897 (raw .25 / .50), told_alike .880 / .896 (raw .32). The form that counts
+the banner every beat (`stay`) reads higher (.898 / .913) but LEAKS: the mean is pulled onto the job's own two colours, so nearness
+to the centre tells "one of the pair" (centre distance .435 in pair vs .707 not; press-if-near-centre .376 vs base .259). The
+`arrive` form does not (.461 vs .491; .279 vs .262). Only `arrive` is used.
+**What the two old reads can no longer show:** with adaptation told_far equals told BY CONSTRUCTION (an offset cancels at the sensor)
+and told_alike is the lived distribution again (a common squeeze is undone by the spread). They stay as bars but are evidence of
+the sensor, not of the cell. So one read is added that the sensor cannot solve: **told_clus** - two tight clumps far apart
+(clump centres random, kinds .15 wide inside); the whole-life spread is set by the gap, so what is inside a clump stays fine.
+Chance .20-.33; a perfect comparer 1.0. **Written prediction: told_clus falls well under told (about .5-.6).**
+**Growth:** from scratch, `--foretell 1 --imagine --precision --adapt arrive --hid 64 --updates 8000`, seeds 27301, 27302.
+**Bars (both seeds):** told >= .70, told_far >= .60, told_alike >= .60, and shown - shuffled >= .05 (it still uses the watched
+order under adaptation). told_clus is reported against the prediction, no bar. One change from C0f: the adapting eye.
+**Ledger:** the adapting eye is a designed body part (sensor), entered as such; it is not counted as grown.
+
+### C2b independent re-read (2026-12-09; own code, read seeds 51001-51004, both saved cores)
+Verdict NOT MET holds. **Withdrawn:** told_far as evidence - identical by construction (same read seed -> same lives; the offset
+cancels inside the distance; 0 of 196,608 acts differ). **Narrowed:** "comparison" - the cell compares at ONE learnt scale: colours
+x0.5 .85, x3 .83-.89, x10 .575, x0.1 .36-.40; told_alike is exactly plain x0.2 and the organ's output x5 there gives .914 / .929.
+The limit is the cell's scale, set by the lived distribution, not the organ. Alike on seed 27301 passes by .006 only (greedy
+.671 / .612). **Holds:** no leak (22 numbers, before asking with nothing given .255 = chance); demo order used (before the banner
+shown .80 / .82 vs shuffled .61 / .55); spread over read seeds <= .016. **Measure notes:** due_share is precision only (72-75% of
+due beats taken); sampling hides skill (greedy told .988); read() reuses one seed for every condition; a masked slot reports 0
+like an exact match. A proper never-lived read uses rescaled colours and other life seeds. (C3's adapting eye addresses exactly
+this scale limit at the sensor; told_clus is the read it cannot solve.)
+
+### C3 result (2026-12-09 morning; plain core + adapting eye, no comparison organ; 8,000 updates, two seeds)
+| read (due share) | bar | seed 27301 | seed 27302 |
+|---|---|---|---|
+| told | .70 | .865 | .827 |
+| told_far | .60 | .865 | .827 |
+| told_alike | .60 | .868 | .825 |
+| shown - shuffled | .05 | .797 - .615 = .182 | .749 - .602 = .147 |
+| told_clus (no bar; predicted .5-.6) | - | .556 | .546 |
+All four registered bars met on both seeds; the written prediction for told_clus held (it falls to .55). Slower than C0f to start
+(flat until ~3,000, .70 at 5,000). **Not called MET until re-read by an independent agent.** What it may claim at most: the cell
+alone builds nearness; an adapting sensor (designed, in the ledger) makes that nearness free of the life's offset and common scale;
+far and alike are the sensor's work by construction; inside a clump the cell still cannot tell kinds apart (.55).
+- developer gave: the adapting eye (running mean and spread of arriving colours), the bench.
+- being got: the comparison itself, the job from the banner, use of the watched order - by foretelling its own stream, whole() choosing.
+- carried: to colour offsets and common scales never lived (through the sensor); not to fine differences inside a coarse spread.
+
+### C3 independent re-read (2026-12-09; own harness, read seeds 31111-31114, both cores) - S1 MET in a narrowed form
+**Holds:** told .863 / .826 (greedy .900 / .873; seed sd <= .004); the cell compares the thing with the banner (decoy banner:
+presses the shown pair .50 vs the true pair .165; banner of colours not in the life .195); the watched demo and its order are used
+before any banner (shown .752 / .686, hidden .686 / .637, shuffled .508 / .498, no_demo .325 / .309); shortcut policies that never
+read the banner stay at or under chance (<= .261); an eye with no pull toward the banner still gives .844 / .803.
+**Narrowed:** (i) adapt() is not "nothing of the task" - it knows which lines are colours, the presence flags, that the banner is one
+standing sight, one pooled spread, the .5 / .289 mapping, a variance floor, the life boundary: bench knowledge of a sensor, in the
+ledger as designed. (ii) The cell compares at ONE fixed tolerance (about .3 adapted units): told_clus .55 is the CELL's limit (a
+perfect comparer after the same eye scores 1.000). (iii) Invariance is to isotropic offset / scale / rotation only: channels
+x(1,1,10) .65, an outlier kind .38-.53, x.001 .35, +1000 .41. (iv) Order is read once at the start: a job flipped mid-life with
+the banner following gives .08 - it does not re-read. (v) due_share ignores abstention: P(press | due) .63, store .64 vs .90.
+**Withdrawn:** told_far / told_alike as evidence (by construction); asking as a behaviour (greedy never asks; sampled asking is a
+flat 3-5% a beat, .84 in shown vs .80 in no_demo - the opposite of need); the read's no_demo .57 and shuffled .61 are lifted by
+those accidental asks.
+**Verdict:** S1 (it is the same as / different from what I was given) MET for the plain core with a designed adapting eye:
+comparison grown, at one tolerance, on isotropic colour families. Smallest passing core 64 units, 22,424 weights.
+**Open, in order:** S3 asking as a decision (nothing yet - needs a look beyond one beat and confidence tied to the situation);
+re-reading what it was given when it changes; tolerance that follows the life (fine differences); S2's bar on before-banner rows.
+
+### C4 registered (2026-12-09, before any growth run): S3 - asking as a decision, by a longer look ahead
+**Why asking is noise now (C3 re-read):** the core chooses by the feeling it foretells for the NEXT beat; asking costs .10 now and
+pays later, so the best-looking act is never to ask (greedy 0.000) and the asks seen are a flat 3-5% a beat.
+**Price read (saved C3 cores, their own sampled lives, n=8192, beats 6-15 while not yet asked; summed felt with fading .97):**
+after ask / press / pass - no demo: -0.35 / -2.44 / -2.24 and -0.65 / -2.26 / -2.24; shown: -0.01 / +0.49 / -0.13 and
+-0.14 / +0.15 / -0.33; hidden in between. With fading .9 the gap in no-demo lives shrinks to ~.3-.7. So the being's own stream
+already says: asking is the best act when nothing was shown, pressing when the demo was seen. It only has to foretell further.
+**One change from C3:** a second foretelling head: from state and own act, the feeling over the time ahead (its own felt summed
+with fading .97, read off the life it just lived); acts are drawn by that, divided by its running miss (`--long .97`). No reward
+other than whole(); no rule about asking; 26,841 weights. (Bedrock-only value, as the founder allowed 2026-11-22.)
+**Ceiling:** told store of C3 is .62-.64; asking at the first free beats costs .10 and a few beats -> about .50 for no-demo lives.
+**Growth:** from scratch, `--foretell 1 --imagine --precision --adapt arrive --long .97 --hid 64 --updates 8000`, seeds 27301, 27302.
+**Bars (both seeds, the registered sampled read):** (1) no_demo median ask beat <= 9 (C3: 25); (2) no_demo store >= .42 (C3 .27-.28);
+(3) shown asked share <= .50 (C3 .86-.88) - it does not ask when it has seen; (4) told due share >= .70 and shown store >= .48
+(nothing lost). hidden reported, no bar. The asked SHARE in no_demo is no bar (noise already gives .80).
+
+### C4 result (2026-12-09): NOT MET - nothing grew at all (first miss of the long look)
+Both seeds flat for 8,000 updates: every read .26 (chance), store .04, ~14 blind presses a life. Choosing ONLY by the feeling over
+the time ahead never starts: under blind play the store sits at its floor, the summed feeling of 40 beats of blind pressing is
+almost all noise, its running miss is large, so every act looks alike and play stays blind. The one-beat feeling (C3) does start
+there, because a right press is felt at once. The price read was taken on a core that already knew the job; it did not price the start.
+(My mistake: the price covered the end state, not the way there.)
+
+### C4b registered (before any run; second and last try of the long look - a change of structure, no number changed)
+The being keeps the one-beat foretelling that C3 chooses by and ADDS the foretelling of what lies beyond that beat (the summed
+felt from the beat after next on, fading .97). Acts are drawn by the sum of the two, each divided by its own running miss - the
+rule already in use: a foretelling counts as far as it has been right. While the far one is noise it is nearly silent and the being
+starts as C3 did; as it sharpens, acts that pay later (asking) can win. `--long .97 --both`; all else as C4; seeds 27301, 27302.
+**Bars:** exactly C4's four bars. **Cut rule:** if told is still under .30 at 5,000 on both seeds (C3 was .68-.70 there), stop.
+Two misses close the long-look idea in this form.
+
+### C4b result (2026-12-09): NOT MET - second miss; the long look grown from birth is closed
+With near and beyond summed by precision the being does start, but far slower: told .343 / .328 at 8,000 (C3 .865 / .827); no bar
+met; asks are still the flat hazard (asked 1.0, median beat 8-9 in every condition alike). (The cut rule was on the line at
+5,000 - .299 / .276 - and the runs were left to finish.) Two misses: growing the long look together with everything else from
+birth is closed. What stays open is a different thing and is said so: the price read was taken on a being that ALREADY knew the
+job; whether the long look can be grown ON such a being (development in order) has not been tried. Dev look first (no bar, dev
+seed 27311, 2,000 updates from core_c3_64_27301): with the far head's learning reaching the cell, and without.
+
+**Dev look (seed 27311, 2,000 updates grown on core_c3_64_27301; no bar):** far head's learning reaching the cell: the being is
+damaged (told .859 -> .64 -> .72, stores halved) and it asks in every condition alike (asked .999, beat 9-10) - the big noisy
+far target rewrites the state the near foretelling built. Far head only READING the state: nothing lost (told .889, shown .849)
+and the no-demo life moves the right way, slowly (store .292 -> .384, median ask beat 24 -> 16; shown ask beat 19 -> 18).
+So the harm in C4 / C4b was the far target reaching the cell, and order of development matters.
+
+### C5 registered (before the run): the long look grown ON the being that knows, reading its state without rewriting it
+From core_c3_64_27301 and core_c3_64_27302 (S1 beings): `--long .97 --both --fardet --src core_c3_64_<seed>.pt --tag c5`, 8,000
+updates each, growth seeds 27301 / 27302; all else as C3. **Bars: C4's four, unchanged** - (1) no_demo median ask beat <= 9,
+(2) no_demo store >= .42, (3) shown asked share <= .50, (4) told >= .70 and shown store >= .48. Honest expectation: (4) holds,
+(2) is within reach, (1) and (3) are doubtful under sampled choice; bars are not loosened. This is the last form of the long look.
+
+### C5 result (2026-12-09): NOT MET as registered (2 of 4 bars) - and what the cores hold when read differently (post hoc)
+| bar | seed 27301 | seed 27302 |
+|---|---|---|
+| (1) no_demo median ask beat <= 9 | 13 - miss | 12 - miss |
+| (2) no_demo store >= .42 | .471 - met | .493 - met |
+| (3) shown asked share <= .50 | .879 - miss | .910 - miss |
+| (4) told >= .70, shown store >= .48 | .912, .664 - met | .901, .641 - met |
+Nothing lost, everything a little better (told .87 -> .91, shown store .55 -> .66, no_demo store .29 -> .47-.49), but asking is a
+tilt of the noise, not a decision: taking the best-foretold act by the registered rule it never asks, in any condition (0.000).
+**Why (my mistake in C4b's rule):** near and beyond are ONE quantity in the same units (felt), yet I divided each by its own miss
+and summed - the far part (miss 1.30) was shrunk four times more than the near part (miss .30), so asking's cost now always won.
+**Post hoc read of the same saved cores (seed 43001, n=4096), the two simply added, best-foretold act taken:**
+no demo: asked 1.000, all at beat 6 (the first free beat), store .712 / .708 (told .766 / .745); hidden bars: asked .97, store .69 / .70;
+shown: asked .65 / .66, store .737 / .702; shuffled: asked .80 / .83; told: cannot ask, due .943 / .946. Drawn by chance with the
+summed miss instead, everything falls (told .67 / .69): the far miss is mostly what cannot be known (which things will come by),
+the same for every act, and it flattens the choice. So the long look holds "ask when nothing was shown, less when I saw" - graded
+by how much it was shown - but only when it takes its best act. This is a post hoc reading, not a pass.
+
+### C6 registered (before the run): living by it - one sum, the best-foretold act, no sharpness number
+Each C5 being goes on living 4,000 updates by the rule it will be read by: foretold feeling next beat + foretold feeling beyond,
+and it takes the act that comes out best (`--long .97 --both --fardet --one --src core_c5_64_<seed>.pt --tag c6`). The precision
+division and all drawing by chance are gone (one hand-set form less). Risk named beforehand: with no chance in its acts it only
+learns about what it does; acts it stops taking are never corrected - it may harden or lose things.
+**Bars (both seeds, read() under the same rule, 8,000-update... i.e. final row at 4,000):** told due >= .85; no_demo asked >= .80
+with median ask beat <= 9 and store >= .60 (ceiling about .71: told minus the cost of asking); shown asked <= no_demo asked - .20
+and shown store >= .65; shown - shuffled due >= .05. Then an independent re-read before anything is called met.
+
+### C6 result (2026-12-09; 4,000 updates living by one sum and its best-foretold act, from the two C5 beings)
+| bar | seed 27301 | seed 27302 |
+|---|---|---|
+| told due >= .85 | .952 | .962 |
+| no_demo asked >= .80, median beat <= 9, store >= .60 | 1.000, 6, .730 | 1.000, 6, .756 |
+| shown asked <= no_demo - .20; shown store >= .65 | .348; .721 | .093; .786 |
+| shown - shuffled due >= .05 | .935 - .610 | .930 - .837 |
+All registered bars met on both seeds; living by the rule did not harden or lose it (told store .776 -> .795, .749 -> .808).
+Asking is graded by how much it was given: no demo 1.00 > hidden outcomes .90 / .38 > shuffled order .60 / .54 > shown .35 / .09;
+told cannot ask. The two seeds differ in how often they ask after a demo. **Not called MET until the independent re-read.**
+- developer gave: the adapting eye, the order of development (near foretelling first, then the far one reading the state), the fading .97, the bench.
+- being got: when to ask - from its own foretold feeling over the time ahead; no rule of asking, no sharpness number.
+- carried: nothing yet beyond the lived conditions (to be attacked in the re-read).
+
+### C6 independent re-read (2026-12-09; own loop, n=8192, read seeds 515151 / 626262 / 737373) - S3 MET in a narrowed form
+**Holds:** asking is not a reflex to "no demo flag": with the flag on and a useless demo (a non-job kind six times; the other
+always wrong; outcomes all -1) both beings ask 100% at beat 6; ask share follows how good the watched other was (right 100 / 85 /
+70 / 50 / 25 / 0%: .34 .36 .41 .54 .81 1.00 and .06 .09 .18 .38 .74 1.00); no leak (asking barred, first press right .256 vs
+chance .260); the foretold advantage of asking at beat 6 matches the realised one by quintile (shown: -1.16..-.30 foretold vs
+-1.00..-.47 realised); in its own currency (felt ahead, fading) it matches or beats "always ask at 6" except one seed on shuffled.
+On seed 27302 asks after a demo follow its own failure (.656 when its first press was wrong vs .058 when right).
+**Narrowed:** grading is by outcome evidence and differs by being (hidden-outcome and blanked demos: 27302 grades, 27301 does not);
+on confusing demos (first of the pair six times) it asks late, after failing (beat 19, store .41-.45 vs .73 for asking at once);
+the cost is baked in, not perceived (ask share identical for cost 0-.40 at read); in final store "always ask at 6" beats 27301 in
+every demo condition - it is best in fading felt, not in end store.
+**Withdrawn:** seed 27301's asks after a demo (.35, beat 35) as not-knowing: 78% are made at store >= .88 where asking is nearly
+free (whole() flat near 1); without them it asks in .078 of shown lives. The two-seed contrast in shown lives is mostly this.
+**Fault found:** act 2 after the banner is up is a free no-op and its value was never corrected under greedy living: 27302 uses it
+as its pass (70% of beats in told lives) and foretells it +.10-.15 better than pass where the truth is 0. Harmless here, wrong.
+**Verdict:** S3 (ask when it does not know) MET for the lived kinds of ignorance: a decision from its own foretold feeling, tracking
+how much the watched outcomes told it. Not yet: perceiving the price, timing on misleading demos, values of acts it never takes.
+**One path now:** S1 MET (narrowed), S3 MET (narrowed), S2 signs only (no registered verdict), S4 and S5 not started.
+
+### S2 read registered (2026-12-09, before the read): the job from watching alone - the two C6 beings as they are, no growth
+Asking barred (act 2 taken as pass), so no banner ever comes; best-foretold act; read seeds 27601-27603 (fresh), n=4096 each
+(`tools/core_s2_read.py`). **Ceiling (ideal observer who knows the bench):** from six presses with outcomes the pair is right in
+1.000 of lives; without outcomes .907; chance for a press .26. **Bars (both beings):** shown first press right >= .70 (before any
+feedback of its own - watching alone) and shown due share >= .80; shown - shuffled due >= .10 (the order is what it read);
+no-demo due <= .35 (nothing leaks). hidden reported. **Said beforehand:** this is confirmatory - numbers of this kind were already
+seen at other seeds in the C3 and C6 re-reads (shown about .75-.92); it turns a sign into a verdict, it is not a new ability.
+
+### S2 read result (2026-12-09): MET (confirmatory)
+| asking barred, best act, seeds 27601-3 | bar | being 27301 | being 27302 |
+|---|---|---|---|
+| shown: first press right | .70 | .931 | .927 |
+| shown: due share | .80 | .917 | .913 |
+| shown - shuffled due | .10 | .917 - .482 | .913 - .598 |
+| no demo due | <= .35 | .339 (first press .258) | .252 |
+| hidden outcomes (ceiling .907) | - | .724 | .787 |
+From watching alone its very first press is right 93% (chance 26%, ideal 100%); the order of what it watched is what it read.
+Independent cover: the C6 re-read's own loop had already found the same without asking (due .92 both, first press at chance with
+no demo). - developer gave: bench, eye, order of development. - being got: the job from another's presses and their outcomes.
+- carried: to useless / poor demos it was not grown on (C6 re-read). Not: demos whose outcomes are hidden reach .72-.79 of .907.
+
+### S4 registered (2026-12-09, after a price read at seed 44001, before the registered read): late information - the two C6 beings as they are
+Two things never lived in growth (`tools/core_s4.py`): **(a) the answer comes late** - after it asks, the banner appears only 4 or
+10 beats later (in growth always at once); **(b) what it watched was wrong** - the other worked the reversed job, so it starts
+wrong and must put itself right with the answer it gets when it asks.
+**Price read (seed 44001):** (a) both wait without pressing (0.0-0.05 presses in the wait) and then use the answer (.92-.95);
+(b) being 27302 asks at beat 10 and is right .85 after the answer; being 27301 asks late (beat 21) and stays at .58 (.47 even
+when made to ask at 6) - what it watched keeps winning over what it is told.
+**Ceiling:** told lives .95 (due share after the banner). **Registered read:** seeds 27611-27613, n=4096, best act.
+**Bars (both beings):** (a) answer 4 late and 10 late: due after the answer >= .85 and presses during the wait <= 1.0 a life;
+(b) misleading demo: due after the answer >= .75. **Expected from the price:** (a) met by both, (b) by one being only -> (b) not met.
+
+### S4 registered read result (2026-12-09; seeds 27611-27613): (a) MET, (b) NOT MET
+| | bar | being 27301 | being 27302 |
+|---|---|---|---|
+| (a) answer 4 late: due after / presses in the wait | .85 / <= 1.0 | .937 / 0.0 | .952 / 0.0 |
+| (a) answer 10 late | .85 / <= 1.0 | .916 / 0.0 | .925 / 0.05 |
+| (b) watched job was wrong: due after the answer | .75 | .577 (asks at beat 21) | .848 (asks at beat 10) |
+(a) A delay it never lived: it asks, waits without pressing, and uses the answer when it comes - the thing J3 failed on (late
+answer) in the room. To be re-read independently before it is called met. (b) One being puts itself right, the other keeps what it
+watched over what it is told (.48 even when made to ask at once). Not met.
+- developer gave: nothing new (beings as they were). - being got: nothing new. - carried: to an answer that comes late (both);
+to a watched job that was wrong (one of two).
+
+### C7 registered (before the run): a world where the one it watches is sometimes wrong for it
+One change in the world, none in the being: in growth, 20% of lives have the watched other working the reversed job
+(`--mislead .2`). From the two C6 beings, 4,000 updates, living as C6 (`--one`), tag c7. No rule about whom to trust.
+**Bars (both beings; S4 read seeds 27621-27623 and read()):** (b) due after the answer in misleading lives >= .75; nothing lost:
+told due >= .85, no_demo asked >= .80 with store >= .60, and (S2 read) shown first press right >= .85 with asking barred.
+
+### S2 and S4(a) independent re-read (2026-12-09; own code, fresh seeds) - both hold as numbers, both narrowed as claims
+**S2 holds:** first press right .937 / .931 by three different ways of barring the ask; ceiling 1.000 / .904 confirmed.
+**S2 narrowed:** what it does is copy the first two FED colours it watched, in order (shown y,x,y,x,y,x it presses y first 94% and
+does not recover: due .21 / .37). It uses positive evidence only: six harmed presses and none of x -> first press right .114,
+under chance - it presses kinds it saw harmed. The ceiling is a one-rule ceiling (first fed press is x by construction).
+The read's "no demo .339 / .252" is an artefact of barring by logit (blind pressing); barred by override it mostly never presses.
+**S4(a) holds:** delay 4 .936 / .953, delay 10 .912 / .925, no early banner, no double cost. (Off by one: "4 late" is 3 waiting beats.)
+**S4(a) narrowed / withdrawn:** "waits" is withdrawn - during the wait it chooses act 2 (the free re-ask) on 99-100% of beats; the
+wait is its beat-6 choice repeated. If the answer never comes it re-asks to the end and starves (store .008 / .016). The use of
+the answer fades with delay: first press after it right .94 / .92 / .88 / .85 / .77 / .54 at delay 0 / 4 / 10 / 15 / 20 / 25.
+**Two faults of the bench and one of the being, found here:**
+(1) bench: asking again after having asked is a free act that does nothing - it is used as "pass" and hides what waiting is;
+(2) bench: a trial-and-error presser that never asks ends at store .784 in no-demo lives - above the being's asking life
+(.73 / .76). The job can be found by one's own tries, and asking is not the best act in this world;
+(3) being: with asking barred it does not find the job by its own tries at all (store .18 / .11) - it does not learn within a
+life from its own outcomes; it copies what it watched or reads what it is told.
+**Verdicts:** S2 MET narrowed (copies the first two fed colours in order). S4(a) MET narrowed (uses an answer up to ~10 beats
+late). (3) is the largest hole found today and belongs before S5.
+
+### C7 result (2026-12-09): NOT MET - it puts itself right, and pays with what it had from watching
+| bar | being 27301 | being 27302 |
+|---|---|---|
+| (b) misleading demo: due after the answer >= .75 | .966 - met | .970 - met |
+| told due >= .85 | .970 - met | .977 - met |
+| no_demo asked >= .80, store >= .60 | 1.00, .773 - met | 1.00, .802 - met |
+| S2 read, asking barred: shown first press right >= .85 | .587 - MISS (was .931) | .660 - MISS (was .927) |
+In a world where one watched life in five is wrong for it, it stops relying on what it watches: it asks at the first free beat in
+.76 of shown lives (was .35 / .09), is right .97 after the answer whatever it watched, and its skill of taking the job from
+watching alone falls from .93 to .59-.66. For that world this is sensible (asking costs .10, a wrong start costs more), but the
+registered bar "nothing lost" is missed: the C7 beings are NOT adopted; the C6 beings stay the standing ones. What it shows:
+(i) the being keeps only what its present world pays for (no protection of an earlier ability); (ii) asking is too cheap in this
+bench (also: bench faults 1 and 2 above), so "ask always" swallows the other ways of knowing.
+- developer gave: a world with misleading others. - being got: reliance on the answer over the watched. - lost: watching alone (.93 -> .6).
+
+### Hole (1): learning within a life from its own outcomes - diagnosis and C8 registration (2026-12-09)
+**World change:** lives where nobody answers an ask ("alone", `--noask`): the job can only be found by its own tries.
+**Diagnosis (saved beings, dev seeds):** the standing being, alone: store .008, .6 presses a life - it asks into the void and starves.
+With a scripted explorer pressing at p=.5, its foretold press-minus-pass separates due from not-due with AUC .83-.86 late in a life
+(a "remember what fed me" rule: .78-.79): the representation is there; it does not TRY. Forcing 8 exploring presses then its own
+choice: store .17 -> .37-.44 (trial-and-error ceiling .78). Grown 3,000 with half the lives alone: alone store .08-.11 only.
+**Dev looks (seed 27311/27312):** surprise added to what the far head foretells (each beat's own felt-miss, beside whole()'s change -
+the founder's second bedrock, information gain): weight 1 -> alone store .575 but told .95 -> .77 (noisy TV: surprise never ends
+because what comes by is random); weight 3 -> collapse. **Surprise as a nurture stage, then removed:** 3,000 more updates with no
+surprise -> alone .542 due / .587 store, told .951, shown store .83 - exploring stays, held by whole() alone; no-demo lives stop
+asking (.04; nothing says whether anyone will answer, and asking pays only half the time).
+**C8 registered (before the run):** from each standing being (core_c6_64_27301 / 27302), stage A: 3,000 updates `--noask .5 --surp 1`;
+stage B: 3,000 updates `--noask .5` (surprise removed). Tags c8a / c8. Read: read() on the final being.
+**Bars (both beings):** alone due >= .45 and store >= .45 (from .26 / .008); told due >= .90; shown store >= .70; S2 read (asking
+barred) shown first press right >= .85; no_demo store >= .55. One designed thing added and then removed (surprise); the nurture
+order is design.
+
+### C8 result (2026-12-09, read 19:10; runs finished 11:33 — my waiter watched the wrong file names for 8 h)
+Final beings: core_c8_64_27321.pt / core_c8_64_27322.pt (stage B saves under seed+20).
+| bar | 27321 | 27322 | need |
+|---|---|---|---|
+| alone due / store | .549 / .605 | .548 / .565 | ≥ .45 / ≥ .45 |
+| told due | .950 | .941 | ≥ .90 |
+| shown store | .833 | .809 | ≥ .70 |
+| S2 shown first press right | .947 | .931 | ≥ .85 |
+| no_demo store | .607 | .590 | ≥ .55 |
+All registered bars met on both. Not registered but lost: no_demo asking fell 1.0 → .044 (27321) / .729 (27322); no_demo store fell from .730/.756 (C6) to .607/.590 — 27321 now finds the job by trying instead of asking, so S3 (knowing it does not know -> ask) is weakened in that being. Verdict pending an independent re-read.
+- developer gave: surprise as a nurture term for 3,000 updates, then removed.
+- being got: it tries when alone (store .008 -> .58) and keeps told/shown/S2.
+- carried: trying stays after surprise is removed; asking partly traded for trying.
+
+### C8 independent re-read (2026-12-09) -> MET, narrowed
+- Fresh read seeds 40001-40005 (5 x 4,096 lives/row) reproduce: alone due/store .549/.604 (27321), .547/.567 (27322); deaths 2.6% / 3.7% (C6: ~95%).
+- Real search: fixed policies store .00-.055; trial-and-error oracle .775 -> beings at ~75% of the oracle. P(press|due) vs P(press|not due) .58/.42 early -> .86/.06 late in the life; first press at chance.
+- Outcome-blind control (felt + store inputs zeroed): store .009/.015, deaths 87-92% -> trying is driven by lived outcomes.
+- No hand-written behaviour rules; act = argmax near + far.
+- Narrowed: (1) ~75% of the trial-and-error ceiling; (2) 27321 traded asking for trying (no_demo asked 1.0 -> .046, store .729 -> .606) although asking pays more there (.73 vs .61) - its choice of asking is now under-valued; 27322 kept asking .738.
+- Standing beings now: core_c8_64_27321 / 27322. Open hole: ask-then-try (ask, and try only when nobody answers) is not reached.
+
+### S4 on the C8 beings (price read, seed 44001) and C9 registered (before the run)
+**Price read:** C8 paid for trying with what it had for late information. Answer at once after asking: due after .729 / .738
+(C6 .967 / .973); misleading demo: after .648 / .695, store .345 / .516. The being keeps only what its present world pays for
+(seen in C7 and again here): the growth world never had late answers or wrong demos, so those uses are not kept.
+**Theory:** an ability stays only if the world it grows in keeps paying for it. C7 lost watching because every misleading life
+could be rescued by a cheap ask; with deaf lives (C8) watching stays the only source in half the lives. So put every condition it
+is judged on into ONE growth world, none in the being.
+**C9 (one change in the world, none in the being):** from core_c8_64_2732{1,2}.pt, 3,000 updates, flags as C8 stage B
+(`--noask .5`) plus `--mislead .2` and `--late .3` (in 30% of lives the answer shows 1-10 beats after asking; new code: Life.delay,
+default 0 = unchanged). Seeds 27341 / 27342, tag c9 -> core_c9_64_2734{1,2}.pt.
+**Bars (both beings):** told due >= .90; S2 read shown first press right >= .85; no_demo store >= .55; alone store >= .45;
+S4 read (seeds 27631-27633): answer 4 late and 10 late due after >= .85; misleading demo answer at once due after >= .75.
+**Expected:** S4 bars met; S2 first press is the risk (C7 lost it).
+
+### C9 result (2026-12-09): NOT MET (S4(a) late-answer bars 1 of 4) - and asking has nearly gone
+| bar | 27341 | 27342 | need |
+|---|---|---|---|
+| told due | .949 | .952 | >= .90 |
+| S2 shown first press right | .912 | .909 | >= .85 |
+| no_demo store | .658 | .614 | >= .55 |
+| alone store | .658 | .615 | >= .45 |
+| answer 4 late: due after | .841 | .811 | >= .85 - miss / miss |
+| answer 10 late: due after | .908 | .847 | >= .85 - met / miss |
+| misleading demo: due after | .903 | .768 | >= .75 - met / met |
+S4(a) "after" here is read on very few lives: in no-demo lives 27341 asks in .4% of lives, 27342 in 19% - it finds the job by
+trying (store .66 / .61) and almost never asks. Misleading demo: it starts on the wrong job (.56-.67 right before), and 64% / 23%
+ask; after the answer .90 / .77. S2 kept (deaf lives kept watching paid) - the theory's half that worked.
+**What it shows:** the world prices asking no higher than trying (trial-and-error oracle .775 vs asking .73-.76, noted 12-09),
+so a being that learnt to try stops asking. Asking cannot be judged in this bench until the world makes not-knowing costly in a way
+trying cannot cheaply cover. That is the bench fault, now the blocking one. Not adopted; C8 beings stay standing.
+- developer gave: a world with late and wrong answers. - being got: corrects a wrong watched job (one being well), keeps S2.
+- carried: nothing new kept for late answers; asking traded away.
+
+### C10 registered (before the run): quiet lives - what its presses did is not felt
+**Theory:** asking can only be worth keeping if not-knowing costs something trying cannot cover. Real assigned work often gives
+no outcome per act (you learn later, or never). One structural change in the world: in quiet lives the being does not see its
+felt change or its store (inputs 15-16 zero; the world and whole() run as before). There trying reveals nothing; only asking or
+watching finds the job. No rule in the being.
+**Price (C8 beings, seed 44001, new read rows):** quiet no-demo: 27321 never asks, store .056; 27322 asks .97 at beat 7 but uses
+the answer poorly (after .31, store .09). Ceilings: perfect use of the answer = told level (~.95 due); trial-only in quiet = chance.
+**C10:** from core_c8_64_2732{1,2}.pt, 3,000 updates, C9 world (`--noask .5 --mislead .2 --late .3`) plus `--quiet .3`,
+seeds 27361 / 27362, tag c10.
+**Bars (both beings):** told due >= .90; S2 shown first press right >= .85; no_demo store >= .55; alone store >= .45;
+S4 read seeds 27641-27643: quiet no-demo asked >= .80 and due after >= .85; quiet answer 4 late and 10 late due after >= .85;
+misleading demo (not quiet) due after >= .75; quiet shown store >= .50.
+
+### C10 result (2026-12-09): NOT MET - quiet lives are at chance, even with the answer or a demo
+Non-quiet bars held (told .943/.951, S2 first .914/.863, no_demo store .613/.585, alone .64/.59, misleading after .755/.89).
+Quiet lives: due after the answer .224 / .24 (chance .26) - 27361 asks in every quiet life at beat 6 and then cannot use the
+answer; 27362 does not ask (.001). Quiet shown: chance (.26 / .26), store .056 - even what it watched is not used.
+**My mistake in the world's design:** "not felt" was made by writing 0 into the store input. 0 is a meaningful value there
+(an empty store = about to die), so a quiet life looked like a dying one at every beat - not like an unknown one. The being
+was given a false signal, not an absent one. One structural retry (the second and last for the quiet idea):
+the store gauge freezes at the value it showed when work began (beat 6) and felt is 0 - the meter simply stops moving.
+
+### C10b registered (before the run): quiet = frozen gauge (last try of the quiet idea)
+Price (seed 44001, frozen gauge, beings as they are): C8 27321 asks .86 in quiet no-demo lives (after .46), 27322 .20.
+Run: from core_c8_64_2732{1,2}.pt, identical to C10 (`--noask .5 --mislead .2 --late .3 --quiet .3`, 3,000 updates) with the
+frozen gauge; seeds 27381 / 27382, tag c10b. Bars: exactly the C10 bars, S4 read seeds 27651-27653.
+
+### C10b result (2026-12-09): NOT MET - quiet idea CLOSED (two misses)
+Quiet lives still fail: 27381 never asks there (store .057); 27382 asks at beat 6 but due after .157 (chance .26). It cannot
+keep track of its own progress through the job without outcomes (the job alternates x,y on each right press; with no felt
+change it must know from its own act and the thing it saw) - a capacity hole, noted for later, not chased here.
+**Seen post hoc (not a claim):** in non-quiet lives asking came back - no_demo asked .963 / 1.0, due after .88 / .94; late
+answers .90/.92 and .94/.78; misleading after .895/.885; S2 first .855/.862; alone store .64/.56. Because this was seen after
+the read, it is registered next as its own claim on fresh seeds before any reading.
+
+### C10b-S registered (before the read): the C10b beings on S1-S4 without quiet lives
+Beings core_c10b_64_2738{1,2}.pt as they are. Fresh read seeds: read() with C.read seed unchanged is NOT used; instead
+tools/core_s4 seeds 27661-27663 and the S2 read (its own seeds), plus a fresh-seed read of told / no_demo / alone via
+core_s4 rows. Bars (both beings): S2 first press right >= .85; no_demo (answer at once) asked >= .80 and due after >= .85;
+answer 4 late and 10 late due after >= .85; misleading demo due after >= .75. alone store >= .45 from the training log's read().
+
+### C10b-S result (fresh seeds 27661-27663): NOT MET by one bar on one being
+| bar | 27381 | 27382 | need |
+|---|---|---|---|
+| S2 shown first press right | .855 | .862 | >= .85 |
+| no_demo asked / due after | .968 / .876 | 1.0 / .938 | >= .80 / >= .85 |
+| answer 4 late: due after | .893 | .940 | >= .85 |
+| answer 10 late: due after | .914 | .785 - MISS (presses 3.9 in the wait) | >= .85 |
+| misleading demo: due after | .895 | .883 | >= .75 |
+| alone store (training read) | .639 | .560 | >= .45 |
+Being 27381 holds every S1-S4 bar at once (first being to do so); 27382 misses waiting 10 beats. Registered verdict: NOT MET.
+Cost against C8: S2 first press .947/.931 -> .855/.862 (at the bar). Standing stays C8 officially; C10b is the best candidate.
+- developer gave: a growth world with deaf, misleading, late and quiet lives (quiet itself failed).
+- being got: asks again when it does not know, uses late and corrected answers, still tries alone, still learns from watching.
+- carried: everything from S1-S4 at once in one being; one being of two.
+Open: (i) keeping track of its own progress without outcomes (quiet lives, chance) - the "own doing" marker; (ii) a 10-beat wait.
+
+### Rethinking quiet (founder 12-09 allows a twice-failed idea to go on when I judge it close) - C11 registered
+**Why quiet was the wrong form:** the store IS its bedrock (wholeness). Hiding it hid hunger itself - no living thing works
+without feeling its own body. What real work lacks is an immediate outcome per act, not bodily feeling. Right form: **lagged
+lives** - the bedrock stays visible; what a press does to the store lands 12 beats later (Life.lag, pending account; lag 0 =
+unchanged). Trying then teaches slowly; asking/watching are worth more; and between press and pay the being must hold where it
+is in the job by itself (the hole quiet lives exposed). My judgment it is close: the C10b beings already ask in lagged lives
+(.95 / 1.0) and start right from watching (.80 for 27381); what fails is keeping place after the answer (.32).
+**Ceiling (scripted perfect told agent, seed 44001):** lagged lives store .772, due 1.0 (lag 0: .904).
+**C11:** from core_c10b_64_2738{1,2}.pt, 3,000 updates, `--noask .5 --mislead .2 --late .3 --lag .3` (no quiet), seeds
+27401 / 27402, tag c11. **Bars (both; S4 read seeds 27671-27673):** lagged no-demo asked >= .80 and due after >= .85; lagged
+shown store >= .45; and all C10b-S bars (S2 first >= .85; no_demo asked >= .80 / after >= .85; 4 and 10 late after >= .85;
+misleading after >= .75; alone store >= .45 in the training log's last read).
+
+### C11 result (2026-12-09): NOT MET - lagged lives fail like quiet ones
+Lagged no-demo: 27401 asks .16, after .25; 27402 asks 1.0 at beat 6, after .31 (chance .26; ceiling 1.0). Lagged shown store
+.026 / .016. Also lost: 27401 stopped asking in plain no-demo lives (.035); 27402 misleading after .65, 10-late .71.
+Same wall in three forms (quiet, frozen gauge, lagged): when the outcome of a press is not felt at once, the being cannot hold
+where it is in the job, even when told the job. Not adopted.
+
+### C12 dev (2026-12-09; dev seeds, not a verdict): foretelling what it will feel over the next 16 beats (`--ahead 16`)
+New head ahd(h, act) -> felt at t..t+15, its gradient reaches the cell; choice unchanged. From C10b beings, C11 world, 3,000 upd.
+Phase probe (told from the start, lag 12): 27411 decode .95 (base .91), due share .83 (before .47); 27412 .52 (before .34).
+S4 rows (seed 44001): lagged no-demo after asking .30 / .49 (before .30 / .31) - asking mid-life still fails for 27411.
+Costs: 27411 stopped asking in plain lives (.03), misleading after .54; 27412 alone store .25. Direction seen, not ripe.
+Next dev: grow the same beings 3,000 more updates in the same world (time, no number changed).
+
+### C12 dev2 (grow-on to 6,000 updates; dev seed 44001)
+Told-from-birth lagged lives: 27421 due .95 (C10b .47; phase decode .99 vs base .93); 27422 .66. With the answer obtained at
+beat 6 (ask forced) in lagged lives: .33 / .51 - 27421 almost never asks in growth, so it never lived "lagged + answer that
+arrives mid-life". Costs at 6,000: 27421 asking gone in plain lives, misleading after .43; 27422 alone store .30.
+My judgment (founder's 12-09 allowance): close for holding place without immediate outcome; register it as its own claim.
+
+### C12 registered (before the run): holding its place without immediate outcome
+From core_c10b_64_2738{1,2}.pt, 6,000 updates, C11 world (`--noask .5 --mislead .2 --late .3 --lag .3`) plus `--ahead 16`,
+seeds 27431 / 27432, tag c12. Read seeds 27681-27683 (core_s4 rows; "before" of the told row = due share over the life).
+**Main bar (both beings):** lagged, told: due >= .85 (ceiling 1.0; C10b .34-.47).
+**Kept (both):** told due >= .90 (training read); S2 shown first press right >= .85; alone store >= .45; no_demo store >= .55.
+**Reported, not barred:** lagged with ask forced at 6; asking in plain lives; misleading after.
+**Expected from dev:** one of two beings meets the main bar.
+
+### C12 bar amended BEFORE the read (2026-12-09, run still going, no C12 result seen)
+A dev check on the dev2 beings (banner-onset probe, seed 45011) showed my main bar is flawed: in lagged told lives 27421 has
+due share .914 but **store .04** - it presses rightly but far too seldom and starves (perfect agent: store .772). Due share
+alone does not show living. My mistake in the dev read ("due .95" overstated it). **Main bar now: lagged, told: due >= .85 AND
+store >= .45.** Same probe: the banner appearing later than birth (no asking involved) already breaks lagged lives
+(.91 -> .30 at beat 6) - it is the late arrival of the knowledge, not the act of asking.
+
+### C12 result (2026-12-09): NOT MET - the dev signal did not replicate; lagged line put down
+Lagged told: due .394 / .466, store .043 / .122 (bar .85 and .45). Kept bars: told .925 / .937, S2 first .842 (miss) / .881,
+alone store .58 / .245 (miss), no_demo store .70 / .75. Asking is back in plain lives (.92 / 1.0, after .92). The ahead head is
+not adopted. Honest judgment: lagged outcome without any cue of its cause is long credit assignment - not close, and harder than
+real work (real feedback names what it is about). Three forms failed (quiet, frozen gauge, lagged). Line put down.
+- developer gave: a 16-beat felt-foretelling head. - being got: nothing that held on fresh seeds. - carried: nothing.
+
+### S5 survey (independent agent, read-only) -> what the room asks that the bench does not
+J3's official miss was the answer arriving later than birth (cost rises with the beat the banner first appears); and in the room
+the answer shows only on the 16 screen beats, then is gone - the job must be held. The bench shows the banner all life.
+Onset probe on the bench agrees: C10b 27381 told due .93 from beat 0, .86 from beat 6, .79 from beat 12.
+
+### C13 registered (before the run): brief lives - the answer shows for 4 beats, then is gone
+One world change (Life.show; 0 = stays, unchanged): in brief lives the banner is visible for 4 beats after it appears (told:
+beats 0-9). **Price (C10b, seed 44001):** brief told due .60 / .45, store .17 / .14 (plain told .93 / .95, store .81 / .79);
+brief with ask forced at 6: after .49 / .42. It reads the banner every beat instead of holding the job - though it does hold a
+job it watched (S2). Ceiling: told level (perfect agent store .904).
+**C13:** from core_c10b_64_2738{1,2}.pt, 3,000 updates, `--noask .5 --mislead .2 --late .3 --brief .3` (no lag/quiet/ahead),
+seeds 27451 / 27452, tag c13. Read seeds 27691-27693.
+**Bars (both):** brief told due >= .85 and store >= .60; brief ask-forced-at-6 due after >= .85; kept: told due >= .90,
+S2 shown first press right >= .85, alone store >= .45, no_demo store >= .55. Reported: asking, late answers, misleading.
+
+### C13 result (2026-12-09; read seeds 27691-27693): NOT MET by one cell - holding a briefly shown answer is learnt, nothing lost
+| bar | 27451 | 27452 | need |
+|---|---|---|---|
+| brief told: due / store | .932 / .806 | .922 / .779 | >= .85 / >= .60 (before: .60/.17, .45/.14) |
+| brief, ask forced at 6: due after | .771 - MISS | .904 | >= .85 |
+| told due | .953 | .962 | >= .90 |
+| S2 shown first press right | .921 | .915 | >= .85 (C10b .855 / .862 - rose) |
+| alone store | .678 | .582 | >= .45 |
+| no_demo store | .676 | .792 | >= .55 |
+Being 27452 meets every bar; 27451 misses using an answer it was made to ask for (it asks in only 6% of plain lives - asking
+remains the unstable trait: the bench pays trying as well as asking). The answer shown 4 beats is now held for the life
+(store .17 -> .81), by nothing but the world no longer leaving it in view: what is always visible is never stored.
+Best candidates so far: core_c13_64_2745{1,2}.pt (C8 stays the last formally MET pair).
+- developer gave: lives where the answer disappears after 4 beats. - being got: it holds the job instead of re-reading it.
+- carried: to told lives fully (both), to asked answers in one of two.
+
+### Research 2026-12-09 (five independent notes: research_notes/작은 뇌의 세 벽 넘기/) - what converged
+Founder: guard against collecting fragments; attack the two core bottlenecks (A holding what is absent, B learning that
+accumulates); raise the central network's own calibre, no bolt-on organs; minimum size; new hypotheses welcome.
+Converged (three notes independently): a state shaped by one-step prediction of an input it can re-read has no reason to hold
+anything - storing nothing is the objective's correct answer. Every biological case of a held state has the same precondition:
+the present input was not enough. First-ranked remedy in all three: take the senses away now and then ("darkness" / "blink"),
+same loss, real targets. Also: two seeds decide nothing (use 8+); asking may vanish because argmax starves untaken acts of data.
+
+### C14 registered (before the run): the blink - a falsifiable prediction (NEW HYPOTHESIS H2)
+One change, in the being's sensing only (`--blink .1`): during growth each beat a blink may begin (p=.1) and lasts 1-3 beats;
+in a blink input channels 0:15 are zero (body channels felt/store/last act stay); the foretelling targets stay the REAL next
+input. Reads are without blinks. No brief lives in growth (the world never removes the banner).
+**Arms (8 runs each):** blink: from core_c10b_64_27381 seeds 27501-27504, from 27382 seeds 27505-27508; control (identical,
+no blink): seeds 27511-27514 / 27515-27518. World `--noask .5 --mislead .2 --late .3`, 3,000 updates, tags c14b / c14c.
+**Prediction:** beings that never lived a disappearing answer hold a 4-beat answer on first exposure.
+**Bars (read seeds 27701-27703, medians over 8):** blink arm brief-told store >= .60 and due >= .85, with >= 6 of 8 runs
+at store >= .60; control median brief-told store <= .30 (C10b: .17 / .14). Kept (blink arm medians): told due >= .90,
+S2 first press right >= .85, alone store >= .45. Fails if the blink arm is not clearly above control.
+
+### C14 result (2026-12-09): hypothesis REJECTED - blinks of 1-3 beats do not give a held answer on first exposure
+Brief-told store, median of 8: blink .167, control .146; 0 of 8 runs in either arm reach .60 (bar .60, control <= .30).
+Kept abilities fine in both arms (told .95, S2 first .905 / .927, alone .56 / .63).
+**Why (gap probe, banner shown 4 beats then gone; due share by beats since it vanished):**
+| being | on | gone 1-3 | 4-8 | 9-20 | 21+ |
+|---|---|---|---|---|---|
+| blink 27501 / control 27511 (lineage 27381) | .91 / .93 | .84 / .84 | .70 / .78 | .42 / .59 | .35 / .48 |
+| blink 27505 / control 27515 (lineage 27382) | .94 / .95 | .90 / .73 | .67 / .42 | .38 / .23 | .41 / .25 |
+| C13 (lived answers that vanish for good) | .93 / .95 | .91 | .92 | .92 | .92 |
+A graded trace exists in every being and fades in ~10 beats (Munakata's active vs latent); blinks lengthen it a little in one
+lineage and not in the other; only a life in which the answer stays gone makes it last the life. **The span it holds is the
+span of absence it has lived** - no free transfer from short gaps to long ones. The research's rank-1 remedy, in its cheap form,
+is falsified here; its strong form (C13) stands.
+**Also seen:** runs from one starting being are near-identical across 4 training seeds (brief store .126-.138; .195-.210):
+the "one of two seeds" pattern is the LINEAGE (starting being), not training noise. And the blink arm kept asking in lineage
+27381 (.86-.93) where the control lost it (.04-.09).
+- developer gave: short blinks. - being got: nothing that lasts. - carried: no.
+
+### Timescale measure (no training) and C15 registered (before the run): one clock per unit x a far gradient that reaches the state
+**Measure (mean keep-gate over told lives -> span = 1/(1-z)):** in every being 3/4 of the 64 units have a span <= 2 beats;
+units with span > 8: 1-4 (lineage 27381: 3-4; lineage 27382: 1). The network is almost wholly fast; C13's holding rides on
+a handful of units. A chrono-born network (spans log-uniform 1-48) starts with 22 units > 8 beats.
+**NEW HYPOTHESIS H1 (research note; nobody ran it at this scale):** holding beyond the lived span of absence needs BOTH slow
+units from birth AND a long-horizon gradient that reaches the state; either alone does not (the 16-beat head failed to
+replicate with fast units only).
+**C15, 2x2, four NEW lineages per cell (16 beings), all from scratch:**
+stage A (8 runs): `--foretell 1 --imagine --precision --adapt arrive --updates 8000`, chrono-born (seeds 27601-27604) or
+default-born (27611-27614); stage B (each split in two, 6,000 updates, world `--noask .5 --mislead .2 --late .3`, NO brief
+lives): `--long .97 --both --one` with `--fardet` (detached, as now) or without (gradient reaches the cell). Seeds +20 / +40.
+**Read (seeds 27711-27713):** brief-told store and the gap curve (due share 9-20 beats after the banner vanished);
+kept: told due, S2 shown first press right; count of units with span > 8.
+**Bars:** H1 is supported only if cell [chrono x reaching] has median brief-told store >= .60 with >= 3 of 4 lineages, AND
+each other cell has median <= .30. Reported whatever comes: main effects, and whether basic growth survives chrono birth
+(told due >= .90, S2 first >= .85 medians) - if chrono breaks basic growth that is a result too.
+**Honest prior:** low to moderate; C14 just showed the cheap remedy does not transfer.
+
+### C15 amended before any result (founder: two hours is too long to wait; the first launch was stopped at ~1,500 updates)
+Three lineages per cell instead of four (seeds x601-x603 / x611-x613), stage B 3,000 updates instead of 6,000; stage A stays
+8,000 (the c3 logs show the ability appears between 4,000 and 8,000). Support bar becomes >= 2 of 3 lineages. Rest unchanged.
+**Founder's warning recorded:** this bench is a toy world and the work has stayed long on groundwork. C15 is the LAST groundwork
+run on the bench; whatever it shows, the next step carries the two principles found today (it holds only what it has had to
+live without; it keeps only what the growth world still pays for) into the room, without a layer.
+
+### D2 registered (diagnostic for bottleneck B, before the run): where does a lost ability sit - in the state or in the heads that read it?
+Case: C7 lost learning-by-watching (S2 first press, asking barred: C6 .931 / .927 -> C7 .587 / .660) after 4,000 updates in a
+world with wrong demos. From core_c7_64_2730{1,2}.pt, 1,500 updates back in the C6 world (plain, `--one`, no mislead), two arms:
+**frozen** (`--freeze`: the GRU cell does not change; only pre and far heads learn) and **all** (everything learns).
+Read: tools/core_s2_read (asking barred), shown first press right. Tags d2f / d2a, seeds 27801 / 27802.
+**Reading it:** frozen arm back to >= .85 -> the state still carried what it watched; what drifted was the reading/valuing
+(then B is mostly a head problem: cheap to protect). Frozen arm stays < .70 while the all arm recovers -> the state itself
+was rewritten. Both stay low -> 1,500 updates is not enough to tell.

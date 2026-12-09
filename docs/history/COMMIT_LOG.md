@@ -3152,3 +3152,96 @@
 - 2026-12-08 `0ee60536` Bridge 0.9: put-on onboarding after the EDITH boot, with sound; starts the moment the glasses go on
 - 2026-12-08 `58aa330f` Bridge 0.10: onboarding sound at Rokid's default volume (9/15) while it plays, louder synthesis; restored after
 - 2026-12-09 `bd667380` Tidy the repository: 193 past documents moved to atanor_os/history (nothing deleted), README rewritten around the one path and the name's meaning (Autonomous Thought And Non-reward Ontology Reasoning)
+- 2026-12-09 `19aa4bcc` Public export: name's meaning and the one path in README/ROADMAP; history folder written afresh; home network name scrubbed; device day-log and phone-link notes kept private
+- 2026-12-09 `56a6ba2f` Bridge 0.12: onboarding with grit and a title panel after the film's (- A T A N O R -, Autonomous Thought And Non-reward Ontology Reasoning), three voice lines, volume 4 while it plays
+- 2026-12-09 `1858c290` Bridge 0.13 + ATANOR settings 0.18: unhurried onboarding (17.6 s, voices never overlap), polygon face, motes, eased motion, small and low with a status strip, tap to skip, black window so the home is not seen first, display kept on while it plays; on/off in ATANOR settings
+- 2026-12-09 `730351de` C0f (registered read, two seeds): S1 sameness met at 64 and 128 units (.83-.86), order of the watched demonstration used; asking not yet a decision - independent re-read ordered
+- 2026-12-09 `62e17a6e` Bridge 0.14 + ATANOR settings 0.19: onboarding centred, film details (point-cloud face, typed name, hex shards, light band, glowing corners, floating patterns), dense top HUD, Rokid's home opened part by part, one sound clock with voices mixed in, demo from the app list and settings; ~58 fps
+- 2026-12-09 `500c11a1` Independent re-read of C0f: told result holds on 4 of 4 seeds, no leak, order used with asking removed; claim narrowed - nearness within the lived range, not sameness as a relation; asking is noise
+- 2026-12-09 `4997b380` C1 registered: sameness as a relation (reads on never-lived colour range and near-alike kinds; arms: likeness memory, varied colour families, both)
+- 2026-12-09 `d4cb8c86` Bridge 0.15: the onboarding's lower corners drawn as the lens rim lit where it curves (after the film), not quarter discs; wearer's photo re-toned on the glasses for shading
+- 2026-12-09 `00d7fb6d` Bridge 0.16: onboarding greetings by time of day with variation (never the last one again), card words and spoken line paired; ten new greeting lines in the same designed voice
+- 2026-12-09 `7fbbdac3` Bridge 0.17-0.18: onboarding timeline planned from each run's spoken-line lengths; sound made first and the picture clocked by the sound's playing position; only temple-pad keys skip
+- 2026-12-09 `e1a8abf1` C1 NOT MET (memory organ and colour variety give no relation); C2 registered as a price: a comparison organ given, content withheld; C1v-long registered
+- 2026-12-09 `6bd821b2` Bridge 0.19 + ATANOR settings 0.20: card and photo leave before the title; 3-5 greetings per part of the day plus any-time ones; silent check mode with heard-sound lag record; named app-list entries (ATANOR 데모, 온보딩 켜기/끄기) for voice
+- 2026-12-09 `28f27a1f` C2 (comparison organ given): told .89, learnt twice as fast; told_far fails by a fault in the organ (empty slots report a distance), told_alike .46-.50; C2b registered (empty slots masked)
+- 2026-12-09 `26c2a1b5` Night-vision app 0.3 for the glasses (나이트비전): borrowed camera, align-then-merge with motion-adaptive filtering, noise-floored Canny outlines; device log notes a low-memory incident during testing and its restore
+- 2026-12-09 `1e25702c` Voice door: bridge 0.20 local command port (loopback + tailnet only) and an "ATANOR" AIUI agent source for Rokid's assistant (demo, onboarding on/off, night vision)
+- 2026-12-09 `8b23b86d` ATANOR AIUI agent: answers only when the request names ATANOR; README notes installed agents may not be removable
+- 2026-12-09 `670f40f5` ATANOR AIUI agent page: tool description also limited to requests that name ATANOR
+- 2026-12-09 `17632684` ATANOR AIUI agent README: where agents live on the glasses (/sdcard/aiui/package) and how to recover
+- 2026-12-09 `146601c2` Bridge 0.21: voice door pass-through (say -> inbox on the glasses, optional forward to your own tailnet address) and /notify HUD cards; black band behind cards; ATANOR agent 0.2.0 with action say
+- 2026-12-09 `b5c71aeb` C2b: with a comparison organ given, told .91-.93 and never-lived colour range identical (.91-.93); alike kinds .57-.61 (one seed under the bar) - relation not claimed; variety of experience does not give it
+- 2026-12-09 `371bf745` Bridge 0.22: onboarding in its own short-lived process (bridge stays ~40 MB instead of ~81 MB after a run); boot-sound chord cached as a file; night vision uninstalled from the glasses (source kept)
+- 2026-12-09 `795cc43d` Device log: bridge added to the glasses' power-saving exemption list (founder's yes), with its undo
+- 2026-12-09 `17f13a6c` Bridge 0.23-0.24: the onboarding as its own stage - memory guard (skip below 260 MB available), the eye app lends its camera during it (available memory ~370 -> ~777 MB), HUD cards wait until it ends; device log records tonight's low-memory kills and restores
+- 2026-12-09 `a6cab71c` Bridge 0.25: the voice door notes each request (time, from, action) in files/door.log
+- 2026-12-09 `d044590b` Voice conversation: open any app by name, Wi-Fi list/pick/password/join as a text dialog decided by the bridge (VoiceDialog), ATANOR settings Wi-Fi receiver behind a signature permission; ATANOR agent 0.3.0 as a generic conversation window, spelled 아타노르
+- 2026-12-09 `9da01aef` ATANOR agent page: small assistant bubble top right, an app-like panel it operates (cursor to the chosen row, row notes 비밀번호 필요/연결 중/연결됨); bridge 0.28 sends focus/mark/title
+- 2026-12-09 `44b8fdfa` Voice conversation fixes: page listens on the temple touch (not by itself, so Rokid's listening screen no longer covers the list), follow-up answers handed back by Rokid's assistant continue the dialog, Wi-Fi requests reach a force-stopped settings app, 취소 cancels a password step; bridge 0.31, agent 0.3.1
+- 2026-12-09 `4e4acd84` ATANOR name heard flexibly (아타놀/아타노/아따노르/아다노르/아타나/에타노르/... and the nickname 아토) in the agent's routing and the bridge; agent 0.3.2, bridge 0.32
+- 2026-12-09 `5e6a29b3` Bridge 0.33: put-on onboarding only after at least 5 minutes off (demo requests unaffected); device log
+- 2026-12-09 `4683af17` Finger control app 0.2 (손가락 조작): skin-colour hand patch -> right/left index fingertip -> fine HUD cursor, 1 s dwell presses, one-time offset calibration, camera borrowed only while open, light on CPU; bridge 0.34 plays the put-on onboarding after 3 minutes off
+- 2026-12-09 `0cf50c46` C3 registered: plain core with an adapting eye (colours reported relative to the life's running mean and spread), no comparison organ; price read on saved C0f cores .87-.90 on lived, never-lived and alike colours; leaking form excluded; told_clus read added that the sensor cannot solve; C1v-long final row
+- 2026-12-09 `2556a50a` C2b independent re-read: NOT MET holds; told_far withdrawn as evidence (identical by construction); the cell compares at one learnt scale
+- 2026-12-09 `6960348f` C3 result: plain core with an adapting eye meets all four registered bars on both seeds (told .83-.87, far and alike the same, order used); told_clus .55 as predicted; awaiting independent re-read
+- 2026-12-09 `34635d87` C3 independent re-read: S1 MET in a narrowed form (comparison grown by the plain core behind a designed adapting eye, one tolerance, isotropic families); asking withdrawn as a behaviour; far/alike withdrawn as evidence
+- 2026-12-09 `a4fbf1cd` C4 registered: S3 asking as a decision - a second foretelling head for the feeling over the time ahead; price read on C3's own stream says ask when nothing was shown, press when the demo was seen
+- 2026-12-09 `f832975c` Finger control 0.5: hand chosen by entry edge and colourfulness (door/desk wood no longer wins), tip = farthest from entry, pinch (hole in the hand patch) presses, double pinch goes back, gain 1.25 and recalibration so the right edge is reachable; 0.3 tuning dump; bridge 0.35 keeps the black cover up to 3 s for the wear sensor (it reported at 0.84 s, after the 0.8 s cover dropped, so Rokid's home showed)
+- 2026-12-09 `7a525360` C4 NOT MET (choosing only by the long look never starts; price covered the end state, not the start); C4b registered: near and beyond foretellings summed, each by its own precision
+- 2026-12-09 `eeea0851` C4b NOT MET (second miss): long look grown from birth closed; dev look at growing it on the being that already knows
+- 2026-12-09 `1223d418` C5 registered: long look grown on the S1 being, far head reading the state only; dev look shows the far target reaching the cell was the harm
+- 2026-12-09 `5d2e9f09` C5 NOT MET as registered (2 of 4); post hoc: the long look holds ask-when-unshown once near and beyond are simply added and the best act taken; C6 registered: living by that rule, no sharpness number
+- 2026-12-09 `1f527b8e` C6 result: living by one sum and the best-foretold act, all registered bars met on both seeds; asking graded by how much was shown; awaiting independent re-read
+- 2026-12-09 `7ac7f3b0` C6 independent re-read: S3 MET in a narrowed form (asking tracks how much the watched outcomes told it; not a flag reflex); one seed's rich-store asks withdrawn; free no-op act fault noted
+- 2026-12-09 `6dc6c4ce` S2 read registered: job from watching alone, asking barred, ceiling computed (1.000 with outcomes, .907 without)
+- 2026-12-09 `e08dc528` S2 read MET (confirmatory): first press right .93 from watching alone; S4 price tool
+- 2026-12-09 `b7dc3e74` S4 registered: late answer and correcting a wrong watched job, read on the C6 beings as they are
+- 2026-12-09 `1a83db64` S4 read: late answer met by both beings (waits, then uses it), correcting a wrong watched job by one only - not met; C7 registered: growth where the watched other is sometimes wrong
+- 2026-12-09 `650a6468` Bridge 0.36: onboarding survives a memory kill (no replay, black at start, give up after 7 s); finger 0.6: strict skin-colour ladder, true-background pinch holes, per-side display span
+- 2026-12-09 `675c1ddc` S2 and S4(a) independent re-read: numbers hold, claims narrowed (copies first two fed colours; 'waits' withdrawn - it repeats the free re-ask); found: the being does not learn within a life from its own outcomes
+- 2026-12-09 `a67c55c6` C7 NOT MET (puts itself right but loses watching alone: .93 -> .6); one-path status: S1, S2, S3 met narrowed, S4 half; holes listed
+- 2026-12-09 `2447ba64` Bridge 0.37: black cover waits for the onboarding's first frame; finger 0.7: camera reopens on error, learnt hand-colour band
+- 2026-12-09 `56b6a461` Finger control 0.8: Vision Pro-like indirect cursor (relative motion with acceleration), snap-to-button glow, pinch press, pinch-drag presses nothing; no calibration
+- 2026-12-09 `bf4b732b` Finger control 0.9: MediaPipe hand landmarker drives the cursor (index knuckle) and pinch (thumb-index distance); fix camera buffer crash; model kept out of git
+- 2026-12-09 `02f9bca8` Finger control 0.9b: cut MediaPipe's usage reporting to Google (remove the datatransport cct backend registration)
+- 2026-12-09 `9751f9f3` Finger control taken off the glasses at the founder's word; 0.10 code kept (faster clear pinch, sticky target, pinch log), never installed
+- 2026-12-09 `6ae063f1` Bridge 0.39: black cover stays until the onboarding is up (Rokid home no longer shows; checked by wearing); 0.38 offsec test switch
+- 2026-12-09 `ba0ee724` Hole 1 diagnosed (the being does not try, the representation is there); C8 registered: surprise as a nurture stage, then removed
+- 2026-12-09 `1374d384` C8 read: all registered bars met on both beings (alone store .605/.565); asking when untold weakened in 27321; re-read pending
+- 2026-12-09 `2dff88d5` Bridge 0.40: onboarding plays on the first start after a boot when already worn (cold start showed none)
+- 2026-12-09 `ebbca367` C8 MET narrowed after independent re-read: trying when alone is learnt and outcome-driven (~75% of trial-and-error ceiling); asking under-valued in 27321
+- 2026-12-09 `30f8022f` C9 registered: one growth world holding deaf, misleading and late-answer lives (S4 price on C8 shows late-answer use lost)
+- 2026-12-09 `aaaf7237` C9 NOT MET: late-answer bars missed, asking nearly gone because this world prices trying as high as asking; S2 kept
+- 2026-12-09 `4cabee15` C10 registered: quiet lives (outcomes not felt) so asking is worth more than trying; new S4 read rows
+- 2026-12-09 `f557ab7f` C10 NOT MET (my design error: zero store read as dying); C10b registered with a frozen gauge
+- 2026-12-09 `5897accc` Bridge 0.41: onboarding made ahead when the display wakes, shown on worn (founder: 1.5 s sooner); timings in plan.txt; not yet installed
+- 2026-12-09 `5c348773` C10b NOT MET, quiet idea closed; C10b-S registered (non-quiet S1-S4 on fresh seeds) before reading
+- 2026-12-09 `baf3e48a` ATANOR settings 0.22: one icon in the app list (demo and onboarding on/off stay as the settings screen's buttons); not yet installed
+- 2026-12-09 `0907e16c` C10b-S NOT MET by one bar (27382 10-beat wait); 27381 holds all S1-S4 bars at once
+- 2026-12-09 `e6bd5d37` C11 registered: lagged lives (bedrock visible, outcome lands 12 beats later) replace quiet; ceiling .772
+- 2026-12-09 `c2e2cc09` Bridge 0.42: next onboarding sound made ahead while the display is off; on display 1.5 s after worn (was 4.7 s)
+- 2026-12-09 `a745091c` Device notes: Rokid launcher list refreshed by restarting it (one ATANOR settings icon)
+- 2026-12-09 `c42ffea7` Bridge 0.43: black cover at LOCKED_BOOT_COMPLETED so a cold start shows less of Rokid's home; installed, cold start not yet checked
+- 2026-12-09 `d27921a4` C11 NOT MET (lagged lives fail like quiet); phase probe: place in the job is weakly held even at lag 0 (reactive); C12 dev code: multi-beat felt foretelling head (--ahead)
+- 2026-12-09 `b91aa117` Device notes: cold start with 0.43 (black up ~2.5 s before Rokid's launcher); Termux:Boot was stopped, cleared
+- 2026-12-09 `380d16cb` Bridge 0.44: at boot the bridge also asks Termux to run the being's start scripts (Termux:Boot may be stopped)
+- 2026-12-09 `f26a3bf1` C12 dev2 recorded; C12 registered: multi-beat felt foretelling, bar = lagged told lives due >= .85 with nothing lost
+- 2026-12-09 `02dfcaae` Device notes: reboot check - being up by itself (+29 s); start lock against two beings at boot
+- 2026-12-09 `df727702` C12 main bar amended before any read: lagged told needs store >= .45 too (due share alone hid starving)
+- 2026-12-09 `02cdced0` C12 NOT MET, lagged line put down; S5 survey; C13 registered: brief-answer lives (the room's property), price shows collapse
+- 2026-12-09 `5619fb39` Glasses audit 12-09: built-in apps by role, memory and boot cost; reversible cleanup plan (nothing removed)
+- 2026-12-09 `a65a6810` C13 NOT MET by one cell: holding a briefly shown answer learnt in both beings (store .17 -> .81), nothing lost; one being misses the forced-ask cell
+- 2026-12-09 `ca205f6e` Glasses cleanup: 14 China-only/phone-leftover packages removed for user 0 (reversible); 2 refused; bridge found stopped after reboot
+- 2026-12-09 `2057d6b2` Research convergence recorded; C14 registered: the blink (senses blanked now and then), 8 runs per arm with control
+- 2026-12-09 `99b3ecf7` Bridge 0.45: no longer stops itself when Bluetooth is not ready at boot; GATT server retried (checked by reboot)
+- 2026-12-09 `ce6d990b` Device notes: Rokid's own ANCS client and message screen found; next step is the Hi Rokid switch
+- 2026-12-09 `fedfd181` Device notes: Rokid's ANCS is up after the Hi Rokid switch; real incoming notification not yet seen
+- 2026-12-09 `a990df86` Bridge 0.48: iPhone notifications as HUD cards by the bridge's own ANCS client (seen working); display woken for a card when worn; restart while worn is not a put-on
+- 2026-12-09 `54987b81` C14 rejected: 1-3 beat blinks give no held answer (0/8 vs 0/8); held span = lived span of absence; variance is lineage not seed
+- 2026-12-09 `a4742955` Timescale measure (3/4 of units span <= 2 beats); C15 registered: 2x2 chrono birth x far gradient reaching the state, 16 new lineages
+- 2026-12-09 `09aa2fdd` Bridge 0.49: map-app notification wording logged; notes on why HUD navigation has no path without a phone app
+- 2026-12-09 `c0ce96da` C15 amended before any result: 3 lineages per cell, stage B 3,000; C15 is the last bench groundwork run, then the room
+- 2026-12-09 `2c33a048` Device notes: power survey; Rokid's logcat-to-flash stopped (reversible, old values noted)
+- 2026-12-09 `fb73ae42` D2 registered: where a lost ability sits (frozen cell vs all), --freeze flag
+- 2026-12-09 `4e26e4ce` README and public README: 12-09 verdicts and the two principles; export keeps the device audit and side-session notes private, adds the S2/S4 readers

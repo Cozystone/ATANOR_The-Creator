@@ -36,3 +36,21 @@ make one. The iPhone app runs in its own session. Width in the room world: cut a
 Ceiling first; register before reading; one change at a time; every pass re-read by an independent agent; a structural change
 may be retried, a number may not be tuned; two misses of one idea close it. No rule about WHEN to ask or WHAT a job is goes into
 the core - if a stage needs one, the stage is not passed.
+
+
+## Where the path stands (2026-12-09, end of the day's core-bench work; ledger: OUTER_LOOP_THEORY.md, C3-C7, S2, S4)
+Standing beings: `core_c6_64_27301.pt`, `core_c6_64_27302.pt` (64 units, 26,841 weights). Every verdict below was re-read by an
+independent agent and is in the NARROWED form the re-read left.
+| stage | verdict | what it is, exactly |
+|---|---|---|
+| S1 sameness | MET | the plain core builds the comparison itself behind a designed adapting eye; one tolerance; isotropic colour families |
+| S2 job from watching | MET | copies the first two fed colours it watched, in order (first press right .93); positive evidence only |
+| S3 knowing it does not know | MET | asks by its own foretold feeling over the time ahead; tracks how much the watched outcomes told it; the price is baked in, not perceived |
+| S4 late information | half | uses an answer up to ~10 beats late (MET); putting itself right against a wrong watched job: one being of two (NOT MET; grown for it, it loses S2 - C7) |
+| S5 into the room | not started | |
+Designed parts in the standing being: the adapting eye; the order of development (near foretelling, then a far head that reads
+the state without rewriting it); the fading .97; taking the best-foretold act. No policy, no rule of asking, no comparison organ.
+**Holes found, in the order they block S5:** (1) it does not learn within a life from its own outcomes (asking barred, no demo:
+store .11-.18 where a trial-and-error presser gets .78); (2) it keeps only what the present world pays for (C7); (3) acts it does
+not take are never corrected (the free re-ask used as pass); (4) bench: re-asking is free, and asking is cheaper than it should be.
+**Next single step:** (1) - theory and price first.
