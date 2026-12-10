@@ -1,12 +1,22 @@
 """S5 room core (atanor_os/S5_ROOM_CORE_PLAN.md): the bench core's way of living (tools/core_c0.py) moved into the room.
 NO layer and NO hand-written behaviour rule: one GRU cell whose state is shaped only by foretelling its next senses, and an act
-chosen by the feeling it foretells for each act. Nothing is learnt from reward (as core_c0 --imagine).
+chosen by the feeling it foretells for each act. There is no learnt policy and no outside reward. What it does learn from:
+(1) the STATE (the GRU cell) is shaped by foretelling its next senses only - in every phase;
+(2) the pre head foretells, among its senses, the change of its own wholeness (felt) - a model of its own bodily feeling;
+(3) in phase b the far head learns the value of acts from that felt change: with --boot by the bootstrapped best-next target
+    (the rule known as Q-learning), reading the state detached. So in phase b something IS learnt from the change of its own
+    wholeness - its one reward (founder 2026-11-22: value learning allowed only with its own wholeness change).
+    (An earlier version of this text said "nothing is learnt from reward"; the independent re-read of 12-10 pointed out that
+    this is wrong for phase b. Corrected 2026-12-10.)
   senses a beat (487 numbers): the room picture average-pooled 4 x 4 (3 x 10 x 16 = 480), felt (whole change x 10), store, last act (5)
   net     RoomCore(hid): GRUCell(487, hid); pre (hid+5 -> 128 -> 487) foretells the next senses from state and act; far (hid+5 -> 64 -> 1)
   loss    each channel's squared miss divided by that channel's own running variance (a sensor property; no hand weight), mean over
           channels and beats; gradient through the whole 192-beat life
   phase a the act is sampled from softmax(foretold felt of each act / its own running rms felt miss)      (core_c0 --imagine --precision)
   phase b far learns the faded (.97) sum of felt beyond the next beat, reading the state detached; act = argmax foretold felt + far
+          with --boot: far's target = .97 x the best (felt next beat + far) it foretells at the following beat; --farsteps k: the far
+          head alone goes over the lives just lived k more times; --sample: while growing, choices are drawn as sharply as far foretells well;
+          --near: lives begin near what feeds it, further level by level; --vary: room size, view, turn size and drain change between batches
           (core_c0 --long .97 --both --fardet --one)
   carried lives (--carried p): in that share of lives the body is moved by the scripted oracle of tools/s5_ceilings.py (it reads world
           state; it is part of the WORLD, like a parent carrying its young). The being senses, foretells and learns from every beat; its

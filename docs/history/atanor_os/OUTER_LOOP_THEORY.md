@@ -5734,3 +5734,30 @@ A second pair with `--updates 4000` (not registered, started 8 s before mine - m
 wrote the same g3 log and model paths. Stopped at the founder's word. The g3 log rows written before the stop mix both runs
 and are not used; the registered 3,000-update pair goes on alone and writes the final models. S5-G3 is booked only as the
 one-condition baseline (founder 12-10), from the fresh across-conditions read that follows it.
+
+### Soundness card v0 (2026-12-10; `tools/s5_mind_card.py`, observe only; a tool for spotting narrowing, never a reward)
+Beings: a3c (knows, does not go) and g2 (goes). Own world = told Carry; unseen = told Carry with 4 screen beats instead of 16.
+| read (sound value) | g2 own | g2 unseen | a3c own | a3c unseen |
+|---|---|---|---|---|
+| feeding / harming touches a life | 1.05/.21, 1.00/.14 | .80/.39, .90/.41 | .16/.13 | .14/.13, .10/.12 |
+| slope of actual on foretold felt for `do` (1) | .73, .86 | .48, .40 | .97, .69 | .07, .00 |
+| "sure it feeds" really feeds (1) | .63, .75 | .42, .46 | .42, .28 | .04, .00 |
+| far head: foretold beyond vs what followed | +.98 vs -1.14, +1.55 vs -1.26 | +1.0 vs -1.37, +1.35 vs -1.39 | - | - |
+| screen beats: foretold do minus stay (0) | -.03, .00 | same | -.05, -.14 | -.12, -.26 |
+| turning: foretold left-right difference / real (1), cosine | .68 cos .70, .65 cos .71 | same | .52 cos .45, .55 cos .48 | same |
+| do with food in reach: foretold effect (real ~ +3.2) | +.31, +1.09 | +.09, +.60 | +.21, +.12 | negative |
+| do with HARM in reach: foretold effect (real ~ -3.3) | +.09, +.17 | +.10, +.39 | +.01, -.30 | -.56, -.72 |
+| neutral banner: press rate in reach, before -> after a touch that gave nothing (should fall) | .15 -> .43, .27 -> .43 | .07 -> .30, .13 -> .36 | .28 -> .30, .30 -> .33 | .13 -> .18, .17 -> .26 |
+- **Going did not cost soundness where it could be compared:** from a3c to g2 ability rose ~6x while calibration in its own
+  world and its sense of when its acts matter held or improved (turning cosine .45 -> .70; it foretells no effect on the screen).
+- **Unsound in all four:** a harming thing in reach is not foretold as harm (+.1 against -3.3); forward's effect is foretold
+  at .27-.39 of the real one.
+- **Unsound in g2 only (came with going):** (i) the far head is optimistic by about 2.3 felt units (+1.0..+1.5 foretold,
+  -1.1..-1.3 followed) - the known over-estimate of a best-next target; (ii) after a touch that gave nothing it presses MORE
+  (.15 -> .43) and foretells more, not less - perseveration (partly selection: only lives that came back into reach are counted).
+- **Narrowing seen:** with only 4 screen beats (never lived) g2's harming touches double and its calibration slope halves.
+- **A fact about the world, not the being:** a first harming touch ends the life at once in 49-99% of g2 lives (harm -.3 on a
+  low store). It can hardly learn from a mistake it does not survive. The harm-banner read was ill-posed for that reason.
+**Consequences to register later, not now:** (a) a slow self (C17's two speeds) as the one whose foretelling the far head leans
+on - the same part would steady the target and keep old content; (b) conditions in which a mistake is survivable belong in the
+varied growth world (size of harm as one more varied condition); (c) the length of the screen as a varied condition.

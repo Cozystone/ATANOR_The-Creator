@@ -3285,3 +3285,13 @@
 - 2026-12-10 `aa76b3a4` Dark-room probe: with a body that does not drain the room being hardly moves (path .8-2.7 cells, no forward) - first bedrock only
 - 2026-12-10 `e53bd32a` Founder memo: self-kept goals as the stage after the J line (roadmap and ledger), guard rails recorded
 - 2026-12-10 `094bf022` Note: duplicate unregistered S5-G3 pair stopped at the founder's word; mixed g3 log rows not used
+- 2026-12-10 `1857c3ce` Public export 12-10: README/ROADMAP now (room core, first doing, 23/26 conditions, dark room, C16/C17, six stages); export adds S5 tools and logs, scrubs Bluetooth addresses, keeps the luck-theory paper titles out of the commit log
+- 2026-12-10 `09008a7d` s5_room_core docstring corrected: in phase b the far head learns from its own wholeness change (Q-learning form); flags documented
+- 2026-12-10 `02c22d01` Soundness card v0: going did not cost calibration/agency; far head over-estimates by ~2.3, perseveration after empty touches, harm not foretold; a first harm usually ends the life
+- 2026-12-10 `e8695a3a` Final gate draft (not registered): an independent life in an unfamiliar world - six conditions all met, reliability rules, ladder, where we stand
+- 2026-12-10 `2f13eac8` Final gate adopted at the founder's word: condition 5 = forming and regulating purposes from experience (holding and letting go), two sealed bundles (new combinations / new rules) with a learnability check, all six at every level, a stronger control, budget not fixed
+- 2026-12-10 `0997b153` Narrowed paper: Where does the demand to act come from? (8 sections, 4 figures, 48 references, journal refs checked)
+- 2026-12-10 `d693b0d7` Narrowed paper: fix dashes in English abstract
+- 2026-12-10 `e6af0694` Final gate: follow-on gate proposed (learning through symbols), the smallest linking experiment scheduled after revision-on-counter-evidence, a principle reading to be confirmed by the founder
+- 2026-12-10 `68f684e1` Principle clarified (founder's wording): no symbols put in by the developer; acquired expressions allowed and checked by new combinations; experiment boundary and held-out-combination rule; order agreed
+- 2026-12-10 `a6025eab` README rewritten from scratch (public and dev); principles and roadmap renewed; export tidied: archive/2026-11 for the November stage, docs/FINAL_GATE and docs/research, the room core's dependencies added so it runs from the public repo
