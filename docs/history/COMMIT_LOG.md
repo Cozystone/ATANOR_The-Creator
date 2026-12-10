@@ -3245,3 +3245,43 @@
 - 2026-12-09 `2c33a048` Device notes: power survey; Rokid's logcat-to-flash stopped (reversible, old values noted)
 - 2026-12-09 `fb73ae42` D2 registered: where a lost ability sits (frozen cell vs all), --freeze flag
 - 2026-12-09 `4e26e4ce` README and public README: 12-09 verdicts and the two principles; export keeps the device audit and side-session notes private, adds the S2/S4 readers
+- 2026-12-09 `d4d830b4` S5 plan: the core's way of living grown in the room, no layer (pooled picture foretold, mixed world from birth, ceilings first)
+- 2026-12-09 `40b6a3d0` D2 inconclusive (recovery world did not require the lost ability); D2b registered with deaf lives
+- 2026-12-09 `4f64831c` S5 ceilings: oracle alive .88 (wall starts cap it), random acts almost never touch (0.4 a life) - Phase A needs carried lives; pooled picture is enough
+- 2026-12-09 `0e9053fe` D2b: the lost ability sat in the recurrent weights (frozen cell no recovery .51/.41, full net recovers .93/.93 in 1,500 updates)
+- 2026-12-09 `93e478df` C15 stage A interim: one-step foretelling dismantles the slow units a chrono birth gave (22 -> 1-6)
+- 2026-12-09 `3987aecd` C15: H1 not supported (0/12 hold); far gradient reaching the cell halves told due in all six lineages; bench groundwork closed, next the room core
+- 2026-12-09 `c6f0930e` S5-A registered: the room core (bench core, sizes changed; pooled picture foretold; carried lives), gate G1 with early stop
+- 2026-12-10 `f0aacf5c` Glasses network audit: no outside server but Tailscale in 2 h 11 min; nothing to block
+- 2026-12-10 `0502d387` S5-A cut at 1,000: picture foretelling met, felt on touch flat (1.17 vs bar .67); S5-A2 registered: two streams of sense (body apart from world)
+- 2026-12-10 `cacc410f` S5-A2: G1 met as registered (felt of carried touches learnt with the body as its own stream) but narrow - own lives not better than zero; weak gate noted; next a carrier that errs
+- 2026-12-10 `871e4158` S5-A3 registered: erring carrier (.25), gate = balanced sign accuracy of foretold felt on touches by kind; price shows .50 now
+- 2026-12-10 `ac842909` S5-B registered before S5-A3 is read; chain judges the registered gate and starts the next run itself; keep_awake helper (no setting changed)
+- 2026-12-10 `6ada9d11` S5-A3 not met (feed vs harm at .50) but the room core holds the told colour 100+ beats (R2 ~1.0); S5-A3b registered: grow on 3,000, chained to S5-B
+- 2026-12-10 `0dc752e8` S5-A3b not met but rising (.50 -> .66); S5-A3c registered: n 256 and a carrier erring half the time, chained
+- 2026-12-10 `e0f77dc0` C16 registered: remembered lives lived again (fixed 768-life store, one update in four) on the C7 case
+- 2026-12-10 `73bafca1` Roadmap 12-10: the ideal, where we stand, six stages with gates and what would prove the path wrong
+- 2026-12-10 `210df258` C16 ceiling: rehearsal keeps all and gains the new (not adopted); dreams blurred; C17 registered: two speeds in the same weights, slow self's state kept readable
+- 2026-12-10 `7356871d` Research 12-10 converges on carrier confounding; decision probe: it already prefers do before a due thing (.99 vs .47 on first touches) - G1' under-read it; S5-B to run after A3c
+- 2026-12-10 `55b2e369` S5-A3c: G1' not met by a little (.79 vs .80 Carry), rising; S5-B started as recorded
+- 2026-12-10 `ea80cb20` C17: two speeds in the same weights keep the old ability in both beings with no store (.95/.88 vs .59/.66); new ability gained fully in one, part-way in the other - not met by one cell
+- 2026-12-10 `c2257110` S5-B: G2 not met (knowing strong: do before due .93-.96 vs wrong .11-.20; no approach); S5-C registered: the being decides at the beat of touching (--split)
+- 2026-12-10 `fd2ac09e` Probe: its wish to touch follows bodily need (.92 first touch, .23 when fed); roadmap: sparse activation + gradual growth under four conditions
+- 2026-12-10 `1677dabd` Glasses: Redmi Watch 5 paired, auth key taken and kept locally; Mi Fitness and the temporary keyboard removed
+- 2026-12-10 `f1976b47` Glasses: Redmi Watch 5 modification ceiling (protocol control yes, sideload sandboxed, root no); Gadgetbridge 2026.11.1 installed
+- 2026-12-10 `6f97119e` Watch integration design: sensor/alert client via Classic SPP is the path; button-console not in protocol; ring is the input precedent
+- 2026-12-10 `e0858395` watch-link: our own PC client for the Redmi Watch 5 (v2 frames, miwear-auth, protobuf), 13 offline checks pass; design: watch-side remote events exist, own quick app + interconnect path
+- 2026-12-10 `8d68a850` S5-C not met (deciding at the last beat taught nothing new); S5-D registered: its own beats inside carried lives, chosen by precision while growing
+- 2026-12-10 `9acb1b8d` Kali gets the PC's Bluetooth: MT6639 backport for the WSL 6.6 kernel (firmware from the Windows driver); watch answers by name but refuses non-bonded hosts; next = glasses as the radio
+- 2026-12-10 `173f0724` S5-D cut (own lives falling; a competent carrier leaves no signal that own acts matter); S5-E registered: lives that begin near what feeds it, no carrier, precision sampling
+- 2026-12-10 `3a7c26ac` Bridge 0.50: watch serial link offered on local port 8777 (glasses are the watch's bonded host; loopback + tailnet only, opened per session); watch-link: TCP transport, pretend-watch end-to-end check passes
+- 2026-12-10 `a8f58e11` S5-E not met (nothing learnt at level 3: the far head's lived-sum target and precision never sharpen); S5-F registered: far head learns what follows if it then does its best (--boot)
+- 2026-12-10 `eaef469a` Probes: the state holds where the due thing is (nonlinear R2 .81); a small value reader on the frozen state makes it approach (level 3 .98 vs .32 random; free start .47 vs .13) - first doing in the room; S5-G registered: far head passes over the lives just lived
+- 2026-12-10 `6c10cb82` S5-G: doing has begun inside the being (passes level 3 in both; free start 3-6x the floor), gate 2 missed on wrong touches; S5-G2 registered (grow on 3,000)
+- 2026-12-10 `22749258` S5-G2: not met narrowly; free-start due touches ~1.0 a life (8x random), alive .16-.20; S5-G3 registered, independent re-read ordered
+- 2026-12-10 `b8e115ed` S5-G2: free start ~1 due touch a life, a fifth of lives last (floor .13 / .00); gates close, not met; S5-G3 registered
+- 2026-12-10 `3ec4f419` Independent re-read: in Carry both lineages approach and touch what they were told feeds them from the free start (holds, narrowed); Turns and wrong touches not there
+- 2026-12-10 `626403d5` Founder: do not raise it in one condition. Baseline across 26 conditions (g2 holds in 23); S5-H registered: growth with room size, view, turn and drain varying; og3_room start follows room size
+- 2026-12-10 `aa76b3a4` Dark-room probe: with a body that does not drain the room being hardly moves (path .8-2.7 cells, no forward) - first bedrock only
+- 2026-12-10 `e53bd32a` Founder memo: self-kept goals as the stage after the J line (roadmap and ledger), guard rails recorded
+- 2026-12-10 `094bf022` Note: duplicate unregistered S5-G3 pair stopped at the founder's word; mixed g3 log rows not used

@@ -5238,3 +5238,499 @@ Read: tools/core_s2_read (asking barred), shown first press right. Tags d2f / d2
 **Reading it:** frozen arm back to >= .85 -> the state still carried what it watched; what drifted was the reading/valuing
 (then B is mostly a head problem: cheap to protect). Frozen arm stays < .70 while the all arm recovers -> the state itself
 was rewritten. Both stay low -> 1,500 updates is not enough to tell.
+
+### D2 result: cannot tell - my recovery world did not ask for the lost ability; D2b registered (one retry)
+S2 first press right after 1,500 updates back in the C6 world: frozen .593 / .670, all .609 / .758 (C7 start .587 / .660;
+C6 .931 / .927). In that world asking is allowed and cheap, the beings went on asking in 76% of shown lives, and nothing
+required relying on what was watched. The design could not separate "state rewritten" from "not asked for".
+**D2b:** same two arms, same starts, 1,500 updates, but half the lives deaf (`--noask .5`) so that watching is the only
+source there. Tags d2bf / d2ba, seeds 27811 / 27812. Reading as registered for D2.
+
+### D2b result (2026-12-09): the lost ability sat in the STATE - the recurrent weights were rewritten
+S2 first press right (asking barred) after 1,500 updates in a world with deaf lives, from the C7 beings (.587 / .660):
+frozen cell, heads only: .508 / .405 (no recovery); everything learns: .926 / .928 (full recovery; C6 had .931 / .927).
+So what C7 lost was not a drifted read-out or value: the cell no longer carried what it watched in a usable form, and only
+changing the cell brings it back. Protecting heads or anchoring values cannot solve bottleneck B; the recurrent weights
+themselves must be kept (replay of old lives / self-rehearsal over the whole net), as the research notes ranked first.
+Recovery in 1,500 updates is fast against the 12,000 it took to first appear - a hint of savings, not a claim (no
+from-scratch comparison in this world).
+
+### C15 stage A interim (2026-12-09 23:16): the one-step objective removes the slow units it was born with
+| lineage | slow units (span > 8) at birth | after 8,000 updates | told due |
+|---|---|---|---|
+| chrono-born 27601 / 27602 / 27603 | ~22 | 1 / 6 / 4 | .902 / .850 / .727 |
+| default-born 27611 / 27612 / 27613 | ~1-3 | 0 / 4 / 0 | .845 / .660 / .807 |
+Basic growth survives a chrono birth. But the spread of spans does not survive growth: foretelling one beat ahead of an input
+it can re-read pulls the keep-gates down (mean .70 at birth -> .29). The objective does not merely fail to create slow
+state - it dismantles it. Birth alone cannot carry H1; stage B runs as registered.
+
+### C15 result (2026-12-09 23:42): H1 NOT supported - no cell holds; a far gradient that reaches the cell breaks the being
+Medians of 3 new lineages per cell (brief-told store; bar >= .60 in the [chrono x reaching] cell only):
+| cell | brief store | gone 1-3 | gone 9-20 | told due | S2-like shown first | no_demo asked |
+|---|---|---|---|---|---|---|
+| chrono x reaching | .042 | .60 | .13 | .439 | .319 | .014 |
+| chrono x detached | .204 | .82 | .57 | .912 | .817 | .995 |
+| default x reaching | .066 | .38 | .29 | .427 | .390 | .001 |
+| default x detached | .223 | .77 | .56 | .926 | .778 | .001 |
+0 of 12 beings reach .60. **Main effects:** letting the far gradient reach the cell halves told due (.43-.44 vs .91-.93) in
+all six lineages, with or without a chrono birth - the early dev finding now holds on six lineages; a chrono birth changes
+nothing for holding (.20 vs .22). **Hint only (n=3):** chrono-born detached beings kept asking in 2 of 3 lineages
+(.995, 1.0, .32) where default-born never asked (0, 0, 0).
+- developer gave: slow units at birth; a far gradient into the state. - being got: nothing for holding; the gradient harmed it.
+- carried: no.
+**Bench groundwork is closed here** (as committed to the founder). What the day established, in one line each:
+(1) it holds what it has had to live without, for as long as it has lived without it (C13 yes, C14 no);
+(2) one-step foretelling of a re-readable input dismantles slow state (C15 A) and no birth or gradient trick here replaced
+lived absence (C15 B); (3) a lost ability is erased from the recurrent weights and comes back fast when its world returns
+(D2b); (4) variance is lineage, not training seed; (5) in the room, acting anyhow touches almost nothing - carried lives
+are needed first. Next: the room core (atanor_os/S5_ROOM_CORE_PLAN.md).
+
+### S5-A registered (before the run): the room core's first growth - foretelling in the room, carried half the time
+`tools/s5_room_core.py` (built by an agent to atanor_os/S5_ROOM_CORE_PLAN.md; I patched two things before any growth: the
+carrier stands still on the 16 screen beats; beats after death are out of the loss). The bench core with sizes changed only:
+GRUCell(487, 128), 325,544 weights; senses = 4x4-pooled picture (480) + felt + store + last act; state shaped only by
+foretelling the next senses, each channel over its own running variance; phase A acts sampled by foretold felt.
+**Designed parts to enter in the ledger:** the 4x4 pooling; per-channel variance normalisation; carried lives (in half the
+lives a scripted carrier that knows the world moves its body - experience given, never a target for its acts; to be removed).
+World cycle: told Carry x3, told Turns x4, untold TurnsAsk x3 (no demonstration lives, no deaf/late/brief variants yet).
+**Run:** 3 lineages from scratch, seeds 27941-27943, 3,000 updates, n=128, `--carried .5 --read_carried --log 250`.
+**Gate G1 (>= 2 of 3 lineages, at 3,000):** (a) in carrier-moved read lives, felt miss on `do` beats <= half of predict-zero
+(it foretells what a touch will feel like); (b) in its own lives, picture miss on turn beats below copy-last-frame.
+**Early stop:** if at update 1,000 no lineage has (a) below predict-zero at all, stop and rethink.
+**Not claimed by G1:** any acting. Its own lives are expected to stay near the random floor in phase A.
+
+### S5-A cut at 1,000 updates (2026-12-10 01:01; founder's rule: stop arms that cannot change the verdict)
+All three lineages alike. (b) picture on turn beats, own lives: .0062 vs copy-last .0097 - met from update 250 (birth .39):
+a foretelling state forms in the room. (a) felt on `do` beats, carrier-moved lives: 1.21 (250) -> 1.18 (500) -> 1.17 (1,000)
+against predict-zero 1.34; bar <= .67 - flat since 500, cannot reach the bar by 3,000. Own lives stay at the random floor
+(alive .00, due .15 a life) as expected. **G1: (b) met, (a) not met; cut.**
+**Why (the builder's own risk 3):** felt is 1 of 487 equally counted channels (1 of 20 on the bench); the body's feeling is
+drowned by 480 picture cells.
+**S5-A2 registered (one structural change, a DESIGNED PART for the ledger):** two streams of sense, each counted once - the
+world outside (pooled picture + its own last act) and its own body (felt, store); the foretelling loss is the mean within
+each stream, summed (`--streams`). This is a choice of the designer about how senses are grouped (interoception apart from
+exteroception), not a learnt thing and not a task rule; it does raise the body's share of the loss and is recorded as such.
+Run: 2 lineages, seeds 27951 / 27952, 1,000 updates, otherwise as S5-A. Gate at 1,000: (a) felt on `do` beats in
+carrier-moved lives <= half of predict-zero in both; (b) picture on turn beats still below copy-last in both.
+If (a) fails again the fault is not the share of the loss - look at what the state lacks instead (no further weighting).
+
+### S5-A2 result (2026-12-10; 2 lineages, 1,000 updates): G1 met as registered - and narrow: only where it is carried
+| | 27951 | 27952 | bar |
+|---|---|---|---|
+| (a) felt on `do` beats, carrier-moved lives (carry / turns) | .323 / .394 | .076 / .075 | <= .67 / .69 (half of predict-zero) |
+| (b) picture on turn beats, own lives | .0064 | .0064 | < copy-last .0097 |
+With the body counted as its own stream the felt of a touch is learnt between updates 500 and 1,000 (S5-A: flat at 1.17).
+**What the gate did not show (read from the same log, not registered):** in its OWN lives felt on `do` beats is no better
+than predict-zero (.283 vs .290; .427 vs .427). The carrier only ever touches the due kind, so a carried life never shows
+a harming touch, and its own lives touch almost nothing: it has learnt "a do at the end of a purposeful approach feeds",
+not which kind feeds and which harms. G1 as I registered it could be met without that knowledge - a weak gate, my design.
+Not to be called more than: a foretelling state forms in the room and learns the felt of the touches it was carried to.
+- developer gave: two streams of sense; carried lives. - being got: next picture when it turns; the felt of carried touches.
+- carried: nothing to its own lives yet.
+**Next (S5-A3, to register):** a carrier that errs (as the bench's watched other was right 85%) so that carried lives
+contain harming touches; gate on touch beats by kind (does it foretell feed vs harm before touching), and in own lives.
+
+### S5-A3 registered (before the run): a carrier that errs - does it come to know which kind feeds and which harms
+**Price (S5-A2 being 27952, erring carrier in the read, no learning):** it foretells "feed" for every touch - due touches
+foretold as feeding .97-.99, wrong touches foretold as harming .01-.02, balanced accuracy .50 (carrier-moved) and .49-.51
+(own lives). The erring carrier gives 5-6 due and 1.7-2.0 wrong touches a life. Ceiling: 1.0 for one that holds the told job
+(the banner is gone after the 16 screen beats - holding it is needed, as principle 1 says the room teaches).
+**One change in the world:** `--err .25` - after each touch the carrier picks its next target: the due kind with chance .75,
+another kind otherwise. Experience only; never a target for its acts.
+**Run:** grow on from core_a2_128_2795{1,2}.pt, 1,000 updates, `--streams --carried .5 --err .25`, seeds 27961 / 27962,
+tag a3; reads with the same erring carrier and by its own acts.
+**Gate G1' (both lineages):** balanced accuracy of the sign of the felt it foretells on touch beats (feed > 0 for due, harm < 0
+for wrong; chance .50): >= .80 in carrier-moved lives and >= .70 in its own lives, in both told Carry and told Turns;
+picture on turn beats stays below copy-last. Reported: Turns apart from Carry (Turns needs its place in the job held).
+
+### S5-B registered (before S5-A3 is read): living in the room by what it foretells - and a chain so no night is lost
+(The PC idle-slept three times in two days and each time the next step waited for me; S5-A3 started only at 06:23. Fixed:
+`tools/keep_awake.ps1` holds the PC awake while runs are alive, no setting changed; `tools/s5_chain.py` judges the registered
+gate and starts the registered next run by itself.)
+**S5-B, started automatically only if G1' is met in both lineages:** from core_a3_128_2796{1,2}.pt, `--phase b` (far head on
+the faded felt beyond the next beat, reading the state detached; its act = argmax of foretold felt next beat + far - the bench's
+way, no learnt policy, no sampling), 1,500 updates, `--streams --err .25`, carried lives kept at .25 (nurture being withdrawn:
+.5 -> .25), seeds 27971 / 27972, tag b.
+**Ceilings/floors (told lives, own acts):** oracle 10 due touches a life, alive .88; random .14 due, alive .00; nearest
+presser 1.9 due + 3.5 wrong (carry), .7 + 1.7 (turns).
+**Gate G2 (both lineages, told Carry and told Turns, its own acts):** >= 1.0 due touches a life AND due share of its touches
+>= .60 (chance 1/3). A first, modest bar: it goes to things and touches the right kind more often than not, by its own choice.
+Reported: alive, store, fraction of the oracle. If G1' is not met, S5-B is not started.
+
+### S5-A3 result (2026-12-10): G1' NOT MET - it cannot yet tell feed from harm; but it HOLDS what it was told
+Balanced sign accuracy on touch beats stayed at .50 through 1,000 updates in every cell (carrier-moved and own, Carry and
+Turns, both lineages): it swings between "every touch feeds" and "every touch harms". S5-B not started (as registered).
+**Probes (no learning; my first probe was wrong - kinds get new colours every life, so "which kind" is not even in the input;
+the right target is the banner's colour):** the banner row seen at beat 8, read linearly from the state on held-out lives:
+R2 1.00 at beats 15-24, .99-1.00 at beat 48, .99-1.00 at beat 120 (banner gone from the picture after beat 16: top rows
+differ by .30). Same in the S5-A2 being (.975-.999 at 120). **The room core holds a 16-beat answer for 100+ beats without
+being taught to** - the room is a world where the answer vanishes; principle 1 carried from the bench to the room as it is.
+So the miss is not holding but USING: comparing the held colour with the colour of the thing in front to foretell feed or
+harm - the sameness comparison, which on the bench also came last (between 4,000 and 6,000 updates). Here: 2,000 updates.
+- developer gave: a carrier that errs. - being got: nothing new in foretelling harm. - carried: (probe) the told colour, held.
+**S5-A3b registered (my judgment under the founder's allowance: the parts are in the state, the comparison is late as on the
+bench):** grow on from core_a3_128_2796{1,2}.pt, 3,000 more updates, identical flags, seeds 27991 / 27992, tag a3b.
+Gate G1' unchanged. `tools/s5_chain.py` judges it and starts S5-B by itself if met. If still .50 at 3,000: not growth
+time - look at what the comparison needs (the bench needed its adapting eye) before anything else.
+
+### S5-A3b result (2026-12-10 10:01): G1' NOT MET at 3,000 more updates - but no longer at chance, and rising
+Balanced sign accuracy on touch beats (27991 / 27992): carrier-moved Carry .50 -> .56 / .54 (1,500) -> .64 / .62 (2,000)
+-> .66 / .64 (3,000); Turns .55 / .55; own lives .54 / .60 (Carry), .54 / .58 (Turns). Felt miss on carried `do` beats
+2.83 -> 1.82 and still falling. Bar .80 / .70. S5-B not started. The comparison is forming, slowly; Turns slower than Carry.
+(My registered rule read "if still .50 at 3,000: not growth time" - it is not at .50, so growth goes on.)
+**S5-A3c registered:** more of the experience that teaches the comparison, nothing in the being: n = 256 lives an update
+(was 128; nearly the same wall-clock) and a carrier that errs half the time (`--err .5`, was .25: harming touches were ~2 a
+carried life against ~6 feeding). Grow on from core_a3b_128_2799{1,2}.pt, 2,000 updates, seeds 28011 / 28012, tag a3c.
+Gate G1' unchanged, read with the same erring carrier (.5). Chain to S5-B as before (S5-B then also with `--err .5`).
+Cut rule: if carrier-moved Carry is below .70 in both at 2,000, stop growing and examine the comparison itself.
+
+### C16 registered (before the run; bottleneck B, in parallel with the room on the idle CPU): remembered lives lived again
+D2b showed a lost ability is erased from the recurrent weights; the research ranked replay over the whole net first. For this
+being replay is natural: its state is shaped only by foretelling, so living a remembered life again (what it took in, what
+it did, what it felt - acts replayed as they were) is ordinary learning; no organ is read at decision time.
+**One change:** `--replay 256` - before the world changes it lives 256 lives of each kind (shown / hidden / none) in the world
+it comes from and keeps them (768 lives = 737k numbers, fixed); in growth one update in four is a remembered life lived again.
+**Case:** C7 exactly (from core_c6_64_2730{1,2}.pt, 4,000 updates, `--mislead .2`, `--one`), which gained correcting a wrong
+demo (.966 / .970) and lost learning-by-watching (S2 first press .931 / .927 -> .587 / .660). Seeds 28101 / 28102, tag c16.
+**Bars (both beings; C7's own bars; S4 read seeds 28111-28113):** misleading demo due after the answer >= .75; told due
+>= .85; no_demo asked >= .80 with store >= .60; S2 read (asking barred) shown first press right >= .85.
+**Designed part for the ledger if kept:** a fixed store of remembered lives used only for learning. Bounded; not consulted
+when acting. Honest note: it is a store outside the weights - the cheaper cousin of the "dreamed lives" hypothesis, which
+needs none; if this works, dreaming is the next step to remove the store.
+
+### C16 re-scoped by the founder (while it runs): a ceiling diagnostic only, never a part of the being
+Founder: «외부 기관으로 만드는건 좋지 않은데. 최대한 중앙 응축적인 능력 순수체급이 길러지는게 좋지 않나». The store of remembered
+lives is an organ outside the weights. C16 is therefore read only as: does rehearsal protect this being at all, and how much
+(an upper bound for any store-free form). It is not entered in the ledger as a part and is not adopted whatever it shows.
+The central form to aim at: two speeds inside the same weights (a slow self and a fast self) and rehearsal on what the slow
+self dreams by its own foretelling - nothing kept outside. Pre-test first (no training): how like real lives its dreams are.
+
+### C16 result (ceiling diagnostic, NOT adopted): rehearsal keeps everything and still gains the new ability
+| | C6 start | C7 (no rehearsal) | C16 (remembered lives, 1 update in 4) | bar |
+|---|---|---|---|---|
+| S2 shown first press right (asking barred) | .931 / .927 | .587 / .660 | .929 / .906 | >= .85 |
+| misleading demo: due after the answer | .577 / .848 | .966 / .970 | .958 / .958 | >= .75 |
+| told due | .952 / .962 | .970 / .977 | .971 / .972 | >= .85 |
+| no_demo asked / store | 1.0 / .73-.76 | 1.0 / .77-.80 | 1.0 / .742-.783 | >= .80 / .60 |
+Both beings meet every bar: the trade "gain one, lose one" disappears. Also seen: it asks in 15-40% of lives with a right
+demo and 99.5% with a wrong one - it presses by the demo, is harmed, then asks. Bottleneck B is solvable; this is what
+solved looks like. The store stays out of the being (founder). Dream pre-test (same day): its closed-loop dreams are blurred
+(spread across lives: thing colour .009 vs .29 real; watched colour .05-.07 vs .24) - a mean-foreteller cannot dream the
+world's dice; store-free dreaming is not available with this foreteller.
+
+### C17 registered (before the run): two speeds in the same weights - nothing kept outside
+**NEW HYPOTHESIS:** an ability is lost because behaviour changes what is lived, and the state drops what present lives no
+longer make it foretell (D2b: erased from the cell). If the fast self must keep readable, on the very beats it lives now,
+whatever a slowly trailing self's state holds there, the content cannot be dropped while new things are still learnt.
+**Mechanism (`--keep .999`):** a slow self = running average of the weights (decay .999 an update; starts as a copy); on each
+lived beat the slow self takes in the same senses; one added loss: a linear read of the fast state must give the slow
+state (each unit over its own spread). No stored lives, no dreams; nothing is read when acting. Designed parts if kept:
+the slow average of its own weights and the linear read (64 x 64). The decay .999 is a designer's constant like fading .97.
+**Case and bars:** exactly C7 / C16 (from core_c6_64_2730{1,2}.pt, 4,000 updates, `--mislead .2`), seeds 28201 / 28202,
+tag c17; S4 read seeds 28211-28213. Bars as C16. **Reading:** how much of C16's ceiling it reaches; and if S2 is kept but
+correcting is not gained, the keeping is too stiff (then: one structural retry with a frozen snapshot is NOT what follows -
+a stiffer anchor would be worse; the retry would be the read placed on the slow self's foretelling instead of its state).
+
+### Research 12-10 (four notes: research_notes/아는 것에서 하는 것으로/) and three probes without training
+**Converged in three notes:** a carrier that knows the world lets the being foretell "this approach feeds" without the colour
+comparison (acts as clues to what the carrier knew) - one cause for both the slow same/different and the random floor of its
+own lives. What matters in animals and infants is who DECIDES, not who moves the body; parents lower difficulty, they do not
+decide for the young. Animals do not cross distance by prediction alone: a stored value that grows with nearness, plus an
+innate turn-toward. Handover should be from the end (the last beats before a touch first), gated by result.
+**Probes (no learning):**
+1. Repeating its last act with chance p makes touches rarer (.39 a life at p=0 -> .05 at p=.95): plain persistence is not it.
+2. Act-dependence: where a touch is possible, foretold felt(do) - felt(stay) = +.10..+.18 (true felt .60): right sign, weak.
+3. **Decision probe** (a3b beings; carrier erring half the time; at the beat the carrier is about to touch, what it would
+   choose itself by foretold felt): Carry: `do` before a DUE thing .84 / .81, before a WRONG thing .48 / .44; on the FIRST
+   touch of a kind in the life .99 / 1.00 vs .47 / .45 - it compares the thing with the held banner colour already.
+   Turns weaker (.84 / .75 vs .73 / .64). On beats with nothing in reach it still chooses `do` .59 / .52 (Turns .78 / .68).
+**What this corrects:** my gate G1' (sign of foretold felt) under-read it - a wrong thing is foretold as "feeds less", not
+"harms". And it explains the floor of its own lives: with only the next beat's felt, moving acts do not differ and `do` is
+its default (carried `do` always paid), so it stands and presses. The missing piece is not more comparison but the far head
+(a value that grows with nearness) - S5-B as registered. S5-B is therefore run once S5-A3c ends whatever G1' says, with G2
+as registered and the decision probe read beside it. (Change of plan recorded before any S5-B result.)
+
+### S5-A3c result (2026-12-10 11:55): G1' NOT MET by a little in Carry, still rising
+Balanced sign accuracy at 2,000 (28011 / 28012): carrier-moved Carry .785 / .795 (bar .80), Turns .595 / .752;
+own lives Carry .604 / .655, Turns .571 / .675 (bar .70). More experience of harming touches (carrier erring half the time,
+n 256) moved it from .64-.66 to .79 in Carry. Chain verdict: not met, S5-B not started by the chain.
+As recorded before this result, the decision probe showed the sign gate under-reads what it knows; S5-B is started by the
+separate waiter from core_a3c_128_2801{1,2}.pt (1,500 updates, `--phase b`, n 256, carried .25, err .5), G2 as registered.
+
+### C17 result (2026-12-10): NOT MET by one cell - but the old ability is kept in both beings with nothing stored outside
+| | C7 (nothing) | C16 (stored lives, ceiling) | C17 (two speeds, no store) | bar |
+|---|---|---|---|---|
+| S2 shown first press right (asking barred) | .587 / .660 | .929 / .906 | **.947 / .875** | >= .85 |
+| misleading demo: due after the answer | .966 / .970 | .958 / .958 | .675 (miss) / .937 | >= .75 |
+| told due | .970 / .977 | .971 / .972 | .962 / .964 | >= .85 |
+| no_demo asked / store | 1.0 / .77-.80 | 1.0 / .74-.78 | 1.0 / .733-.763 | >= .80 / .60 |
+Keeping what the slow self's state holds readable, on the beats it lives now, keeps learning-by-watching whole in both
+lineages (the thing C7 lost and D2b found erased from the cell) - the hypothesis's main prediction holds. The price: lineage
+28201 gains the new ability only part-way (.577 -> .675; it does ask, 99.8%, but uses the answer less when the demo
+disagrees - this lineage's old bias "what it watched wins over what it is told", C6 27301 .48 even when made to ask, is kept
+along with the rest). Lineage 28202 has both (.875 and .937). Verdict by the registered bars: NOT MET.
+- developer gave: a slow average of its own weights and one linear read (designed parts). - being got: its old ability
+  stays while the world changes. - carried: in both; the new ability beside it in one of two.
+Not chased further on the bench (the founder's warning about groundwork): it goes to the room when a second condition is
+added there. Open: keeping also keeps old biases - is the slow self's pace (.999) the trade between keeping and gaining?
+
+### S5-B result (2026-12-10 13:15): G2 NOT MET - knowing is there, doing is not
+Own lives after 1,500 updates of phase B (28021 / 28022): due touches a life .10 / .27 (Carry), .06 / .23 (Turns); bar 1.0;
+random floor .13; alive ~0. Choosing by the felt it foretells next beat plus the faded sum beyond does not make it approach.
+**What it knows (decision probe, choice by foretold next-beat felt, carrier erring half the time):** first touch of a kind
+in the life, Carry: `do` before a DUE thing .93-.96, before a WRONG thing .11-.20 (a3b: .99 vs .47); Turns .71-.83 vs
+.11-.26. `do` on empty beats fell from .52-.59 to .12-.28. The comparison with the held banner colour is strong now.
+**Why no approach (reading; the ML note predicted it):** the far head learns "what follows this act" from lives of two
+kinds - carried ones, where what follows is a competent carrier, and its own, where what follows is itself and nothing
+comes. In its own lives every act therefore carries about the same low value and argmax is arbitrary (28022 walks forward
+70% of beats, never turns). A value of being carried is not a value of going there oneself.
+- developer gave: a far head and the choice by it. - being got: nothing in doing. - carried: no.
+**The fork, first reading: negative for "prediction + far as built". Not yet for the principle** - it has never lived an
+approach it finished itself. S5-C registered next: its own decision inside carried lives.
+
+### S5-C registered (before the run): the being decides, the carrier only moves (handover from the end, k = 1)
+**One change in the carried lives (`--split`):** the carrier still moves the body to a thing (erring half the time), but never
+touches. At the beat the carrier would touch, the being's own choice is what happens (any of its five acts). If it does
+not choose `do`, the carrier with chance .5 gives up and goes for another thing. So every touch in a carried life is its
+own decision with its own consequence (research: decision authority, not locomotion, is what makes experience one's own;
+parents lower difficulty, they do not decide; handover from the last beat first).
+**Run:** from core_a3c_128_2801{1,2}.pt, `--phase b`, 1,500 updates, n 256, carried .5, err .5, split; seeds 28031 / 28032, tag c.
+**Gate G1.5 (both lineages, in split-carried read lives, told Carry and Turns):** touches made by its own `do` >= 4 a life
+(a full carrier makes ~8 with erring) AND due share of those touches >= .75 (the carrier offers due and wrong equally:
+chance .50). Reported: own lives (G2 numbers) - not expected to move yet; next stage hands over the last k beats (k = 2, 4...).
+
+### Probe (2026-12-10, while S5-C runs): its wish to touch follows its need; its moving does not follow the carrier
+Same being (a3c 28011), choice by foretold next-beat felt at the beat the carrier is about to touch a DUE thing:
+carrier never errs (store stays high): `do` .23 overall, .92 on the first touch of the life, .08 on empty beats;
+carrier errs half the time (store lower): `do` .75 overall, .93 first touch, .28 on empty beats. whole() is concave, so a
+fed body gains little from a touch - and its foretelling and choice carry that: it wants when in need (nobody wrote it).
+Agreement of its chosen act with the carrier's act 1-16 beats before a touch: .13-.37 (the carrier goes forward .46):
+no approach in its choice yet. Handover from the end (S5-C now, then k = 2, 4, ...) is what builds it, beat by beat.
+
+### S5-C result (2026-12-10 14:36): G1.5 NOT MET - it already decided as well before the run as after it
+Split-carried read lives, its own decisions at the beat of touching (28031 / 28032), update 0 -> 1,500:
+Carry due/wrong a life 3.05/.59 -> 3.45/1.34 and 3.33/.57 -> 3.40/.49 (share .84 -> .72, .85 -> .87); Turns share
+.54 -> .53, .77 -> .86; alive in those lives .64 -> .49, .66 -> .69 (ceiling .88; store .39-.48, so not satiety).
+Bar: >= 4 own touches a life with due share >= .75 - missed on the count everywhere, on the share in lineage 28031.
+Own lives unchanged at the floor (due .13-.15 a life). 1,500 updates of deciding for itself at the last beat taught nothing.
+- developer gave: the decision at the beat of touching. - being got: nothing it did not have. - carried: no.
+**Why (not more of the same):** in this phase it always takes its single best-looking act, so acts it does not take are never
+lived and their worth is never learnt (the builder's risk 6; the research's "argmax starves untaken acts"; on the bench the
+clumsy first phase came before this). And the carrier makes every movement, so it never lives the result of its own moving.
+
+### S5-D registered (before the run): its own beats inside carried lives, chosen as sharply as it foretells
+**One structural change (`--mix .3`):** (i) in carried lives each room beat is its own with chance .3 (any of its five acts
+happens; the carrier takes up again from wherever that leaves the body); (ii) while growing, its own choices - there, at the
+beat of touching, and in its own lives - are drawn from the same sum (felt next beat + far) divided by the far head's own
+running rms miss: sharp where it foretells well, loose where it does not (the bench's precision; no fixed randomness).
+Reads stay by the best act. Experience now contains its own moves with their consequences, not tied to what the carrier knows.
+**Run:** from core_a3c_128_2801{1,2}.pt, `--phase b`, 2,000 updates, n 256, carried .5, err .5, split, mix .3; seeds
+28041 / 28042, tag d.
+**Gates (both lineages):** G2 as registered (own lives, best act: >= 1.0 due touches a life, due share >= .60), and the
+agreement of its best act with the carrier's act 1-2 beats before a touch above the carrier's base rate of going forward (.46).
+**Cut rule:** if at 1,000 own-life due touches are below .30 in both, stop.
+
+### S5-D cut (2026-12-10 ~15:45, stopped by me near update 950; last read at 750): NOT MET, own lives falling
+Own lives by best act, due touches a life: .07 / .15 at the start -> .04 / .05 at 750 (cut rule: below .30 at 1,000).
+Split-carried lives rose a little (Carry due 1.5 -> 1.9 / 2.2). Stopped ~50 updates before the registered read point because
+the verdict could not change; said here plainly.
+**Why mixing cannot teach it (structural):** while a competent carrier takes up again, any single act of its own changes the
+outcome by a beat or two - a few percent of the value, buried under the spread between lives. No signal that "what I do
+matters" (the research note's bound on the action gap, now seen).
+- developer gave: its own beats inside carried lives. - being got: nothing in its own lives. - carried: no.
+
+### S5-E registered (before the run): reach before travel - lives that begin near what feeds it, no carrier at all
+**Research (development):** infants act within reach months before they travel to far goals; the room asked for travel first.
+**Price (no learning; Carry; due / wrong touches a life):** start level 0 (within reach, facing): random acts 1.03 / .40;
+a3c beings by best act .63-1.02 / .10-.16 (it touches the right thing itself, and little else). Level 2 (1.6 cells, +-30
+deg): random .80 / .37; beings .38-.79. Level 3 (2.6 cells, +-60 deg): random .37 / .36; beings .01-.09 - worse than random:
+turning to it and going is exactly what is missing. Level 4 (4 cells, any heading): random .07; free start: random .13,
+beings .05-.08. Oracle ~10. At level 3 acting anyhow still reaches it in a third of lives - there is a signal to learn from.
+**One change in the world, none in the being's rule:** `--near` (where the body stands and faces at the start, levels
+(.9, 0) (1.6, 0) (1.6, 30) (2.6, 60) (4.0, 180) then free; it moves a level on when its own lives touch what is due once a
+life on average over the last 50 updates); `--carried 0` - nobody moves its body; `--sample` - while growing it chooses by the
+same sum as sharply as its far foretelling is good (the bench's precision). Things still jump elsewhere after a touch.
+**Run:** from core_a3c_128_2801{1,2}.pt, `--phase b`, 2,500 updates, n 256, streams; seeds 28051 / 28052, tag e.
+**Gates (both lineages):** (1) it passes level 3 (reaches level 4 or beyond) by 2,500; (2) read by best act from a level-3
+start: >= 1.0 due touches a life with wrong <= .30 (random: .37 / .36); (3) reported, the real aim: G2 from the free start.
+**Cut rule:** if at 1,250 a lineage is still at level 3 with fewer than .5 due touches a life in its growing lives, stop it.
+
+### S5-E result (2026-12-10 16:59): NOT MET - nothing learnt in 2,300 updates at level 3
+Both lineages reached level 3 (2.6 cells, +-60 deg) by update 160-176 and stayed: growing lives due .41-.43 a life from 500 to
+2,500 (random acts .37). Read by best act it is worse than before even from within reach (level 0: .32 / .20; a3c had .63 /
+1.02). Free start unchanged at the floor. Gates (1) and (2) missed.
+- developer gave: lives that begin near; its own acts only; precision-drawn choice. - being got: nothing. - carried: no.
+**Fourth miss on doing in the room (S5-B, C, D, E), and this one had the experience (a third of lives touch by accident,
+~200k such lives). So it is not the experience now; it is how the far head learns and how choice sharpens:**
+1. The far head learns the faded sum of what in fact followed. After a clumsy being, clumsiness follows: a good first move
+   rarely gets finished, so every act is followed by nearly the same sum and the difference drowns in the spread of lives.
+2. "As sharp as it foretells well" never sharpens: the miss of a noisy many-beat sum does not fall, so its choices stay loose,
+   so the sums stay the same. On the bench outcomes came at once and this did not show.
+
+### S5-F registered (before the run): the far head learns what follows IF it then does what it foretells is best
+**One change in the learning rule of the far head (`--boot`), central, nothing added:** its target is no longer the faded sum
+that happened to follow, but .97 x the best of (felt next beat + far) that it itself foretells at the following beat (no
+gradient through that; zero beyond death or the life's end). Worth then spreads back beat by beat from where a touch is
+foretold, even while it still lives clumsily. Its only reward is still the change of its own wholeness (founder 11-22:
+value learning allowed only with its own wholeness change). The sharpness of choice is still its own miss on this target -
+a miss that can fall. **Recorded plainly: this is the learning rule known as Q-learning, applied to the far head only; the
+state is still shaped by foretelling alone.**
+**Run:** as S5-E (`--near --carried 0 --sample`) plus `--boot`, from core_a3c_128_2801{1,2}.pt, 2,500 updates, n 256,
+seeds 28061 / 28062, tag f. **Gates and cut rule: exactly S5-E's.**
+
+### S5-F stopped by me near update 900 (last read 750), superseded - not a registered verdict
+At 750 both lineages were at level 3 with growing lives due .44 (random .37) though the far head's miss had fallen
+(1.0 -> .016 - .020). I stopped it before the registered cut point because the probes below changed the question.
+
+### Probes (no change to the being; 2026-12-10 evening): where the wall is, and the first DOING in the room
+1. **Where the due thing is, read from the state (a3c 28012, random-act lives):** linear read of left/right (sin bearing)
+   R2 .14-.15 (raw senses .16) - I first took this as "the state does not hold it". A small-net probe gives R2 **.81** over
+   all beats (.93 when in view; senses alone .42; senses + true banner colour .55): the state holds where the matching thing
+   is, also when it is out of sight - not in a linear form. Representation is not the wall. (My first reading was wrong.)
+2. **A value reader on the frozen state (diagnostic; `scratchpad/s5/fqi.py`):** 700k beats of random-act lives from near
+   starts, the being's state frozen, a reader of the state alone (128 -> 64 tanh -> 5 acts) taught by its own wholeness
+   change with the lean-on-its-own-best target, 6,000 passes over mini-batches of those beats. Then living by the reader's
+   best act (due / wrong touches a life; random in brackets):
+   level 0: 1.55 / .27 (1.09 / .41); level 2: 1.49 / .28 (.81 / .39); **level 3: .98 / .24 (.32 / .36)**;
+   level 4: .40 / .24 (.07 / .28); **free start: .47 / .26 (.13 / .25)**, alive .05-.15.
+   A larger reader (256 x 2) did worse (.22 at level 3) - size is not it.
+   **It goes to the right thing and touches it, by its own choice, on a state grown by foretelling alone** - 3x random at
+   level 3, 3.6x from the free start, with fewer wrong touches. First positive reading of the fork. Not a gate: one
+   lineage, frozen state, stored beats gone over many times; G2 (1.0 a life from the free start) not reached.
+**What S5-B..F lacked:** not experience, not representation, not head size - passes. One step of learning per batch of
+lives against thousands here.
+
+### S5-G registered (before the run): the far head goes over the lives just lived several times - nothing stored
+`--farsteps 8`: after each batch of lives, the far head alone makes 8 more passes over those same lives toward the target it
+foretold before the passes (state untouched; the lives are then gone). Else exactly S5-F (`--near --carried 0 --sample
+--boot`). From core_a3c_128_2801{1,2}.pt, 1,500 updates, n 256, seeds 28071 / 28072, tag g.
+**Gates (both lineages), as S5-E:** (1) passes level 3 by the end; (2) by best act from a level-3 start: >= 1.0 due touches a
+life with wrong <= .30; (3) reported: G2 from the free start. **Cut:** at 750 still level 3 with growing lives < .5 due.
+
+### S5-G result (2026-12-10 18:41): gate 1 met, gate 2 not - and doing has begun inside the being, nothing stored, nobody carrying
+| | 28071 | 28072 | bar / floor |
+|---|---|---|---|
+| passes level 3 (2.6 cells, +-60 deg) | yes, update 1,467 | yes, update 948 | met |
+| level-3 start, best act: due / wrong a life | .89 / .53 | 1.42 / .46 | >= 1.0 / <= .30 - missed |
+| free start, best act, Carry: due / wrong | .43 / .46 | .79 / .44 (.87 at 1,250) | floor .13; G2 1.0, share .60 |
+| free start, Turns: due / wrong | .42 / .65 | .68 / .58 | |
+| free start alive | .04 | .12 | was .00; oracle .88 |
+S5-B..F never left the floor; with the far head going over the lives just lived (8 passes) and leaning on its own best
+foretelling, both lineages leave it within 250 updates and climb the ladder. It turns to a thing and goes to it by its
+own choice. What is not there: choosing among things - wrong touches rose to .45-.65 a life (before: .1-.2); it goes to
+things and touches them, due or not, more than it should. Registered verdict: NOT MET (gate 2).
+- developer gave: near starts; passes over the lives just lived; the lean-on-its-best target. - being got: going to things.
+- carried: to the free start in part (3-6x the floor).
+**S5-G2 registered:** grow on from core_g_128_2807{1,2}.pt, identical flags, 3,000 updates, seeds 28081 / 28082, tag g2
+(the ladder restarts at level 0 and is climbed again). **Gates (both):** G2 from the free start in Carry and Turns
+(>= 1.0 due touches a life, due share >= .60); level-3 start: wrong <= .30 with due >= 1.0. Reported: alive.
+**Cut:** at 1,500, free-start Carry due below .60 in both -> stop and look at why wrong things are touched.
+
+### S5-G2 result (2026-12-10 20:44): NOT MET, narrowly - it lives by itself in the room now
+Free start, best act, at 3,000 (28081 / 28082): Carry due/wrong 1.11/.54 and .97/.31 (28082 was 1.02-1.23 at the three reads
+before); Turns .53/.77 and .92/.52 (1.00-1.03 before); alive .20 / .16 (was .00; oracle .88). Level-3 start: 1.58/.55 and
+1.76/.34 (bar wrong <= .30). 28082 climbed the whole ladder to the free start (update 2,835); 28081 stays at level 4.
+Bars missed: Turns in 28081; the wrong-touch bar in both; 28082's last read .97 < 1.0. Reads move by about +-.15.
+Yesterday morning: .07-.15 due touches a life. Now ~1.0: eight times what acting anyhow gives.
+- developer gave: more of the same growth. - being got: a life it partly keeps by itself (16-20% alive at the end).
+- carried: Carry in both lineages; the ordered job in one.
+**S5-G3 registered:** grow on from core_g2_128_2808{1,2}.pt, identical flags, 3,000 updates, seeds 28091 / 28092, tag g3.
+Gates as S5-G2, read at the end on n = 4,096 lives x 2 seeds (reads have moved +-.15 at n = 1,024). An independent
+re-read of "it approaches and touches the right thing by itself" on the g2 beings is ordered now (code and beings only).
+
+### S5-G2 result (2026-12-10 20:42; the runs outlived a restart of my session): NOT MET, close, still rising
+Free start, best act (28081 / 28082), update 0 -> 3,000: Carry due .43 -> 1.11 and .79 -> .97 a life (wrong .54 / .31);
+Turns .42 -> .53 (wrong .77) and .68 -> .92 (wrong .52); alive .04 -> .20 and .12 -> .16 (Turns .03 / .12). Random floor: due
+.13, alive .00; oracle 10, .88. Lineage 28082 climbed the whole ladder to the free start (level 5 at update 2,835);
+28081 stayed at level 4. Level-3 start: due 1.58 / 1.76, wrong .55 / .34 (bar: wrong <= .30).
+Gates: G2 needs >= 1.0 due with share >= .60 in Carry AND Turns in both - met in Carry by 28081 (1.11, .67), missed by a
+hair by 28082 (.97, .76); Turns missed by both (.53; .92). Wrong touches still too many in 28081.
+- developer gave: more of the same growth. - being got: from the free start it now finds and touches a due thing about once
+  a life and a fifth of its lives last to the end (none did). - carried: the same being, 7-8x the floor.
+**S5-G3 registered:** grow on from core_g2_128_2808{1,2}.pt, identical flags, 4,000 updates, seeds 28091 / 28092, tag g3.
+Gates unchanged (G2 in Carry and Turns, both; level-3 start wrong <= .30). Cut: at 2,000, if free-start Carry due has not
+risen above 1.2 in either lineage, stop - growth alone has levelled and the wrong touches need their own look.
+
+### Independent re-read of the g2 beings (2026-12-10; own code, fresh seeds 61301-61304, 8,192 lives a world): HOLDS, NARROWED
+| free start, best act | due / life | wrong / life | due share | alive |
+|---|---|---|---|---|
+| 28081 Carry | 1.03 +- .03 | .52 | .66 | .18 |
+| 28082 Carry | .97 +- .02 | .33 | .75 | .16 |
+| 28081 Turns | .53 | .76 | .41 | .04 |
+| 28082 Turns | .91 | .52 | .64 | .12 |
+| random / best of 11 blind policies | .13 / .17 | .28 / .31 | .32 | .002-.006 |
+| nearest presser (reads world state) / oracle | 1.91 / 10.2 | 3.54 / 0 | .35 / 1 | .09 / .90 |
+- Read path clean: no near start, no carrier, no world state, no sampling. No behaviour rule found.
+- It IS approach, and selective: before a due touch distance 3.0-3.2 -> 1.2 cells, bearing 50 -> 15 deg over 20 beats; its
+  turns take the due thing's side 77-80% when in view (52-53% out of view); it closes on a due thing in view (-.76 / -.66
+  cells in 10 beats) more than on a not-due one (-.29 / -.15); it presses a due thing in reach 13-23% of beats, a not-due 4-6%.
+- **It uses what it was told:** banner blanked -> due share falls to chance (.35 / .32); banner in the harming kind's colour
+  -> harming touches rise .21 / .14 -> .60, due falls to .17 / .11, alive to .01. In Turns only 28082 uses it (halves
+  swapped: share .64 -> .19; 28081 .41 -> .33).
+- Not there: the ordered job in 28081; staying alive in Turns (4% / 12%); search (60% of acts are turns, no memory of
+  direction once the thing is out of view - at odds with my nonlinear probe .81, to be looked at); avoiding wrong things
+  (.3-.8 a life); it presses a due thing in reach only once for 4-8 beats of standing there.
+- Weakest point: "about once a life" is a skewed mean - 45-48% of lives never touch a due thing, ~20% touch three or more
+  (the survivors). 28081 never grew from the free start (stayed at level 4).
+- Correction owed: the docstring of tools/s5_room_core.py says nothing is learnt from reward; in phase b the far head IS
+  learnt from the foretold change of its own wholeness (bootstrapped, Q-learning form). To be fixed in the file.
+**Verdict recorded: in Carry, both lineages approach and touch what they were told feeds them, by their own choice, from the
+free start (S5 doing, narrowed form). The registered gate G2 as a whole (Carry and Turns, both lineages) is NOT met.**
+
+### Founder 2026-12-10 (relayed, then corrected by him): do not raise it in one condition
+Raising the being in only one experimental condition can cost it the chance to grow in general. Vary conditions DURING
+growth (a held-out test shows narrowness, it does not prevent it); book progress by how general it is ("kept growing across
+X, Y, Z with the same being" over "met in X"); mind the opportunity cost of polishing one setup. A soundness card
+(calibration, agency, updating; `tools/s5_mind_card.py`, being built) is only a tool for spotting narrowing.
+**This applies to S5-G / G2 / G3: one room, one body, one drain, polished three times.** S5-G3 is left to end and is booked
+only as the one-condition baseline; no further polishing.
+
+### Baseline across conditions (no learning; `tools/s5_conditions.py`; being g2 28082 grown in ONE condition; n 512, 1 seed)
+Conditions: room 7 / 9 / 11 cells, view x.75 / 1 / 1.33, a turn of 20 / 30 / 45 deg, drain .004 / .006 / .008, two mixed, and two
+never to be lived in growth (between: 8, 1.15, 37, .007; beyond: 13, .6, 60, .009). (og3_room's start position now follows
+the room size; identical at 9.) Carry due touches a life (x that condition's random floor): home 1.10 (7.7x), small 1.17,
+large .75, narrow .77, wide .96, small turn 1.03, **big turn .55**, slow drain .95 (alive .50), fast drain 1.04,
+**mixed_a (large, narrow, big turn, fast) .36**, mixed_b 1.05, HELD between 1.11, **HELD beyond .13**. Turns similar
+(.61-1.15; beyond .16). By ">= 3x the floor and due share >= .60": 23 of 26 conditions.
+Its going-to-things is not a trick of one room: it carries to other sizes, views, gaits and drains it never lived. Weak:
+big turns, large rooms, several hard things at once, far beyond.
+
+### S5-H registered (before the run): the same being grows on while its conditions change from batch to batch
+`--vary`: each batch of lives draws room size, width of view, turn size and drain from the sets above (81 combinations);
+the body starts anywhere on the floor (then the near-start ladder as before). Else exactly S5-G's flags.
+From core_g3_128_2809{1,2}.pt (the beings as they are when S5-G3 ends), 3,000 updates, n 256, seeds 28101 / 28102, tag h.
+**Read (`tools/s5_conditions`, n 2,048 x 2 seeds, before = the g3 beings, after = the h beings), booked by generality:**
+(1) the number of the 26 conditions with due >= .80 a life and due share >= .60 rises in both lineages;
+(2) nothing lost at home: home Carry due >= .90 x before;
+(3) the weak ones move: big turn, large and mixed_a each >= 1.3 x before in both;
+(4) reported: the two never-lived conditions (between, beyond), alive everywhere.
+
+### Dark-room probe (founder's aside 2026-12-10, Friston-Thornton-Clark 2012; observe only, g2 beings, Carry, free start)
+| drain a beat | alive | store at end | due / wrong touches | path (cells a life) | forward share of acts (last third) |
+|---|---|---|---|---|---|
+| .006 (grown in) | .17 / .21 | .06 / .08 | 1.08 / .37 and 1.20 / .59 | 3.4 / 5.6 | .07 / .13 |
+| .002 | .95 / .90 | .32 / .29 | .73 / .17 and .63 / .31 | 2.2 / 5.0 | .03 / .05 |
+| 0 (a body with nothing to lack) | 1.00 | .57 / .52 | .25 / .02 and .06 / .02 | .8 / 2.7 | .00 / .01 |
+**A dark room of the first kind forms:** with a body that does not drain it hardly moves (under a cell, or 2.7) and stops going
+forward altogether, though its store is only half full and a touch would still raise its wholeness. It goes when lack presses,
+not otherwise - the room core has the first bedrock only (no pull toward what it cannot yet foretell). Even in the world it
+grew in it travels only 3-6 cells a life and half its acts are turns. Not a fault to patch with a penalty (founder: the remedy
+is the world - a draining body, changing conditions, open-endedness - and, where the founder allows it, the second bedrock).
+Booked as an observation for the stage after S5-H.
+
+### Founder's memo 2026-12-10 (relayed): self-kept goals - the stage after the J line (assigned tasks)
+The moment to aim for: acting for reward widens into keeping the conditions under which it can go on existing, learning and
+acting; with needs met it carries on a task nobody assigned because of its own experience, and stops when the reason is gone.
+Needs a coupled body (lack = can do less), a self found in its world model without a label (perturbing it breaks body
+relearning, own-effect telling and preparing together), and self-formed goals that persist while sated and change on evidence.
+Five scenes (supply changes later; body changes; outcome regardless of action; goal invalidated; self representation
+perturbed) in three world kinds (stable, random, learnably changing). Guard rails: never write "preserve future capacity" as an
+objective (it must come out of wholeness over a life); own effect alone already failed (DV2); compare on one being by removal
+or replay-link. Read: rest vs dark room - does it come back out when conditions change. Booked in ROADMAP_1210 as a stage;
+to be priced before any registration. (The source paper stays in private documents.)
+
+### Note (2026-12-10 ~22:30): S5-G3 ran twice on the same seeds and files
+A second pair with `--updates 4000` (not registered, started 8 s before mine - most likely by a session forked from this one)
+wrote the same g3 log and model paths. Stopped at the founder's word. The g3 log rows written before the stop mix both runs
+and are not used; the registered 3,000-update pair goes on alone and writes the final models. S5-G3 is booked only as the
+one-condition baseline (founder 12-10), from the fresh across-conditions read that follows it.

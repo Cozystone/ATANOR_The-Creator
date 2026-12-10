@@ -1,0 +1,113 @@
+{
+ "surprise": {
+  "shares_by_quarter": [
+   {
+    "dark": 0.02,
+    "noise": 0.91,
+    "easy": 0.02,
+    "hard": 0.02,
+    "drift": 0.02
+   },
+   {
+    "dark": 0.02,
+    "noise": 0.92,
+    "easy": 0.02,
+    "hard": 0.02,
+    "drift": 0.02
+   },
+   {
+    "dark": 0.02,
+    "noise": 0.92,
+    "easy": 0.02,
+    "hard": 0.02,
+    "drift": 0.02
+   },
+   {
+    "dark": 0.02,
+    "noise": 0.91,
+    "easy": 0.02,
+    "hard": 0.02,
+    "drift": 0.02
+   }
+  ],
+  "final_miss": {
+   "easy": 0.0,
+   "hard": 0.0021,
+   "drift": 0.0
+  }
+ },
+ "calm": {
+  "shares_by_quarter": [
+   {
+    "dark": 0.45,
+    "noise": 0.02,
+    "easy": 0.24,
+    "hard": 0.08,
+    "drift": 0.2
+   },
+   {
+    "dark": 0.25,
+    "noise": 0.02,
+    "easy": 0.24,
+    "hard": 0.24,
+    "drift": 0.25
+   },
+   {
+    "dark": 0.25,
+    "noise": 0.02,
+    "easy": 0.25,
+    "hard": 0.24,
+    "drift": 0.25
+   },
+   {
+    "dark": 0.25,
+    "noise": 0.02,
+    "easy": 0.24,
+    "hard": 0.25,
+    "drift": 0.24
+   }
+  ],
+  "final_miss": {
+   "easy": 0.0,
+   "hard": 0.0,
+   "drift": 0.0
+  }
+ },
+ "progress": {
+  "shares_by_quarter": [
+   {
+    "dark": 0.22,
+    "noise": 0.09,
+    "easy": 0.23,
+    "hard": 0.23,
+    "drift": 0.22
+   },
+   {
+    "dark": 0.23,
+    "noise": 0.08,
+    "easy": 0.23,
+    "hard": 0.22,
+    "drift": 0.23
+   },
+   {
+    "dark": 0.23,
+    "noise": 0.1,
+    "easy": 0.22,
+    "hard": 0.23,
+    "drift": 0.23
+   },
+   {
+    "dark": 0.23,
+    "noise": 0.08,
+    "easy": 0.23,
+    "hard": 0.23,
+    "drift": 0.24
+   }
+  ],
+  "final_miss": {
+   "easy": 0.0,
+   "hard": 0.0,
+   "drift": 0.0
+  }
+ }
+}

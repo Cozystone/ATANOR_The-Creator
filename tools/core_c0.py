@@ -33,6 +33,8 @@ BOTH = False
 FARDET = False
 ONE = False
 SURP = 0.
+KEEP = 0.                                                                         # C17: two speeds in the same weights - a slow self trails the fast one (decay KEEP); the fast self must keep what the slow self's state holds readable
+SLOW = None
 BLINK = 0.                                                                        # C14: its senses blank for 1-3 beats now and then (channels 0:15; its body - felt, store, last act - is always felt); it still foretells the real next input
 AHEAD = 0                                                                         # C12: it foretells what it will feel over the next AHEAD beats from its state and its act now (shapes its state)
 
@@ -104,6 +106,18 @@ class Life:
         s.store = s.store.clamp(0, 1); s.t += 1; return whole(s.store) - w0
 
 
+class Tape:
+    """C16: remembered lives (a fixed number of them): what it took in, what it did, what it felt - lived again for learning only."""
+    def __init__(s, rec, idx):
+        s.x = torch.stack(rec["x"])[:, idx]; s.tape_a = torch.stack(rec["a"])[:, idx]; s.r = torch.stack(rec["r"])[:, idx]; s.n = len(idx); s.t = 0
+
+    def see(s, felt, last):
+        return s.x[s.t]
+
+    def step(s, a):
+        r = s.r[s.t]; s.t += 1; return r
+
+
 class Core(nn.Module):
     def __init__(s, hid):
         super().__init__(); s.hid = hid; s.cell = nn.GRUCell(20, hid); s.pol = nn.Linear(hid, 3); s.val = nn.Linear(hid, 1); s.pre = nn.Sequential(nn.Linear(hid + 3, 64), nn.Tanh(), nn.Linear(64, 20)); s.register_buffer('msq', torch.tensor(1.))
@@ -163,13 +177,18 @@ def run(net, R, learn=False, opt=None, gen=None):
     n = R.n; h = torch.zeros(n, net.hid, device=DEV); felt = torch.zeros(n, device=DEV); last = torch.zeros(n, 3, device=DEV); lps, vs, rs, ents = [], [], [], []
     xs, hs = [], []; st = {}
     for t in range(T):
-        x = R.see(felt, last); x = adapt(x, st) if ADAPT else x; xin = x
+        x0 = R.see(felt, last); x = adapt(x0, st) if ADAPT else x0; xin = x
         if BLINK and learn:
             if t == 0:
                 bl = torch.zeros(n, dtype=torch.long, device=DEV)
             bl = torch.where((bl == 0) & (torch.rand(n, device=DEV) < BLINK), torch.randint(1, 4, (n,), device=DEV) + 1, bl); bl = (bl - 1).clamp(min=0)
             xin = x.clone(); xin[bl > 0, :15] = 0.
         h, lg, v = net(xin, h)
+        if KEEP and learn:
+            with torch.no_grad():
+                if t == 0:
+                    hsl = torch.zeros(n, net.hid, device=DEV); hsls = []
+                hsl = SLOW.cell(xin, hsl); hsls.append(hsl)
         if IMAGINE:                                                                     # C0e: no learnt policy - for each act it could take, the feeling it foretells; whole() judges (felt = change of whole x 10)
             lg = torch.stack([net.pre(torch.cat([h, F.one_hot(torch.full((n,), k, device=DEV), 3).float()], 1))[:, 15] for k in range(3)], 1).detach()
             if PRECISION:                                                               # C0f: how sharply it chooses = how well it has been foretelling its own feeling (no fixed number)
@@ -177,7 +196,11 @@ def run(net, R, learn=False, opt=None, gen=None):
             if LONG:                                                                    # C4: it chooses by the feeling it foretells over the time ahead (its own felt, summed with fading), not over one beat
                 lg = torch.stack([net.far(torch.cat([h, F.one_hot(torch.full((n,), k, device=DEV), 3).float()], 1))[:, 0] for k in range(3)], 1).detach() / net.msq2.sqrt().clamp(min=1e-3) + (lg if BOTH else 0.) if not ONE else lg * net.msq.sqrt().clamp(min=1e-3) + torch.stack([net.far(torch.cat([h, F.one_hot(torch.full((n,), k, device=DEV), 3).float()], 1))[:, 0] for k in range(3)], 1).detach()   # C6 (ONE): the two are one quantity - the feeling next beat plus the feeling beyond it; C4b: the next beat and what lies beyond it, each counted as far as it has been foretold well
         d = torch.distributions.Categorical(logits=lg); a = lg.argmax(1) if ONE else d.sample() if learn else torch.multinomial(torch.softmax(lg, 1), 1, generator=gen)[:, 0]   # C6: it takes the act it foretells best - no sharpness number at all
+        if hasattr(R, "tape_a"):                                                        # C16: a remembered life is lived again as it was - the act is the one it took then
+            a = R.tape_a[t]
         r = R.step(a); felt = r * 10; last = F.one_hot(a, 3).float()
+        if getattr(R, "rec", None) is not None:
+            R.rec["x"].append(x0.clone()); R.rec["a"].append(a.clone()); R.rec["r"].append(r.clone())
         if learn:
             lps.append(d.log_prob(a)); vs.append(v); rs.append(r * 10); ents.append(d.entropy()); xs.append(x); hs.append(torch.cat([h, last], 1))
     if learn:
@@ -191,6 +214,8 @@ def run(net, R, learn=False, opt=None, gen=None):
             with torch.no_grad():
                 net.msq.mul_(.99).add_(.01 * ((net.pre(torch.stack(hs[:-1]))[..., 15] - torch.stack(xs[1:])[..., 15]) ** 2).mean())
             loss = loss + FORETELL * ((net.pre(torch.stack(hs[:-1])) - torch.stack(xs[1:])) ** 2).mean()
+        if KEEP:                                                                        # what the slow self's state holds at each beat must stay linearly readable from the fast self's state (each unit over its own spread)
+            tgk = torch.stack(hsls); loss = loss + (((net.keep(torch.stack([q[:, :net.hid] for q in hs])) - tgk) ** 2) / tgk.var((0, 1)).clamp(min=1e-4)).mean()
         if AHEAD:                                                                       # C12: felt at t, t+1, ..., t+AHEAD-1 after acting at t - the gradient reaches the cell
             rp = torch.cat([rs, torch.zeros(AHEAD, n, device=DEV)]); tg = torch.stack([rp[k:k + T] for k in range(AHEAD)], -1)
             loss = loss + ((net.ahd(torch.stack(hs)) - tg) ** 2).mean()
@@ -207,6 +232,10 @@ def run(net, R, learn=False, opt=None, gen=None):
                 net.msq2.mul_(.99).add_(.01 * ((fr - ahead) ** 2).mean())
             loss = loss + ((fr - ahead) ** 2).mean()
         opt.zero_grad(); loss.backward(); nn.utils.clip_grad_norm_(net.parameters(), 1.); opt.step()
+        if KEEP:
+            with torch.no_grad():
+                for ps, pf in zip(SLOW.parameters(), net.parameters()):
+                    ps.mul_(KEEP).add_((1 - KEEP) * pf)
     return R
 
 
@@ -222,7 +251,7 @@ def read(net, n=4096, seed=27391):
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("--hid", type=int, default=64); ap.add_argument("--updates", type=int, default=4000); ap.add_argument("--seed", type=int, default=27301); ap.add_argument("--n", type=int, default=1024); ap.add_argument("--mem", action="store_true"); ap.add_argument("--foretell", type=float, default=0.); ap.add_argument("--imagine", action="store_true"); ap.add_argument("--precision", action="store_true"); ap.add_argument("--varied", action="store_true"); ap.add_argument("--compare", action="store_true"); ap.add_argument("--masked", action="store_true"); ap.add_argument("--adapt", default=""); ap.add_argument("--long", type=float, default=0.); ap.add_argument("--both", action="store_true"); ap.add_argument("--fardet", action="store_true"); ap.add_argument("--one", action="store_true"); ap.add_argument("--mislead", type=float, default=0.); ap.add_argument("--noask", type=float, default=0.); ap.add_argument("--surp", type=float, default=0.); ap.add_argument("--late", type=float, default=0.); ap.add_argument("--quiet", type=float, default=0.); ap.add_argument("--lag", type=float, default=0.); ap.add_argument("--ahead", type=int, default=0); ap.add_argument("--brief", type=float, default=0.); ap.add_argument("--blink", type=float, default=0.); ap.add_argument("--chrono", action="store_true"); ap.add_argument("--freeze", action="store_true"); ap.add_argument("--src", default=""); ap.add_argument("--tag", default="")
+    ap = argparse.ArgumentParser(); ap.add_argument("--hid", type=int, default=64); ap.add_argument("--updates", type=int, default=4000); ap.add_argument("--seed", type=int, default=27301); ap.add_argument("--n", type=int, default=1024); ap.add_argument("--mem", action="store_true"); ap.add_argument("--foretell", type=float, default=0.); ap.add_argument("--imagine", action="store_true"); ap.add_argument("--precision", action="store_true"); ap.add_argument("--varied", action="store_true"); ap.add_argument("--compare", action="store_true"); ap.add_argument("--masked", action="store_true"); ap.add_argument("--adapt", default=""); ap.add_argument("--long", type=float, default=0.); ap.add_argument("--both", action="store_true"); ap.add_argument("--fardet", action="store_true"); ap.add_argument("--one", action="store_true"); ap.add_argument("--mislead", type=float, default=0.); ap.add_argument("--noask", type=float, default=0.); ap.add_argument("--surp", type=float, default=0.); ap.add_argument("--late", type=float, default=0.); ap.add_argument("--quiet", type=float, default=0.); ap.add_argument("--lag", type=float, default=0.); ap.add_argument("--ahead", type=int, default=0); ap.add_argument("--brief", type=float, default=0.); ap.add_argument("--blink", type=float, default=0.); ap.add_argument("--chrono", action="store_true"); ap.add_argument("--freeze", action="store_true"); ap.add_argument("--replay", type=int, default=0); ap.add_argument("--keep", type=float, default=0.); ap.add_argument("--src", default=""); ap.add_argument("--tag", default="")
     a = ap.parse_args(); assert not 90000 <= a.seed <= 99999; FORETELL = a.foretell; IMAGINE = a.imagine; PRECISION = a.precision; COLMODE = "varied" if a.varied else "plain"; MASKED = a.masked; ADAPT = a.adapt or False; LONG = a.long; BOTH = a.both; FARDET = a.fardet; ONE = a.one; SURP = a.surp; torch.manual_seed(a.seed); g = torch.Generator(device=DEV).manual_seed(a.seed); net = (CoreC(a.hid) if a.compare else CoreM(a.hid) if a.mem else Core(a.hid)).to(DEV); tag = ("c4b" if a.both else "c4") if a.long else "c3" if a.adapt else ("c2b" if a.masked else "c2") if a.compare else ("c1" + ("m" if a.mem else "") + ("v" if a.varied else "")) if (a.precision and (a.mem or a.varied)) else "c0f" if a.precision else "c0e" if a.imagine else ("c0d" if a.mem else "c0c") if a.foretell else ("c0b" if a.mem else "c0"); tag = a.tag or tag
     AHEAD = a.ahead; BLINK = a.blink
     if AHEAD:
@@ -232,13 +261,28 @@ if __name__ == "__main__":
             tau = torch.exp(torch.rand(a.hid, generator=g, device=DEV) * math.log(48.)).clamp(min=1.05); net.cell.bias_hh[a.hid:2 * a.hid] = torch.log(tau - 1.); net.cell.bias_ih[a.hid:2 * a.hid] = 0.
     if a.src:                                                                          # grow on: the being that already lives (its far head, if it had none, starts new)
         net.load_state_dict(torch.load(OUT / a.src, map_location=DEV), strict=False)
+    if a.keep:
+        import copy
+        KEEP = a.keep; net.keep = nn.Linear(a.hid, a.hid).to(DEV)
+        with torch.no_grad():
+            net.keep.weight.copy_(torch.eye(a.hid)); net.keep.bias.zero_()
+        SLOW = copy.deepcopy(net)
+        for p_ in SLOW.parameters():
+            p_.requires_grad_(False)
     opt = torch.optim.Adam([p for k, p in net.named_parameters() if not (a.freeze and k.startswith('cell.'))], 1e-3)   # --freeze (diagnostic D2): the cell is left as it is; only the heads that read it learn
     W = sum(p.numel() for p in net.parameters()); log = open(OUT / f"{tag}_{a.hid}_{a.seed}.jsonl", "w"); t0 = time.time(); modes = ["shown"] * 5 + ["hidden"] * 2 + ["none"] * 3
+    tapes = []
+    if a.replay:                                                                       # C16: before the world changes, it lives a.replay lives of each kind in the world it comes from (no new condition) and keeps them
+        with torch.no_grad():
+            for md in ("shown", "hidden", "none"):
+                R = Life(a.replay, g, md, torch.rand(a.replay, generator=g, device=DEV) < .15); R.rec = dict(x=[], a=[], r=[]); run(net, R, gen=g); tapes.append(R.rec)
     for u in range(a.updates + 1):
         if u % 500 == 0:
             row = dict(hid=a.hid, weights=W, update=u, minutes=round((time.time() - t0) / 60, 1), **read(net)); log.write(json.dumps(row) + "\n"); log.flush(); print(json.dumps(row), flush=True)
         if u == a.updates:
             break
+        if tapes and u % 4 == 3:                                                        # one update in four is a remembered life lived again (its night inside its day)
+            run(net, Tape(tapes[(u // 4) % 3], torch.randint(0, a.replay, (a.replay,), generator=g, device=DEV)), learn=True, opt=opt); continue
         told = torch.rand(a.n, generator=g, device=DEV) < .15; R = Life(a.n, g, modes[u % 10], told)
         if a.mislead:                                                                   # C7: in some lives the other it watched worked the reversed job - what it saw is wrong for it
             m = torch.rand(a.n, generator=g, device=DEV) < a.mislead; R.two = torch.where(m[:, None], R.two.flip(1), R.two)
