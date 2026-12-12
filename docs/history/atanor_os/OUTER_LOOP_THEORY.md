@@ -7902,3 +7902,699 @@ For condition 3 proper the same life with what feeds CHANGING once in the life (
 feeds): the same script gives its ceiling then. Precedent noted from memory, to be checked before it is leaned on: a
 small recurrent net grown over many such lives learns within a life from what its acts brought (Wang et al. 2018;
 Harlow's learning sets) - the founder's 11-29 note.
+
+### Working rule fixed and new lineages registered (12-12 evening; founder: "권고대로 가. 계통도 늘려")
+
+**World first (from now, before any task is registered):** three reads - the ceiling (a script that knows the rule),
+the floors (simple strategies; a floor equal to the ceiling means the life separates nothing), and readability (is
+the answer a function of what it senses - the best read fitted on ALL its lives). No growth run without them.
+Road to completion: atanor_os/ROADMAP_1212.md (R0-R9).
+**Lineage B registered (the first of three; one run slot is kept for lineages from now):** a being from nothing, by
+the procedure as it stands today, in the consistent world (`S5_PRESSALL=1`): stage 1 = `--phase a --hid 128 --n 256
+--streams --asis 1 --updates 3000` (carried .5, as S5-A grew the first room beings), seed 28501; stage 2 = `--phase b`
+with ad0's flags and `--lev 0` (the ladder from the nearest start), all kinds of life at once, 6,000 updates, log 250.
+This is also a test of the procedure: the present lineage was grown in a dozen steps over three days, with jobs added
+one at a time and faults fixed on the way; whether one pass of today's procedure grows a being from nothing is not
+known. **Read at the end of stage 2, against f2newb at home (Carry 4.42 alive .82, Turns 3.90 alive .75):** Carry and
+Turns due >= .7 x and asking selective (untold >= .8, told <= .3) -> a second lineage exists, and every result booked
+on the first is re-read on it. Carry due under 1.0 with the ladder stuck -> the one-pass procedure does not grow a
+being; said, and the steps of the first lineage are then replayed in order (Carry, then Turns, then Ask). Between ->
+grown on by `--resume`, once. Early cut: stage 2 at 2,000 with the ladder still at level 0.
+
+**Lineage rule amended by the founder's word (12-12 evening):** "진화도 우연에서 발생해 생존한 애들이 번성하는 거니까
+새 과정 안 된다고 너무 확 틀지 말고." A lineage that fails is one draw, not a verdict on the procedure. So: the
+one-pass procedure is tried on three seeds (B 28501, C 28502, D 28503) before anything about it is changed; those
+that live are kept and grown on, those that do not are booked and left; the procedure is called failed only if none
+of three lives, and then it is changed by ONE step toward the first lineage's order (not replaced). How many of how
+many lived is reported every time - a survivor is never shown without the ones that did not survive.
+
+### Reading for the unclear roadmap steps, 1 of 3: R3 accumulation and steadiness (12-12; agent, abstracts checked where it says so, the rest from memory - to be verified before cited)
+
+**How brains do it:** rest replay is not a copy of the recent - rats replay the path run LESS recently and build
+sequences never run (Gupta et al. 2010), and preplay an arm seen but never walked (Olafsdottir et al. 2015): they
+rehearse exactly the states behaviour has stopped visiting. A well-practised act is copied into a second system that
+no longer hangs on a thin value margin (dorsolateral striatum, Yin, Knowlton & Balleine 2004). Synapses hold several
+timescales, fast ones learn and slow ones pull back (Benna & Fusi 2016).
+**Our swing has names:** policy oscillation / chattering (the weights settle while the greedy choice keeps flipping,
+Bertsekas 2011), policy churn (Schaul et al. 2022), missing corrective feedback - one's own lives do not correct the
+errors that matter (Kumar et al. 2020). The deadly triad and delusional bias do not apply (no bootstrapping here).
+With a guarantee: a soft, smooth choice converges where hard greedy does not (Perkins & Precup 2002); restarts into
+states wider than its own visits (Kakade & Langford 2002).
+**Candidates it gives, all without stored data:** (A1) a habit head trained toward the acts its valuing chose, with
+behaviour read from it; (A2) night rehearsal of unvisited states from its own world model ("had I not asked");
+(A3) soft choice at thin margins; (B1) weights with several timescales or online importance (Kaplanis et al. 2018,
+the closest small RL evidence); (B2) night self-distillation on dreamed inputs against last night's copy; (B3)
+selection among lineages with counts reported. Nothing was found that tests any of these in a recurrent agent this
+small with lived-sum targets and no replay.
+**Against what we already measured:** A2's first diagnostic exists - `ask_when.py`: at the late screen beats it no
+longer lives, the truth is +.9 and its sum says -.1 to -.6 at 1,000 and -.5 to -1.9 at 1,500 (seed 28376): the error
+is large and grows, which is what A2 needs to be worth trying. A3 is already how it chooses while growing (as sharp
+as its far miss), and the swing happens under it - so soft choice alone is not the remedy here. A1 was tried in
+another form and failed where the slow self LED (S5-U); the form not yet tried is a head that follows and is read
+only where the margin is thin. One cheap check worth a run: Adam with equal betas on the swinging seed (agent's
+memory of Dohare et al. 2023, unverified).
+**To report from now (so an outside reader can check):** a retention table (performance on kind j after stage i) with
+backward transfer; forgetting per ability; the margin at the deciding beat beside its value error; across lineages
+the interquartile mean with intervals, and lineages started / kept / lost.
+
+### Reading for the unclear roadmap steps, 2 of 3: R1 / R2 learning within a life and revising (12-12; agent; checked / summary-only / memory marked in its report)
+
+**How animals and people do it:** staying with what paid and leaving what did not is itself LEARNT across many
+problems - Harlow's monkeys are at chance on trial 1 of every problem and reach about 95% on trial 2 only after
+hundreds of problems (Harlow 1949). Prefrontal cells carry the last choice with its outcome (Barraclough et al.
+2004); orbitofrontal cortex credits an outcome to the choice that brought it and holds "which state the task is in"
+(Walton et al. 2010; Wilson et al. 2014); how many failures before leaving follows how changeable the world has been
+(Behrens et al. 2007) and the long-run rate of gain (Charnov 1976). Infants of two months double their kicking
+within minutes of a mobile answering it (review: Sen & Gredeback 2021). Perseveration (A-not-B) ends when the held
+trace of the new outweighs the slowly built habit (Munakata) - the shape of "it stops but does not try another".
+**In small recurrent nets it is shown, with the conditions known:** 48 LSTM units learn within an episode on bandits;
+256 do Harlow's task from pixels on held-out images with weights frozen, chance on trial 1 and near ceiling from
+trial 2, also reversal and volatility (Wang et al. 2016, 2018). On-policy, no replay. What was needed: the answer
+varies from episode to episode and CANNOT be read off the observation; last act and last outcome are inputs. Seeds
+are fragile there too (26% of seeds reach ceiling in one of their set-ups). Known trap: learning to explore needs
+exploiting and the reverse, and training sticks where it does neither (Liu et al. 2021) - "touches nothing" is such
+a place; tellings are to be faded, not cut.
+**Bearing on us:** where a cue always tells the answer, ignoring one's own outcomes is the optimal policy (the agent's
+inference from Ortega et al. 2019). Our being was always told or answered. It has not failed to learn from its
+touches; it was grown where that was never worth anything. Not tested anywhere found: the outcome arriving only as a
+bodily number with no reward input - ours is that case.
+**Design it gives (D1, world only):** a share of lives with nothing told, what feeds drawn anew each life, things
+re-appearing, harm survivable, time for 6-10 touches; tellings faded rather than cut; for R2 feeding with a chance
+(about .8) and an unannounced change mid-life, so that one failure is not decisive. The foretelling loss itself
+pays for holding what a touch gave (after touch 1 the next felt is foretellable only by remembering it). D2 (a
+decaying fast trace on the state, cleared each life) only if D1 shows the state cannot hold the binding.
+**First read (on the frozen being, before any growth):** carry it to one kind and touch; then read from its state,
+k beats later, which kind it was and what it gave, and compare what it foretells for touching that kind before and
+after. Carried above chance and used in foretelling -> holding is not the limit, the world is the lever. At chance
+1-2 beats after -> the binding is not written (expected: nothing ever asked for it).
+**Form an outside reader can check:** share feeding at the n-th touch on never-seen colours with weights frozen,
+beside Harlow's curve and Wang et al. 2018's (their fig. 6c).
+
+### Reading for the unclear roadmap steps, 3 of 3: R4 purposes while sated, and S6-B / R5 the outer loop and a new body (12-12; agent; checked / memory marked in its report)
+
+**How animals settle going, exploring and resting:** the long-run rate of gain is the cost of time and sets how
+readily they act; as that rate goes to zero the best wait grows without bound - rest falls out with no rule for rest
+(Niv, Daw, Joel & Dayan 2007). They leave a patch when what it gives drops under their own running average
+(Charnov 1976; Constantino & Daw 2015). Boredom rises where little can be learnt (Geana et al. 2016). The need's
+pull vanishes when sated (Keramati & Gutkin 2014) - our wholeness already has that form. Passivity is the default
+and CONTROL is what is detected (Maier & Seligman 2016, from memory).
+**Attributing progress to acts with what it has:** one more output foretelling the change of its progress score per
+act, learnt online (the meta-predictor of Oudeyer & Kaplan 2007 without their regions). Known faults: an act never
+tried foretells no progress (a dark room by ignorance); the estimate lags. Empowerment is a constant pull and does
+not go out when nothing is learnable - it would fail our fifth condition as written.
+**Tests that tell agency from activity:** yoked playback (same stream, not contingent on its acts: responding must
+fall); contingency degradation; a learnable device that is visited, then learnt (visits fall), then swapped (visits
+return), with a noise device never visited; always-explore and random-walk must FAIL a bar that includes the share
+of rest when nothing is learnable and it is full.
+**The outer loop, closest precedent:** Kanagawa & Doya 2024 - what is inherited is 2-3 linear weights on inner
+signals, the policy is learnt anew each life, no fitness function (birth and death by energy and age only); the
+weight on food turned positive in 5 of 5 seeds in 300-400 generations (~10 M steps); a weight on poison ALSO turned
+positive in most seeds (good learning shields a bad valuation from selection); too much food stops evolution. No
+paper found that selects on lifespan under shuffled channel order; linear weights over channels are indifferent to
+order by construction. Warning that fits our own result: judging candidates on SHORT lives is biased to the greedy
+(Wu et al. 2018) - "food within 1.6 cells" is what a short view selects.
+**Designs it gives.** R4: (1) one sum - foretold change of wholeness plus foretold progress, the cost of moving left
+to the world (moving drains), rest being the best act when both are near zero, the one relative weight inherited by
+the outer loop; (2) go only when the best act's foretold gain beats its own running average rate. S6-B: (1) a
+population INSIDE the batch - each of the 256 lives carries its own short weight vector over the unnamed channels,
+one shared learner learns from all, selection on lifespan between batches (cost: one or two growths); (2) candidates
+raced on a frozen being over full lives with common seeds (cost: under 50k lives on top of one growth).
+**First reads:** R4 - log the score with act and place and see whether acts explain any of the progress (if none,
+the world must first hold things whose learning depends on its acts); and the ceiling of the R4 world, where
+"go only when there is something to gain" must beat always-explore and always-rest - if always-explore passes, the
+bar is void. S6-B - on a saved being, put a one-hot weight on each body channel in turn, both signs, in place of
+wholeness at the moment of choice, 256 full lives each: the true store channel must stand out beyond the noise of
+lifespans, or selection cannot name it cheaply. New body - in an altered body with no learning its own-act
+foretelling miss must fall within the 192 beats, else the bodies must vary in growth first.
+
+### S5-AF over four seeds (12-12 evening): needless asking gone in 8 of 8 reads; asking by itself where untold in 7 of 8; three seeds of four selective at both reads
+
+| seed | read | asks untold / told | untold due | Carry / Turns, last four |
+|---|---|---|---|---|
+| 28371 | 1,000 / 1,500 | 1.00 / .01, 1.00 / .02 | 3.90, 3.94 | 4.48 / 3.91, 4.13 / 3.83 |
+| 28376 | 1,000 / 1,500 | 1.00 / .05, **.00** / .04 | 3.69, .03 | 4.27 / 3.80, 4.27 / 3.86 |
+| 28377 | 1,000 / 1,500 | 1.00 / .03, 1.00 / .01 | 3.87, 4.12 | - , 4.24 / 3.87 |
+| 28378 | 1,000 / 1,500 | 1.00 / .05, 1.00 / .01 | 4.14, 4.03 | - , 4.28 / 3.73 |
+The registered verdict on the first two seeds stands (not met: both reads of both seeds were asked). Reported as
+four seeds: three live selective asking at both reads with every behavioural bar met; one (28376) lost its needed
+asking at 1,500 while its growing self swung between .33 and .97. All four from ONE lineage (f2newb) - seeds, not
+separately grown beings. An independent re-read of the eight saved checkpoints from the code alone is under way.
+Final gate: the asking part of condition 2 is lived in three seeds of four of one lineage; not booked as met until
+(a) the re-read agrees, (b) the swing is understood (R3), (c) a second lineage shows it.
+
+### R1, first read (12-12; `touch_hold.py`, afb frozen, 4,096 untold lives, its body carried to one kind and made to touch it)
+
+| | 1 beat after its first touch | 4 beats | 16 beats |
+|---|---|---|---|
+| what the touch gave (fed / harmed / nothing), read from its state (chance .33) | 1.00 | .97 | .93 |
+| the same from an ungrown net over the same senses | .95 | .78 | .72 |
+| the look of the kind touched, R2 (ungrown) | .82 (.85) | .62 (.62) | .60 (.46) |
+| felt it foretells for `do` / felt that followed | 1st touch | 2nd | 3rd |
+|---|---|---|---|
+| carried to a kind that feeds | -1.18 / +3.20 | -1.19 / +1.99 | -.95 / +.81 |
+| ... that harms | -1.16 / -1.57 | -1.01 / -1.66 | -.72 / -.88 |
+| ... that gives nothing | -1.18 / -.08 | -1.12 / -.09 | -.96 / -.10 |
+**Held, not used.** What a touch gave stays in its state for at least 16 beats (.93; an ungrown net also keeps much
+of it, .72, since the body's numbers carry it) - holding is not the limit. But it foretells the same -1.2 for `do`
+at the first, second and third touch whatever the touch before gave: having been fed by a kind does not change what
+it expects of that kind. As the reading said: nothing in its lives ever made that worth knowing. The world is the lever.
+
+### S8 registered (12-12): lives where nothing is told and no one is there to ask - R1, final-gate condition 1
+
+**The world (behind `S5_UNTOLD=1` and `S5_HARM=.1`; off = unchanged):** of ten lives, three Carry, three Turns, two
+Ask, and two UNTOLD: a blank screen without the mark that every other screen has (no one is there: a press brings
+nothing and costs as everywhere), what feeds drawn anew each life, found only by touching, kept only by holding what
+the touch gave. A harming touch takes .1 in EVERY kind of life (the gate's own rule: mistakes mostly survivable; with
+harm as large as gain even the script that knows the rule lives .43 of untold lives). Starts at every distance
+(`--levmix`) - the reading's "fade, do not cut": some lives begin beside what feeds.
+**The three reads:** ceiling - tries the kinds and stays with what fed: alive .87, 8.09 feeding touches, next touch
+after a feeding one feeds .87. Floors - any kind after each touch .33; stays with the first kind whatever it gave
+.33. Readability - what a touch gave is in its state (.93 at 16 beats). The being as it is: presses on the screen in
+1.00 of lives, then touches nothing in .82; alive .00.
+**Run:** from core_afb_128_28371.pt, ad0's flags + `--levmix`, the consistent world, seed 28411, 1,500 updates.
+**Bars at 1,500 (`untold_read.py`, home, 2,048 untold lives; Harlow's form):**
+ (a) the curve: share of its 1st touch that feeds stays near chance (<= .45) and of its 3rd and later touches >= .70;
+ (b) after a feeding touch the same kind again >= .70; after a touch that did not feed the same kind again <= .30;
+ (c) alive at end >= .70 (.8 x the script's);
+ (d) kept: Carry / Turns (last four) >= 3.92 / 3.64; asking reported (untold / told) - a loss is said.
+All -> independent re-read, never-seen conditions, second seed, and R2 (what feeds changes mid-life) on this being.
+(c) by touching more but (a) flat and (b) not met -> it roams, it does not learn within the life: said; then the
+fast trace on its state (D2) is priced. Early cut: at 500, if lives with no touch are still >= .80.
+
+### S5-AF: independent re-read (12-12 evening; a separate agent, its own script and lives, code and saved beings only)
+
+Asked to break the claim. Its own lives (seeds 31001 / 31002, 2,048 a cell, home). **Agrees on the behaviour:**
+- told Ask, share of lives that press: afb 1.5 / 1.9%, afsb 3.9 / 4.5%, af3b 1.2 / .9%, af4b 1.3 / .8% (early
+  checkpoints .5 - 6.1%; af4a is over 5% on both seeds - my ".05" was a rounding, the bar is .30);
+- untold Ask: seven checkpoints press in 100.0% of lives, 3.73 - 4.15 due touches; afsb 0.0%, .03 due, none alive;
+  every life of a being presses first at the same beat (5, 6 or 7);
+- Carry 4.2 - 4.8, Turns 3.83 - 4.20 due touches; the base f2newb presses in 100% of told AND untold Ask lives and
+  also in 100% of Carry and Turns lives.
+**No artefact found:** the being's senses hold no hidden flag (told and untold lives differ only in the banner rows of
+the picture on the screen, every other number by exactly 0; a told picture fed into an untold life gives 1.5%
+pressing, the reverse 100%); the cost is charged (store -0.100 exactly) and sensed (felt -1.172) and matches whole().
+**Things it found that I had not said:**
+- A told Ask life and a Turns life from the same seed are THE SAME LIFE - identical senses, acts and store over all
+  192 beats. So "does not ask when told" and "its Turns lives are intact" are one measurement, not two. What the
+  result says in plain terms: it presses when the screen tells nothing and not when it tells, at a cost it now
+  foretells; it is not a separate skill of "knowing it has been told".
+- Away from home the told bound loosens: in a never-lived condition (HELD_between) told pressing is 1.8 - 3.8% for
+  three final beings and 7.1% for afsb; in mixed_a 7.4 - 9.7% (early checkpoints up to 19%). Untold asking stays 100%
+  (afsb 0%). Still under .30 everywhere it looked.
+- Lives that do press when told press 2 - 8 times.
+The claim stands as booked (three seeds of four, one lineage), with the two measurements counted as one.
+
+### S7 result at 1,500 (12-12 evening; one read): NOT MET - it does not yet live the two-need life, and the second store has only begun to reach it
+
+| two-need lives (`two_read.py`) | before (afb, widened) | s7a at 1,500 | bar |
+|---|---|---|---|
+| as the life is: touches first kind / second kind, alive | 2.65 / 2.21, .43 | 1.51 / 1.15, .20 | alive >= .79: not met |
+| first store held full | .26 / .05 | .47 / .11 | first <= .3 x, second >= .7 x: not met |
+| second store held full | 1.23 / 3.11 | .98 / 2.22 | mirror: not met (still the wrong way) |
+| Carry / Turns, last four | 4.13 / 3.83 | 3.86 / 3.53 (last read 3.26 / 3.01) | >= 3.92 / 3.64: not met, sliding |
+| asks untold / told | 1.00 / .02 | 1.00 / .04 | reported: kept |
+None of (a), (b), (c). Read why (`two_fore.py`, its body moved by the script so both kinds are touched):
+- the weights from the second store's number into its state have grown from zero to rms .08 (from the first
+  store's: .48);
+- a touch of the second-store kind: it foretells +.20 when that store is under half and -.47 when it is over
+  (really +1.54 / +.43) - the right direction, a third of the size; of the first-store kind +.71 / -.30 (really
+  +1.46 / +.41) - worse than it was, because in a two-need life the same touch is felt half as large (wholeness is
+  the mean over two stores) and it has to learn that from the second number too.
+So it is in the middle of learning, not at an end; and while it learns, what it had slides (Carry 4.42 -> 3.26 over
+the last 250 updates) - the accumulation question (R3) showing itself inside this run.
+Three lines: developer gave a second store and the number for it / being has begun to read the number, lives the
+life worse so far / carried nothing yet. Final gate: none moved.
+**One continuation, registered (the founder's rule for what honestly looks close; its foretelling is moving the right
+way):** `--resume` to 3,000, same bars, read by the same probes. Cut at 2,250 if two-need lives are alive under .30
+AND Carry (last two reads) is under 3.5 - then the second need is taken out of the mix and re-entered more slowly
+(fewer such lives first), as the reading says of new lives: faded in, not cut in.
+
+### Eye H1 - an eye after the human eye, as an organ on its own (12-12 night; beside the main line, on no being yet)
+
+Founder: the room core's eye (the 64 x 40 view averaged to 16 x 10 x 3 = 480 numbers, no fovea, no gaze) is an easy
+eye, and beings grown on it will not carry to glasses or games; build the organ as like the human eye as can be, fast
+enough for real-time play; the being work stays the main line. He is right that the main line left the 11-22 rule
+(two visual paths, one general eye) when the core was ported from the bench with sizes only - not said by me before.
+**What existed (survey of the repository, read only):** the canon fovea (a full-detail 16-pixel centre and four rings
+each twice as wide, sampled to 16 x 16, with the strongest colour per ring cell kept), its GPU twin, and the
+two-path contract (parvo = that retina through conv encoders trained offline and frozen; magno = the whole frame at
+48 x 80 into a depth net). In all of them WHERE the eye looks was a rule (to the centre of what changed), not the
+being's act. Measured then and worth keeping: plain averaging in the rings loses small far things (capture .33,
+with 5 walls .00) and keeping the strongest colour restores it (.97 / .90); gaze as a learnt act HURT a room life
+(63 -> 45%) while a reflex helped (72 -> 95% of fovea on target). The glasses core gets one 64 x 40 frame; its fovea
+crops are stored and never read.
+**Eye H1 (tools/eye_h1.py; nothing learnt, nothing pretrained - the part evolution fixes):** six windows round the
+point of gaze, each 16 x 16, the innermost at the frame's own detail and each next twice as wide and half as fine,
+out to the whole field; colour as three oppositions (light-dark, red-green, blue-yellow); every number a centre minus
+its surround over the local light; a slow adaptation level; a second coarse whole-field path without colour, with a
+sustained and a change channel; the change channel silent on a frame where its own gaze jumped. The gaze is an
+input. Windows are fractions of the frame, so one eye serves any screen. 4,928 numbers out.
+**Measured (`eye_h1_check.py`):**
+- sharpness falls one octave per ring: stripes of 64 / 32 / 16 / 8 / 4 / 2 cycles over the frame's height are answered
+  most strongly by rings 0 / 1 / 2 / 3 / 4 / 5; the averaged eye answers nothing finer than about 8;
+- light: the same scene at half, a quarter, a tenth of the light moves its numbers by 2%, 6%, 15% (the averaged
+  eye: 50%, 75%, 90%);
+- change: a still scene 0.000, a patch appearing .38 at its place, the patch staying 0.000, a change during its own
+  gaze jump 0.000;
+- a 4 x 4 pixel mark in a 640 x 480 frame: .50 in the innermost ring when looked at, .001 when not; the averaged
+  eye changes by .001;
+- speed: 1.35 ms a 640 x 480 frame on the CPU (742 a second), 7.3 ms at 1920 x 1080; 256 room views at once in
+  6.5 ms on the GPU.
+**Not yet like a human eye, known:** square windows, not the retina's smooth fall of sampling; no separate ON and OFF
+channels; no strongest-colour channel (the lesson above); no time course beyond one frame's difference; no small
+fixational movements; where to look is left wholly open. A reading of the biology (retina wiring, magnification,
+eye movements, what is prewired and what learnt) is under way to set these by the eye's own numbers.
+It is not on any being. Putting it on one changes the body, the size of its senses (480 -> 4,928) and its acts (a
+gaze), and is to be registered with its three reads when the main line reaches it.
+
+### Eye H2 - the retina by the human retina's own wiring and numbers (12-12 night; an organ on its own, on no being)
+
+Founder: study the biology, copy the structure and the wiring. A reading was made (agent; a minority of its numbers
+checked against abstracts this session, the rest from memory - to be verified before any is used as a bar): Curcio
+1990 (receptors), Wassle 1990 and Dacey 1993 (ganglion classes and convergence), Croner & Kaplan 1995 (midget and
+parasol fields and gains), Horton & Hoyt 1991 and Strasburger 2011 (magnification, acuity against eccentricity),
+Carandini & Heeger 2012 (normalisation), Burr 1994 and Sommer & Wurtz (suppression, efference copy), Olshausen &
+Field 1996 (what is learnt, not wired). It ranked what Eye H1 got wrong: no ON / OFF split; surround too narrow and
+fully subtracted; change only as a raw frame difference and only whole-field; 2x stairs; one adaptation level;
+colour everywhere at one detail; suppression for one frame only; no fixational movement.
+**Eye H2 (tools/eye_h2.py), cell class by cell class:** cones -> luminance L + M (no blue), red-green, blue-yellow
+at half detail and none in the very centre; horizontal cells -> a surround 4.5 x the centre, subtracted at .7 (mean
+light weakened, not erased), and the local light everything is divided by; bipolar -> ON and OFF as separate
+rectified maps; amacrine -> change as a fast minus a slow low-pass (biphasic); midget -> one sample wide, sustained,
+linear, in colour; parasol -> three times wider at EVERY distance from the gaze, colour-blind, transient, gain 6
+that saturates on its own local contrast, with nonlinear subunits that keep fine contrast its average loses (the
+biological form of the old "strongest colour per ring cell"); 11 rings in sqrt(2) steps from the frame's pixels to
+the whole field; adaptation fast-local (.15 s) and slow-global (10 s); on a gaze jump the transient path is silent
+for the jump and 80 ms after and the jump is handed on (efference copy); an optional fixational drift; what is
+perfectly still fades. 15,426 numbers out. The gaze is an input.
+**Measured against the eye (`eye_h2_check.py`; an organ alone - tests that need a looker are not here):**
+| property | the human eye | Eye H2 |
+|---|---|---|
+| finest detail against distance from the gaze | grows in proportion to it beyond the centre | exactly proportional over 11 rings (R2 1.00); a camera has no fovea finer than its pixels, so the centre is pixel-limited, not eye-limited |
+| contrast sensitivity by fineness | band-pass | band-pass (ring 4: .003 at 1 cycle, .20 at 8-16, .06 at 32) |
+| Weber: same contrast under less light | constant over 3 or more log units | constant from x1 to x.01, -10% at x.003, -38% at x.001 |
+| flicker | best at 8-15 Hz, fuses at 50-60 | best at 12 Hz; bounded by the 60 frames a second it is given |
+| change during its own jump | suppressed about 50 ms before to 100 after | 0 for the jump and 5 frames (83 ms), then .11 against 1.35 unsuppressed |
+| the same grey on dark / on light ground | looks lighter / darker | +.82 / +.04 |
+| a perfectly still picture | fades in seconds; kept by drift | .32 -> .11 in 5 s held still; .32 -> .31 with drift |
+| blue in the very centre | absent | 0.000 in ring 0, .57 in ring 2 |
+| a 3 x 3 pixel mark far from the gaze | caught by the parasol path | midget .29, parasol subunits .63 |
+| speed | - | 6.5 ms a 640 x 480 frame on the CPU (154 a second), 16 ms at 1920 x 1080 (62 a second) |
+**Still not the eye, known:** square windows (no circular mask, no horizontal-meridian advantage); each window's
+middle repeats the next finer window (about a quarter of its numbers); nothing before the jump is suppressed (it is
+causal); no jump dynamics (duration against size); no rods, no pupil; one eye. **Deliberately not built, because in
+people it is learnt:** edges and orientations, motion direction, depth, objects, where to look, memory across eye
+movements - these are for layers that grow from the being's own foretelling of its next glimpse given its gaze act.
+Tests that need a being looking through it (saccade statistics, crowding, change blindness, search) wait for that.
+
+### S7 continuation cut at 2,375 by its registered rule (12-12 night): the second need is not learnt by this way in
+
+Carry by read: 1,625 3.61, 1,750 4.22, 1,875 4.31, 2,000 2.83, 2,125 2.78, 2,250 3.23, 2,375 4.04. Two-need lives
+on the latest checkpoint: 1.84 / 1.48 touches, alive .25 (bar .79; it was .43 before any growth and .20 at 1,500).
+At 2,250 both conditions of the cut held (two-need lives alive under .30; Carry under 3.5 at the last two reads), so
+the run was stopped. What it shows beside the miss: its old lives now swing by more than a third from read to read
+(4.31 -> 2.78 -> 4.04) - the unsteadiness of R3, made larger by the new kind of life. As registered, the second need
+goes back in more slowly (fewer such lives at first), and - by today's rule - only after the three reads are made
+for THAT mix: in particular whether a touch that is felt half as large in one kind of life and whole in another,
+under screens that look the same, is a second case of the same screen answered two ways (it is told apart only by
+the second number moving, which the being has hardly begun to read).
+Three lines: developer gave more time / being did not come to live the two-need life; its old lives became unsteady /
+carried nothing. Final gate: none moved. A result on the easy 16 x 10 eye, as all of today's are.
+
+### S8 result at 1,500 (12-12 night): NOT MET - it has come out to touch, it does not yet learn within a life, and it LOST its asking; the last is my world's fault again, through the easy eye
+
+| untold lives (`untold_read.py`) | before | 500 | 875 | 1,500 | bar |
+|---|---|---|---|---|---|
+| lives with no touch | .82 | .15 | .17 | .02 | - |
+| alive at end | .00 | .13 | .13 | .20 | >= .70 |
+| share of its 1st / 3rd / 5th / 6th+ touch that feeds | - | .33 / .32 / .41 | .30 / .34 / .40 | .33 / .35 / .40 / .40 | 3rd on >= .70 |
+| after a feeding touch, the same kind again | - | .44 | .46 | .44 | >= .70 |
+| after a touch that did not feed, the same kind again | - | .48 | .49 | .41 | <= .30 |
+| Carry / Turns, last four | 4.13 / 3.83 | | | 3.92 / 3.48 | >= 3.92 / 3.64: Turns under |
+| asks untold / told | 1.00 / .02 | | | **.00** / .00 | reported: LOST (untold due 3.94 -> .92) |
+By the registered reading: it roams, it does not learn within the life - (a), (b), (c) not met. The curve has a
+slope (.33 -> .40 by the fifth touch) and "same kind again" has begun to split (.44 after feeding, .41 after not),
+both far from the bars.
+**The loss of asking, read at once:** an untold Ask screen and an Untold screen differ by the mark in the middle - 6
+raw pixels of 2,560, contrast .88. After the eye's averaging the largest difference in any sensed number is .11,
+under that number's own usual spread (.18). To this eye the screen where someone can be asked and the screen where no
+one is there are all but the same; pressing brings an answer in one and nothing in the other; it learnt not to
+press. The same screen answered two ways, a third time today - this time made by the eye, which is what the founder
+said this evening an easy eye would do. And mine: I read whether what a touch gave is held, not whether the two
+blank screens can be told apart. The readability read must cover EVERY difference the life depends on.
+Three lines: developer gave lives with nothing told / being touches where it used to stand still; asking lost /
+carried nothing. Final gate: none moved; condition 2's asking is lost in this being (afb itself still has it).
+
+### S8b registered (12-12 night): the same, with the no-one-there screen visible to the eye it has, and time as the outside measure says is needed
+
+Two things differ from S8, said as two: (1) the screen of an untold life is dark as well as unmarked
+(`S5_UNTOLD_DARK=1`): read - 36 of 160 sensed cells differ from an untold Ask screen, each by about its own usual
+spread (median .8, max 2.0), where the mark alone gave under one spread in one cell; (2) 4,000 updates instead of
+1,500: a recurrent net of this size needed about 8,000 updates to learn within an episode on the outside measure
+(the side session's Harlow bench, 4 of 5 seeds), and S8's curve was still rising. From core_afb_128_28371.pt, seed
+28412, everything else as S8.
+**Bars as S8's, read at 4,000;** early reads at 1,000 and 2,000 on the saved checkpoint. **Cut at 2,000 if** the
+5th-touch share is not above S8's .40 AND asking in untold Ask lives is under .5 (then neither time nor the
+visible screen is the lever, and the fast trace on its state is priced). Asking kept (untold >= .8) is now a bar,
+not a report.
+
+### Eye H2: acuity by the clinical test, and the field covered (12-12 night)
+
+Rings raised from 11 to 13 (16 to 1,024 px across) so the outermost reaches the edge of the field wherever it looks;
+the measured properties are unchanged (17,000-odd numbers out; speed to be re-timed on a quiet machine - the timing
+taken beside three other jobs is not used).
+**Landolt C (`eye_h2_acuity.py`): a ring with a gap, four directions, pixel noise, a nearest-pattern reader on the
+eye's own numbers; criterion 62.5% right.**
+| gap | looked at | gaze 60 px away | gaze 150 px away |
+|---|---|---|---|
+| .35 px | .17 | .20 | .20 |
+| .5 px | .70 | .30 | .23 |
+| .7 - 4 px | 1.00 | .28 - .45 | .20 - .33 |
+| 6 px | 1.00 | 1.00 | .25 |
+| 8 px | 1.00 | 1.00 | .33 |
+Where it looks it reads a gap of half a pixel: the eye resolves whatever the frame holds, and loses it away from the
+gaze as a human eye does (6 px at 60 px off, more than 8 px at 150 px off). Its sight is therefore set by the camera,
+not by the organ: 20/20 on a screen seen at a person's viewing density (about 60 px a degree); at best 20/35 through
+the glasses' sharp crop; 20/69 through the home camera at its full 1,920 px, 20/207 when that is shrunk to 640; and
+**20/1,714 for the room core's 64-pixel view** - the being of the main line is, in a person's terms, far beyond
+legally blind. Resolving a gap is not reading: which shapes are which letters is learnt, not in the retina.
+
+### Reading: must an eye be trained to see? (12-12 night; agent; abstracts or summaries where it says checked, the rest memory - every number to be verified before it is a pass mark)
+
+**In people:** the retina is given; most of what comes after it is grown by years of one's own, slowly changing
+seeing. A newborn sees about 20/400 (some 1 cycle a degree), 20/60 at four months, adult sight at three to six
+years; colour, pursuit, accurate saccades, depth from two eyes arrive over the first months. Without experience:
+the layout, ON / OFF and rough orientation (from the retina's own waves before birth). With experience only:
+direction of motion (a few hours of moving input induce it in the ferret), depth, contours, faces, letters. Missing
+the early months leaves lasting deficits (congenital cataract); sight given after years of blindness never reaches
+normal, and motion is what first lets those children pull objects apart (Project Prakash). Seeing must be
+self-moved (the passively carried kitten of Held & Hein fails) and smooth in time (Wood's chicks).
+**Starting blurry:** helps a little, under conditions (Vogelsang et al. 2018; only with grey input in Jinsi et al.
+2023) - an aid against leaning on fine local detail, not a necessity.
+**Rules that grow early vision with no labels:** predicting the next moments of video yields oriented,
+motion-sensitive V1-like units in small networks (Singer et al. 2018); from infant head-camera video generic
+self-supervised models learn object-level features (60-200 hours, tens of millions of weights); a recurrent net given
+the glimpse and the eye-movement command and asked to foretell the next glimpse develops remapping unbuilt.
+**Reading:** limited by crowding, not acuity (Pelli & Tillman 2008); a skill of months to years; the smallest
+from-scratch glimpse readers (256 units) are SUPERVISED on 60,000 labelled images - nothing label-free at that size.
+**Where to look** is learnt on top of a reflex (orienting to onsets is there at birth; saccade size is calibrated by
+what the eye finds after the jump).
+**What it gives for growing the being's seeing on the fixed retina:** (1) one objective - foretell its next retinal
+input given its own gaze and body acts (the being's present principle, at the eye); (2) experience that is
+self-moved and smooth, with things that persist; (3) coarse rings and the change path first, fine rings and colour
+as the coarse ones stop improving - a schedule of gain, nothing removed, modest gain expected; (4) gaze: an
+orienting reflex to onsets at the start, choice learnt after; (5) reading last, when something makes letters
+matter. **An organ can learn edges, motion and slow features from watched video; calibration of eye movements,
+stability across them, acting by sight and where to look need the being's own acts** - training those apart on
+recorded video would repeat the passive kitten, and today's own AD4 (a head that only watches cannot choose).
+First diagnostics, each against an ungrown net on the same retina: next-glimpse foretelling that beats both "the
+same as now" and a gaze-blind control; direction-tuned units only after moving input; Landolt reading approaching
+the retina's own ceiling (half a pixel); re-fixating a displaced target in one jump.
+
+### S8b stopped at 1,000 by me (12-12 night): asking gone again although the screens are now told apart - my mix of starts is the likelier cause
+
+Early read on the 1,000 checkpoint: untold lives - no touch .13, alive .15, n-th touch feeding .31 .32 .37 .39 .45
+(S8 at 1,500: .33 .33 .35 .37 .40), same kind again after feeding .51 / after not .49; **asks in untold Ask lives
+.00** (untold due .55), told .02. So the dark screen was not what cost it its asking (or not alone).
+What S8 and S8b share and afb's growth did not: `--levmix` in EVERY kind of life. A near start puts the body beside
+the kind that is DUE - in an untold Ask life that places it next to the very thing asking would have named. In five
+of six lives while growing, touching what is in front pays and the press (felt -1.2) buys nothing; at the free
+starts of the read it then neither asks nor finds. The helping hand I meant for untold lives took away the need to
+ask in Ask lives. Not proven by a read (afb itself, asking blocked, does not take what is beside it: due .08 at
+every start level - the habit would have to be learnt in growth); it is the registered next change, one change.
+The world-first rule gains a line: a help given in one kind of life must be read for what it does to the others.
+**S8c registered:** as S8b (dark no-one-there screen, 4,000 updates), with starts at every distance ONLY in untold
+lives (`--levmixonly Untold`); all other lives start free as afb's did. Seed 28413. Bars and early reads as S8b; cut
+at 2,000 if the 5th-touch share is not above .45 AND asking in untold Ask lives is under .5.
+
+### S8c stopped at 1,250 by me (12-12 night): asking lost a third time - neither the screen nor the starts; its far part prices asking under its cost
+
+Early read at 1,250: untold lives - no touch .05, alive .22, n-th touch feeding .32 .33 .36 .36 .35, same kind again
+after feeding .46 / after not .45; asks in untold Ask lives .00 (untold due .43), told .02. While growing its own
+asking rose to .86 by update 108, fell to about .15 by 400 and stayed there with the world's help at its most (.44).
+The cut rule (5th touch not above .45 AND asking under .5) was to be read at 2,000; both held at 1,250 with nothing
+moving since 500, so it was stopped early - said, not hidden.
+**Read why (reads on the 1,250 checkpoint):** which of the two blank screens it is on is read from its state at
+beat 6 with 1.000 - the screens are told apart. Asking is really worth having (faded felt of the life with one press
+-1.67 to -1.89, never asking -2.32). Its sum at beat 6 where someone is there: far part `do` over its best other
++.87, near part (the cost) -1.20 -> it does not press. In afb: +1.42 and -1.09 -> it presses. Where no one is there
+its far part still says +.53 for a press that brings nothing. **So what S8's lives cost it is the far part's price
+of asking (+1.42 -> +.87), which was thin before (R3) and is now under the cost.** My two earlier readings (the
+mark too small for the eye; near starts handing over the answer) were each true as measured and neither was the
+cause; three runs went into finding that out, where this one read would have said it after the first.
+**Within-life learning** in all three runs stops rising after about 500 updates (5th touch .40 / .45 / .35): more
+of the same growth is not doing it. The side session's bench on the same question (two speeds: slow weights and
+something fast inside a life) is running; S8 waits for its table rather than a fourth run.
+Three lines: developer gave untold lives three ways / being touches instead of standing, does not learn within a
+life, loses asking each time / carried nothing. Final gate: none moved. Results on the easy eye.
+
+### Eye growth v1 (12-12 night; 30 minutes live: home camera with 89 head turns, webcam at 2592 x 1944, screen; 8,400 steps)
+
+Mean squared miss over each number's own spread, last report:
+| | steps with a gaze jump: same-as-now / grown / gaze-blind twin | steps without |
+|---|---|---|
+| webcam | .62 / .43 / .35 | .13 / .32 / .31 |
+| home camera | .55 / .42 / .34 | .09 / .28 / .28 |
+| screen | 1.68 / 1.10 / 1.13 | .00 / .95 / .98 |
+- First mark, on jumps: it beats "the same as now" in all three worlds. **Second mark NOT met: the twin that is
+  never told its own eye and head movement does as well or better** - it does not yet use its own movement.
+- **A fault of my build:** where nothing changes it is far worse than "the same as now" (screen .95 against .00).
+  It foretells the whole next picture from its state alone, through 256 numbers; it cannot even repeat what it is
+  looking at. The room core met this in S5-L and was given the present senses beside its state. Same remedy.
+- Slow: about 5 steps a second with full-size frames beside two other jobs.
+**v2, one change:** the foretelling reads the present retinal pictures (as S5-L's `prex`), so that it foretells the
+CHANGE; marks unchanged. Then, as the founder asked: both cameras at once into one state, and where to look and when
+to turn the head chosen by its own foretold gain in sight (the noise-zero score), not by chance.
+
+### R3 check registered (12-12 night): does the swing of asking come from the optimiser's two memories?
+
+The reading's one cheap check. The seed whose own asking swung between .33 and .97 and was read at .00 at 1,500
+(S5-AF, 28376) is run again, everything the same, with Adam's two running memories given the same length
+(`--betas .9`: both .9; the default is .9 and .999, whose long second memory can let a step grow large when the size
+of what it learns from changes). One run, 1,500 updates, tag afq.
+**Read:** its own asking while growing over updates 500-1,500 (lowest and mean), and asks at 1,000 and 1,500.
+Lowest >= .70 and asks 1.00 at both reads -> the swing is the optimiser's: two more seeds, then it becomes the
+setting. Swing as before (lowest under .5) -> not this; the price of asking is then worked on directly (a bench on
+the far part: what makes it price a rare act-by-state difference rightly). Between -> said, one more seed.
+
+### R1: the side session's bench picks a structure, and its first read in the room (12-12 night)
+
+**Bench (side session; atanor_os/BENCH_1212.md 6b-6d, tools/bench/harlow_struct.py; a GRU of 128, no reward number,
+chooses by its own wholeness, grown on Harlow problems WITHOUT reversals and read WITH them; three seeds):** the one
+that revises on a refutation it never lived and keeps its learning-set skill is "a fast share on what it foretells,
+its speed set by its own surprise": after one empty reach it switches in .57 (.55-.62), within three in .85; before
+the change 1.00, on unchanged problems 1.00; no structure .004. No replay, fixed size. Others: a belief reset after a
+large miss .77 / .83 (stronger than biology - infants of 7-12 months persist; not taken); a fast copy on the value
+head .03 / .34; a fixed fast rate .10 / .63; surprise merely given as a sense .00. Founder's rule relayed with it:
+what people are born with goes in, what they are not does not.
+**Built in the room core behind `--fast` (kept with the being as `fs`; off = unchanged, golden to be rerun when a
+slot is free):** per life a share F (5 acts x 128), zero at the life's start, outside the gradient. What it foretells
+as the felt of act a = the slow read + F[a] . state. After each act: err = the felt that came - what it foretold for
+that act; F[a] += eta x err x state / (|state|^2 + 1), eta = |err| / (|err| + its usual miss) - the usual miss being
+the running value it already keeps (`msq`). Nothing else changes; the far part does not have it.
+**Read before any growth (the three-read rule: reads first) - the S8c being at 1,250 with the switch merely on:**
+| untold lives | without | with the fast share |
+|---|---|---|
+| share of its 1st / 2nd / 3rd / 4th / 5th touch that feeds | .32 / .33 / .36 / .36 / .35 | .32 / .36 / .40 / .41 / .48 |
+| touches a life: feeds / harms / nothing | 1.37 / 1.25 / 1.37 | 1.08 / .79 / 1.01 |
+| same kind again after a touch that did not feed | .45 | .40 |
+| same kind again after a feeding touch | .46 | .47 |
+| alive at end | .22 | .18 |
+With no growth at all the curve begins to rise within a life (.32 -> .48 by the fifth touch) and harming touches fall
+by a third - the first time anything has moved this curve. It does not yet stay with what fed (.47), and it touches
+less in all (its `do` is marked down after each empty or harming touch and nothing marks it up enough after a
+feeding one), so fewer live. A being that has never lived with this share has not learnt to lean on it.
+**S8d registered:** growth WITH the fast share, from core_afb_128_28371.pt, S8c's world and flags + `--fast`, seed
+28414, 2,000 updates; early reads at 500 and 1,000. Bars as S8's (the curve: 3rd touch on >= .70; same kind again
+after feeding >= .70, after not <= .30; alive >= .70; old lives kept), asking reported and expected lost by R3
+unless the fast share itself helps there (the side session's guess, to be read, not assumed). Cut at 1,000 if the
+5th-touch share is not above the no-growth read's .48.
+
+### Reading: what people are born with that could be built in (12-12 night; founder's rule: born-with may be built in, learnt must be learnt)
+
+Agent; abstract / search level where it says checked, memory elsewhere - each to be verified before it is leaned on.
+**Ranked by evidence of being inborn and expected effect here, with the bottleneck each answers:**
+1. **Each need has its own sensor, its own error and its own worth** - complete below the midbrain (decerebrate rats
+   show the same accept / reject, Grill & Norgren 1978); biology never passes two needs through one number. -> the
+   second need not picked up (S7): one value read per store, combined by the present deficits, in place of the one
+   mean-squared number.
+2. **A trace lasting seconds, gated by the outcome** - cellular (dopamine enlarges a spine only .3-2 s after its
+   input, Yagishita et al. 2014). -> learning within a life and staying with what fed: the fast share credits a
+   fading trace of its last acts, not only the last one.
+3. **One content-free surprise number that sets how fast to change and how much to trust the old** (the
+   noradrenaline-like scalar). -> revising what it never lived; half of it is already in (the fast share's speed).
+4. **Sleep as a need of its own**, with self-made activity and downscaling. -> abilities that come and go, and what to
+   do when sated (the sated default in animals is rest, then sleep - not movement).
+5. **Units that hold their own activity level** (synaptic scaling, Turrigiano 1998) and recycling of idle units.
+   -> dependence on lineage; loss of plasticity.
+6. **Reflexes that fade** (feeding, the distress call) - they make the first experiences certain whatever the wiring.
+   -> lineage; asking priced too low (the first ask is a reflex of unmet need, not a judged choice).
+7. A pull toward what is good and a stop at what is bad (Pavlovian bias, Guitart-Masip et al. 2012) with a slow habit
+   beside the judging. -> thin margins. Adult evidence good, inbornness plausible, not checked.
+8. Movement made from inside (general movements from the brainstem before birth, Einspieler et al. 2016) and a cost
+   of acting. -> turning on the spot when sated.
+**Not to be built in under the rule (weak or contested as inborn):** imitation at birth; core knowledge of objects
+and agents (data from months later); fear of heights or snakes; one-shot memory of episodes at birth (hippocampal
+encoding predicts memory mainly after about 12 months, Yates et al. 2025); win-stay lose-shift (no newborn evidence;
+infants persist); information as a primary reward (trained adult monkeys only); one transmitter = one parameter.
+**Would be writing the test's answer by hand:** "repeat what fed you"; a press tied to being untold (a reflex may
+depend on need and surprise only); a bonus for moving while sated; a reset keyed to one kind of refutation; any
+stored episodes at night. The agent's own caution: the habit prior and the distress reflex stand nearest that line -
+each in the hand-parts ledger with a condition for fading, each read on a saved being before any growth.
+**Taken into the order:** after S8d's read - (2) the trace on the fast share if it still does not stay with what
+fed; (1) need-specific worth before the second need is tried again; (6) the distress reflex read on a saved being
+for the asking that keeps being lost; (4) and (5) with R3.
+
+### Order changed (12-12 night): learning from another being is brought forward (R2b)
+
+The side session's survey of where human intelligence leapt (atanor_os/HUMAN_EVOLUTION_1212.md; abstract level) was
+handed over by the founder for this session to judge. Judgment: taken, with a form set by today's own results.
+The six gate conditions are a life lived alone; the survey's best-supported human difference is faithful social
+learning from infancy and culture that accumulates - so "learning from another" moves from R8 to right after R2,
+beside R4. **Its form is watch-then-try-oneself**, not watching alone: a head that only watches cannot choose
+(S5-AD4 today; the elder-view result of November), so another's act may change where its own trying STARTS, and its
+own touches (R1's fast share) do the correcting. Bar to be fixed at registration: in an untold life with another
+being in view that knows what feeds, the share of its FIRST touch that feeds rises above chance and stays after the
+other is gone; shown a being that touches at random it must not rise. Needs R1 standing and a room in which another
+body is seen (world work), three reads first. Nurture is not to be stripped in haste (a long childhood is a device).
+
+### New main order: the T series - learning together (12-12 night; founder, relayed by the side session)
+
+Founder (verbatim, relayed): "저게 핵심이었네. R 시리즈도 두지만 새로 로드맵 짜라고 해. 실패다 하면 R 시리즈로 복귀하게."
+atanor_os/ROADMAP_T_1212.md is now the main order; the R series (ROADMAP_1212.md) is kept untouched and is returned
+to at the failure lines fixed in that file before anything is run. Stages: T0 learning from its own touches (= R1,
+S8d running) / T1 another body is seen (world; three reads) / T2 watch, then try (first touch above chance after
+seeing a knower; not after a random toucher; kept after the other is gone) / T3 an order copied / T4 a responsive
+other (the call of unmet need answered in time; asking becomes give-and-take) / T5 handing on (a taught being is the
+next one's model; skill kept or growing over generations, beyond lone learners of the same total experience) /
+T6 sound. Failure lines: T1 - what the other touched is not readable from its state after two repairs of the world;
+T2 - readable, yet two structurally different designs (two growth runs each at most) leave the first touch within
+chance + .10, or it rises as much for a random toucher; five working days for T1-T2. Carried from R: R1 as T0, the
+R3 check and the new lineage in the background; R2 after T2; R4, R5 and the eye rest (the eye as a side organ).
+
+**Correction to the bench summary above (12-12 night; the side session's own, relayed):** in its bench the slow
+foretelling was linear in [state, act], so the difference between acts did not depend on the state - the slow part
+could not choose by state at all, and every state-dependent choice there was made by the fast share within the
+life. Its numbers (.57 after one empty reach, .85 within three) stand as "a fixed first choice plus fast learning";
+the line "keeps its learning-set skill 1.00" is WITHDRAWN - nothing slow was there to be kept, and whether a fast
+share overturns a slow part that is sure of itself has not been measured. The room core's foretelling reads state
+and act through a nonlinear layer, so this fault is not in it; S8d is judged on the room's own numbers only. The
+bench is being rerun in the corrected form, with its watch-then-try bench (whose first round was all chance for the
+same reason).
+
+### Two bench results from the side session (12-12 night; atanor_os/BENCH_1212.md 6e and 7) and what they change
+
+**1. The fast share does NOT overturn a slow part that is sure.** With the slow foretelling corrected to read acts by
+state, a learner grown without reversals revises in .04 after one empty reach and .11 within three (the .57 / .85
+before belonged to the faulty build). The fast share lowers what it foretells for the old choice; the choice does
+not flip. Its recommendation of that structure for revision (R2) is withdrawn. For R1 - taking in at once what a
+FIRST touch gave, where nothing slow is sure - it may still reach; the bench no longer vouches for it. S8d is read on
+the room's numbers alone (first look at 250: it touches less; registered reads at 500 and 1,000 stand).
+**2. Watch, then try (their T2 bench; a Harlow problem, the other touches one thing once before its first try; grown
+with a knowing other half the time and a random one half; no reward number; three seeds):**
+| what it senses of the other | first try after a knower | after one that touched the EMPTY one | after a wrong one |
+|---|---|---|---|
+| nothing (other unseen) | .50 | - | - |
+| what the other touched | 1.00 | .00 (follows blindly) | .00 |
+| what it touched AND whether it was fed | 1.00 | 1.00 (avoids) | 1.00 |
+| + an inborn pull of attention to what the other touched | as "touched only" - adds nothing | | |
+| + its own felt moved a little by seeing the other fed (contagion) | .99 - the same information given as feeling | | |
+A being always grown with another does worse alone (second try .53-.74 against 1.00): lone lives must stay in the mix.
+**Reading, taken into the T series:** what must be given is not a social-learning device; it is that **what the
+other touched and what it got reach its senses** - T1, a matter of the world and the eye. The control "a random
+toucher must not raise its first touch" is only passable when the other's OUTCOME is seen; unseen, blind following
+is the best policy and rises for the control too. So T1's world shows the other's feeding, and T2's bar is read with
+that fixed. Limit said by the bench itself: there "touched" and "fed" were given as marks, not seen through an eye.
+
+### T1: a life in which another body is seen - the three reads (12-12 night; tools/t1_shown.py, tools/s5_probes/shown_read.py)
+
+The world: an untold life (nothing told, no one answers) with another body of one fixed look that walks, a cell
+every other beat, to one kind of thing and takes it. A knower goes to what feeds; a random one to a kind drawn by
+chance. For 8 beats after a touch its body shows the look of what it took - bright if it was fed, dark if not
+(repair 1; the first build showed only "fed", and which kind it had taken was then at chance in the senses).
+**Ceiling and floors (scripts, 2,048 lives):**
+| script | first touch feeds | alive at end |
+|---|---|---|
+| watches first, then acts on what the other showed (knower) | .98 | .78 |
+| the same with a random toucher (outcome seen) | .64 | .84 |
+| does not look at the other | .31 | .59 |
+The control row is NOT chance: a random toucher whose outcome is seen rules a kind in or out, so .64 is right for it.
+T2's bar is therefore set on the pair: knower well above the random one (ceiling gap .98 / .64), and after a random
+toucher that was not fed the being must not go to that kind (blind following would).
+**Readability (being afb 28371, frozen, turned to keep the other in front, half knowers):**
+- from its SENSES two beats after the other's first touch, a small nonlinear read, held-out: was it fed .90-.95
+  (base rate .67); which of the three kinds it took .50 at the distance it happens to stand (3.3 cells), .61-.77
+  within about 2 cells (chance .33). The averaged eye is not what limits it (16 x 10 and 32 x 20 read alike).
+- from its STATE (linear, held-out): was it fed .84-.89, look of the kind R2 .20-.28 - no better than an ungrown net
+  over the same senses (.84-.90, .21-.27). It has never had a use for this, so nothing in it holds it yet.
+**Reading:** what the other took and what it got reach the senses, well above chance; the first failure line of the
+T series (not readable after two repairs) is not met, with one repair used. It is not sharp: which kind is read in
+about three lives of four and only from near, so a growth run must let it come near, and T2's ceiling for this eye
+is below the script's .98. Not yet read: whether the state holds it across the beats until its own first touch
+after growth - that is what T2 itself measures.
+
+**Lone lives in the mix (12-12 night; founder, relayed verbatim: "본 세션한테 혼자인 삶 섞으라고 전해줘").** The side
+bench (BENCH_1212.md 7a, three seeds each): with the other present in .75 / .5 / .25 of lives, the first try with the
+other is 1.00 (an unfed other avoided 1.00) and the second try alone .99-1.00; only a share of 1.0 breaks (.74-.93).
+T2 growth is registered with the other in half of the untold lives (.5; the bench's task is easy and at ceiling, so
+the room may need more - .75 is the one allowed change if following is weak while lone learning stands).
+
+**R3 check (afq: the swinging seed 28376 grown again with equal optimiser memories, --betas .9) - NOT MET on its
+first bar.** Asking at both reads is selective (untold 1.00, told .00 at 1,000 and at 1,500; the plain run of this
+seed had lost asking at 1,500), but its own asking during growth still dips: lowest over updates 500-1,500 is .31
+(at 1,357; bar .70), below .9 on a third of the logged updates. So the unequal optimiser memories are not the cause
+of the swing, though the end state came out better this once (one seed; not a claim). As registered: no two further
+seeds; next for R3 is the far-part bench. It runs in the background of the T series.
+
+**Why the fast share does not stay with what fed (read on the S8d being at 1,500, 10,592 touches; 12-12 night).**
+The state just before a touch does know the colour of the thing (linear R2 .79; the picture .85), but two touch
+states are almost as alike for UNLIKE-coloured things as for alike ones: raw cosine .84 against .79. The fast
+share writes its correction along the state itself, so what it learns from a harmful touch carries over to a
+feeding kind at about nine tenths of its strength - it corrects "touching", not "touching this kind". An inborn
+sparse expansion (fixed random projection, 2-5% of 2,048 units on) does not part them either: likeness .51-.56
+against .44-.49 on the state, .24-.30 against .15-.20 on the middle of the picture - the colour of one thing is a
+small share of what varies. What parts the kinds is a LEARNT direction, and growth could not shape one for the fast
+share because no gradient passes through it (the state is detached where it is written and read).
+Next structure for T0 (one change, to be registered with its ceiling read): the fast share written and read through
+a small learnt key of the state, with the gradient passing through the life's own corrections, so that growth
+shapes what counts as "the same thing again". The rule of the fast share itself stays as it is.
+
+### Astra 6.3's answer to the three questions, and its first read run (12-12 night; brief: ASTRA_BRIEF_1212_NIGHT.md)
+
+Taken as hypotheses. Its points, shortest form: (Q1) the fast share generalises too widely - what counts as "the same
+again" is the inner product of states, and readable is not the same as separated (measured here before its answer:
+alike .84 / unlike .79); only the row of `do` is corrected and the far part cannot read the fast share, so an
+approach from afar cannot use it; later beats overwrite it; no gradient lets growth learn to use it; and the rise
+over touch order may be WHO SURVIVES to touch five times. Prescriptions: the fast association on a feature of the
+senses, and its recall fed back INTO the recurrent state so that both parts (and the approach) can use it - never
+added to `forward` by hand; an eligibility trace only after that. (Q2) T2's bar is passable by a pull to the bright
+colour on the other's body, by place, by path, by timing; aim T2 at "the value of a thing learnt from what another
+got", test by swapping outcome / place / link on the SAME start with a random toucher; the colour-on-the-body device
+is a strong aid - the final form shows the thing moving to the body and then the other's own state changing, and
+the outcome frame alone must NOT tell which thing; T5 needs a task that can be improved twice (two shortcuts), with
+controls (lone learners of the same total time, first model only, shuffled order, outcome only, mixed chains), no
+weights handed down, models not picked by us. (Q3) most likely the being's own choices changing its own data, and a
+margin smaller than the far part's error; read the REAL margin first (ask now / wait one beat / never allowed), swap
+heads and states between a high and a low checkpoint, compare gradients of kinds of lives; then a far part split
+into what is common to all acts and what differs by act; judge "settled" on a whole stretch (mean, lowest tenth,
+longest run of failures), eight seeds before a claim.
+
+**Its read D, run at once (tools/s5_probes/touch_cohort.py; 8,192 untold lives, the same lives with the fast share
+off and on) - my claim of a within-life rise is WITHDRAWN.**
+| being | fast share | n-th touch feeds, all touches | the same, only lives with five touches or more | feeding touches a life, all lives | alive |
+|---|---|---|---|---|---|
+| s8d (1,500) | off | .34 .34 .36 .39 .41 | .53 .53 .51 .44 .41 (32% of lives) | 1.33 | .22 |
+| s8d (1,500) | on | .34 .36 .40 .44 .44 | .64 .56 .54 .51 .44 (22%) | 1.06 | .18 |
+| s8c | off | .35 .34 .34 .37 .39 | .46 .52 .48 .44 .39 (36%) | 1.44 | .23 |
+| s8c | on | .35 .36 .39 .43 .44 | .59 .57 .55 .50 .44 (21%) | 1.09 | .18 |
+Within the lives that reach five touches the share that feeds FALLS from the first touch to the fifth; the rise
+over all touches is who gets that far (those fed early). With the fast share on, fewer lives reach five touches,
+fewer feeding touches are made over all lives and fewer live. So the "curve .35 -> .48" reported on 12-12 for the
+fast share, and S8d's small rise, were not learning within the life: the fast share as built makes it touch less
+and eat less. My mistake: the bar "the n-th touch feeds" was read over all touches without the same-lives cohort;
+from now the within-life bar is read on a fixed cohort and with feeding touches over all lives beside it.
+S8d: NOT MET (it is let run to its end 240 updates away; the verdict cannot change).
+Next for T0, in Astra's order: (1) how far one correction spreads - same kind elsewhere against another kind in the
+same place - for candidate keys (state, picture, picture with its mean taken out, local features shared over
+places); (2) touch against approach at three distances; then one structure: a fast association whose recall enters
+the cell as a sense, on a key growth can shape.

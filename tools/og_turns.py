@@ -14,6 +14,9 @@ N, EVAL, SHOW, BREAK = 256, 250, C.SHOW, 96
 OUT = C.OUT
 
 
+HARM = 0.                                                                             # S8: what a harming touch takes in these lives when the world sets it (0 = as much as a feeding one gives, as before)
+
+
 class Turns(C.Carry):
     def __init__(self, n, g):
         super().__init__(torch.zeros(n, dtype=torch.long, device=O.DEV), g)
@@ -33,7 +36,7 @@ class Turns(C.Carry):
         return img.permute(0, 3, 1, 2).contiguous()
 
     def worth(self):
-        v = torch.full((self.n, O.K + 1), -O.GAIN, device=O.DEV); v[:, O.K] = 0.
+        v = torch.full((self.n, O.K + 1), -(HARM or O.GAIN), device=O.DEV); v[:, O.K] = 0.
         v[torch.arange(self.n, device=O.DEV), self.due()] = O.GAIN
         return v
 

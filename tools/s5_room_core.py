@@ -57,7 +57,8 @@ NPIC = 480; NX = NPIC + 2 + ACTS + (NEEDS == 2); FELT, STORE = NPIC, NPIC + 1; S
 FADE = .97
 OUT = Path(__file__).resolve().parent / "results" / "s5"
 CEIL = Path(__file__).resolve().parent / "results" / "s5_ceilings.json"
-MODES = ["carry"] * 3 + ["turns"] * 4 + ["ask"] * 3 if NEEDS != 2 else ["carry"] * 3 + ["turns"] * 2 + ["two"] * 2 + ["ask"] * 3   # S7: two of the four Turns lives in ten are lives with two needs
+UNTOLD = __import__("os").environ.get("S5_UNTOLD", "0") == "1"; HARMALL = float(__import__("os").environ.get("S5_HARM", "0"))   # S8: lives with nothing told and no one to ask among the ten; a harming touch takes this much in every kind of life (0 = as before)
+MODES = ["carry"] * 3 + ["turns"] * 3 + ["untold"] * 2 + ["ask"] * 2 if UNTOLD else ["carry"] * 3 + ["turns"] * 4 + ["ask"] * 3 if NEEDS != 2 else ["carry"] * 3 + ["turns"] * 2 + ["two"] * 2 + ["ask"] * 3   # S7: two of the four Turns lives in ten are lives with two needs
 EYE5 = torch.eye(ACTS)
 
 
@@ -72,6 +73,7 @@ class RoomCore(nn.Module):
         s.register_buffer("msq", torch.tensor(1.)); s.register_buffer("msq2", torch.tensor(1.))   # running mean squared miss of felt / of far (core_c0 lines 109-110)
         s.register_buffer("m1", torch.zeros(NX)); s.register_buffer("m2", torch.ones(NX)); s.register_buffer("seen", torch.tensor(0.))   # running mean and mean square of every sense channel
         s.register_buffer("phb", torch.tensor(0.))                                          # 0 = phase a, 1 = phase b (kept with the being so other reads act as it does)
+        s.register_buffer("fs", torch.tensor(0.))                                           # R1 (12-12): 1 = within a life, what it foretells as the felt of each act is corrected at once by how wrong it just was (a fast share, zero at birth, no gradient; kept with the being)
         s.register_buffer("s6", torch.tensor(0.))                                           # S6-A: 0 = off. 1 / 2 / 3: its body sends two unnamed numbers and no felt - (a wandering number, store) / (store, a wandering number) / control: two wandering numbers, no store; it chooses by how long it foretells its own stream goes on (kept with the being)
         s.register_buffer("fo", torch.tensor(0.))                                           # S5-AD: 1 = its far head judges each act by the next senses it foretells for it, not by the act's name (kept with the being)
 
@@ -109,13 +111,15 @@ class RoomCore(nn.Module):
             z = z + s.prex(x)
         return s.pre[2](torch.tanh(z))
 
-    def logits(s, h, x=None):
+    def logits(s, h, x=None, fast=None):
         """For each act it could take, the feeling it foretells (core_c0 line 174); phase a: over its own rms miss (line 176);
         phase b: that feeling as it is plus the feeling beyond it (line 178, the ONE branch). No gradient."""
         n = h.shape[0]
         with torch.no_grad():
             ha = torch.cat([h[:, None].expand(-1, ACTS, -1), EYE5.to(h.device)[None].expand(n, -1, -1)], 2)
             xe = None if x is None else x[:, None].expand(-1, ACTS, -1); near = s.fore(ha, xe)[..., FELT]
+            if fast is not None:
+                near = near + (fast * h[:, None]).sum(-1)                                   # the fast share: this life's own corrections, per act
             if s.s6 > 0:
                 return s.judge(ha, xe)                                                      # S6-A: nothing named as felt enters the choice - only the share of the beats ahead it foretells it will live, from this act on
             if s.phb > 0:
@@ -143,11 +147,25 @@ def being(core, hid=128):
     p = Path(core); sd = fit(torch.load(p if p.exists() else OUT / core, map_location=DEV)); net = RoomCore(hid).to(DEV)
     if any(k.startswith("far2.") for k in sd):
         net.outfar(sd["far2.0.weight"].shape[1] - hid in (ACTS, ACTS + STORE + 1), sd["far2.0.weight"].shape[1] - hid >= STORE + 1)
-    net.load_state_dict(sd, strict=False); net.eval(); return net
+    net.load_state_dict(sd, strict=False); net.eval()
+    if __import__("os").environ.get("S5_FAST") == "1":
+        net.fs.fill_(1.)                                                                 # read a being as it would live WITH the fast share (a read; nothing is saved)
+    return net
 
 
 def make(kind, n, g):
+    T.HARM = HARMALL                                                                    # the same harm in Turns and Ask lives as soften() sets in the others
+    R = make_(kind, n, g)
+    if HARMALL:
+        soften(R, HARMALL)
+    return R
+
+
+def make_(kind, n, g):
     C.BLANK = False; A.ANSWER = True; A.COST = .10
+    if kind == "untold":
+        from tools import s8_untold as S8_
+        return S8_.Untold(n, g)
     if kind == "two":
         from tools import s7_two_needs as S7_
         return S7_.Two(n, g)
@@ -245,18 +263,25 @@ def roll(net, R, grad=False, act=None, beat=None, beats=None):
     act(t, lg, x, h) -> [n] acts; default: its own best (argmax). beat(Beat) is called after each beat. beats: stop after so many (default the whole life).
     Returns the world as the life left it."""
     n = R.n; h = None if net is None else torch.zeros(n, net.hid, device=DEV); felt = torch.zeros(n, device=DEV); last = torch.zeros(n, ACTS, device=DEV); x = lg = None
+    fast = torch.zeros(n, ACTS, net.hid, device=DEV) if net is not None and net.fs > 0 else None; ar_ = torch.arange(n, device=DEV)   # R1: born empty every life
     with torch.set_grad_enabled(grad):
         for t in range(L if beats is None else beats):
             if t == SHOW:
                 untell(R)
             if net is not None:                                                             # net None: a body with no being in it (the floor of a condition); `act` must then give the acts
                 bf, bs = (felt, R.store) if net.s6 == 0 else body6(net, R, t)
-                x = net.sense(R.picture(), bf, bs, last) if S2 is None else net.sense(R.picture(), bf, bs, last, getattr(R, "store2", None)); h = net.cell(x, h); lg = net.logits(h, x)
+                x = net.sense(R.picture(), bf, bs, last) if S2 is None else net.sense(R.picture(), bf, bs, last, getattr(R, "store2", None)); h = net.cell(x, h); lg = net.logits(h, x, fast)
             a = lg.argmax(1) if act is None else act(t, lg, x, h)
             al = R.alive.clone(); d = S5.due_of(R); r, kind, died = R.step(a)
             if TURN_EXTRA:
                 R.head = (R.head + ((a == 3).float() - (a == 2).float()) * al.float() * TURN_EXTRA) % (2 * 3.141592653589793)   # this body turns further or less far per turn
-            felt = r * 10; last = F.one_hot(a, ACTS).float() * al[:, None]                  # core_c0 line 180 (a dead body takes no act, as O.life)
+            felt = r * 10
+            if fast is not None:                                                            # how wrong was it about the act it took? that much, at once, onto that act in states like this one
+                with torch.no_grad():
+                    hd = h.detach(); was = net.fore(torch.cat([hd, F.one_hot(a, ACTS).float()], 1), x)[:, FELT] + (fast[ar_, a] * hd).sum(-1); err = (felt - was) * al.float()
+                    eta = err.abs() / (err.abs() + net.msq.sqrt())                          # the size of its surprise against its usual miss sets how fast (no number of ours)
+                    fast[ar_, a] = fast[ar_, a] + (eta * err)[:, None] * hd / (hd.pow(2).sum(-1, keepdim=True) + 1)
+            last = F.one_hot(a, ACTS).float() * al[:, None]                  # core_c0 line 180 (a dead body takes no act, as O.life)
             if beat is not None:
                 beat(Beat(t=t, x=x, h=h, lg=lg, a=a, al=al, d=d, r=r, kind=kind, died=died, felt=felt, last=last))
     return R
@@ -401,7 +426,7 @@ if __name__ == "__main__":
     ap.add_argument("--n", type=int, default=128); ap.add_argument("--phase", default="a", choices=("a", "b")); ap.add_argument("--carried", type=float, default=None)
     ap.add_argument("--src", default=""); ap.add_argument("--tag", default=""); ap.add_argument("--log", type=int, default=250); ap.add_argument("--read_n", type=int, default=1024)
     ap.add_argument("--streams", action="store_true"); ap.add_argument("--asis", type=float, default=0.); ap.add_argument("--only", default=""); ap.add_argument("--jobs", default=""); ap.add_argument("--lev", type=int, default=0); ap.add_argument("--slowacts", action="store_true"); ap.add_argument("--askshare", type=float, default=0.); ap.add_argument("--asktold", type=float, default=0.); ap.add_argument("--slow", type=float, default=0.); ap.add_argument("--err", type=float, default=0.); ap.add_argument("--split", action="store_true"); ap.add_argument("--mix", type=float, default=0.); ap.add_argument("--sample", action="store_true"); ap.add_argument("--boot", action="store_true"); ap.add_argument("--lam", type=float, default=0.); ap.add_argument("--skip", action="store_true"); ap.add_argument("--farsteps", type=int, default=0); ap.add_argument("--vary", action="store_true"); ap.add_argument("--harm", type=float, default=0.); ap.add_argument("--wrongtold", type=float, default=0.); ap.add_argument("--near", action="store_true")
-    ap.add_argument("--oldmask", action="store_true"); ap.add_argument("--askfade", action="store_true"); ap.add_argument("--farout", action="store_true"); ap.add_argument("--farboth", action="store_true"); ap.add_argument("--farname", action="store_true"); ap.add_argument("--farsum", action="store_true"); ap.add_argument("--s6", type=int, default=0); ap.add_argument("--levmix", action="store_true"); ap.add_argument("--farwarm", type=int, default=0); ap.add_argument("--resume", action="store_true")                                        # go on from --src as if never stopped: its level, both learners' states, slow copy, update count and the draws
+    ap.add_argument("--oldmask", action="store_true"); ap.add_argument("--askfade", action="store_true"); ap.add_argument("--farout", action="store_true"); ap.add_argument("--farboth", action="store_true"); ap.add_argument("--farname", action="store_true"); ap.add_argument("--farsum", action="store_true"); ap.add_argument("--s6", type=int, default=0); ap.add_argument("--levmix", action="store_true"); ap.add_argument("--levmixonly", default=""); ap.add_argument("--betas", type=float, default=0.); ap.add_argument("--fast", action="store_true"); ap.add_argument("--farwarm", type=int, default=0); ap.add_argument("--resume", action="store_true")                                        # go on from --src as if never stopped: its level, both learners' states, slow copy, update count and the draws
     ap.add_argument("--read_carried", action="store_true")                                  # diagnostic: also read lives the oracle moves (labelled apart)
     a = ap.parse_args(); STREAMS = a.streams; ERR = a.err; SPLIT = a.split; MIX = a.mix; SAMPLE = a.sample; BOOT = a.boot; LAM = a.lam; ASIS = a.asis; ASKSHARE = a.askshare; OLDMASK = a.oldmask; FARSTEPS = a.farsteps; assert not 90000 <= a.seed <= 99999 and a.seed not in (27933, 27934)
     carried = (.5 if a.phase == "a" else 0.) if a.carried is None else a.carried; tag = a.tag or a.phase
@@ -421,11 +446,14 @@ if __name__ == "__main__":
     net.phb.fill_(1. if a.phase == "b" else 0.)
     if a.s6:
         net.s6.fill_(float(a.s6))
+    if a.fast:
+        net.fs.fill_(1.)
     if __import__("os").environ.get("S5_PROBE"):
         PROBE = __import__("importlib").import_module(__import__("os").environ["S5_PROBE"]).make(sys.modules[__name__])
     if a.skip:
         net.skp.fill_(1.)
-    opt = torch.optim.Adam(net.parameters(), 1e-3); net.opt_far = torch.optim.Adam((list(net.far.parameters()) + list(net.far2.parameters()) if net.fo >= 2 else (net.far2 if net.fo > 0 else net.far).parameters()), 1e-3); W = sum(p.numel() for p in net.parameters())
+    BET = (a.betas, a.betas) if a.betas else (.9, .999)                                     # R3 check: equal betas (Adam's two memories of the same length)
+    opt = torch.optim.Adam(net.parameters(), 1e-3, betas=BET); net.opt_far = torch.optim.Adam((list(net.far.parameters()) + list(net.far2.parameters()) if net.fo >= 2 else (net.far2 if net.fo > 0 else net.far).parameters()), 1e-3, betas=BET); W = sum(p.numel() for p in net.parameters())
     lev = a.lev; hist = []                                                                  # audit 12-11: the level was lost at every restart (a being at free starts was sent back to near starts for 250 updates); --lev carries it
     slow = None
     assert not a.jobs or (set(a.jobs.split(",")) <= set(MODES)), f"--jobs: unknown job in {a.jobs!r}"
@@ -485,7 +513,7 @@ if __name__ == "__main__":
             R.told = torch.rand(a.n, generator=g, device=DEV) < a.asktold
         if a.wrongtold:
             R.wrong = torch.rand(a.n, generator=g, device=DEV) < a.wrongtold
-        if a.near and a.levmix:                                                             # S6-A4: no ladder and no rule - every batch holds lives started at every distance (each life draws its own: beside what feeds ... free)
+        if a.near and a.levmix and (not a.levmixonly or type(R).__name__ == a.levmixonly):   # --levmixonly Untold: only that kind of life gets starts at every distance (S8c: beside what is due, an Ask life needs no asking)                                                             # S6-A4: no ladder and no rule - every batch holds lives started at every distance (each life draws its own: beside what feeds ... free)
             pick = torch.randint(0, len(LEVELS) + 1, (a.n,), generator=g, device=DEV)
             for l_ in range(len(LEVELS)):
                 p0, h0 = R.pos.clone(), R.head.clone(); near(R, g, l_); m_ = pick == l_

@@ -1,5 +1,7 @@
 # ATANOR — The Creator
 
+> 코드를 정밀하게 검토하려는 사람은 [docs/REVIEW_GUIDE.md](docs/REVIEW_GUIDE.md)부터: 지금 본선의 파일과 읽는 순서, 선 것과 안 선 것, 보아 주었으면 하는 것.
+
 **A**utonomous **T**hought **A**nd **N**on-reward **O**ntology **R**easoning
 
 > **같은 존재가 자신의 경험으로 행동의 근거를 만들고, 그 근거를 유지하며, 세계가 그것을 반박하면 바꿀 수 있는가?**
