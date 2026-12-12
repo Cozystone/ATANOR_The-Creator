@@ -18,6 +18,8 @@ S = 9                                       # room 9 x 9 with the wall ring: 7 x
 K = 3                                       # kinds present: food, neutral, harm (a 4th 'new' kind may replace neutral)
 L = 192                                     # beats per life (0.2 s each: about 38 s of room time)
 DRAIN, GAIN = .006, .3                      # per beat; per touch of food / harm
+import os as _os
+ACTCOST = float(_os.environ.get("S5_ACTCOST", 0))   # S5-AA: a beat in which the body acts (anything but stay) drains this many times DRAIN more; 0 = as before
 W_, H_ = 64, 40
 FY = RB.FY / 4; HOR = RB.HORIZON / 4; EYE = 1.1
 COLS = torch.atan((torch.arange(W_) + 0.5 - W_ / 2) / FY)
@@ -133,7 +135,7 @@ class Room:
                 sel = (hit & (kind == j)).nonzero()[:, 0]
                 if len(sel):
                     self._remove(sel, j); self._place(sel, j)
-        self.store = (self.store + dv - DRAIN * al).clamp(0, 1) * al
+        self.store = (self.store + dv - DRAIN * al - (DRAIN * ACTCOST * (getattr(self, "_act", a) != 0).float() * al if ACTCOST else 0.)).clamp(0, 1) * al
         died = al & (self.store <= 0); self.alive = al & ~died
         self.t += 1; self.novel_tick()
         return (whole(self.store) - w0) * al, kind, died

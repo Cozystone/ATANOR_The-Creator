@@ -14,17 +14,13 @@ CONDS = dict(home=RC.HOME, small=dict(RC.HOME, S=7), large=dict(RC.HOME, S=11), 
 
 def lives(net, world, cond, n, seed):
     RC.set_cond(cond); g = torch.Generator(device=DEV).manual_seed(seed); R = RC.make(world, n, g); RC.place_free(R, g)
-    h = torch.zeros(n, 128, device=DEV); felt = torch.zeros(n, device=DEV); last = torch.zeros(n, A, device=DEV); due = torch.zeros(n, device=DEV); wr = torch.zeros(n, device=DEV)
-    with torch.no_grad():
-        for t in range(RC.L):
-            if net is None:
-                a = torch.randint(0, A, (n,), generator=g, device=DEV)
-            else:
-                x = net.sense(R.picture(), felt, R.store, last); h = net.cell(x, h); a = net.logits(h).argmax(1)
-            al = R.alive.clone(); d = S5.due_of(R); r, kind, died = R.step(a)
-            if RC.TURN_EXTRA:
-                R.head = (R.head + ((a == 3).float() - (a == 2).float()) * al.float() * RC.TURN_EXTRA) % (2 * 3.141592653589793)
-            due += ((kind == d) & al).float(); wr += ((kind >= 0) & (kind != d) & al).float(); felt = r * 10; last = F.one_hot(a, A).float() * al[:, None]
+    due = torch.zeros(n, device=DEV); wr = torch.zeros(n, device=DEV)
+
+    def beat(b):
+        nonlocal due, wr
+        due += ((b.kind == b.d) & b.al).float(); wr += ((b.kind >= 0) & (b.kind != b.d) & b.al).float()
+
+    RC.roll(net, R, act=(lambda t, lg, x, h: torch.randint(0, A, (n,), generator=g, device=DEV)) if net is None else None, beat=beat)   # the one life loop (rewiring 12-11)
     return float(due.mean()), float(wr.mean()), float(R.alive.float().mean())
 
 
@@ -33,7 +29,7 @@ if __name__ == "__main__":
     out = {}
     floor = {(w, c): [sum(v) / len(a.seeds) for v in zip(*[lives(None, w, CONDS[c], a.n, s) for s in a.seeds])] for w, c in itertools.product(("carry", "turns"), CONDS)}
     for core in a.cores:
-        net = RC.RoomCore(128).to(DEV); net.load_state_dict(torch.load(RC.OUT / core, map_location=DEV), strict=False); net.eval(); res = {}
+        net = RC.being(core); res = {}
         for w, c in itertools.product(("carry", "turns"), CONDS):
             d, wr, al = [sum(v) / len(a.seeds) for v in zip(*[lives(net, w, CONDS[c], a.n, s) for s in a.seeds])]; fd, fw, fa = floor[(w, c)]
             res[f"{w}/{c}"] = dict(due=round(d, 2), wrong=round(wr, 2), alive=round(al, 3), share=round(d / max(d + wr, 1e-9), 2), floor_due=round(fd, 2), floor_alive=round(fa, 3), x_floor=round(d / max(fd, 1e-9), 1))

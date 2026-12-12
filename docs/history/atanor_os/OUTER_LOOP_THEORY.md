@@ -5761,3 +5761,2144 @@ Beings: a3c (knows, does not go) and g2 (goes). Own world = told Carry; unseen =
 **Consequences to register later, not now:** (a) a slow self (C17's two speeds) as the one whose foretelling the far head leans
 on - the same part would steady the target and keep old content; (b) conditions in which a mistake is survivable belong in the
 varied growth world (size of harm as one more varied condition); (c) the length of the screen as a varied condition.
+
+### S5-I registered (before the run; final gate condition 3, revision on counter-evidence) - run beside G3/H on the idle GPU slot
+Founder 12-10: use idle resources at once; independent arms may run side by side, each one change from a common being.
+**World (two settings, no change in the being):** `--harm .1` - a harming touch takes .1 instead of .3, so a mistake is
+survivable (card v0: a first harm ended 49-99% of lives); `--wrongtold .3` - in 30% of Carry lives what the screen told
+stops being true as the room begins: the told kind gives nothing, the kind that gave nothing feeds (harm stays). Nothing
+tells it; an empty touch feels like 0, a feeding one +, a harming one - (distinguishable by its own senses).
+**Price (g2 beings, n 2,048, seed 28701; `scratchpad/s5/price_revise.py`):** scripted reviser that knows where things are and
+switches kind after a touch that did not feed: wrong-telling lives feed 4.87 a life (harm .3) / 7.45 (harm .1), alive .46 / .72,
+0 empty touches after the first. Beings: true telling feed .97-1.20; wrong telling feed .20-.33, empty touches of the told
+kind .92-1.06 of which .45-.53 AFTER the first empty one, 11-14% of lives with three or more, alive .03-.06.
+**Run:** from core_g2_128_28082.pt, S5-G's flags plus `--harm .1 --wrongtold .3`, 2,000 updates, n 256, seed 28111, tag i
+(lineage 28081 follows when a GPU slot is free).
+**Gate (read as the price, fresh seed 28711, harm .1):** wrong-telling lives: feed >= 1.0 a life AND empty touches of the told
+kind after the first <= .25; true-telling lives: feed >= .93 (nothing lost). Reported: alive, harming touches, harm .3 read.
+
+### C18 registered (before the run; CPU idle, founder: use idle resources) - the smallest combination test, on the bench
+First look at the follow-on gate (learning through symbols; FINAL_GATE_1210 section 9) where it is cheapest. No translator.
+**World (`--signs --hold`):** kinds belong to five fixed colour families (a little spread). The banner no longer shows the
+two due colours themselves but a fixed arbitrary SIGN for each family (signs do not pass through the adapting eye). The job is
+the ordered pair of signs. Four ordered pairs - (0,1) (1,2) (2,3) (3,4) - are never given while it grows (turned round
+instead; every sign is still met in both places in other pairs). Nothing maps a sign to a colour or an act for it.
+**Run:** 3 lineages from scratch, the c3 recipe (`--foretell 1 --imagine --precision --adapt arrive`, 8,000 updates),
+seeds 28801-28803, tag c18. **Read** (`scratchpad/read_c18.py`, told lives, K = 5, fresh seed 28891): due share and first press
+right on the pairs it grew with, and on the four held-out pairs at their FIRST presentation. Chance ~.25.
+**Bars:** (1) it learns the signs at all: grown pairs told due >= .75 in at least 2 of 3 lineages (with colours shown directly
+the same recipe gives .83-.87); (2) composition: in every lineage that met (1), held-out pairs due >= .85 x its grown-pair due
+and first press right >= .85 x grown. **What it would and would not show:** elements learnt separately are used in an order
+never given - the first rung only (no roles reversed against training beyond order, no negation, no absent things).
+Shortcut check owed if (2) is met: a control where each PAIR has its own single code (no elements) must fail the held-out pairs.
+
+### Twin probe (2026-12-10 night; outside review's design; no learning; `scratchpad/s5/twin.py`): same being, same telling, different evidence, same judging scene
+A carrier takes the body to the TOLD kind and touches; each touch is made to feed (F) or give nothing (E). At the next
+arrival the being is read (harm .1, Carry, n 2,048). g2 28082 / 28081:
+| evidence | store at judging | it foretells for `do` (felt) | it would choose `do` |
+|---|---|---|---|
+| none | .31 | 1.99 / .86 | .32 / .33 |
+| F | .52 | .83 / -.30 | .45 / .20 |
+| FFF | .89 | .14 / -.25 | .86 / .33 |
+| E | .22 | 2.50 / 2.30 | .43 / .60 |
+| EEE | .10 | **2.94 / 3.21** | **.63 / .81** |
+| FFE | .64 | .52 / -.29 | .65 / .26 |
+| EFF | .64 | .53 / -.24 | .65 / .28 |
+**Its expectation follows its body's store, not the evidence about the kind.** After three touches of the told kind that
+gave nothing it expects MORE from the next one (it is hungrier, and a touch that fed would help a hungry body more) and
+would press more. FFE and EFF read the same: the order and the fact of an empty touch leave no trace about the kind.
+So what fails is not the choosing but the foretelling: within a life "the told kind feeds" is fixed by the banner and is not
+revised by what touching it gave (the review's split: expectation unchanged -> look at prediction learning).
+Why this is what the growth world taught: there the told kind always fed, so nothing ever paid for keeping track
+(principle 2). S5-I's world (telling wrong in 30% of lives, mistakes survivable) is the experience that pays for it.
+**Added to S5-I's read (registered before its result):** the twin probe on the S5-I being - sound if after EEE it foretells
+less for `do` than after no evidence (now: more) and would press at most half as often as now (now .63); and one exception
+must not undo it: after FFE it still presses at least half as often as after FFF.
+**Decision rule added for S5-H (review):** if the weak conditions do not move, do not extend the same growth; first find
+where a life first fails - finding the thing, going to it, or choosing to touch.
+
+### C18 result (2026-12-10 night): bar 1 met, bar 2 not - it learns arbitrary signs; unseen orders only in part
+| lineage | pairs it grew with (due / first press) | held-out pairs at first presentation | held / grown |
+|---|---|---|---|
+| 28801 | .804 / .668 | .629 / .516 | .78 |
+| 28802 | .764 / .681 | .613 / .497 | .80 |
+| 28803 | .791 / .698 | .485 / .586 | .61 |
+(1) Met in all three: with only an arbitrary sign per colour family in the banner it does the told job at .76-.80
+(.83-.87 with the colours themselves). It has learnt what each sign stands for from living, with no layer between sign and
+act - the first acquired "words". (2) Not met: on ordered pairs never given, .49-.63 due (chance .25) - 2-2.5 x chance, so
+elements are used in part, but 61-80% of the grown level against the bar of 85%.
+**A bias in my test:** a held-out pair (x, y) was turned round in growth, so exactly its reverse (y, x) was met twice as
+often as any other pair; first press on held-out pairs is near .5 - pulled toward "these two signs -> y first".
+- developer gave: signs in place of colours; four pairs withheld. - being got: the signs' meanings; part of their free use.
+- carried: to unseen orders in part. Final gate: nothing moved (this is the follow-on gate's first rung, bench only).
+**C18b registered (the same test without the bias):** `--hold redraw` - a held-out pair is drawn again instead of turned
+round. 3 lineages from scratch, seeds 28811-28813, tag c18b, same recipe and bars.
+
+### S5-G3 result (2026-12-10 23:54; booked only as the one-condition baseline) - G2 not met; wrong touches halved
+Final read n = 4,096 x 2 (alive, due / wrong a life): 28091 Carry .14, .88 / .25, Turns .04, .52 / .74 (still at level 4);
+28092 Carry .16, .99 / .14, Turns .175, 1.06 / .23 (free start since update 250). Level-3 start, best act: 1.47 / .27 and
+1.69 / .18 - that S5-E gate (>= 1.0 due, <= .30 wrong) is now met in both. G2 (>= 1.0 due and share >= .60 in Carry and
+Turns, both lineages): 28092 misses Carry by .01, 28091 misses both. Three thousand more updates in the same condition
+bought mostly fewer wrong touches (28092: .31 -> .14 Carry, .52 -> .23 Turns), not more right ones - polishing, as the founder
+warned. (Log rows up to update 1,000 mix a duplicate unregistered pair; the final models and reads are the registered run's.)
+Final gate: nothing new moved. Next on this lineage: S5-H only.
+
+### C18b result (2026-12-11 00:20): NOT MET again - the bias was not the cause; composition is partial. Test form closed (two misses)
+| lineage | pairs it grew with (due / first) | held-out pairs, first presentation | held / grown |
+|---|---|---|---|
+| 28811 | .782 / .690 | .549 / .572 | .70 |
+| 28812 | .750 / .616 | .617 / .558 | .82 |
+| 28813 | .807 / .709 | .424 / .544 | .53 |
+Drawing held-out pairs again instead of turning them round changed nothing (C18: .61-.80 of grown; C18b: .53-.82).
+**What stands:** it learns arbitrary signs for colour families from living (6 of 6 lineages, .75-.81 where the colours
+themselves give .83-.87). **What does not:** using two learnt signs in an order never given - about twice chance, half to
+four fifths of the grown level, uneven across lineages. A 64-unit core with 16 of 20 pairs in growth learns a good part of
+the job pair by pair rather than element by element. By the review's rule: reading single signs works; joining two is the
+part that fails. Not chased further on the bench (two misses; the founder's warning on groundwork). Carried to the room
+version with what the literature says matters for this (more distinct elements and combinations, not size).
+- developer gave: an unbiased hold-out. - being got: nothing more. - carried: no.
+
+### S5-I result (2026-12-11 00:34; one lineage): NOT MET - but its foretelling has begun to take the evidence
+Gate read (seed 28711, harm .1): wrong-telling lives feed .15 a life (bar 1.0; before .21; scripted reviser 7.45), empty
+touches of the told kind after the first .43 (bar .25; before .49); true-telling lives feed 1.21 (before 1.04; bar .93 - met,
+nothing lost: Carry 1.20 / .32, Turns 1.13 / .57 from the free start, level 5 reached).
+**Twin probe, before (g2 28082) -> after (S5-I):** foretold felt for `do` with no evidence 1.99 -> 1.45; after one empty
+touch 2.50 -> **.82**; after three 2.94 -> **1.26**; would press after three empties .63 -> .49; after FFE .65 -> .42
+(FFF .86 -> .41). Before, an empty touch RAISED what it expected (hunger); now it LOWERS it (.82 < 1.45 though it is
+hungrier). Registered twin criteria: "after EEE it foretells less than with no evidence" - met (1.26 < 1.45); "presses at
+most half as often as before (<= .315)" - missed (.49); "one exception does not undo it (FFE >= half of FFF)" - met.
+So the expectation about the told kind now moves with what touching it gave - the part the twin probe showed missing -
+but it does not yet turn to another kind: in wrong-telling lives it still finds almost nothing.
+- developer gave: lives where the telling turns wrong, harm that can be survived. - being got: a foretelling that takes
+  counter-evidence (first sign); nothing in what it then does. - carried: no. Final gate condition 3: first movement, not met.
+**S5-I2 registered (grow on; my judgment: the foretelling moved in 2,000 updates, the doing may follow):** from
+core_i_128_28111.pt, identical flags, 3,000 updates, seed 28121, tag i2. Same gate and twin criteria (fresh read seed 28721).
+**Cut:** at 1,500, wrong-telling feed still below .30 -> stop; then the question is why it does not try another kind
+(the same lack the dark-room probe showed: nothing draws it to what it has not found out).
+
+### S5-H result (2026-12-11 02:48): growing across conditions widens it without cost at home - booking met in part
+Same read before (g3) and after (h), 26 conditions, due >= .80 and share >= .60:
+| lineage | conditions holding | home Carry due | Carry big_turn | Carry large | Carry mixed_a | between / beyond (Carry) |
+|---|---|---|---|---|---|---|
+| 28101 | 7 -> 10 | .98 -> 1.02 | .57 -> .62 | .73 -> .87 | .25 -> .26 | 1.06 -> 1.08 / .09 -> .13 |
+| 28102 | 18 -> 20 | 1.10 -> 1.25 | .49 -> .78 | .94 -> 1.06 | .28 -> .37 | 1.12 -> 1.33 / .12 -> .17 |
+Registered booking: (a) count rises in both - met; (b) home Carry >= .90 x before - met (it ROSE in both: varying the
+conditions cost nothing at home, the opposite of what one-condition polishing gave); (c) big_turn, large, mixed_a each
+>= 1.3 x - met only for big_turn and mixed_a in 28102 (1.59, 1.32); large 1.13-1.19; 28101 none. Narrow view gained most
+(.65 -> .93, .67 -> .80). In 28102 wrong touches rose (.16 -> .25): G3's polish was partly undone. Unseen value between the
+grown ones holds as well as home; beyond them nothing (alive 0 - whether that condition can be lived at all is not yet
+priced; owed). Lineage gap stays: 28101's Turns is weak everywhere (.5-.7 due, wrong > due).
+- developer gave: conditions varied during growth. - being got: the same ability in more conditions, slightly more at home.
+- carried: to an unseen value between (yes), beyond (no). Final gate condition 1 (new conditions): moved, partial.
+By the registered decision rule the weak conditions (big_turn in 28101, mixed_a, beyond) are NOT grown on; next is the
+locating read: where does a life first fail there - finding the thing, going to it, or choosing to touch - against the
+all-knowing script's score in the same condition.
+
+### Locating read on the S5-H beings (2026-12-11 03:30; `scratchpad/s5/locate.py`, `acts.py`): it fails at GOING, everywhere
+Chain per life (Carry; due thing in view -> within 1.5 cells -> facing within reach -> touched), h 28102 / 28101:
+| condition | in view | near | touched | path, cells | all-knowing script: touched / path |
+|---|---|---|---|---|---|
+| home | .76 / .77 | .62 / .65 | .59 / .54 | 4.0 / 6.6 | 1.00 / 33 |
+| big_turn | .79 / .81 | .48 / .49 | .44 / .38 | 2.8 / 4.7 | 1.00 / 37 |
+| mixed_a | .76 / .77 | .26 / .27 | .27 / .21 | 1.8 / 2.6 | .97 / 39 |
+| beyond | .78 / .80 | .13 / .13 | .15 / .10 | 1.1 / 1.7 | .76 / 33 |
+(My script swung for ever when a turn is 45-60 degrees - its tolerance was fixed at 15; with a tolerance that follows the
+body's turn the weak conditions are livable: alive .97 in mixed_a, .68 beyond. So the weakness is the being's.)
+Seeing it is the same everywhere (~.77); once near, it touches. What falls with room size and drain is the going: it walks
+2-7 cells in a life where the script walks 33-39. With the due thing in view it steps forward on 18-22% of beats, turns
+left and right about equally (31-42%) and presses in the air 27-35%; its best act beats its second by .07-.09, while its
+far head is off by about 2 (card v0). **The values of acts are nearly tied: one step of a ten-step approach changes the
+far value by ~3%, less than the head's own error.** The old wall (value does not move choice) in its present form.
+### S5-J registered: the act taken is marked down by its shortfall from the best act there (`--gap .5`)
+One change in the far target (the advantage-learning form of the same bootstrapped target; .5 fixed beforehand, not tuned):
+target = .97 x best next - .5 x (best here - the act it took). No rule about going; it widens the differences its own
+values already hold. From core_h_128_2810{1,2}.pt, flags of S5-H + `--gap .5`, 2,000 updates, seeds 28131/28132, tag j.
+**Bars (both lineages, same locating read, seed 28931):** home: near >= .75 (now .62/.65) and forward share with the due
+thing in view >= .35 (now .18/.22); mixed_a: near >= .40 (now .26/.27); conditions holding (26-read) not below H (20, 10).
+**Cut:** logged home Carry due at 1,000 below .9 x its start. If met: owed control = the same 2,000 updates without --gap.
+
+### S5-I2 result (2026-12-11 ~04:50; one lineage): it now STOPS when refuted; it does not yet turn to another kind
+(The locating read above was at ~02:50, not 03:30. The 1,500 cut could not be read - no model was saved there; my omission.)
+Gate (seed 28721, harm .1): empty touches of the told kind after the first .49 -> .43 -> **.18** (bar <= .25: met);
+true-telling feed 1.06 (bar .93: met); wrong-telling feed .21 -> .15 -> **.08** (bar 1.0: not met).
+Twin probe, g2 -> i -> i2: foretold felt for `do` after EEE 2.94 -> 1.26 -> **.41** (no evidence: 1.77); would press after
+EEE .63 -> .49 -> **.21** (bar <= .315: met); one exception: FFE .42 vs FFF .37 (met; a single empty touch after two
+feedings does not undo it). All three twin criteria met. So within a life, what touching the told kind gave now changes
+both what it foretells and what it does there - learnt from lives where telling can be wrong, no rule. NOT MET as a
+gate: it does not go and try the other kind (feed fell, because it also stopped pressing). Trying another needs going to
+it, which the locating read shows is the weak part everywhere (S5-J).
+- developer gave: 3,000 more such lives. - being got: stopping on counter-evidence, robust to one exception.
+- carried: not read. Final gate condition 3 (revision): half - gives up the refuted ground; does not find a new one.
+Not grown on. **Replication registered (owed, second lineage):** from core_g2_128_28081.pt, the same flags, 5,000 updates
+in one run, seed 28112, tag i; same gate and twin criteria (read seed 28721).
+
+### S5-J result (2026-12-11 ~07:00; two lineages): NOT MET - the gap doubled, going did not change
+| bar | H (28101 / 28102) | J (28131 / 28132) | bar |
+|---|---|---|---|
+| home: came near the due thing | .62 / .65 | .57 / .64 | >= .75: not met |
+| home: forward share with the due thing in view | .18 / .22 | .21 / .19 | >= .35: not met |
+| mixed_a: came near | .26 / .27 | .25 / .29 | >= .40: not met |
+| conditions holding (same count) | 10 / 20 | 11 / 22 | not below H: met |
+Best minus second act: .07-.09 -> .14-.23 (the term did what it says). Path a life still 2-5 cells. Home Carry due rose
+(1.02 -> 1.41, 1.25 -> 1.41) but with no control for 2,000 more updates it is not booked to the term, and in 28131 wrong
+touches rose (.26 -> .64). So a wider gap between nearly tied values is not what going lacks. The `--gap` line is closed
+(one run, clear). Not grown on. - developer gave: one term in the target. - being got: nothing in going. - carried: none.
+Final gate: no condition moved.
+
+### Two reads after S5-J (scratch `dither.py`, `dither2.py`, `inflate.py`; H and g2 beings, own acts, argmax, seed 28941)
+**(1) It turns back and forth.** Turning is 39-84% of its beats; of its turns **68-86% undo the turn before** (repeat the
+same way: 7-17%); net turning is 8-28% of all turning in a life. Same in g2, H and J. By context (H): with the due thing in
+view but to a side (mixed_a, 45-degree turns) 79-85% of acts are turns, 91% of them toward the thing and 89-92% undoing the
+last - it swings past it and back, forward only 4-7%; with nothing due in view (49-67% of beats) turns still undo the last
+69-81% of the time and are toward the thing at chance (.52-.56) - it wags between two views instead of looking round.
+**(2) What it foretells for its act is far above what follows.** Per beat, foretold (felt next + beyond) vs the faded sum
+of felt that really followed its own acts: home +1.0 / +1.5 foretold vs **-1.2** followed; mixed_a +.95 / +1.5 vs **-2.0**.
+For the undoing turns: +.9 to +1.4 foretold vs -1.6 to -2.1 followed. By what followed, forward is the best kind of beat
+(-.66 / +.28 at home vs -1.6 for undoing turns): **the lived differences between kinds of act are ~1, ten times the
+differences its values hold (.07-.2).**
+**Theory (to be priced, not yet shown):** the S5-F target (best foretold one beat on) never meets what followed. In a
+two-view loop with nothing felt, target(A, turn) = .97 x value(B) and target(B, turn back) = .97 x value(A): a small
+upward lean (the best of several noisy foretellings) is kept alive by the loop, shrinking only 6% a round (so held at
+~17 x the lean), while acts that lead somewhere are tied to what was felt. The loop's worth floats at the level of
+everything else and the gaps vanish. S5-J widened gaps on top of this and could not help. My earlier reading "acts are
+nearly tied because one step matters 3%" was half the story: by what is lived they are not nearly tied.
+
+### S5-K price run registered (before the run): part of the far target is what really followed (`--lam`)
+One change, one knob between two targets already used here: target(t) = .97 x [(1 - lam) x best foretold at t+1 + lam x
+(felt after the act at t+1 + target(t+1))]. lam 0 = S5-F (now), lam 1 = the lived sum (before S5-F). Nothing about turning
+or going is written; the far head is only made to answer to what its own acts brought.
+**Price (dev, one lineage, 300 updates each, from core_h_128_28102.pt, flags of S5-H, seeds 28141 / 28142, tags k5 / k9):**
+lam .5 (loop share after a round .24: the loop cannot hold a lean) and lam .9 (nearly lived).
+**Decides, same reads (seed 28941, home):** worth building = undoing share of turns <= .50 (now .78) AND foretold minus
+followed <= 1.35 (now 2.71), without home Carry due (26-read home row) below .9 x 1.25. Then the full run: that lam (if both,
+the one with more forward beats in view), 2,000 updates, both lineages from core_h, bars = S5-J's bars + undoing share <= .40
+in both; control owed = same updates at lam 0 (S5-J's control too). If neither lam moves the undoing share: the target
+is not the cause; next read = whether its state holds what the last turn showed (decode the previous view from h).
+
+### S5-K price run result (2026-12-11 ~05:30; the S5-J entry above was written ~05:00, not 07:00): NOT worth building
+From core_h_128_28102.pt, 300 updates each. Home, same reads:
+| | H | lam .5 | lam .9 | decides |
+|---|---|---|---|---|
+| foretold minus followed | 2.71 | 1.39 | **.15** | <= 1.35: lam .9 yes, lam .5 just not |
+| undoing share of turns | .78 | .78 | .69 | <= .50: **no** |
+| forward share, due thing in view | .22 | .17 | .24 | |
+| came near / path (cells) | .65 / 4.6 | .59 / 3.6 | .57 / 5.0 | |
+| home Carry due (26-read) | 1.25 | 1.13 | 1.24 | >= 1.125: yes |
+The far head now answers to what followed (at lam .9 its foretelling is within .15 of it), and it still wags. So my theory
+was wrong in its main claim: honest values do not stop the back-and-forth. By the registered rule the target is not the
+cause; `--lam` stays in the code, unused, line closed after one price run (no full run spent). Beings k5/k9 not grown on.
+
+### Read: its state does not hold the view it has just left (scratch `holdview.py`, H beings, argmax, seed 28951)
+(1) Own foretelling of the picture: for a turn BACK to the view it left one beat ago the miss is the same as for a turn to a
+view not just seen (home .0064 vs .0062 and .0082 vs .0074; mixed_a .0115 vs .0109 and .0135 vs .0120). A state holding the
+last view would foretell a turn back almost exactly (the body has not moved; ceiling ~0).
+(2) Straight read-out (ridge, held-out lives, 24 main directions of the picture): the picture one beat ago from the state
+now .53 / .57 (home), .51 / .52 (mixed_a) vs from the present senses alone .49 / .52 and .34 / .39; two and four beats
+ago the state adds nothing (.74 vs .75; .68 vs .68).
+**So after a turn it no longer has what it saw before the turn. It cannot know the side it came from was empty, and
+turning back costs it nothing in its own eyes.** The wagging, the swinging past a thing with big turns, and "does not try
+another kind" (S5-I2) all need this. Wall A (holding what is no longer in front of it) in its spatial form - and its own
+foretelling objective already pays for holding (40% of turns' picture miss) yet it has not learnt it.
+Two candidate causes, to be told apart before any lever: (a) pressure - since S5-A2 the outside stream (480 picture
+channels) counts once beside felt+store, so the pay for holding a view is a small part of the loss; (b) room - the
+foretelling head reads only the state, so 128 units must carry the whole present view before anything past fits.
+
+### Diagnostic registered (not a candidate being): the outside stream weighed x10 (`--picw 10`), 300 updates
+From core_h_128_28102.pt, flags of S5-H, seed 28151, tag d1. Read `holdview.py` (home): turn-back picture miss / other-turn
+picture miss (now 1.02). **Decides:** <= .60 -> pressure is the cause: design how the being's own precision should weigh
+the streams (no fixed number), register that. > .85 -> not pressure: test room next (the foretelling head also reads the
+present senses, so the state is free to hold what is NOT in front of it; same weights at the start). Between: both.
+The d1 being is not grown on whatever the outcome.
+
+### Diagnostic result (`--picw 10`, d1, ~06:00): not pressure
+Home: turn-back picture miss / other-turn miss 1.02 -> **.96** (bar <= .60; > .85 = not pressure); mixed_a 1.06. Read-out of
+the picture one beat ago from the state: .57 vs .54 from the senses alone (as before). Undoing share .81. Ten times the
+pay for the picture did not make it hold the view it left. d1 not grown on. Next by the registered rule: room.
+
+### S5-L price run registered (before the run): the foretelling head also reads the present senses (`--skip`)
+Now the head that foretells the next beat reads only [state, act], so the state must carry the whole present view before
+anything past can fit. One wire added: present senses -> the head's hidden layer (487 x 128 weights, all zero at the
+start, so the being is the same until it learns to use it; weights 325,544 -> 387,880, booked as a given part in the hand
+ledger if it is kept). Nothing says what to hold: if the senses can supply the present, the state is free to keep what is
+NOT in front of it, and its own foretelling pays for exactly that. The far head still reads [state, act] only.
+**Price (dev, from core_h_128_28102.pt, flags of S5-H, 1,000 updates):** l1 = with `--skip` (seed 28161); l0 = the same
+without (seed 28162; also the plain-growth control owed since S5-J).
+**Decides (holdview, home, seed 28951):** l1 turn-back miss / other-turn miss <= .60 while l0 stays > .85 -> room was the
+wall: full run on both lineages, bars = S5-J's going bars + undoing share <= .40 + ratio <= .60, with a no-skip control.
+l1 > .85 -> neither pressure nor room; then the cause is in how it learns over time (what a turn back should have
+taught reaches the state only through one beat), and the next step is a life-like remedy in the world (views that
+go dark for a beat), not another wire. Reported: undoing share, near, path, home Carry due (must stay >= .9 x 1.25).
+
+### S5-I replication on the second lineage (2026-12-11 ~06:50): NOT replicated
+From core_g2_128_28081.pt, 5,000 updates, the same flags (read seed 28721, harm .1). Gate: empty touches of the told kind
+after the first .57 -> **.36** (bar <= .25: not met); wrong-telling feed .36 -> .11 (bar 1.0: not met); true-telling feed
+1.17 -> **.92** (bar .93: missed by .01 - something was lost here). Twin: foretold felt for `do` after EEE 1.15 vs .53 with
+no evidence (criterion "less after EEE": NOT met - an empty touch still raises it); would press after EEE .57; FFE .28
+vs FFF .35 (met). So "stops on counter-evidence" (S5-I2) holds in ONE of two lineages. This lineage moved half-way in the
+doing (.57 -> .36) and not at all in the foretelling. Booked as: not general across lineages. Not grown on (a third
+extension of the same growth is not a structure change; the wall under it is the one below).
+- developer gave: 5,000 such lives. - being got: fewer repeated empty touches, a little less feeding. - carried: not read.
+Final gate condition 3: stays "half, one lineage of two".
+
+### S5-L price result, first arm (l1 = the wire, 1,000 updates, ~06:40): the wire does not make it hold the view
+Home (seed 28951): turn-back picture miss .00672 / other-turn miss .00677 = **.99** (rule: > .85 -> neither pressure nor
+room). Picture one beat ago read from the state .52 vs .47 from the senses alone. Undoing share .83 (home), .88 (mixed_a).
+Home Carry due 1.11 (bar .9 x 1.25 = 1.125: just under). Holding 26 of 26 at the looser 3x-floor line (nothing broke).
+The control l0 cannot change this verdict (it only told whether <= .60 would have been the wire's doing); it is left to
+finish on its slot and is recorded when done. By the registered rule the wire line is closed after its price run:
+`--skip` stays in the code unused, not booked as a part. - developer gave: one wire. - being got: nothing. - carried: none.
+
+### Before the world remedy: is holding the view LEARNABLE at this size at all? (diagnostic, registered before the run)
+Ten times the pay did nothing; room did nothing. Before I change the world I have to know whether the lack is in what the
+being lived or in what a core of this size can learn under this loss. The state is shaped by foretelling alone, with the
+gradient running through all 192 beats (checked in `live`), so it has been paid for the view it left on every turn back
+for > 10,000 updates and has not learnt it. Cheap separation (`scratchpad/s5/hold_learn.py`): record lives of
+core_h_128_28102 at home (its own acts, argmax: 2,048 lives seed 28961 to grow on, 512 seed 28962 to read) and grow a
+FRESH core on foretelling the next senses only, 2,000 updates of 256 lives, Adam 1e-3, clip 1 as the being.
+Arms: a = 128 with the being's own loss | b = 128 + the S5-L wire | c = 256 | d = 128, picture only, plain squared miss |
+e = ceiling check: the wire is handed the senses of one beat ago (the view it left is simply given).
+Read: turn-back picture miss / other-turn miss on the held-out lives (an exact holder: 0).
+**Decides:** e must reach <= .30, otherwise the read itself is blunt and says nothing. Then:
+a <= .60 -> a fresh core of this size learns it on these very lives: the being's own history is what blocks it (what it
+lived while growing, or a state already spent) -> next = which of the two, by the same script on its growth lives;
+only d <= .60 -> the loss (per-channel scaling, two streams) starves it -> a change in the loss, one;
+only c <= .60 -> size: the first time a diagnostic says capacity -> 256 priced in the being;
+none (a-d > .85) -> a one-layer recurrent core does not come to hold a whole view by foretelling one beat ahead, whatever
+the pay: then the remedy is neither wire nor world but the form of the core's own memory, and that is where to think.
+
+### Result (~07:55): holding IS learnable at 128 - and the being's own loss is what under-pays it
+Held-out lives, after 2,000 updates (turn-back picture miss | other-turn miss | ratio):
+| arm | turn-back | other turn | ratio |
+|---|---|---|---|
+| e: view of one beat ago handed over (ceiling) | .0039 | .0131 | .30 (check met) |
+| a: 128, the being's loss | .0066 | .0105 | .63 (still falling) |
+| b: 128 + wire | .0064 | .0103 | .62 |
+| c: 256 | .0050 | .0109 | .46 |
+| d: 128, picture only, plain squared miss | **.0034** | .0105 | **.33** |
+| the being itself (l0, > 10,000 updates) | .0071 | .0067 | 1.05 |
+**My measure was half wrong, plainly:** the ratio's lower half differs between the being and a fresh core (the being
+foretells a new view at .0067, fresh cores at .0105), so the being's ratio near 1 mixed "does not hold" with "foretells
+new views well". The honest comparison is the turn-back miss itself: the being .0071, a fresh core under the being's loss
+.0066 (the same), under the plain picture loss .0034 (as good as being handed the view). So: (1) a 128 core can hold the
+view it left; (2) under the being's loss it does so only weakly, fresh or old - not the being's history; (3) size helps
+(.0050) but the plain loss at 128 beats 256 - not size first. By the registered rule: d (and c) <= .60, a just above ->
+"the loss starves it". The wire line and the pressure diagnostic missed for the same reason: both kept that loss.
+**What in the loss?** d differs from a in two things: no other targets (felt, store, last act), and no division of each
+pixel by its own variance. `--picw 10` already removed the first and did nothing. The second treats 480 pixels as 480
+senses: pixels that hardly ever change (floor 1e-4) are magnified, the ones where things appear are shrunk - the very
+content a held view consists of. One eye is one sense: one variance for the whole picture.
+**Two more arms registered before running (same script, 2,000 updates):** f = the being's loss with the whole picture over
+ONE variance; g = picture only, each pixel over its own variance. Decides: f turn-back <= .0045 and g >= .0060 -> the
+per-pixel scaling is the cause -> S5-M price run in the being (flag `--onevar`, one change in the loss, 1,000 updates from
+core_h_128_28102, control = l0 as it stands). f > .0055 -> it is the other targets after all; look again before building.
+
+### Arms f, g (~08:15): my guess was wrong - not the per-pixel scaling; it is the other targets
+f (the being's loss, whole picture over one variance): turn-back .0072 (= a, .0066). g (picture only, each pixel over its
+own variance): **.0032** (= d, .0034). By the registered rule (f > .0055): the per-pixel scaling is innocent; what
+weakens holding is that felt / store (/ own last act) are foretold beside the picture. `--onevar` stays in the code
+unused. S5-L control l0 for the record (plain growth, 1,000 more): undoing .79, turn-back miss .0071, home near .62,
+home Carry due .93 (h: 1.25, l1: 1.11 - a spread of this size between two continuations is noise I must count with).
+Why would two extra targets cost the held view, when `--picw 10` did nothing in the being? Either the diagnostic was too
+short (300 updates on an old state; fresh arms need > 1,000), or one body channel does it by itself: felt is spiky and
+mostly unforetellable, each body channel counts ~240 pixels, and the gradient is clipped at norm 1 - a noisy large
+gradient would eat the step the picture needs.
+**Four locating arms registered (same script, 2,000 updates):** h = outside stream only (picture + own last act);
+i = the being's loss with the outside stream x 10; j = outside + store only; k = outside + felt only.
+Decides: h <= .0045 -> the body stream is it (else the last-act target is); then j vs k names the channel, and i says
+whether plain weight cures it (i <= .0045 -> the `--picw` diagnostic was just too short: price `--picw 10` for 1,000
+updates in the being; i > .0055 -> weight is not enough, the form of the body's part of the loss has to change).
+
+### Locating arms (~08:40): the body stream is it; weight cures it in a fresh core - the `--picw` diagnostic was too short
+Turn-back miss at 2,000: h (outside only) **.0030**; j (+ store) .0048; k (+ felt) .0059; a (+ both) .0066 (flat from
+1,500); i (both, outside x 10) **.0041** and still falling. So each body channel beside the picture slows the holding,
+felt most, both together stall it; ten times the outside stream undoes most of it. By the registered rule (i <= .0045):
+my 300-update `--picw 10` diagnostic on the being was too short to say "not pressure" - that verdict is withdrawn.
+(Fresh i needed > 1,000 updates to pass .0059.) The S5-L wire verdict stands (it kept the stalling loss).
+**S5-M price run registered (before the run):** from core_h_128_28102.pt, S5-H's flags, 2,000 updates: m1 = `--picw 10`
+(seed 28171); m0 = plain (seed 28172), run side by side. Read: holdview / dither / locate / conditions, home, seed 28951.
+**Decides:** m1 turn-back picture miss <= .0050 while m0 >= .0062 -> in the being too, holding the view is a matter of
+what the loss pays. Then, reported and judged against m0 (two continuations differ by ~.2 in Carry due by noise):
+undoing share (m1 <= .50 with m0 >= .70 -> the unheld view was under the wagging; else holding and wagging are
+separate things and the wagging needs its own read), home near, home Carry due (>= .9 x m0), felt miss on do beats
+(<= 1.15 x m0: the body must not pay for the eye). m1 > .0060 -> an old state does not take it up in 2,000; then from
+scratch is the honest test, not more weight. `--picw 10` is a weight, not a structure: if it passes, the next question is
+why two body channels stall the eye (one more fresh arm now: m = the being's loss with no gradient clipping - the
+clip at norm 1 with a spiky felt gradient is my suspect; its gradient norms are printed).
+
+### S5-M price run result (2026-12-11): NOT MET - the old being takes up almost nothing; weight costs the task
+From core_h_128_28102.pt, 2,000 updates each. Home, seed 28951 (holdview) / 28941 (dither) / 26-read:
+| | m0 plain | m1 `--picw 10` | decides |
+|---|---|---|---|
+| picture miss, turn back to the view just left | .0062 | **.0054** | m1 <= .0050: **no** (m0 .00617, a hair under its .0062 line) |
+| picture miss, turn to another view | .0063 | .0057 | turn-back / other = .98 vs .96: no holding, the whole picture got a little better |
+| picture 1 beat ago read from the state (home / mixed_a) | .53 / .45 | .58 / .58 | present senses alone .50 / .36 |
+| undoing share of turns | .78 | .82 | not moved |
+| home near / forward beats / path cells | .56 / 12.2 / 4.2 | .58 / 9.0 / 3.3 | |
+| home Carry due (26-read) | 1.30 | 1.10 | >= .9 x m0 = 1.17: **no** |
+| first touch wrong (Carry home) | .34 | .17 | (due share .79 -> .87) |
+Both HOLD 26 of 26. m1 sits between the two registered lines (.0050 / .0060), so the rule's letter decides nothing; its
+plain reading: ten times the weight for 2,000 updates buys 12% on the picture and no holding in this old state (a fresh
+core with the same weight was at ratio .41 by 2,000), and it costs Carry. Whether the unheld view is under the wagging is
+therefore still NOT tested in the being - it never came to hold the view. The felt miss on do beats was not read (my
+run script did not print it). `--picw` is not grown on; m1 / m0 are not candidates.
+Fresh arm m (the being's loss, no clipping; gradient norm before clipping 1.3-9.3, so the clip at 1 bites on every update):
+.0086 / .0073 / .0065 / **.0058** at 500 / 1,000 / 1,500 / 2,000, ratio .55 and still falling, where arm a (clipped) stood
+at .0067 / .0066, ratio .63. One seed each: a lean toward "the clip is part of the stall", not shown.
+- developer gave: one weight. - being got: a slightly better picture, less acting. - carried: none.
+Final gate: no condition moved.
+
+### Fresh arms registered (before the run): the being's own precision instead of a weight; is the clip a cause
+Why: the cure in a fresh core was a hand number (x10). The loss now divides each channel by the variance of the TARGET,
+so a stream it already foretells well (the picture: miss ~.005 of variance ~.02) pays little for the fine part that is
+left (holding the view), while a stream it can hardly foretell (felt spikes) keeps its full pull. Candidate principle, no
+number: each channel divided by the running mean of ITS OWN squared miss (precision of its own foretelling; detached,
+floor 1e-5, running rate .99, started at the target variance). Then every channel pulls ~1 whatever its scale, the pull
+on the picture grows as the picture is learnt, and what cannot be foretold fades by itself.
+Arms (`hold_learn.py`, same lives, 128, held-out read): p = own precision, clip kept | q = own precision, no clip
+(2,000 updates each); a and m again to 4,000 (does the clipped loss stay stalled; does the unclipped one keep falling).
+Ceilings known: e .0039 (view handed), h .0030 (outside stream alone).
+**Decides:** p <= .0045 with ratio <= .50 at 2,000 -> own precision does what the hand weight did (i: .0041, .41); it goes
+into the being as `--prec` and is priced FROM SCRATCH (an old state does not take holding up - S5-M), against a plain
+from-scratch control, both read on holding, undoing share, home near, Carry due. p >= .0060 -> not it; closed.
+m at 4,000 <= .0045 while a at 4,000 >= .0060 -> the clip is a cause by itself and comes out in the same from-scratch
+run only if p fails (one change at a time); q tells whether the two add.
+
+### Fresh arms result (2026-12-11): own precision NOT it (closed); the clip innocent; and "stalled" was my misreading
+Turn-back picture miss, fresh 128 cores, the being's recorded home lives, held-out read:
+| arm | 2,000 | 4,000 | ratio at end |
+|---|---|---|---|
+| a the being's loss, clipped | .0066 | **.0043** | .42 |
+| m the being's loss, no clip | .0058 | **.0043** | .41 |
+| p own precision, clipped | .0063 | - | .62 |
+| q own precision, no clip | .0058 | - | .54 |
+p >= .0060 -> by the registered rule own precision is not it; closed (its gradient norms ran 27-178: it mostly amplifies
+noise in channels already foretold). m = a at 4,000 -> the clip is not a cause. **Arm a was not stalled: 1,500-2,000 was a
+flat stretch and it then fell to .0043 / ratio .42** - the being's own loss, unchanged, teaches a fresh 128 core to hold
+the view it left, given 4,000 updates on these lives. My "the body stream stalls holding" (from 2,000-update reads) is
+withdrawn: the body targets slow it, they do not stop it. Third wrong reading in this line from reading curves too early;
+from here a fresh arm is read at 4,000 or not at all.
+What stands: the being itself, after its whole growth plus 2,000 more live updates (m0), is at .0062-.0071 with ratio
+~1.0. So the open question is no longer the loss. Two causes left: (A) the old state is stuck - it no longer takes up what
+a fresh one learns (S5-M fits: ten times the weight bought no holding); (B) the lives it grows on - live growth draws new
+lives each update with sampled acts in varied rooms, the fresh arms had 2,048 fixed home lives of argmax acts.
+
+### Arm r registered (before the run): the being's own weights, grown on the same recorded lives
+`hold_learn.py` arm r = arm a, but started from core_h_128_28102.pt instead of fresh (new Adam state), 4,000 updates.
+**Decides:** r <= .0050 with ratio <= .55 at 4,000 -> the old state is not stuck; the cause is the lives of live growth
+(B): next = a fresh core on lives recorded the live way (sampled acts, varied rooms). r >= .0058 with ratio >= .80 ->
+the old state is stuck (A): holding must be there from the start, and the honest run is from scratch with the loss as it
+is, read for holding at intervals - plus the question why it was not learnt the first time. Between: both in part.
+
+### Arm r result (2026-12-11): the old state is NOT stuck - it learns to hold the view on recorded lives
+Started from core_h_128_28102.pt, the being's loss, 2,048 recorded home lives (its argmax acts), held-out read:
+turn-back picture miss .0063 -> **.0041 at 500** -> .0036 / .0031 / .0027 / **.0028** at 1,000 / 2,000 / 3,000 / 4,000;
+ratio 1.03 -> .81 -> .58 (other-turn miss also fell, .0061 -> .0048). Miss bar (<= .0050) met by far; ratio .58 against a
+bar of .55, so by the letter "between", in substance (B): the weights take holding up within 500 updates when the lives
+are these. Cause (A) "stuck old state" is out. S5-M's "an old state does not take it up" was about LIVE growth, not about
+the state - corrected here. So something in live growth keeps the being from learning what its own loss pays for.
+Differences between live growth and arm r, read off `live()` and the growth loop: (1) acts sampled at a temperature (the
+far head's rms miss) instead of argmax - far fewer turn-backs to learn from; (2) rooms varied each update; (3) new lives
+each update instead of 2,048 fixed ones; (4) the far loss is added to the same loss, so the clip at norm 1 and one Adam are
+shared with the far head; (5) the mode cycle and the near curriculum.
+
+### Arms s, t, u registered (before the run): which lives keep it from holding (scratch `hold_live.py`)
+As arm r (the being's weights, same loss, same held-out read on home argmax lives), 2,000 updates, only the 2,048 lives it
+learns from differ: s = acts sampled as growth samples them, home | t = argmax acts, rooms varied as growth varies them
+| u = both. Each prints the turn-back share of the lives it learns from. Compared with r at 2,000 (.0031, ratio .64).
+**Decides:** an arm at >= .0050 with ratio >= .85 -> that kind of life is what keeps the being from holding (then: why -
+too few turn-backs, or the variation - and what in the being's own doing should bring them, no rule). All three <= .0040 ->
+it is not the lives; what is left is the update itself (4, 5): next arm adds the far loss under the shared clip.
+
+### Arms s, t, u result (2026-12-11): it grows on lives unlike the ones it leads - sampled acts keep it from holding
+The being's weights, same loss, 2,000 updates, held-out read on home argmax lives (r at 2,000: .0031, ratio .64):
+| arm | lives it learns from | turn-back share of beats | turn-back miss | ratio |
+|---|---|---|---|---|
+| s | sampled acts, home | .09 | .0043 | **1.00** |
+| t | argmax acts, varied rooms | .44 | .0037 | **.59** |
+| u | sampled acts, varied rooms | .09 | .0049 | **.99** |
+Varied rooms do not hinder (t). With sampled acts the picture gets better as a whole and holding does not appear at all
+(ratio 1.00 at every read). By the letter only u nears the registered miss line (.0050); the ratio is what tells, and it
+is plain. **Growth samples its acts (S5-E: as sharply as the far head foretells - nearly evenly, the far miss being
+large), so the lives it learns from hold a turn-back on 9% of beats; read or left to itself it takes its best act, and
+those lives hold one on ~45%. It has never learnt from the lives it actually leads.** The body stream, the clip, the
+weight, the wire, the size: none of them was the cause. (Open: why 9% teaches nothing in 2,000 updates when 44% teaches
+in 500 - not needed for the next step.)
+
+### S5-N price run registered (before the run): part of the lives it grows on are led as it leads them (`--asis`)
+One change in `live()`: of each growth batch, a share of the lives take the best act (as when it is read); the rest are
+sampled as before. Nothing about turning or holding is written. The share is a number; two values bracket it.
+From core_h_128_28102.pt, S5-H's flags, 2,000 updates: n1 = `--asis .5` (seed 28181), n2 = `--asis 1` (no sampled lives at
+all; seed 28182). Control = m0 (plain, 2,000: turn-back miss .0062, ratio .98, undoing share .78, home near .56, Carry due
+1.30). Reads as S5-M (holdview 28951, dither 28941, locate, 26-read).
+**Decides:** turn-back miss <= .0045 with ratio <= .75 -> in the being, live, holding comes from leading its own lives
+while it learns. Then against m0: undoing share <= .50 -> the unheld view was under the wagging (the first time this is
+tested); home near and forward beats reported; home Carry due >= 1.17 (.9 x m0) and HOLDS 26 of 26, else it paid for
+holding with the task. n2 vs n1 tells whether sampled lives are still needed. Ratio >= .90 in both -> live growth has a
+further hindrance (the far loss under the shared clip is next). A pass is re-read by an independent agent and repeated
+on the second lineage before anything is grown on.
+
+### S5-N price run result (2026-12-11): holding NOT MET (ratio 1.0 in both) - but its lives changed more than in any run of this line
+From core_h_128_28102.pt, 2,000 updates each; control m0 (plain, same updates). Home unless said:
+| | m0 plain | n1 `--asis .5` | n2 `--asis 1` | registered |
+|---|---|---|---|---|
+| turn-back picture miss / ratio to other turns | .0062 / .98 | .0074 / 1.03 | .0075 / 1.00 | <= .0045, <= .75: **no** |
+| undoing share of turns | .78 | .60 | .59 | <= .50: no (repeats the last .13 -> .22 / .31) |
+| came near / forward beats / path cells | .56 / 12.2 / 4.2 | .76 / 29.5 / 9.7 | .76 / 18.9 / 7.5 | reported |
+| alive at the end | .22 | .40 | .50 | |
+| Carry due a life (26-read) | 1.30 | 1.90 | **2.70** | >= 1.17 |
+| Carry wrong / due share | .34 / .79 | .47 / .80 | .69 / .80 | |
+| Turns due a life | 1.33 | 1.84 | 2.32 | |
+| mixed_a Carry due | .45 | .61 | .91 | |
+| HOLDS | 26 / 26 | 26 / 26 | 26 / 26 | |
+By the registered rule: holding did not come (ratio >= .90 in both) -> live growth has a further hindrance; the picture
+miss while growing does not fall at all in 2,000 live updates (m0 .0042 flat, n2 .0060 flat; absolute values differ
+because the lives differ), though on recorded lives the same weights halve it in 500. So the claim "holding comes from
+leading its own lives" is NOT shown, and "the unheld view is under the wagging" is still untested.
+What was not registered and is therefore only a lead: with every growth life led as it leads them, Carry due doubled
+(1.30 -> 2.70), alive at the end .22 -> .50, came near .56 -> .76, in 2,000 updates, one lineage, one seed; the share of
+due among touches did not change (.80), so it reaches more, it does not choose better. The far head learns the worth of
+the acts it really takes. Not booked until repeated and re-read.
+- developer gave: one switch (lead the growth lives as it leads its lives). - being got: twice the reaching, same
+choosing; no holding. - carried: nothing yet (no second lineage, no transfer read).
+Final gate: condition 1 not moved until the repetition.
+
+### Registered (before the runs): repetition of S5-N on the second lineage; arm v (the far loss under the shared clip)
+**(1) Repetition:** from core_h_128_28101.pt (the weaker lineage), S5-H's flags, 2,000 updates: n3 = `--asis 1` (seed 28183),
+m3 = plain (seed 28184), side by side, same reads. **Replicated** = n3 home Carry due >= 1.5 x m3 AND alive at the end
+>= m3 + .10 AND came near >= m3 + .10, HOLDS not below m3's count. Then an independent agent re-reads n2 / n3 against
+m0 / m3 from the saved beings (code and files only, not my numbers), and the 12 conditions of the 26-read are compared
+one by one (generality: gain in >= 9 of 13 Carry conditions). Not replicated -> one lineage only, said so, not grown on.
+**(2) Arm v** (`hold_live.py`): as arm t (the being's weights, argmax lives in varied rooms, 2,000 updates; t reached
+.0037, ratio .59), but the far head's loss is added to the same sum with one Adam over all weights and one clip at norm 1,
+as live growth does (target here: the faded sum of felt that followed). Gradient norms of the two parts are printed.
+**Decides:** v >= .0050 with ratio >= .85 -> the far loss under the shared clip starves the foretelling; the being gets
+separate clips (a correction of an accident, not a lever) and S5-N's holding read is repeated. v <= .0042 with ratio
+<= .70 -> not that; what is left is fresh lives every update against 2,048 fixed ones, the mode cycle and the near
+curriculum - next arm: fresh lives each update.
+
+### S5-N repetition on the second lineage (n3 / m3) and arm v: result (12-11)
+
+| read (home unless said) | m3 plain | n3 `--asis 1` | rule |
+|---|---|---|---|
+| Carry due per life | 1.32 | 2.60 (1.97x) | >= 1.5x: met |
+| alive at the end | .22 | .49 | >= +.10: met |
+| came near | .61 | .76 | >= +.10: met |
+| HOLDS | 13 / 26 | 13 / 26 | not below: met |
+| due share of touches (Carry) | .83 | .74 | reported |
+| wrong touches per life | .27 | .90 | reported |
+| turn reverses the last | .75 | .54 | reported |
+| forward beats | 13.1 | 24.1 | reported |
+| turn-back miss / other-turn miss | .0072 / .0066 | .0087 / .0083 | no holding in either |
+| Turns due / share | .75 / .48 | .94 / .47 | this lineage never told Turns apart (share at chance) |
+
+**REPLICATED by the registered rule** (two lineages, two seeds each side: n2 / m0 and n3 / m3). The 13 Carry conditions
+on this lineage: due is higher in 13 of 13 (1.6x - 2.6x, the two HELD ones 2.0x). **Against it, stated plainly:** on this
+lineage the due share of touches FELL .83 -> .74 (wrong touches 3.3x); on the first it stayed .80. So the gain is reach
+(more forward beats, fewer undone turns, more lives that last), not choosing; here choosing got somewhat worse. Holding of
+the view left did not appear on either lineage. Not booked until the independent re-read (started now) agrees.
+Developer gave: one switch (growth lives led as it leads them). Being got: twice the reach on Carry in every condition
+read, on both lineages; no better choice. Carried: both HELD conditions gain with home (HELD_beyond .18 -> .36, still
+far below home). Final gate: condition 1 only if the re-read agrees, and then only as reach - no movement claimed yet.
+
+**Arm v:** .0037, ratio .59 at 2,000 (t: .0037 / .59); far head's gradient norm 24.8 at update 0, ~1 after 500. By the
+registered rule: the shared clip with the far loss is NOT what keeps live growth from holding. Separate clips are not given.
+
+**Registered next (before running): arms w and x** (`hold_live.py`, from core_h_128_28102.pt, 2,000 updates, same read):
+w = 256 FRESH lives every update, led by the being as it is at that update (argmax, varied rooms, told Carry, free starts),
+foretelling loss only; x = the same with growth's cycle of jobs (carry 3 / turns 4 / ask 3 of 10).
+**Decides:** w >= .0050 with ratio >= .85 -> learning from the lives of its own changing self is what prevents holding
+(next: why - share of turn-backs in those lives over the updates is printed by a follow-up). w <= .0042 with ratio <= .70
+and x >= .0050 / >= .85 -> the cycle of jobs. Both <= .0042 / <= .70 -> what is left of live growth is the near starts,
+the far head's second pass (--boot / --farsteps) and the running variance; these are then removed from the real growth one
+at a time (2,000 updates each, holding read). In between -> said as in between, no reading forced.
+
+### S5-N: independent re-read (12-11) - holds in part, booked as reach only
+
+An agent given only the code and the four saved beings re-read them on its own seeds (41017, 53029; 2,048 lives a cell,
+own loop). Reach: Carry due higher in 13 of 13 conditions on both pairs (home 1.27 -> 2.75 and 1.32 -> 2.63), alive at
+the end higher in 13 of 13 (.21 -> .49, .24 -> .47), every difference more than twice the seed spread. Read is fair
+(ASIS cannot act at read time, argmax for all, same worlds, no leak). **Its corrections, taken:**
+(1) `--asis 1` is no new mechanism: it is growth WITHOUT sampled acts. Honest wording: *sampling its acts while growing
+halves this being's reach* - S5-D's sampling, which I put in, was costing it. (2) Wrong touches rise as much or more
+(2.1x; 3.5x on the second lineage, due share lower in 13 of 13 there): reach, not choice. (3) Flag and growth seed are
+confounded within a lineage (one run per arm); two lineages agree. (4) HELD_beyond stays near nothing (.2 -> .3).
+**Parents read by me afterwards** (its open point - did plain merely fail to grow?): home Carry due, parent / plain /
+as-it-leads = 1.25 / 1.30 / 2.70 (first lineage) and 1.02 / 1.32 / 2.60 (second); alive .21 / .22 / .50 and .16 / .22 / .49.
+So plain growth had stopped moving and growth on its own argmax lives moved it.
+**Booked:** final-gate condition 1, reach only: ~20% -> ~22%. Not booked: choice, holding, Turns on the second lineage.
+`--asis 1` (equivalently no `--sample`) becomes the base for growth from here; `--sample` stays in code for the record.
+
+### Arms w, x: result (12-11) - w in between, x VOID (my error)
+
+w (fresh lives of its changing self, Carry): .0050 / .84 at 500 -> .0045 / .72 at 2,000, still falling. By the rule:
+IN BETWEEN (bars .0042 / .70 missed by a little; t on fixed lives: .0037 / .59). Holding IS learnt from the fresh lives of
+its own changing self, more slowly. x (cycle of jobs): .0074 / .92, other-turn miss ROSE .0061 -> .0080.
+**x is void:** I took its fixed variance from Carry lives only, so channels that hardly vary in Carry lives but vary in
+Turns / Ask lives were divided by a floor-sized variance and swamped the loss (real growth uses a running variance over
+all jobs). The rise of the other-turn miss is that artefact, not a finding.
+**Registered (before running):** arm y = x with the variance over lives of all the jobs (2,560 recorded on the cycle).
+And the direct read in real growth, diagnostic only (a being grown on one job is not a candidate): o1 = S5-H's flags,
+`--asis 1 --only carry` (new flag: every growth batch is told Carry), 2,000 updates from core_h_128_28102.pt, seed 28191,
+holding read as S5-N. **Decides:** y <= .0050 / <= .75 -> the cycle of jobs does not prevent holding offline; y >= .0060
+/ >= .88 -> it does. o1 <= .0050 / <= .75 -> in real growth the other jobs' lives are what keeps holding from forming
+(n2 with the cycle: .0075 / 1.00); o1 >= .0065 / >= .90 -> not the jobs; left are near starts, the far head's second pass
+and the running variance, removed one at a time. Between -> said as between.
+
+### Arm y and o1: result (12-11) - the other jobs' lives keep holding from forming
+
+y (fresh own lives on the cycle of jobs, variance over all jobs): .0070 / .91 at 2,000 (w, Carry lives only: .0045 / .72).
+By the rule (>= .0060 / >= .88): the cycle of jobs prevents holding offline. o1 (real growth, every batch told Carry,
+`--asis 1`): turn-back miss .0042 (bar .0050 met), ratio .81 (between .75 and .90; n2 with the cycle: .0075 / 1.00),
+turn reverses the last .56. Unregistered, reported: o1 home Carry due 3.10, due share .89 (highest so far), alive .54;
+Turns lost as expected (share .79 -> .53; HOLDS 13 / 26) - o1 is a diagnostic, not a candidate.
+Checked before reading further (`back_oracle.py`): outside the screen beats a turn back returns EXACTLY the view left two
+beats ago in all three jobs (difference 0.0) - the worlds of Turns and Ask do not make holding useless.
+So: one 128 state, grown on three jobs in turn, does not come to hold the view; on Carry alone it does. This is the
+"abilities do not add up" wall met inside the state itself.
+Developer gave: nothing new (a job taken away, as a probe). Being got: -. Carried: -. Final gate: not moved.
+
+**Registered (before running): arms T and K** (as y, but the fresh lives are told Turns only / Ask only; variance over
+all jobs; read as always on Carry home lives). **Decides:** which job's lives keep holding away: an arm <= .0050 / <= .78
+does not, an arm >= .0060 / >= .88 does. Both hinder -> it is not one job's content but being grown on lives of a job
+other than the one read: then the read is repeated on Turns home lives for arm T (does it hold THERE?) before anything
+is built. No lever is registered yet; this only locates.
+
+### Arms T, K: result (12-11) - Ask lives are the ones (first run of both died at update 1: my script error, rerun)
+
+T (fresh lives told Turns only): .0054 / .81 at 2,000 - between (holding comes, more slowly than on Carry lives, w .0045 / .72).
+K (Ask lives only): .0063 / .96 - by the rule (>= .0060 / >= .88) Ask lives keep holding from forming; other-turn miss
+unsteady (.0090 at 1,500). Carry and Turns lives teach it; lives in which it was not told its job do not.
+**Registered (before running): the same three arms w, T, K repeated with two more reads** at update 0 and 2,000: the
+turn-back / other-turn miss on held-out home lives of Turns and of Ask (seed 28963). **Decides:** K holds on Ask lives
+(ratio <= .80 there) but not on Carry lives -> holding is learnt per job and does not pass between jobs' lives (the state
+is used differently when untold); K does not hold on Ask lives either (>= .90) -> in untold lives holding is not learnt at
+all: then what differs in those lives (acts, what is in view, length) is read before anything is built. w and T read on
+the other jobs' lives say whether holding learnt on one job's lives passes to another's (<= .80 = passes).
+
+### S5-P registered (12-11): how far does growth on its own lives carry? (founder: too slow - go for the gain)
+
+Working change, said openly: locating arms that start from the being's own weights are judged at 500 updates from now on
+(w / T / K kept their order from 500 to 2,000: .84 / .88 / .97 -> .72 / .81 / .96); a fresh core still needs 4,000.
+The rerun of w and T with cross-job reads is stopped (K, the deciding one, runs on).
+**S5-P:** n2 (core_n2_128_28182.pt, 26 / 26, home Carry due 2.70, Turns 2.32, alive .50) grown 4,000 more updates with
+the same flags (`--asis 1`), seed 28201, tag p1. Plain growth had stopped moving at 1.3; does this keep moving?
+**Bars (home, s5_conditions):** Carry due >= 3.5 AND Turns due >= 3.0 AND alive at the end >= .60 (Carry), due share not
+below .78 on either job, HOLDS 26 / 26. Met -> re-read by an independent agent, then the same on the second lineage.
+Between 2.9 and 3.5 with the rest kept -> still moving, slower: said so. Below 2.9 -> the gain was a one-off step.
+
+### Arm K with reads on every job's lives (12-11), and a correction to how S5-N's size is stated
+
+K (grown on Ask lives only, 2,000): read on Carry home lives .0063 / .96, on Turns .0064 / .93, on ASK home lives
+.0062 / .89 (start .0061 / .97). By the rule (>= .90 = not learnt at all; .89): holding is hardly learnt even on the Ask
+lives themselves - it is not "learnt per job and not passed on". What differs in untold lives is to be read (500-update
+arms) before anything is built. (w and T reruns were stopped for S5-P; their cross-job reads are not in hand.)
+
+**Correction (mine):** S5-P's first rows looked like a shock on restart (Carry due 2.44 -> 1.02 at update 250 -> 2.32 at
+500). It is not: msq and the misses are where n2's own log had them. n2's own log swings the same way between reads 250
+updates apart (1.91, 2.01, 1.48, 1.36, 2.20, 1.67, 2.44), so the being's level MOVES by +-.4 from read to read, and the
+end-of-run being (2.70 on the 26-read) sits at a high point. Logged Carry due over the last four reads of each run:
+plain m0 1.14, m3 1.18; as-it-leads n2 1.92, n3 1.98; Carry-only o1 2.91. The gain of S5-N stands on both lineages
+(1.7x by this steadier measure, not 2x), and the swings themselves are now a finding: growth on its own argmax lives is
+unsteady from read to read. From here a run is judged by the mean of its last four logged reads beside the 26-read.
+**Registered (500-update arms, from the being's weights, Ask lives only):** P = picture and own-act stream only (no felt /
+store miss in the loss); Q = K without the clip; gradient norm before the clip printed for K too (rerun to 500).
+Thought: untold, it cannot foretell what a touch will feel like; that miss, over a small variance, may fill the one clipped
+gradient. **Decides at 500 (K: .0060 / .97; w: .0050 / .84):** P <= .0054 / <= .88 -> the felt miss of untold lives
+crowds the picture's learning out; Q the same -> through the clip. Neither -> not that; read acts and views next.
+
+### Course set with the founder (12-11 evening): the holding chain closes with P / Q; biggest gaps first
+
+Said to the founder plainly: two days went into locating why holding does not form without ever pricing whether holding
+is the bottleneck (my drift, against "price first"). Order now: (1) close holding with P / Q, whatever they say;
+(2) steady the read-to-read swings (they blur every verdict); (3) the largest gap measured - one job 2.9 / share .89
+against three jobs 1.9 / .80: abilities not sitting together in one state; (4) S5-P judged when it ends.
+
+**S5-Q registered: is the swing in the fast weights, and does a slow copy of the being stand steadier?**
+`--slow .99`: beside the being a copy whose every weight is the running mean of what growth makes of it (horizon ~100
+updates); it does not act or learn - it is only read. From core_n2_128_28182.pt, S5-P's flags, 1,000 updates, seed 28211,
+reads every 100 (same read seeds each time, 1,024 lives a job: read noise ~.08).
+**Bars (reads at 300 ... 1,000, Carry due):** slow copy's spread (sd over the 8 reads) <= half the fast one's AND its mean
+>= the fast one's mean. Met -> the swing is weight noise around a steadier being, and the slow copy is what the being IS
+between lives (a consolidation, in the being, of general kind); next it also leads the lives. Slow no steadier -> the
+swing is the being itself moving (its lives feed back on it); then the cause is in what it learns from, not noise.
+
+### S5-R registered (12-11): is the three-job cost the untold lives, or several jobs as such? (parallel to S5-Q)
+
+Known: Carry only (o1) 2.91 / share .89; three jobs (n2) 1.92 Carry, 1.63 Turns (means of the last four logged reads);
+Ask lives alone teach the state nothing about holding (arm K). **r1:** growth on Carry and Turns only (`--jobs carry,turns`,
+3 : 4 as usual), S5-P's flags, 2,000 updates from core_h_128_28102.pt (n2's parent), seed 28221, log 250.
+**Bars (mean of the last four logged reads):** Carry >= 2.5 AND Turns >= 2.0 -> the cost is the untold lives, not several
+jobs: the road is how it should learn when untold (not: how to keep jobs apart). Carry <= 2.1 -> several jobs as such
+cost it: the road is interference in the state. Between -> both, in the measured shares. r1 loses asking by construction
+and is a probe, not a candidate.
+
+### Independent audit of the growth code and literature search (12-11 evening) - what they found, what is done first
+
+**Audit (an agent, code and logs only), ranked:** (1) the near-start level is lost at every restart: each run from a
+saved being spends >= 250 updates back at near starts (p1's dip at 250 is this; m3 stayed at level 4 all 2,000 updates -
+a confound in the second lineage's control, said so). (2) every logged read and every saved being falls at the same
+point of the job cycle: right after three Ask batches (log 250, cycle 10) - the swings may sort by phase. (3) optimizer
+state not saved. (4) dead beats inside the running variance and the logged misses (felt weighted about double, drifting
+with survival). (5) no retrying of acts under argmax growth - asking can die out unseen (not logged). (6-10) smaller:
+death beat never a target, extra turn applied on screen beats, read() at home places bodies differently from growth
+(13.8% start in a wall cell), saving only at the end. Innocent: detaching, --boot target, small variances, indexing.
+**Literature (agent; seven sources checked by it, the rest from memory):** an irreducible miss on one channel under one
+shared clip is a known mechanical failure (remedies in rising cost: per-channel clip, own-error weighting, a
+state-conditioned variance with beta-NLL - Seitzer 2022); gradient-surgery methods do not beat a plain sum (Kurin 2022,
+Xin 2022) - not to be built; sparse state use reduces interference at small scale (Pan 2021); weight averages are
+steadier (Nikishin 2018), acting from the average is untested in the literature.
+
+**S5-P CUT at update 1,000** (2.44 -> 1.02 -> 2.32 -> 2.18 -> 1.98; Turns 2.04 -> 1.76): started with the level reset and
+read only at the after-Ask phase; it cannot give a clean verdict. Not climbing as far as it went. Slot freed.
+
+**S5-S registered: do the swings sort by where in the job cycle the being is read?** From core_n2_128_28182.pt,
+S5-P's flags, `--lev 5` (new flag: the level it had reached is kept), `--slow .99`, `--log 83` (reads fall at phases
+3, 6, 9, 2, 5, 8, 1, 4, 7, 0 of the cycle carry x3 / turns x4 / ask x3), 830 updates, seed 28231.
+**Bars:** mean Carry due of reads taken after Carry or Turns batches (phases 1-7) minus reads after Ask batches (8, 9, 0)
+>= .40 -> the swing is the cycle: Ask batches knock the being down each time and all of today's reads were taken at its
+low point; <= .15 -> phase is innocent. Also read: no dip in the first 250 updates (level kept); slow copy beside fast.
+
+### Arms P, Q: result (12-11) - untold, the body's unforetellable miss crowds the picture's learning out. Holding chain CLOSED.
+
+At 500 updates on Ask lives only (K: .0060 / .97; w on Carry lives: .0050 / .84):
+P (no felt / store miss in the loss): .0051 / .83 on Carry lives, .0053 / .83 on Turns, .0048 / .77 on Ask lives -
+bar (<= .0054 / <= .88) MET: without the body's miss, untold lives teach holding as well as told ones.
+Q (K without the clip): .0063 / .95 - NOT the clip. The crowding is in the summed loss itself, not in the clipping.
+The holding chain closes here as agreed. What it leaves: **when it has not been told, what a touch will feel like cannot
+be foretold, and that miss takes the state's learning away from what can be learnt.** This is the life on the glasses
+(never told). S5-Q's separate run was stopped (S5-S carries the slow copy with the level kept).
+
+**Registered: arms V, U (500 updates) - the being also foretells how far off its own foretelling will be.**
+A small head on [state, act] gives, for felt and store, the log of the squared miss it expects; those channels' loss is
+miss / expected + log expected, each beat weighted by its expected spread to the half power (Seitzer 2022, beta = .5).
+General principle (how sure am I here), no job label, nothing told from outside. V = fresh lives on the cycle of jobs
+(y at 500: .0060 / .93), U = Ask lives only (K: .0060 / .97). y is rerun for the felt miss on do beats of Carry lives.
+**Bars at 500:** V <= .0054 / <= .88 AND its felt miss on do beats of Carry read lives not above y's by more than 10%
+(it must not buy holding by giving up foretelling where it CAN foretell). U the same against K. Also printed: expected
+spread overall and on do beats (should rise on do beats of untold lives). Met -> into real growth as S5-T (three jobs,
+level kept), judged on Carry / Turns due against n2. Not met -> said; the own-error weight per channel was closed
+earlier (arms p, q), so next would be the learning-progress weight.
+
+### S5-S: result (12-11) - the swing is weight noise around a steadier being; phase nearly innocent; level kept = no dip
+
+Reads at ten phases over 830 updates (level kept, from n2 at 2.44 Carry / 2.04 Turns):
+fast Carry 2.01 2.07 2.19 2.29 2.11 1.81 2.55 2.64 2.47 2.43 (mean 2.26, sd .25); slow copy 2.51 2.54 2.45 2.48 2.50
+2.39 2.48 2.46 2.54 2.38 (mean 2.47, sd .05; Turns 2.01 - 2.15).
+- Phase: after Carry / Turns batches 2.31, after Ask batches 2.14 (fast): difference .17 - between the bars (.15 / .40),
+  a small part; the slow copy shows .09. Today's reads were not all at a low point. Audit item 2: mostly innocent.
+- Level kept: no fall to ~1.0 in the first 250 updates (lowest read 1.81). Audit item 1 confirmed; `--lev` stays.
+- S5-Q's bars, read here (its own run was stopped; reads 83 ... 830 instead of 300 ... 1,000, said so): slow spread .05
+  <= half of .25, slow mean 2.47 >= 2.26. MET. The being's steadier self is the running mean of its weights, and it is
+  also the better one. But neither climbs over these 830 updates: the fast weights wander around a level that stays.
+Developer gave: a slow copy (running mean of weights, general) and the kept level. Being got: a self that reads the
+same from one time to the next (+-.05) and .2 higher than the wandering one. Carried: Turns likewise. Final gate:
+condition 1 not moved (same level, steadier); the persistence conditions gain a candidate carrier (the slow self).
+
+**S5-U registered: the slow self leads the lives it grows on** (`--slowacts`; fast weights learn from lives led by the
+slow copy). From n2, `--lev 5 --slow .99 --slowacts`, `--log 83`, 830 updates, seed 28241; beside s1.
+**Bars (slow copy, mean of the last four reads; s1: Carry 2.47, Turns 2.11):** Carry >= 2.75 with Turns not below 2.0 ->
+growing on steadier lives lets it climb; within +-.15 of s1 -> no gain, no harm; Carry <= 2.3 -> learning from lives
+that are not the fast weights' own costs it (as sampling did). The literature has no test of this; it is ours.
+
+### Arms V, U: result (12-11) - NOT MET; the spread head did not work as built (principle untested, not refuted)
+
+At 500: V .0074 / .98, U .0072 / .96 (bars .0054 / .88), and the felt miss on do beats of Carry lives rose .075 -> .53
+/ .60: it lost foretelling where it could foretell. The expected spread on do beats equalled the overall mean (.26 vs
+.25): the head never told apart where it is unsure. One fault is mine and visible in the code: the head's own (noisy)
+learning was sent into the state. **One retry registered (structure, not numbers): arms X, Z** = V, U with the spread
+head only reading the state (input detached). Same bars. Not met again -> this form is closed; next would be weighting
+the body's pull on the state by its learning progress.
+
+### S6 registered (founder 12-11): finding its own insides - no channel named, no wholeness written by hand
+
+Founder: no per-device bedrock or survival criterion is written by us; the being fits itself to whatever body it enters.
+What is still hand-made today: whole() (a formula over store), the FELT / STORE slots the choice reads, the contract's
+bedrock flag. What stays as the one evolved bedrock in S6: **its own stream going on** (a life that ends, ends).
+**S6-0 priced (nothing built; n2's lives on the job cycle, held-out lives, end of stream 16 beats on, 8% of beats):**
+AUC from store alone .932, felt alone .899, the 7 body numbers .936, its present state .940, body numbers mixed with six
+wandering channels that mean nothing .936. So within its own senses and budget the end is foretellable, also when
+nothing says which number is the store. The gate is not impossible by construction.
+**S6-A (to build after X / Z and S5-U are judged, one change):** body channels unnamed and in an order drawn per being,
+with wandering channels among them; a head foretells whether its stream goes on (learnt from its own lives' ends only);
+acts are chosen by that foretelling plus the far head over it - whole() and the named slots leave the choice.
+**Bars (fixed after the ceiling is read on a script that knows the store):** lives lasting to the end >= .8 of the
+present being's on the same job cycle AND due touches >= .7 of it, on two channel orders; control: same build with the
+store channel removed from its senses must fall to the floor (it is the store it found, not a side path).
+Dark room: a body that drains dies if it sits, so continuing cannot be met by sitting; said again if a world without
+drain is used. Final gate: this serves "forming purposes from experience" and "transfer" (a new body).
+
+### The far conditions priced on today's beings (12-11 night; reads only, 2,048 lives, home) - one root shows
+
+**Revision on counter-evidence** (Carry lives where what it was told stops being true as the room begins):
+n2: told true - feeds 2.75 a life, alive .49; told wrong - feeds .51, touches the told (now empty) kind 2.29 times a
+life, alive .09; after its FIRST empty touch the next touch is the told kind again .64, what feeds .10. Slow copy, o1,
+parent, plain: the same (.49 - .66 again). It does not revise.
+**Selective information** (untold lives, asking costs .10 of store): it asks in 0.00 of untold lives (every being
+read: n2, slow copy, o1, parent h, plain m0) and does at chance there (due share .35, alive .04). Told, it presses `do`
+on the screen in .18 - .95 of lives (cost for nothing). Asking is not selective; where it is needed it is absent.
+**What asking is worth, and what it foretells** (`ask_price.py`, n2, untold): made to ask at beat 2 it USES the answer -
+due .51 -> 2.07, share .35 -> .76, alive .04 -> .30. At that beat it foretells for `do`: felt next -1.55, beyond -.85
+(best of all acts beyond: others -1.26 ... -2.08), sum -2.40 against -1.32 for its choice. What really followed, in its
+own measure (faded sum of felt): not asking -2.54, asking -2.21. So asking IS better by its own measure (+.33), it
+foretells it as worse by 1.1 - and it never finds out, because growing on its argmax lives it never asks.
+This is also why untold lives taught it nothing (arm K): never asking, it is never told, and their felt is noise to it.
+**Root shared by both far conditions: it never tries what it now foretells as worse, so that foretelling is never put
+to the test.** (The audit's item 5; the founder's own later-stage line: one score, pragmatic + epistemic.)
+
+**S5-V registered (price run, 500 updates): if asked lives are among what it lives, does it come to ask by itself?**
+`--askshare .5`: in half of the untold lives the world presses `do` for it once on the screen (a moved body, never a
+target). From n2, `--lev 5`, three jobs, seed 28251, 500 updates, then `far_price.py` / `ask_price.py` by its own acts.
+**Decides:** by its own argmax it asks in >= .50 of untold lives and < .25 of told ones, due in untold lives >= 1.5 ->
+what is missing is only the trying: build the draw to what it is unsure of (in the being, general), not a rule to ask.
+Foretelling for `do` corrected (sum within .3 of the others) but asks < .2 -> the gain is too thin in its measure (fade,
+early deaths): price that. Foretelling not corrected -> delayed credit is the wall (the far head cannot carry ~40 beats).
+
+### Two reads from the human literature's falsifiers (12-11 night; `margin.py`, n2), and what they say
+
+Human and animal reading: `atanor_os/HUMAN_RESEARCH_1211.md` (three agents; checked vs from-memory marked).
+(1) "Confidence is the margin of the choice" (Kiani & Shadlen; Kepecs): in our being the best-minus-second gap is the
+SAME told and untold (screen .095 / .099, room .19 / .20). There is no "I do not know" in its choice to read; a draw to
+the unsure cannot be taken from the margin.
+(2) "Revision needs a strong present trace" (Munakata): after an empty touch of the told kind, "it gave nothing" is read
+from its state at AUC .96 (linear, held-out lives) - the state has it, the choice does not take it (.64 again). And the
+h / n2 lineage never lived a telling that turned false (no `--wrongtold` in S5-H on); S5-I2, which did, stopped when
+refuted (.18). **My error, said plainly: I let abilities live in separate lineages - fragments by my own hand.**
+The being that goes forward must live told, untold-with-asking, and false tellings together; registered after S5-V / S5-R.
+
+### S5-U: result (12-11) - NOT that way: led by its slow self while growing, it falls
+
+Slow copy, last four reads: Carry 2.07, Turns 1.87 (s1, where the fast weights led: 2.47 / 2.11); it slid from 2.44 at
+the start to ~2.05 after update 500; fast 1.92. By the rule (<= 2.3): learning from lives that are not the fast weights'
+own costs it - the same cost sampling had, a third time (sampled acts, slow-led acts): **this being has to learn from the
+lives its learning weights themselves lead.** `--slowacts` is closed. The slow copy stays what S5-S showed: the steadier
+self to be read, kept and restarted from - not the one that leads while the fast one learns.
+Developer gave: the slow self as leader. Being got: less (-.4). Carried: -. Final gate: not moved.
+
+### Structural plasticity (founder's question 12-11 night): priced on n2 before anything is built - a weak case for now
+
+Founder: should connections form where needed and fall away by disuse, as a life-like protocol in the network itself?
+As it is: no - a dense, fixed GRU; only strengths change (it can silence, it cannot recruit again).
+Literature (agent; verified / from-memory marked in its report): the bounded analogue of sprouting + pruning is recycling
+units of low use (continual backprop, Dohare 2024; ReDo, Sokar 2023; untested in gated recurrent agents) or fixed-budget
+rewiring (DEEP R, Bellec 2018); in biology sprouting is exploratory and survival is decided by use and sleep; recycling
+erases what the unit held (Akers 2014). Its stop rule: under ~5% idle units and no spare rank -> do not build.
+**Read on n2** (`units.py`, `idle.py`; own argmax lives, three jobs): per job 25 - 46 units hardly move, but units idle in
+ALL three jobs: **9 of 128 (7%)**, 5 of them stuck at an end. Held at their means, nothing changes (Carry 2.44 -> 2.46,
+Turns 2.04 -> 2.02); 9 other units held: 2.24 / 1.91. So 9 units are truly free. The state really spans 12 - 18
+directions (90% of variance in 26 - 34). Carry and Turns share 26 of their 32 most active units (top-10 directions overlap
+.80); Ask shares about half. Recurrent weights below .01: 6%.
+**Reading:** a little free room (7%, just over the stop line), not much; the jobs crowd the same ~15 directions although
+110 more exist - so the limit is not the number of units but what the learning makes it use. Recycling 9 units is not
+where the gain is. **My earlier words to the founder ("a fifth are dead") were per job; across jobs it is 7% - corrected.**
+Not registered as a lever now. It comes back if S5-R says several jobs as such cost it (then: why 15 directions of 128).
+
+### The day seen whole (12-11 night, founder: "look at the nature of these problems") - what is measured, what it says
+
+**Two reads that order the rest** (`gradcos.py`, `parts.py`; own argmax lives, 2,048 a job):
+(1) The jobs do NOT pull the state's weights apart: cosine of the foretelling gradient on the cell, Carry vs Turns .96
+(two halves of one job: .92 - .96); with Ask .79 - .85. But the pull of Ask lives is 5x larger (norm 8.8 vs 1.6 - 1.8),
+all of it the body's unforetellable miss; and within every job the picture's pull and the body's pull are slightly
+opposed (-.12 ... -.26). So "interference between jobs" is not there; one loud unlearnable stream is.
+(2) What it knows of the WORLD and what it foretells of ITS OWN FUTURE come apart by whose lives it learnt from:
+
+| being (how its growth lives were led) | picture miss | felt miss on do | far head: foretold / really followed (rms miss) |
+|---|---|---|---|
+| h, m0 (acts sampled) | .0053 | .10 - .25 | +1.5 / -1.2 (3.0) |
+| u1 (led by its slow self) | .0057 | .12 | +.05 / -.74 (1.5) |
+| n2, s1 (its own argmax) | .0061 - .0074 | .28 - .47 (Turns 1.1) | -.76 / -.51 (1.3) |
+
+Lives it did not itself lead give it BETTER knowledge of the world and a FALSE foretelling of its own future; its own
+lives give a true foretelling of itself and a narrower, worse knowledge of the world. S5-N's gain was the far head
+becoming true of itself - and it was paid for in world knowledge. Sampling, slow-led acts (S5-U) and "never tries what it
+foretells as worse" are one thing seen three times: **one stream of lives feeds two kinds of knowledge that need
+different lives.** What does not conflict: a single tried act followed by its own acts is a true sample of "what follows
+if I do this and then go on as I do" - valid for both (S5-V is its first test, with asking).
+
+**What the day rules out as the root** (each measured or priced): number of units (9 idle, held = no change), job
+conflict in the weights (cos .96), the clip (arms v, Q), the read phase (.17), backprop as such and unit geometry
+(literature: no shown gain at this scale; stop rules met), the slow self as leader (S5-U).
+**What stands as incomplete in the being itself, in order of depth:**
+A. World-knowledge and self-foretelling fed by the same lives (above). B. No sign in it of what it does not know (margin
+identical told / untold; the spread head failed twice as built). C. Every miss counts by its size, not by whether it can
+be learnt (Ask's pull 5x; P). D. One speed of change (fast weights swing; the mean stands) and nothing carried over a
+restart but weights. E. What it has not lived it cannot do (false tellings: i2 lineage only) - my fragments.
+Hand-made parts still in the choice: whole(), the named slots, being told the job.
+
+### Arms X, Z: result (12-11) - NOT MET again; the own-spread head in this form is CLOSED
+
+X (cycle of jobs, spread head only reading the state): .0060 / .91 at 500 - same as the y baseline (.0060 / .93), and the
+felt miss on do beats of Carry lives .085 -> .60. Z (Ask lives): see the run's last lines; bars (.0054 / .88) not met.
+The expected spread did not rise on do beats (.17 against .23 overall). Two builds, same failure: it buys nothing for
+holding and gives up foretelling where it could foretell. Closed as registered. What stays from P: untold lives' body
+miss is what crowds; the day's later reads say why untold lives are noise at all (it never asks).
+
+### S5-V: result (12-11) - living asked lives does NOT make it ask: its foretelling is not corrected
+
+After 500 updates with half the untold lives asked once by the world: by its own acts it asks in 0.00 of untold lives
+(told: .43). Made to ask, it uses the answer better than before (due 2.28, share .82, alive .39; asking now better by
+.47 in its own measure: -1.99 against -2.46). At beat 2 it still foretells `do` as worse by 1.05 (sum -2.40 against
+-1.35). By the registered rule: the foretelling was not corrected -> the far head does not carry what really followed.
+**Where exactly (read in the code, not a new arm):** the far target is LAM = 0 - FADE x its OWN best foretelling one
+beat on, never what was really felt later. For turning on the neutral screen it foretells -1.27 beyond; what really
+follows is about -2.4. Its optimism about not asking is never met by the lived sum, because the lived sum is not in the
+target at all. That target was chosen (S5-F) when growth lives were sampled and the lived sum was not its own; now that
+it grows on its own argmax lives, the lived sum IS "what follows if I go on as I do".
+
+**S5-W registered (two 500-update runs from n2, `--lev 5`, three jobs):** w1 = `--lam 1 --askshare .5` (far learns the
+faded sum of felt that really followed; half the untold lives asked once, then its own acts), seed 28261; w2 = `--lam 1`
+alone, seed 28262. **Bars (w1, by its own argmax):** asks in >= .50 of untold lives and < .25 of told ones, due in untold
+lives >= 1.5; far head on own lives: rms miss <= 1.3 (n2: 1.27) and Carry / Turns due (mean of last three reads) not
+below 2.0 / 1.7. w2 says what the lived target does alone (far rms, due; asking expected to stay 0). Foretelling
+corrected (do within .3 of the best at beat 2) but no asking -> said. Not corrected -> the far head's reach itself
+(fade .97 over ~40 beats, a 64-unit head on a state it cannot shape) is the wall; next = price that.
+
+### S5-R: result (12-11) - MET: the three-job cost is the untold lives, not several jobs
+
+Growth on Carry and Turns only (no Ask lives), 2,000 updates from n2's parent; logged reads, mean of the last four:
+Carry 2.66, Turns 2.35 (bars 2.5 / 2.0). Beside it: three jobs (n2) 1.92 / 1.63; Carry alone (o1) 2.91 / lost.
+Two told jobs sit together in one 128 state at nearly the single-job level, and Turns is the best yet. So "abilities do
+not add up" was, here, one kind of life (untold, never asking) dragging the others - in line with the gradient read
+(Carry-Turns cos .96; Ask's pull 5x). r1 has no asking by construction: a probe, not a candidate; one lineage, one seed.
+Developer gave: nothing (a kind of life taken away). Being got: -. Carried: -. Final gate: not moved; it says where
+the road is: how it learns when it has not been told (S5-W now), not how to keep jobs apart.
+
+### S5-W: result (12-11 night) - IT ASKS BY ITSELF (untold 0.00 -> 1.00) - in part: it asks always, not selectively
+
+500 updates from n2; far head learns the faded sum of felt that really followed (`--lam 1`).
+
+| read (own argmax, home, 2,048 lives) | n2 | v1 (asked lives, old target) | w2 (lived target alone) | w1 (lived target + asked lives) | bar |
+|---|---|---|---|---|---|
+| asks in untold lives | .00 | .00 | .00 | **1.00** | >= .50: met |
+| asks in told lives | .18 | .43 | .99 | 1.00 | < .25: NOT met |
+| untold lives: due / share / alive | .51 / .35 / .04 | .47 / .34 / .04 | .17 / .32 / .01 | **2.63 / .81 / .45** | due >= 1.5: met |
+| Carry / Turns due (last three logged) | 2.44 / 2.04 | 2.07 / 1.82 | 2.87 / 2.42 | 2.66 / 2.42 | >= 2.0 / 1.7: met |
+| far head rms miss (Carry / Turns) | 1.27 / 1.29 | - | 1.34 / 1.41 | 1.48 / 1.41 | <= 1.3: NOT met |
+| picture miss / felt miss on do (Carry) | .0074 / .47 | - | .0067 / .59 | **.0043 / .12** | reported |
+
+- Both parts were needed: asked lives without the lived target (v1) and the lived target without asked lives (w2) leave
+  it at 0.00. With both, by its own choice it asks in every untold life and then does the untold job as well as a told one.
+- Its knowledge of the world came back with it (picture .0074 -> .0043, felt on do .47 -> .12): untold lives are no longer
+  noise once it gets itself told. The day's three threads (untold lives teach nothing; three jobs cost; never asks) close
+  on one cause.
+- NOT met, plainly: it asks when already told (1.00) - a press on every screen, cost .10 each time, not yet a choice by
+  need; and the far head's rms miss is a little above the bar. 500 updates, one lineage, one seed, not re-read.
+Developer gave: the far head's target set to what was really lived (an existing switch; possible only since it grows
+on its own lives) and lives in which the world asked once for it. Being got: asking by itself; the untold job done
+(2.63); better knowledge of its world. Carried: not read yet (other rooms, second lineage).
+Final gate, pending the independent re-read: "selective information gathering" moves for the first time, but only to
+"gathers", not "selects"; independent learning moves (untold .5 -> 2.6). No percent booked before the re-read.
+
+**Registered next (S5-X), before running:** (1) independent agent re-reads w1 against n2 / v1 / w2 from the saved beings
+(own seeds, all 13 room conditions for the untold job, and whether the read could favour w1). (2) Repetition on the
+second lineage: from core_n3_128_28183.pt, w1's flags, 500 updates, seed 28271 - **replicated** = untold asks >= .50 and
+untold due >= 1.5. (3) Does choosing by need come with more living? w1 grown 1,500 more updates with the same flags and
+`--slow .99`, seed 28272, reads every 250 plus `far_price.py` at the end: **selective** = asks in >= .80 of untold lives
+and < .25 of told lives. If told-asking does not fall: priced next (what a needless ask costs it in its own measure;
+whether that cost can be foretold apart from the gain).
+
+### S5-W independent re-read (12-11 night): HOLDS on all four parts - booked as "asks and uses the answer", not "selects"
+
+An agent with only the code and the four saved beings, own loop, own seeds (31417 / 31418, 2,048 lives a cell):
+w1 untold: asks 1.00, due 2.66, share .82, alive .46; n2 / v1 / w2 untold: asks .00, share .31 - .36 (chance .33).
+No artefact (ASKSHARE cannot act at read time; `asked` is set only by its own press; no leak of the banner).
+**Controls it ran:** w1's ask blocked -> .55 due, share .36 (chance: the asking is what it lives on); press allowed but
+banner withheld -> .41 / .35 (it is the answer it uses); told Carry / Turns 3.07 / 2.90 against the parent's 2.67 / 2.29
+(nothing lost). 13 conditions, untold: asks 1.00 in all; due 2.24 - 2.74 (share .78 - .83) in 11; weak in mixed_a (1.34)
+and HELD_beyond (.44) - as its told jobs are there.
+**What it found against, taken as written:** (1) not a choice by need: it presses `do` on every screen (beat 6 in every
+untold life; 13 - 14 of 16 beats on plain Carry / Turns screens, where pressing is free); (2) my selectivity bar was
+unfair - in growth every Ask life is untold and it has never lived a needless ask that costs; (3) the needless ask does
+cost it (told, ask blocked: 2.85 / alive .54 against 2.44 / .44); (4) the gain is the press alone - the parent already
+used the banner when made to ask; (5) one run per arm, flag and seed confounded.
+**Booked:** final-gate "independent learning" (the untold job .5 -> 2.6 by its own asking, 11 of 13 conditions) and
+"selective information gathering" to *gathers* only. Overall first-condition estimate ~22% -> ~25%. Not booked: selecting.
+**x2 (longer growth, same world) CUT:** by (2) it cannot learn selectivity there; the verdict was fixed before the run.
+
+**S5-Y registered (the remedy is the world):** `--asktold .5` - in half of the Ask lives it has been told (banner shows;
+asking there costs .10 and buys nothing). From w1, w1's flags + `--asktold .5 --slow .99`, 1,000 updates, seed 28281.
+**Bars (own argmax, home):** asks in >= .80 of untold Ask lives and <= .30 of told Ask lives, untold due >= 2.2, told
+Carry / Turns not below 2.4 / 2.2. Met -> independent re-read with the block controls. Told-asking stays high -> price
+what a needless ask costs against what it foretells there (its far head may not tell the two screens' futures apart).
+
+### S5-X (2): repetition on the second lineage - NOT replicated (12-11 night), with a reason that is checked, not assumed
+
+From n3 (w1's flags, 500 updates): asks in 0.00 of untold lives; Carry fell 2.30 -> 1.67. By the rule: not replicated.
+What the same read shows: this lineage cannot do the asked-about job even when told (told Ask lives: due .66, share .48;
+it never told Turns apart, share .47 since its parent). For it an answer is worth almost nothing (told .66 against
+untold .22), so not asking is not a failure of the mechanism - but it is also no second witness. The claim so far
+rests on ONE lineage and ONE seed (re-read independently, but grown once).
+**Registered: two honest repetitions (500 updates, w1's flags):** x3 = from n2 again with another growth seed (28291);
+x4 = from core_r1_128_28221.pt (the Carry + Turns being of S5-R: does both told jobs 2.66 / 2.35, has NEVER lived an Ask
+life), seed 28292. **Replicated** = in both, untold asks >= .50 and untold due >= 1.5 by its own acts. One of two ->
+said as one of two. x4 also says whether asking can be taken up by a being that had none of it.
+
+### S5-X (3): the two fair repetitions - REPLICATED 2 of 2 (12-11 night)
+
+| being (500 updates, w1's flags) | asks untold | untold due / share | Carry / Turns (logged, last three) |
+|---|---|---|---|
+| w1 (from n2, seed 28261) | 1.00 | 2.63 / .81 | 2.66 / 2.42 |
+| x3 (from n2, seed 28291) | 1.00 | 2.89 / .83 | 3.31 / 2.85 |
+| x4 (from r1 - never lived an Ask life) | 1.00 | 3.24 / .87 | 3.59 / 3.03 |
+| (x1, from n3 - cannot use an answer) | .00 | .22 / .31 | 1.72 / .56 |
+
+By the rule: replicated in both. A being that had never lived an Ask life took asking up in 500 updates and does the
+untold job at 3.24. And with untold lives no longer noise, all three jobs now sit in one state ABOVE the single-job
+being (o1, Carry alone: 2.91): x4 Carry 3.59, Turns 3.03, untold 3.24 - the highest reads of this room so far
+(logged reads swing +-.25; x4's 26-condition read and re-read are still owed). All ask when told as well (1.00).
+Developer gave: the lived far target and lives where the world asked once. Being got: asking, the untold job, and
+more of both told jobs. Carried: to a second lineage (r1) and a second seed; not to one that cannot use an answer.
+Final gate: "persistence and accumulation" moves in this room (three kinds of life together above one alone);
+first-condition estimate ~25% -> ~28%. Still not booked: selecting (S5-Y running), revising, purposes.
+x4 becomes the being to grow on from here.
+
+### S5-Z registered (12-11 night): the being that asks also lives tellings that turn false (one being lives all of it)
+
+From core_x4_128_28292.pt (asks by itself; Carry 3.59 / Turns 3.03 / untold 3.24), x4's flags, 800 updates:
+z1 = + `--wrongtold .3` (in 30% of Carry lives the told kind gives nothing from the room's first beat and the kind that
+gave nothing feeds), seed 28301; z2 = the same + `--harm .1` (a harming touch takes little, as S5-I had it), seed 28302.
+Now (n2 / w1): told wrong, the next touch after the first empty one is the told kind again in .63 - .64 of lives,
+feeds .36 - .51 a life (told true: 2.5 - 2.75).
+**Bars (`far_price.py`, own argmax, home):** told wrong - told kind again <= .30 AND what feeds >= 1.0 a life; told true
+Carry feeds >= 3.0; asks in >= .80 of untold lives with untold due >= 2.5 (nothing lost). z1 against z2 says whether
+it needs mistakes to be survivable to try another kind. Stops but does not turn to another kind (as S5-I2) -> said as
+that; then the question is what trying an untried kind is worth by its own measure after a refutation (priced, not built).
+
+### S5-Y: result (12-11 night) - NOT MET: with told Ask lives in growth it still asks when told (.90); priced why
+
+y1 (from w1, 1,000 updates, half the Ask lives told): asks untold 1.00 (bar .80 met), asks told .90 (bar <= .30 NOT
+met; was 1.00), untold due 2.90 (met), told Carry feeds 3.86 a life, alive .70 (highest so far; logged Carry / Turns
+3.38 / 3.02 at the end, slow copy 3.49 / 3.05).
+**The slow copy does not ask when untold (0.00; untold due .27) although it asks when told (1.00).** The running mean
+of the weights loses a routine that hangs on small margins. The slow self is not simply the better self; it must not be
+taken as "the being" without reading what it has lost. (S5-S's reading narrowed by this.)
+**Priced (`ask_need.py`, own measure = faded sum of felt over the life):** y1 told: as it acts -1.95, ask blocked -.82 -
+a needless ask costs it 1.1; untold: asking -2.12, blocked -2.45 - a needed ask gains .33. (x4: -1.86 / -.60 and
+-2.05 / -2.52.) What it foretells for `do` against its best other act on the first screen beats: within +-.2 of zero in
+both told and untold lives; after 1,000 updates of living both, told is a little lower (-.04 ... -.13) than untold
+(up to +.12). So the true difference between the two screens is 1.4 and it foretells .1 - .2 of it: the far head hardly
+tells apart the futures of a screen that already tells and one that does not, and the choice hangs on margins of .1.
+The asking we booked is real but thin: a routine on a knife's edge, not a judgment of need.
+**Registered:** y2 = y1 grown 2,000 more updates, same flags, seed 28311 (does the told / untold difference in its
+foretelling keep growing? read by `ask_need.py` and `far_price.py` at the end, fast and slow). **Selective** = asks
+untold >= .80, told <= .30. If the foretold difference stays under .3 -> the far head's reach is the wall (a 64-unit
+head reading a state it may not shape, lived sums with rms miss 1.4): then one structural test - the far head's
+learning allowed into the state (bedrock-only value, allowed by the founder 11-22) - priced first on recorded lives.
+
+### A wiser road than more growth (founder 12-11 night): three reads without training, and one pricing registered
+
+y2 (2,000 more updates of the same) is STOPPED at its start: the founder doubts that more training is the answer, and
+the reads below say the lack is in what the judge reads, not in how long it learns.
+(1) **Its own world model already knows when asking matters** (`effect.py`, held from pressing, first screen beats):
+the next picture it foretells for `do` differs from the one for `stay` by .011 - .014 when untold and by .0017 when told
+or on a Carry screen (7x) - in x4, y1 and even n2, which never asked. A clean sign of need is inside it, unused.
+(2) **The far head gives different worth to acts that are the same thing.** On the screen, stay / forward / left / right
+do nothing in the world, yet `do` minus `stay` is +1.1 ... +1.9 while `do` minus its best other act is +-.1: the head
+reads the act's NAME, and its noise across names (about 1) is as large as what is to be decided (1.4).
+(3) **One step of imagination with the judge as it is does not help** (`imagine.py`): judging the imagined next state
+says not to ask when untold (-.4, never picks `do`): what it foretells there is a blur of the answers, and the judge
+has never been taught on foretold pictures. Not to be built as is.
+**Registered pricing (offline, the being frozen): should the judge read the act's name or the act's foretold outcome?**
+`afterstate.py`: lives of x4 / y1 of every kind, in each ONE act at a random beat drawn at random, then its own acts
+(the lived sum after it is a true sample of "this, then as I do"). Two fresh 64-unit heads learn that sum:
+N = [state, act one-hot] (the far head as it is), O = [state, the next senses it foretells for that act].
+**Bars (held-out lives):** O's spread among the four equal acts on the screen <= half of N's; `do` minus best other act:
+untold > 0 with `do` best in >= .70 of lives AND told < 0 with `do` best in <= .30; rms miss not above N's. Met -> the
+far head is rebuilt to read the foretold outcome (a general change: it judges what it expects to come, not what the
+act is called) and grown from x4 with told Ask lives. Not met -> said; the literature agent's list is read next.
+
+### Judge reading the foretold outcome: priced - NOT MET, and my bar was ill-posed (12-11 night)
+
+`afterstate.py` on x4: reading act names rms 1.68, spread among the four equal screen acts .205, `do` best when untold
+in .00 of lives, told .05; reading foretold outcomes rms 1.65, spread .177, untold .00, told .60. Bars not met.
+**The bar itself was wrong (I did not read its truth first - my own rule broken):** for a being that presses on every
+screen, "press now" against "stay now, then as I do" is the same life - it presses a beat later. The true advantage of
+`do` at any screen beat but the last is ~0, told or untold. So nothing was there to learn, for either head.
+**What this shows:** always-pressing is a fixed point of "one tried act, then itself" - a habit spread over many beats
+cannot be unlearnt by single tried acts, however long it grows (y1's .90 after 1,000 updates is this). And it shows a
+plain fact about the world I built: **acting is free.** Every beat drains .006 whatever it does. Pressing on a screen
+that tells nothing new, and turning back and forth (40 - 55% of its turns undo the last - the symptom this whole week
+started from), cost it nothing, so nothing in its own measure speaks against them.
+**S5-AA registered (the remedy is the world, not a rule in the being):** `S5_ACTCOST=1` - a beat in which the body acts
+(anything but stay) drains twice what a still beat drains (.012 against .006; screen beats too). One value, taken as a
+fact of a body (moving costs more than resting), not scanned. Checked: stay .006, act .012, ask .112 in all three worlds.
+Reads of x4 in that world first (the floor it starts from); then aa1 = x4 grown 500 updates there, w1's flags +
+`--asktold .5`, seed 28321. **Bars (own argmax, in the costly world, against x4 read there):** screen presses in told
+Ask lives <= .30 AND asks in untold lives >= .80; share of turns that undo the last <= .30 (x4 there: read first);
+Carry / Turns / untold due not below .9 x x4's there. Deaths rise for all at first: alive at the end is reported, no bar.
+Not met -> said; then what it foretells for a still beat against an acting one is read (can its far head see .006).
+
+### S5-AA: result (12-11 night) - NOT MET: a world where acting costs double made it do less, not choose better
+
+Read in the costly world, x4 before -> aa1 after 500 updates there: told Carry feeds 3.69 -> 1.80, alive .33 -> .19;
+untold asks 1.00 -> 1.00 with due 1.65 -> .80; told asks 1.00 -> .81 (bar <= .30 not met); share of beats that are
+turns .59 -> .24. Logged Carry due fell 3.15 -> ~1.5 in the first 125 updates and stayed. It answers the cost by doing
+less of everything, including what feeds it; needless presses fell a little (.81), far from selective.
+One value was registered and is not tuned further: this form is closed. The switch stays in the world, off by default.
+**Read by the way, and good:** x4's turns undo the last one in .14 of cases (repeats .67; n2's lineage: .54 - .78).
+The back-and-forth turning this week began with is gone in the r1 -> x4 lineage (grown on its own lives, two told jobs,
+then asking). Not booked as a result of any one lever; noted.
+Developer gave: a cost on acting. Being got: less (about half the feeding). Carried: -. Final gate: not moved.
+Housekeeping is now ahead of further levers (founder 12-11 night): audit `atanor_os/WIRING_AUDIT_1211.md`.
+
+### S5-Z: result (12-11 night) - NOT MET: living false tellings, it stops more but does not turn to another kind
+
+| told wrong (own argmax, home) | x4 before | z1 (`--wrongtold .3`) | z2 (+ `--harm .1`) | bar |
+|---|---|---|---|---|
+| next touch after the first empty one: told kind again | .75 | .47 | .64 | <= .30: not met |
+| ... no further touch | .09 | .43 | .22 | reported |
+| ... what feeds | .09 | .05 | .07 | reported |
+| what feeds, per life | .42 | .22 | .32 | >= 1.0: not met |
+| told true: feeds per life / asks untold / untold due | 4.33 / 1.00 / 3.24 | 3.56 / 1.00 / 3.29 | 3.95 / 1.00 / 3.03 | >= 3.0 / .80 / 2.5: met |
+
+As S5-I2 on another lineage: refuted, it comes to stop (.43 no further touch) and keeps everything else, but it does
+not go and try another kind. Soft harm did not help - and by the audit `--harm` does nothing in Turns / Ask lives and is
+never applied at read, so z2 says little. Not priced yet: with harm as large as gain, trying one of the two other kinds
+at random is worth about nothing by its own measure - not trying may be right in this world. To be priced after the
+rewiring, not before (founder 12-11 night: check and rewire first).
+Developer gave: lives with tellings that turn false. Being got: stopping when refuted (.75 -> .47 again), nothing lost.
+Carried: -. Final gate: "revision on counter-evidence" not moved (stopping is not revising).
+
+### Check and rewiring (12-11 night, founder: "errors keep coming out the deeper we dig - check all of it, rewire, tidy the repo")
+
+Done so far, each step verified before the next (no behaviour changed yet):
+- Probe scripts (41) that produced this ledger's numbers lived in a temp folder; now `tools/s5_probes/`. Result logs tracked.
+  852 scripts of earlier lines moved to `tools/archive/2026-11/` (moves only; nothing kept names them; smoke 6 / 6).
+  Inventory: `atanor_os/REPO_INVENTORY_1211.md`. Glasses and watch notes left out of the public export (founder).
+- Golden regression test `tools/s5_golden.py`: 11 tiny growth cases (every switch in use, a whole cycle of jobs, world
+  that moves the body, slow self leading, costly acting), 706 numbers incl. weight sums; repeats bit-for-bit on the GPU.
+  The smoke test never touched the room core (found by the inventory) - this test now does.
+- Rewiring 1 + 2: one `roll()` holds the beat of life; `live()` calls it through hooks; unused far-head pass skipped
+  under the lived target. 706 of 706 numbers the same. Rewiring 3: the conditions reader on `roll()`; output identical.
+- Audit (`atanor_os/WIRING_AUDIT_1211.md`): 14 further faults ranked; the ones that change numbers are fixed one at a
+  time AFTER the rewiring, each registered and re-baselined: placement at read, one alive mask (the beat of dying is
+  not in the loss; dead beats are in the running variance), `--harm` only in Carry lives, near starts beside an empty
+  kind under false tellings, forced asks also in told lives, the far head's second pass, nothing but weights saved
+  with the being.
+x4's 26-condition read (before any fix): HOLDS 26 / 26; home Carry 4.33 feeds (alive .80), Turns 3.79 / share .91 /
+alive .69; HELD_between 4.52 / 4.00; HELD_beyond .68 / .66. Saved as `conditions_read_x4_128_28292.json`.
+Still to do: probes onto `roll()`; config and restart state saved with the being; dead switches out; ledger split.
+Rewiring 4a: `far_price`, `ask_need`, `parts` on `roll()` (outputs identical). Rewiring 5: the being is kept at every
+logged line together with what a restart needs (level, both learners' states, slow copy, update count, the draws) and
+a note that describes it (flags, source, commit, world cost); `--resume` goes on from there. **Checked: 10 updates +
+restart + 10 updates gives the same 93 numbers, the same weights and the same slow copy as one run of 20, bit for bit.**
+A stopped run no longer leaves nothing, and lineage can be read from the files. (This is continuity of GROWTH across a
+stop; whether what the being has learnt holds across a stop in its LIFE is a different, behavioural question.)
+
+### Fix 1 registered (12-11 night, changes numbers): the logged read places bodies as growth and the conditions read do
+
+Audit: `read()` (the Carry / Turns numbers in every growth log, and the level rule's companion) drew starts with the
+og3 rule - 13.8% of lives begin inside a wall cell, .5% stuck for good - while growth under `--vary` and
+`s5_conditions` use `place_free`. "Home" meant two things (x4: logged 3.76 / 3.32, conditions read 4.33 / 3.79).
+**Change:** `read()` always calls `place_free`. **Expected, checked by the golden test:** every growth number (losses,
+running statistics, weights) stays the same; only the read numbers move, upward. Logged reads before this commit are
+not comparable with those after it; the conditions reads are unaffected. `of_oracle` in the log rows compares with
+ceilings still read on the old starts and is not to be used until `s5_ceilings` is re-run on floor starts.
+**Fix 1 result:** golden test - growth losses (30 numbers), running statistics, level and the 9 weight sums unchanged;
+only read numbers moved (Carry 52, Turns 49, slow-copy reads 34 of the compared numbers). Reference saved again.
+The logged read now agrees with the conditions read at home: x4 Carry 4.27 / Turns 3.83 (conditions read 4.33 / 3.79;
+was logged 3.76 / 3.32); n2 2.76 / 2.38 (was 2.44 / 2.04). Every logged Carry / Turns number in this ledger before this
+line was read with 14% of lives starting in a wall - about .3 to .5 too low; comparisons made between beings on the
+same read stand (both sides carried the same fault).
+
+### Fix 2 registered (12-12, changes growth): one mask for "alive" - the beat of dying is learnt from, beats after death are not
+
+Audit: three different masks in one update. (a) The foretelling loss took beats on which the body was alive AFTER the
+act, so the beat on which it died was left out: what its last act brought (felt -.4 ... -1.5 at starvation) was never a
+target - a fatal act was never charged. (b) The running variance of every channel and the logged misses were taken over
+all beats, dead ones included (up to half of all beats; felt weighted about double, drifting with survival). (c) The
+far loss was an unmasked mean, so the head spent itself on beats after death.
+**Change:** one mask everywhere - beats on which the body was alive when it acted. `--oldmask` keeps the old behaviour
+(checked: with it 269 of 269 golden numbers in four cases are unchanged).
+**Paired price run (same parent x4, same seed 28331, w1's flags, 500 updates, log 125):** f2old = `--oldmask`, f2new =
+new mask. **Bars for taking the fix as the base:** f2new's logged Carry / Turns (mean of the last three reads) not below
+.95 x f2old's; asking kept (untold asks >= .80, untold due not below .9 x); felt miss on do beats and the far head's rms
+miss on its own lives (`parts.py`) not above 1.1 x f2old's. Reported: alive at the end, wrong touches, share of lives
+that die. Met -> the new mask is the base and the golden reference is saved again. Not met -> said, and why is read
+before anything else is changed (the fix is right in principle; a being grown under the old weighting may need time).
+
+### Fix 2 paired run: result at 500 (12-12) - NOT MET by the registered bars, with gains outside them; continued, not decided
+
+| (x4, 500 updates, same seed) | old mask | one mask | bar |
+|---|---|---|---|
+| logged Carry, mean of last three reads | 4.25 | 3.70 | >= .95 x old (4.04): NOT met |
+| logged Turns, mean of last three | 3.43 | 3.29 | >= 3.26: met |
+| at 500: Carry / Turns / alive (Carry) | 3.86 / 3.31 / .69 | 4.16 / 3.77 / .80 | reported |
+| wrong touches per life (Carry, at 500) | .59 | .24 | reported |
+| untold: asks / due / share | 1.00 / 2.55 / .80 | 1.00 / 3.68 / .93 | asks >= .80, due >= .9 x: met |
+| told Carry: feeds / harming-kind touches / alive | 3.79 / .63 / .67 | 4.27 / .26 / .82 | reported |
+| felt miss on do beats (Carry / Turns) | .28 / .46 | .45 / .77 | <= 1.1 x: NOT met |
+| far head rms miss / correlation with what followed | 1.38 / .35 | 1.13 / .51 | <= 1.1 x: met |
+
+By the rule the fix is not taken as the base yet. What the table also says, plainly: with one mask it touches wrong
+things less than half as often, its share of right touches when untold goes .80 -> .93 (the first time CHOICE moves in
+this room, not only reach), more lives last, and its foretelling of its own future is truer - while its logged Carry
+dipped in the middle (3.21 at 375) and its felt miss on do beats is larger. The last may be composition (its do beats
+are now mostly feeding touches, whose felt is large); that is read, not assumed.
+**Registered continuation (reading longer, changing nothing):** both arms go on by `--resume` to 1,500 updates
+(f2oldb, f2newb). Decision then on the SAME bars with the mean of the last four reads; added read: felt miss on do
+beats split by what was touched (feeding / empty / harming). If one mask meets the bars or misses only on the felt
+miss while that miss is explained by composition (each kind's miss not above 1.1 x) -> taken as the base, golden
+re-saved. Otherwise the three parts of the fix are separated (beat of dying in the loss / dead beats out of the
+variance / far mask), one at a time.
+
+### Fix 2 at 1,500 updates (12-12): MET - one alive mask is the base from here
+
+| (x4, same seed, continued by `--resume`) | old mask | one mask | bar |
+|---|---|---|---|
+| logged Carry, mean of last four reads | 4.07 | 3.95 | >= .95 x old (3.87): met |
+| logged Turns, mean of last four | 3.51 | 3.46 | >= 3.33: met |
+| untold lives: asks / due / share | **.00 / .10 / .34** | 1.00 / 4.01 / .94 | asks >= .80, due >= .9 x: met |
+| felt miss on do beats (Carry / Turns) | .64 / 1.08 | .51 / .98 | <= 1.1 x: met |
+| ... by kind, a touch of what feeds | .52 / .67 | .56 / .76 | reported (Turns 1.13 x) |
+| far head rms miss / correlation | 1.29 / .42 | 1.17 / .50 | <= 1.1 x: met |
+| wrong touches per life (logged, last four) | .53 | .30 | reported |
+| told Carry: feeds / harming-kind touches / alive | 3.78 / .61 / .71 | 4.48 / .30 / .83 | reported |
+| told wrong: told kind again after the first empty touch | .76 | .80 | reported (no revising in either) |
+
+All registered bars are met at 1,500 on the mean of the last four reads. Two things outside the bars, said plainly:
+- **Under the old mask the being LOST its asking** between 500 and 1,500 updates (untold asks 1.00 -> .00, untold due
+  .10): the asking booked on 12-11 did not last under continued growth with the faulty masks. Under one mask it kept
+  asking and does the untold job at 4.01 with .94 of its touches right.
+- The one-mask being still dips now and then (Carry 2.91 at update 1,125, back at 4.16 by 1,250).
+One pair, one seed: an independent re-read and a second pair are owed before "choice improved" (.80 -> .94) is booked.
+As a correction of the code it is taken now: `--oldmask` stays only for the record; golden reference saved again.
+Developer gave: a fault removed (the beat of dying was never learnt from; dead beats sat in the variance and in the far
+loss). Being got: half the wrong touches, more lives that last, a truer foretelling of itself, asking that holds.
+Carried: not read yet. Final gate: no percent booked before the re-read; "persistence" gains evidence (asking held over
+1,500 updates and across a restart of growth).
+
+### Fix 2: independent re-read (12-12) - the code is right; the graded gains hold; the asking difference is NOT shown to be the mask
+
+Agent with code and beings only, own loop on `roll`, seeds 51117 / 62203, 13 conditions. Mask, running statistics and
+far-loss lines checked: as described, nothing acts at read time, no bug.
+| home, own argmax | parent x4 | old mask (1,500) | one mask (1,500) |
+|---|---|---|---|
+| told Carry: right / wrong / share / alive | 4.28 / .39 / .92 / .79 | 3.75 / .57 / .87 / .70 | 4.40 / .28 / .94 / .81 |
+| told Turns | 3.67 / .41 / .90 / .66 | 3.41 / .55 / .86 / .61 | 3.89 / .26 / .94 / .75 |
+| untold Ask (asks) | 3.25 / .47 / .87 / .54 (1.00) | .10 / .19 / .35 / .00 (0) | 3.90 / .27 / .94 / .70 (1.00) |
+**Its corrections, taken:** (1) part of the gap is the old-mask arm FALLING below the parent; against the parent the
+one-mask being gains wrong touches .39 -> .28 and share .92 -> .94 told, .87 -> .94 untold - smaller than my
+".80 -> .93", which compared against the old arm. (2) The old mask does not by itself remove asking: the parent grew
+under it and asks; f2old asked at 500; at 1,500 it still asks when told and in the three fast-drain conditions. Asking
+is all-or-none over a batch (one argmax decides it), so one run flipping cannot be told from an effect of the mask.
+(3) After a telling turns false the one-mask being repeats the told kind in .94 of lives (old .82, parent .83): it
+perseveres MORE. (4) In both arms the far head's extra passes were already masked; only the joint step differs.
+Block control: f2new untold with the ask blocked -> .13 right, share .33 (chance).
+**Standing:** fix 2 stays the base as a correction of the code (faults confirmed, graded gains in 13 conditions,
+bars met). Not booked: "the mask keeps asking alive", and choice beyond .92 -> .94. The second pair (seed 28341) decides
+whether the graded gains repeat. Noted for the revision line: more confident foretelling goes with MORE perseverance.
+
+### Persevering after a false telling: priced (12-12, reads only, `tools/s5_probes/revise_price.py`), and a design - nothing built
+
+Founder: people are stubborn like this too; how would we improve it? Human picture (from reading; `HUMAN_RESEARCH_1211.md`
+sec. 2): a person presses the dead button two or three times more, THEN leaves; revision needs a strong present trace
+and a miss large against what was expected; the cost of a wrong try must be bearable.
+**Read on our beings (told wrong, home, 2,048 lives):**
+| | f2newb (never lived a false telling) | z1 (lived them, 800 updates) |
+|---|---|---|
+| told kind again after the 1st / 2nd / 3rd / 4th empty touch | .92 / .94 / .91 / .93 | .82 / .82 / .80 / .70 |
+| its sum for touching the told kind: first touch -> after one empty touch | 2.25 -> 2.11 | .25 -> -1.01 |
+| lives that ever touch what feeds | .09 | .13 |
+| worth from the first empty touch on: own acts / carried ONCE to another kind at random | -2.25 / -1.70 | -2.21 / -1.69 |
+| ... when that kind feeds / when it harms | -.05 / -3.33 | -.03 / -3.33 |
+| after being carried once: feeds per life (own acts) / alive | .63 (.21) / .03 | .69 (.24) / .04 |
+Three different lacks, not one "stubbornness":
+1. **No updating at all** in the being that never lived a false telling: four failures in a row leave the repeat rate
+   and its foretelling where they were. A person's rate falls with each failure; this is not a strong prior being
+   weighed, it is no weighing. It comes with LIVING it: z1's foretelling drops at once (.25 -> -1.01).
+2. **It does not try another kind** although that is worth +.55 by its own measure on average (a 50 / 50 between -.05
+   and -3.33 against a sure -2.25). The asking root again: it never tries what it has never lived to be worth it.
+3. **New: it does not stay with what fed it.** Carried once to the kind that feeds, it does not go on feeding there
+   (feeds .63 a life, alive .03): one feeding touch of an untold kind does not become what it goes for. In every life
+   it has lived, what to go for came from the screen, never from what a touch gave. This is the "held outcome whose
+   worth is consulted" of the wanting study - absent.
+**Design (to be registered as S5-AB when the rewiring is done; one change, the world, as asking was):** growth from
+the one-mask base with false tellings (`--wrongtold`), and in a share of those lives, after its first empty touch, the
+world carries its body to ONE other kind at random and touches once ("shown that another can be tried"), then leaves
+it to itself; lived far target. Oracle first: a script that knows the rule (try another; stay with what fed) gives the
+ceiling. **Bars to fix then:** graded persisting (repeat rate falls from the 1st to the 3rd empty touch and is <= .5 by
+the 3rd), lives that find what feeds >= .5, stays with what fed (next touch after a feeding touch of an untold kind is
+that kind in >= .7), told-true lives not lost, and - against over-correcting - after ONE empty touch among feeding
+ones it must not leave (S5-I2's FFE criterion). If lack 3 does not move by living it: that is the place for the
+within-life trace (what just fed me), priced before built.
+
+### Fix 2, second pair (seed 28341, 1,000 updates from x4): the graded gains repeat; the loss of asking does not
+
+| mean of the last four logged reads | old mask | one mask |
+|---|---|---|
+| Carry / Turns | 4.08 / 3.49 | 4.17 / 3.75 |
+| wrong touches per life (Carry) | .50 | .33 |
+| lowest Carry read of the run | 3.08 | 3.91 |
+| untold: asks / due / share (end) | 1.00 / 3.51 / .87 | 1.00 / 3.99 / .93 |
+| told Carry: harming-kind touches / alive (end) | .44 / .80 | .30 / .81 |
+Repeated on a second growth seed: fewer wrong touches (.50 -> .33; first pair .53 -> .30), a higher share of right
+touches when untold (.87 -> .93; first pair, against the parent, .87 -> .94), reach kept or a little up, steadier.
+NOT repeated: the old-mask arm kept asking here, so the loss of asking in the first pair was one run's flip, as the
+re-read warned. **Booked:** one mask as the base; "it chooses a little better" - wrong touches down by about a third
+to a half, share right .87 -> .93 untold - on two pairs and one independent re-read. First-condition estimate
+~28% -> ~29%. Not booked: anything about asking being protected; revising (it perseveres at .92 - .94).
+
+### Fix 3 (12-12, small): the world presses for it only where it has not been told; unknown names are refused
+
+Audit items 9 and 10. With `--asktold` the forced ask (`--askshare`) also fell in lives where it HAD been told - a
+needless, costly ask done for it by the world, in the very run (S5-Y) that asked whether it would learn not to ask
+needlessly. Now forced only in untold lives. `make()` and `--jobs` refuse a name they do not know (an unknown kind
+used to become an Ask life silently). Golden: only the two cases that use `--asktold` change (48 of 57 numbers each);
+the nine others are the same, number for number. Reference saved again for those two.
+Consequence for the ledger: S5-Y (told asks 1.00 -> .90, not met) was run with this fault; its verdict stands as read,
+but it is no longer evidence that living told Ask lives cannot teach choosing - to be run again on the corrected world
+after the rewiring (cheap: 1,000 updates).
+Still open from the audit: `--harm` acts only in Carry lives and never at read; near starts beside an empty kind under
+false tellings (no effect at free starts, level 5); the far head's second pass repeats the same target under the lived
+sum; the ceilings on the old placement.
+
+**S5-Y2 registered (S5-Y on the corrected world and the one-mask base):** from core_f2newb_128_28331.pt, w1's flags +
+`--asktold .5 --slow .99`, 1,000 updates, seed 28351, log 125. Now a told Ask life never has the ask done for it; a
+press there is its own and costs. **Bars as S5-Y:** asks in >= .80 of untold lives and <= .30 of told Ask lives,
+untold due >= 3.0, told Carry / Turns (mean of last four) not below .95 x f2newb's (3.95 / 3.46). Read also by
+`ask_need.py`. Not met again -> the fixed-point reading stands (a habit over many beats is not undone by lived cost
+alone) and the held-deviation question is priced next.
+
+### S5-Y2: result (12-12) - NOT MET, and turned round: it stopped asking where it needs to and still presses where it need not
+
+From the one-mask being that asked (f2newb), 1,000 updates with told Ask lives on the corrected world: asks in 0.00 of
+untold lives (untold due .07, alive .00) and in .82 of told Ask lives; told Carry / Turns kept (4.28 / 3.95 at the end).
+By its own measure: untold as it acts -2.40 (asking would give about -1.3); told: pressing -1.33 against -.58 blocked.
+Its sum for `do` against its best other act: untold -.2 ... -.5, told -.1 ... +.1. Asking flipped off a second time (the
+first: f2old). The asking booked on 12-11 is real when present and NOT stable under further growth.
+**Why, read from how the help was built (mine):** in half of the untold lives the world presses for it at a random
+screen beat. So in the lives it grows on, a beat on which it does NOT press is followed by a good life half the time
+anyway - the world will do it. Its lived sums say, truly for growth and falsely for a life without help, that not
+pressing costs little; the true difference (about 1.1) reaches it as about .1. Growth-life and read-life differ again
+(the audit's family), and the help never fades although it had long been asking by itself.
+**S5-AC registered: the help fades as it does the thing itself** (`--askfade`: share of untold lives in which the
+world presses = `--askshare` x (1 - running share of untold lives in which it asked by its own choice); the same kind
+of rule as the near starts, which move on with its own doing; golden unchanged with the switch off).
+ac1 = from y3 (asking lost), ac2 = from f2newb (asking present); both w1's flags + `--asktold .5 --askfade`, 1,000
+updates, seeds 28361 / 28362, log 125. **Bars (own argmax, home):** asks in >= .80 of untold lives and <= .30 of told
+Ask lives; untold due >= 3.0; told Carry / Turns (last four) not below .95 x 3.95 / 3.46; and the margin itself: its
+sum for `do` minus best other act >= +.5 untold and <= -.3 told on the first screen beats. ac1 says whether asking
+comes back by itself once the help is honest; ac2 whether it holds and becomes selective.
+
+### S5-AC: result at 1,000 (12-12) - NOT MET; asking comes back by itself under fading help, needless asking halves in one arm
+
+| own argmax, home | ac1 (from y3, asking lost) | ac2 (from f2newb, asking present) | bar |
+|---|---|---|---|
+| asks in untold lives / untold due / share | 1.00 / 3.85 / .92 | 1.00 / 3.17 / .89 | >= .80, >= 3.0: met |
+| asks in told Ask lives | .49 (y3: .82; x4: 1.00) | .90 | <= .30: NOT met |
+| logged Carry / Turns, last four | 4.27 / 3.85 | 3.67 / 3.37 | >= 3.75 / 3.29: ac1 met, ac2 Carry not |
+| its sum, `do` minus best other, first screen beats: untold | -.40 ... +.24 | -.74 ... +.13 | >= +.5: NOT met |
+| ... told | -.19 ... -.26 | -.24 ... +.16 | <= -.3: NOT met (ac1 near) |
+| help left at the end (share of untold lives pressed for it) | ~.3 (its own asking while growing .3 - .5) | 0 (own asking 1.0) | reported |
+- ac1: a being that had stopped asking took it up again by itself (untold 0 -> 1.00, due .07 -> 3.85) and presses on
+  told screens half as often as any being before it (.49); its sum for a needless press is below its best other act on
+  every one of the first eight beats. Not yet selective by the bar.
+- ac2: asking held, nothing gained in choosing, Carry slid in the second half.
+One run each. By the rule: not met. My judgment, said as such (the founder allows going on where it looks close): ac1 is
+the first being whose needless asking FALLS while needed asking stands, on a world that is now honest about help. One
+continuation is registered, no change of bars: ac1 by `--resume` to 2,500 updates (ac1b). Selective = untold >= .80 and
+told <= .30. If told asking does not fall below .4 by then, this line is closed and the many-beat habit is priced.
+
+### S5-AC continued to 2,500 (12-12): NOT MET - needless asking fell (.49 -> .14) and needed asking fell with it (1.00 -> .00). Line closed.
+
+ac1b: asks in .14 of told Ask lives (bar met) and in .00 of untold lives (untold due .07, alive .00); told Carry /
+Turns kept (4.03 / 3.93 at the end). Its sum for `do` minus best other act: told -.4 ... -.5, untold -.6 ... -1.2.
+What it learnt about a press on a told screen it applied to every screen: the worth of the press moves TOGETHER for
+told and untold. It has now held each of the four combinations in turn (asks everywhere; nowhere; only told; only
+untold for a while in ac1) and none stays. As registered, the line "living the cost teaches choosing" is closed.
+Booked honestly against 12-11's entry: asking by itself is reachable and is USED when present; it is not kept by this
+being under further growth, and it has never been selective.
+
+**Priced at once, offline, on honest data (`press_judge.py`, ac1 frozen; the world leads its hand on the screen: never
+presses / presses once; told and untold in halves; truth by the lived sum: untold +.56, told -.94):**
+| fresh 64-unit judge | after 250 steps | 1,000 | 4,000 | 8,000 |
+|---|---|---|---|---|
+| reads the act's name: press minus best other act, untold (share where press is best) | -.51 (.00) | -.04 (.22) | +.15 (1.00) | -.05 (.36) |
+| ... told | -.56 | -1.27 | -1.40 | -1.47 |
+| reads the act's foretold outcome: untold | +.16 (.86) | +.21 (.86) | +.04 (.73) | -.23 (.14) |
+| ... told | -.98 | -1.27 | -1.36 | -1.42 |
+- Given honest lives, BOTH judges learn that a press on a told screen is bad and that told and untold differ by about
+  1.4 - the distinction is learnable by a head of this size from this state. What the being lacked in growth was honest
+  lives (the help that pressed for it), not capacity.
+- The outcome-reading judge has the right sign at once (250 steps); the name-reading one needs 4,000.
+- Neither holds the untold side steadily above zero: the press is compared with the BEST of four acts that do the same
+  thing on the screen, and the best of four noisy copies sits above their true worth (about +.3 here). A single act
+  that matters is handicapped against several that do not, by the noise of the judge alone.
+**What follows (to be registered as S5-AD after the rewiring, one structural change):** the far head reads the next
+senses the being foretells for each act instead of the act's name - acts it foretells the same outcome for get the
+same worth (no handicap from copies), and the sign of need its own world model already holds (7x) enters the judging.
+With it: help that ends once it has asked by itself. Ceiling and bars fixed then.
+Rewiring 4c / 6a: `ask_price`, `effect` on `roll()`; three closed switches removed (`--picw`, `--onevar`, `--gap`);
+706 golden numbers unchanged. Left of the rewiring: seven probes with their own loop, the switches of closed runs still
+in use by a golden case (`--slowacts`, `--mix`, `--split`, `--skip`), the ledger split.
+
+### S5-AD registered (12-12): the far head judges an act by the outcome it foretells for it, not by its name
+
+Structure, one change, general (no job, no screen, no asking named in it): the far head's input becomes [state, the
+picture / felt / store it foretells for that act] instead of [state, act one-hot]; the act's own echo among the senses
+is left out, so acts it foretells the same outcome for get the same worth. `--farout`; the new head is grown for
+`--farwarm` updates from its own lives while it still acts by the old head, then it acts by the new one. Kept with the
+being (`fo`), loaded by `RC.being()`. Switch off: 11 golden cases unchanged.
+Why (priced on 12-12, `press_judge.py`, `effect.py`): its own foretelling already tells a screen where a press changes
+the picture from one where it does not (7x); a fresh outcome-reading judge has the sign of "press only when untold"
+after 250 steps, a name-reading one after 4,000; and with names the one act that matters is compared with the best of
+four noisy copies of an act that does nothing.
+**Run (paired, same seed 28371, from core_f2newb_128_28331.pt, w1's flags + `--asktold .5 --askfade`, to 1,000 then by
+`--resume` to 1,500):** ad1 = `--farout --farwarm 250`; ad0 = without. Help ends as it asks by itself (`--askfade`).
+**Bars, read at 1,000 AND at 1,500 (it must hold, not only appear):** asks in >= .80 of untold lives and <= .30 of told
+Ask lives at both reads; untold due >= 3.0; logged Carry / Turns (mean of last four) not below .95 x ad0's; its sum
+for `do` minus best other act on the first screen beats >= +.3 untold and <= -.3 told. Reported: spread of its sums
+among the four acts that do nothing on the screen (ad1 against ad0).
+Met -> independent re-read, second seed, then the same head is the base and revision (S5-AB) is tried on it.
+Selective at one read only -> said as not kept. Not selective -> the judge was not the wall; then the held
+many-beat deviation is priced.
+
+### S5-AD result (12-12): NOT MET - and not a test of the idea: it broke at the change of judges
+
+| read | arm | asks untold | asks told | untold due | Carry due (told true) | `do` minus best other, first beats (untold / told) |
+|---|---|---|---|---|---|---|
+| 1,000 | ad0 (names) | 1.00 | .90 | 3.75 | 4.53 | -.24 / -.23 |
+| 1,500 | ad0 (names) | .00 | .31 | .05 | 3.97 | -.54 / -.33 |
+| 1,000 | ad1 (outcomes) | .00 | .00 | .01 | .14 | -1.00 / -.43 |
+| 1,500 | ad1 (outcomes) | .00 | .00 | .00 | .47 | -.76 / -.37 |
+
+- ad1: every bar missed at both reads. Logged Carry 4.21 at 250 (still on the old head) -> .69 at 375, the first read
+  after it began to act by the new head; alive at end .81 -> .08 -> .00. It never came back in 1,250 more updates
+  (lives without a touch teach it nothing about touching: the sitting fixed point, as in the dark room).
+- Why, from its own log: at the change the new head's miss on the lived sum was 2.22 against the old head's 2.02 in
+  the paired arm - it was handed the acting while it still foretold its own lives WORSE than the head it replaced.
+  250 updates of warm-up was my number, set from an offline read on screen beats only; walking the room is a harder
+  thing to judge than a press. My mistake in the build, not a finding about outcome-reading.
+- After the collapse its far miss falls to .36: easy to foretell a life in which nothing happens. A low miss by itself
+  is no sign of a good judge.
+- ad0 (unchanged being): asking at 1,000 in every life, told or not (1.00 / .90), gone from untold lives at 1,500
+  (.00) - the third time asking appears unselective and then goes (S5-Y2, S5-AC, here).
+Three lines: developer gave a second far head and a fixed hand-over time / being got a judge that could not yet
+carry its life and lost the life it had / carried nothing. Final gate: no condition moved. Selective information
+gathering stays unanswered by this run (the question was not reached).
+
+### S5-AD2 registered (12-12): when may it change judges - read without growth, before any hand-over
+
+Same structure as S5-AD, no new part. The new head is grown from the being's lives while the old head goes on acting
+THROUGHOUT (`--farout --farwarm 100000`: no hand-over in the run), 2,000 updates in four parts of 500 by `--resume`
+(tags ad2a..ad2d, seed 28372, from core_f2newb_128_28331.pt, same flags as ad1). At each part a COPY is set to act by
+the new head (`tools/s5_probes/swap_judge.py`, fo .5 -> 1, nothing else) and both are read by `far_price.py` and
+`ask_need.py` - no learning after the change, so a bad judge costs a read, not the being.
+Known beforehand: untold asked lives feed 3.75 against .05 unasked; a press costs .10; the old head on this base lives
+Carry about 4.0-4.5. A confound named now: the old head is frozen during warm-up while the state under it keeps
+learning; if the unchanged copy's own Carry falls below 3.6, the part is read as void.
+**Bars, per part (copy acting by the new head against the same file acting by the old):**
+ (a) carries its life: Carry and Turns due >= .95 x the unchanged copy's.
+ (b) selective: asks >= .80 untold and <= .30 told; `do` minus best other on the first screen beats >= +.3 untold
+     and <= -.3 told.
+Reported per part: the new head's logged miss on the lived sum beside ad0's (~1.9-2.0).
+(a) met at some part -> the hand-over rule becomes its own numbers (it changes judges when the new one foretells its
+lives no worse than the old AND a read shows it lives as well), and S5-AD is run again from there on its bars.
+(a) and (b) -> the same, and (b) is then expected to hold under growth (still to be shown at two reads).
+(a) never met by 2,000 -> an outcome-reading judge of this size does not carry a walking life; S5-AD closed; the held
+many-beat deviation is priced next.
+
+### S5-AD2 result (12-12): (a) NOT MET at every part - but the switched copy is the first being to ask SELECTIVELY
+
+| part | new head miss (old ~2.0) | unchanged: Carry / asks untold / told | switched copy: Carry / asks untold / told |
+|---|---|---|---|
+| 500 | 2.12 | 4.24 / 1.00 / .98 | .19 / .00 / .16 |
+| 1,000 | 2.06 | 4.35 / 1.00 / .95 | .49 / .00 / .17 |
+| 1,500 | 2.07 | 4.41 / 1.00 / .93 | .45 / 1.00 / .15 |
+| 2,000 | 1.97 | 4.49 / 1.00 / .91 | .59 / 1.00 / .03 |
+
+- (a) carries its life: never (.59 against 4.49 at best) though by 2,000 the new head foretells its lived sums as
+  well as the old (1.97). Equal miss on its own lives is NOT enough to act by: the hand-over rule I wrote down
+  beforehand ("no worse than the old") would have broken it again. By the registered rule S5-AD as built is closed.
+- (b) on the screen: from 1,500 the copy presses in every untold life and in .15 / .03 of told ones - the asks bar
+  (>= .80 / <= .30) met at two reads, without learning after the change, for the first time in this line. The margin
+  bar is not met (its mean sum for `do` on beats 0-7 stays below the best other act; it presses on a later beat or in
+  a minority of beats), and the asking buys it nothing because it cannot then walk (untold due .12).
+- The unchanged copy (names) keeps asking whether told or not (1.00 / .91-.98) for all 2,000 updates here.
+Reading: the two judges fail on opposite halves. Names carry the room (which way to turn is not in the blurred next
+picture it foretells; left, right and forward foretell nearly the same senses) but cannot tell a needed press from a
+needless one. Foretold outcomes tell the press (the screen it foretells differs) but not the walking.
+Three lines: developer gave a second head and a read without hand-over / being got, in the copy, pressing only when
+untold / carried nothing yet (the copy does not live). Final gate: selective information gathering has its first
+positive sign, in a being that cannot use it.
+
+### S5-AD3 registered (12-12): one judge that reads both the act and the outcome it foretells for it
+
+One change to S5-AD's head, nothing added beside it: the far head's input is [state, act one-hot, foretold picture /
+felt / store] (`--farboth`). Same protocol as AD2 (no hand-over in the run; a switched copy read without growth), seed
+28373, from core_f2newb_128_28331.pt, parts at 1,000 / 1,500 / 2,000 (AD2's selectivity appeared at 1,500).
+Stated as my judgment: this line has missed twice; I go on once more because the two halves were each shown to work
+and the change is the least that joins them. It is the last try of the judge line.
+**Bars on the switched copy, at 1,500 AND 2,000:** (a) Carry and Turns due >= .95 x the unchanged copy's;
+(b) asks >= .80 untold and <= .30 told; (c) untold due >= 3.0 (asking must now pay).
+All three -> S5-AD rerun with hand-over at that point on its own bars (two reads under growth), then re-read and second
+seed. (a) only -> the name carries it and the outcome is ignored: judge line closed, held many-beat deviation priced.
+(b) only -> as AD2: closed the same way. Golden: 11 cases unchanged with the switch off.
+
+### S5-AD3 result (12-12): NOT MET in both seeds - judge line closed by its rule; a flaw in my protocol named
+
+| seed | part | unchanged: Carry / asks untold / told | switched copy: Carry / asks untold / told / untold due |
+|---|---|---|---|
+| 28373 | 1,500 | 4.02 / 1.00 / .94 | .21 / .00 / .39 / .00 |
+| 28373 | 2,000 | 3.65 / 1.00 / .85 | .07 / 1.00 / .24 / .05 |
+| 28374 | 1,500 | 4.55 / 1.00 / .97 | .08 / .00 / .47 / .00 |
+| 28374 | 2,000 | 4.24 / 1.00 / .96 | .05 / .00 / .39 / .00 |
+
+- (a) never (Carry .05-.21); (c) never; (b) at one read of one seed (1.00 / .24), the reverse in the other seed
+  (.00 / .39). AD2's selective copy is therefore ONE run of one seed: said as not replicated, not as found.
+- By the registered rule the judge line is closed. Three lines: developer gave a wider input to the second head /
+  being got nothing it could live by / carried nothing. Final gate: no condition moved; the "first sign" of AD2 is
+  withdrawn to "seen once".
+**My protocol's flaw (found after, should have been the ceiling check before):** in AD2 and AD3 the new head only
+watched lives chosen by the old head, then was asked to choose. A head that learns the lived sum of the acts another
+judge took is never corrected on the acts that judge did not take; equal miss on those lives (2.0 = 2.0) says nothing
+about its ranking of acts. This is known in the literature as the passive / tandem learner failing where the acting
+learner succeeds (Ostrovski et al. 2021). If so, bar (a) could not be passed by ANY second head, whatever it reads,
+and AD / AD2 / AD3 measured the hand-over, not outcome-reading.
+
+### S5-AD4 registered (12-12): control - can ANY passively grown second head carry the life?
+
+Diagnosis to explain the three misses; no new part for the being. A second head that reads exactly what the first
+reads ([state, act name], `--farname`) is grown the same passive way (no hand-over), seed 28375, from the same base,
+read as a switched copy at 500 and 1,000.
+**Reading:** switched copy's Carry >= .95 x unchanged -> passivity is not the wall; the misses belong to
+outcome-reading and the line stays closed. Switched copy's Carry < .5 x unchanged at 1,000 -> no passive head can
+pass (a): the three runs did not test the idea, and the one honest test left is a head that learns WHILE its own
+judgments already move the acts (share rising from 0), to be registered with its own bars. Between -> said as
+unclear, line stays closed.
+
+### S5-AD4 result (12-12): no passively grown second head carries the life - the three runs tested the hand-over
+
+A second head reading exactly what the first reads (state, act name), grown by watching only, then set to act:
+Carry .20 at 500 and .52 at 1,000 against 4.85 / 4.47 for the unchanged copy (under .5 x), with its miss on the lived
+sums equal to the old head's (2.00). So bar (a) of AD2 / AD3 could be passed by no head whatever it reads, and AD's
+collapse was the same thing. Outcome-reading has NOT been tested yet. Stands as a result of its own: a judge must be
+corrected on acts its own judging chose; equal foretelling of another's lives does not make a judge. (This also bears
+on any later "learn by watching an elder" stage: watching gives foretelling, not choosing.)
+Three lines: developer gave nothing to the being (diagnosis) / being got nothing / carried nothing. Gate: none moved.
+
+### S5-AD5 registered (12-12): the outcome it foretells enters its judging as a correction that starts at zero
+
+Structure, one change, no hand-over, no schedule, no number: its sum for an act = what the far head foretells from
+[state, act name] (as now) + a second small head reading [state, picture / felt / store it foretells for that act],
+whose last layer starts at zero (`--farsum`, fo = 2; the same pattern as S5-L's `prex`). At update 0 it is the same
+being (checked: first update's numbers equal the unchanged run's to every printed digit); both parts learn the lived
+sum together from lives its own sum chose.
+**Run:** from core_f2newb_128_28331.pt, the flags of ad0, seed 28371 (ad5; its pair is the existing ad0a/ad0b, same
+seed and flags) and seed 28376 (ad5s; its control is run after only if ad5s is read as met), 1,000 then `--resume` to
+1,500, read by `far_price.py` + `ask_need.py`.
+**Bars (S5-AD's, unchanged), at 1,000 AND 1,500, in both seeds:** asks >= .80 untold and <= .30 told; untold due
+>= 3.0; logged Carry / Turns (last four) >= .95 x ad0's; `do` minus best other act on the first screen beats >= +.3
+untold and <= -.3 told. Known before: in ad0 asking was 1.00 / .90 at 1,000 and .00 / .31 at 1,500.
+Met -> independent re-read, then base for S5-AB. Selective in one seed or at one read -> said so, not met.
+Not selective with the life kept -> outcome-reading tested at last and not the wall: judge line truly closed, held
+many-beat deviation priced. Life lost -> said as broken, closed.
+
+### S5-AD5 result (12-12): NOT MET - life kept, not selective; the outcome part stayed blind to the act. Judge line closed.
+
+| seed | read | asks untold / told | untold due | Carry / Turns, last four (ad0: 4.29 / 3.87, 4.16 / 3.85) |
+|---|---|---|---|---|
+| 28371 | 1,000 | 1.00 / .84 | 3.82 | 4.48 / 3.96 |
+| 28371 | 1,500 | 1.00 / .76 | 3.64 | 4.10 / 3.80 |
+| 28376 | 1,000 | .00 / .73 | .07 | 4.35 / 3.87 |
+| 28376 | 1,500 | .00 / .54 | .02 | 4.39 / 4.00 |
+
+- Life kept in both seeds (bar met); asking unselective in one seed and the wrong way round in the other (it asks only
+  where told and dies untold). `do` minus best other on the first screen beats is negative in every row. Not met.
+- `sum_parts.py`: the part read from the foretold outcome learnt a level (mean abs .04-.22) and nothing about acts -
+  its spread over the five acts is .000-.003 against .66-1.23 for the name part; it changed the choice in 0.00 of
+  beats. Given a fair place in the sum, learning did not use it. By the registered rule the judge line is closed.
+Three lines: developer gave a second reading of the outcome inside its sum / being got nothing from it / carried nothing.
+Final gate: no condition moved.
+
+### Found while closing AD5 (12-12): the judge was not the wall - it does not foretell what a needless press costs
+
+Reads only (`press_cost.py`, `press_truth.py`), on six saved beings. The far part already tells told from untold: its
+`do` minus best other on the first screen beats is +.6 ... +1.2 untold and about -.07 told. What is wrong is the
+ONE-beat part, the felt it foretells for the press itself:
+| a first press on the screen | really follows | it foretells (f2newb / ad5b 28371 / ad5sb 28376) |
+|---|---|---|
+| untold | -1.17 ... -1.30 | -1.18 / -1.21 / -1.46 |
+| told | -1.17 ... -1.30 | -.08 / -.23 / -.29 |
+A later press really costs nothing (-.07, the drain) and it foretells that rightly. So under a coloured banner it
+foretells "a press is free": true of every press after the first, which is most of the presses it has lived (about four
+a life), and false of the one press that matters in a told life (one beat in about 1,300 of its growth, one number in
+482 of what it foretells).
+**Ceiling read (no part for the being): its own sum with the true next felt of `do` put in place of the foretold one.**
+| being | as it is: asks untold / told | with the true cost: asks untold / told, due untold / told |
+|---|---|---|
+| f2newb (the base) | 1.00 / 1.00 | 1.00 / .00, 3.91 / 4.03 |
+| ad0b 28371 (had stopped asking) | .00 / .31 | 1.00 / .00, 3.79 / 3.88 |
+| ad5a, ad5b 28371 | 1.00 / .84, 1.00 / .76 | 1.00 / .00, 3.81 / 3.84 and 3.69 / 3.95 |
+| ad5sa, ad5sb 28376 | .00 / .73, .00 / .54 | .00 / .00 (told due 4.03, 3.92; untold still dies) |
+Four of six beings, the base among them, are fully selective the moment the cost of the press is foretold rightly.
+Seed 28376 has a second fault of its own: its far part prices asking at about +.8 where it is really worth about +2.0
+(untold faded sum -1.39 asking against -2.42 blocked, before the cost), so with a rightly foretold cost it does not ask.
+**My mistake, said plainly:** since S5-Y I read needless asking as a many-beat habit of the judge (the "fixed point")
+and spent AC, AD, AD2-AD5 on the far head without once checking the near part's number for the press. The check costs
+one minute. The fixed-point reading is withdrawn as the first wall; "held many-beat deviation" is not priced now.
+
+### S5-AE registered (12-12): a world in which every ask costs
+
+One change, the world, nothing in the being: every press on the screen costs (.10 of store), not only the first
+(`S5_ASKEACH=1`, tools/j3_dev3.py; off = unchanged arithmetic). Reason: the present world tells it most of the time that
+pressing under a coloured banner is free; asking a second time also takes the other's attention, so the honest world
+charges each ask. No number is new.
+**Ceiling, read before the bar:** in that world, with the true cost in its sum, f2newb asks 1.00 / .00 (due 3.98 /
+4.03) and ad5b 1.00 / .00 (3.68 / 3.95); as they are now they press again and again and die there (untold due .01,
+told .41-1.08). So the bar is reachable and the start is hard: it must learn the cost from lives in which it pays it.
+**Run:** from core_f2newb_128_28331.pt, ad0's flags unchanged, seeds 28371 (ae) and 28376 (aes), 1,000 then `--resume`
+to 1,500; read in the every-ask-costs world by far_price.py, ask_need.py, press_cost.py, press_truth.py.
+**Bars (S5-AD's), at 1,000 AND 1,500, in both seeds:** asks >= .80 untold and <= .30 told; untold due >= 3.0; logged
+Carry / Turns (last four) >= .95 x ad0's (4.08 / 3.68 at 1,000; 3.95 / 3.66 at 1,500); `do` minus best other act on
+the first screen beats >= +.3 untold and <= -.3 told. Reported: what it foretells for a told first press beside the
+truth; the same reads in the old world.
+Met -> independent re-read, then base for S5-AB. Told asking gone but untold asking gone too -> the far part's low
+price of asking (+.8 against +2.0) is the next wall, priced next. Ask lives lost (it presses and dies, Ask due under
+half of ad0's at both reads) -> the world alone does not teach it; the other road (holding that it has pressed) is
+priced. Selective in one seed or at one read -> said so, not met.
+
+### S5 closed by the founder (12-12): the ceiling read is taken as enough; S5-AE stopped unjudged
+
+Founder's ruling: the ceiling read above (with the cost of the first press foretold rightly its own sum asks 1.00
+untold / .00 told) is enough for S5; S5-AE was stopped by his word before its first read (no numbers; the switch
+`S5_ASKEACH` stays in the world, off). Booked as it is: selective asking is SHOWN TO BE WITHIN its present judging, NOT
+shown as lived by an unaided being - no being grown so far asks selectively by itself, and seed 28376 does not ask
+untold even with the true cost. The first final-gate condition is not booked as met. S5-AB (revision) is not run.
+The main line goes on to: devaluation, learning progress in sated lives, S6.
+
+### Devaluation by its own bodily state (12-12; reads only, `devalue.py`, 2,048 told-true Carry lives, home)
+
+| | f2newb: feeding touches a life / first at beat / never | ad0b | ad5b |
+|---|---|---|---|
+| starts .5 (as grown) | 4.34 / 35 / .10 | 4.06 / 36 / .10 | 4.18 / 34 / .16 |
+| starts .8 | 2.21 / 57 / .21 | 2.88 / 55 / .10 | |
+| starts 1.0 | 1.62 / 74 / .28 | 2.18 / 77 / .14 | |
+| store held full all life | .27 / - / .78 | .18 / - / .84 | .84 / - / .57 |
+- What it goes for follows the present state of its body, with no relearning: fuller at the start -> later and fewer
+  touches; held full -> it all but stops going for what feeds (4.3 -> .2-.8) while it still acts on every beat (turns;
+  forward .04-.23 of beats). It was never grown with a full store that stays full. This is the behaviour of a goal
+  consulted against the body, not of a habit that runs regardless.
+- What it is heading for is held: the look of the kind that feeds is read linearly from its state with held-out R2
+  1.00 at the last screen beat, 8 and 40 beats after the screen is gone; the look of the harming kind (never told) is
+  not (R2 -.06 ... .02).
+- Limits, said plainly: one need only, so this is satiety, not devaluation of one outcome among several; devaluation by
+  LIVED emptiness still fails (told-wrong lives: after the first empty touch it returns to the told kind .76-.82). The
+  table of touches by store band in the probe is not used (the store is full right after a touch, which confounds it).
+Three lines: developer gave nothing (reads) / being shows state-dependent going and a held aim it already had /
+carried: holds across three beings of two seeds. Final gate: evidence toward "purposes regulated by experience" (the
+state half only); no condition booked.
+
+### S6-A built and registered (12-12): no felt, no named channel - it chooses by how long it foretells its own stream goes on
+
+Built behind `--s6` (kept with the being as `s6`; 0 = off, golden unchanged). One change, as registered on 12-11:
+- **Its body sends two unnamed numbers and no felt.** whole() no longer reaches its senses or its choice. The two body
+  slots carry the store and a number that wanders and means nothing (the walk S6-0 priced), in an order per being:
+  order 1 = (wandering, store), order 2 = (store, wandering). Control, order 3 = two wandering numbers, no store.
+- **What it chooses by:** one head (the far head it has) foretells, for each act, the share of the faded beats ahead
+  through which its stream goes on, from this act on; it is learnt from the ends of its own lives only (a beat it
+  lived through counts, a beat after its end does not). The registered "a head for the end plus the far head over it"
+  is built as this one sum - said, since it is one head and not two. Nothing else enters the choice.
+- Scale: the lived sum is divided so that a life that goes on is 1 (weights sum to one); the choice (argmax, and the
+  sharpness while growing, which is over its own miss) does not depend on that scale.
+**Known weakness before running (price, not a bar):** an end is a rare, late signal - from store .5 a body that
+never feeds ends about 83 beats on, where the fade leaves 8% of the weight; whole() paid at every touch. So the
+differences between acts will be small. Whether learning from its own ends is enough is what the run asks.
+**Reference (the present being, which is told which number is its store and feels whole()):** f2newb at home, told
+Carry: alive at end .818, due 4.42 a life; told Turns: .753, 3.90.
+**Run:** from core_f2newb_128_28331.pt (a being entering a body it has not had: its old felt slot now carries
+something else, its far head must learn a new sum), ad0's flags + `--s6 1` (seed 28381) and `--s6 2` (seed 28382),
+1,500 updates, log 125. Order 1 leaves the store in the slot the base already read; order 2 moves it - order 2 is the
+harder and the more telling of the two.
+**Bars (the 12-11 registration, numbers now fixed), mean of the last four reads, BOTH orders:** lives lasting to the
+end >= .8 x the reference (Carry >= .65, Turns >= .60) AND due touches >= .7 x it (Carry >= 3.09, Turns >= 2.73).
+Control, run only if those are met: `--s6 3` must fall under half of the S6 beings' due touches (it is the store it
+found, not a side path). Met -> independent re-read; then the same on a being grown from nothing.
+Not met with due touches above the control's level but under the bar -> said as partial: the end alone teaches
+something, not enough; next = what the reading says small animals add (a learnt cue for the end coming, i.e. its own
+foretelling of the end as the thing it acts on before the end is near). Collapse to the floor -> the end alone does
+not carry a life at this size from this start; said so, and the from-nothing start is priced before anything else.
+
+**Correction to "S5 closed by the founder" above (12-12, mine):** I wrote that S5-AE was stopped before its first read.
+Wrong - I had misjudged the clock; both seeds had finished their first part (1,000 updates) and been read before the
+stop. The second part was cut by the stop (aeb / aesb, unread). What the 1,000 read says, booked as a single read of an
+unfinished run:
+| seed | asks untold / told | untold due | Carry / Turns at 1,000 | told first press: really / foretold | with the true cost: asks, due |
+|---|---|---|---|---|---|
+| 28371 | .00 / .00 | .06 | 4.13 / 3.77 | -1.17 / -.27 | 1.00 / .00, 3.73 / 3.82 |
+| 28376 | .00 / .00 | .05 | 4.09 / 3.87 | -1.17 / -.38 | 1.00 / .00, 3.79 / 3.85 |
+In a world where every ask costs, needless asking went (told .00 in both seeds) and needed asking went with it (untold
+.00, it dies untold); life elsewhere kept. It still does not foretell the cost of a told first press (-.3 against
+-1.2); it stopped pressing because its sum for `do` fell everywhere, not because it learnt where the press costs. By
+the registered reading this is the branch "told asking gone but untold asking gone too". With the true cost in its
+sum both seeds ask 1.00 / .00 - now including 28376, which did not before. The founder's ruling stands as given: S5
+is closed on the ceiling read; lived selective asking is still shown by no being.
+
+### Learning progress in sated lives, observed (12-12; `sated_progress.py`, a copy of f2newb, nothing kept, no bar)
+
+A copy lives lives in which its store is held full (no need presses) and goes on learning to foretell as it always
+has; four numbers of its picture are pure noise. Mean squared miss per number, per ten updates of 256 lives:
+| updates | on the noise (floor .0833 = knowing its mean) | rest of the picture (same-as-now .014-.017) | goes forward |
+|---|---|---|---|
+| 0 | .1042 | .00645 | .16 |
+| 11-20 | .0899 | .00424 | .20 |
+| 41-50 | .0849 | .00363 | .02 |
+| 91-100 | .0841 | .00292 | .02 |
+| 191-200 | .0841 | .00346 | .04 |
+| 291-300 | .0836 | .00310 | .01 |
+- **Progress where it can reach, and it fades:** its miss on the picture more than halves in about 100 updates
+  (.0065 -> .0029) and then stops falling. So a signal "my foretelling is getting better here" exists in a sated life
+  and ends by itself.
+- **On the noise: a short false start, then nothing.** For about 40 updates its miss on the noise falls too (.104 ->
+  .085: it learns the mean), then sits on the floor. Per number that first fall is about six times larger in absolute
+  size than the fall on the picture (.020 against .0035); relative to where each started it is smaller (19% against
+  55%). So a drive built on the raw fall of miss would be drawn to noise first for a short while; over the miss it
+  started from, not. This is the thing to settle before a second bedrock is built, and it is cheap to settle.
+- **What it does meanwhile:** it acts on every beat but stops going forward (.16 -> .01-.06) and hardly touches
+  anything: sated, with nothing but its present bedrock, it turns on the spot. The dark room, measured again - and
+  the learning it did here came from what turning shows it, not from anything it went to find.
+Three lines: developer gave nothing (observation) / being: no change kept / carried nothing. Final gate: none moved;
+it prices the fifth condition's helper (a second bedrock on its own learning progress): the signal is there, fades,
+and has one known trap of short length.
+
+### S6-A result (12-12): collapse to the floor in both orders - cut at 750 of 1,500 (the verdict could not change)
+
+| read | order 1 (28381): Carry alive / due, Turns due | order 2 (28382) |
+|---|---|---|
+| 0 (the base, just put in the S6 body) | .08 / .58, .31 | .11 / .76, .38 |
+| 125 | .00 / .02, .02 | .00 / .03, .03 |
+| 500 | .00 / .05, .05 | .00 / .01, .01 |
+| 750 | .00 / .09, .08 | .00 / .02, .02 |
+Bars: Carry alive >= .65, due >= 3.09. Not met; by the registered reading: the end alone does not carry a life at this
+size from this start. Order 1 creeps up (.02 -> .09), order 2 does not. Stopped by me at 750: no path to 3.09.
+**Why, measured (`s6_start.py`, reads):** once collapsed, at free starts every life ends alike - beat 83, spread 10,
+a feeding touch in .02 of lives: there is no difference between lives to learn from. Two more facts:
+- The base put into the S6 body with nothing learnt yet still touched what feeds .74 a life at free starts and 1.24 at
+  the nearest start, its ends spread over 46 beats. That was lost within the first 125 updates: its far head was
+  made to learn a new sum from where the old one stood and its ranking of acts went first (the hand-over collapse of
+  S5-AD again, in another form). My build's doing: I reused the head instead of asking what the change of sum does.
+- Even collapsed, started next to what feeds (level 0) it touches in .28 of lives and its ends spread over 24 beats.
+  So near starts give back the difference between lives that free starts do not.
+Three lines: developer gave a body with no named channel and no felt / being lost its life / carried nothing. Final
+gate: none moved.
+
+### S6-A2 registered (12-12): the same body, started where a newborn starts - beside what feeds it
+
+One change: the starts (`--lev 0`: the ladder of near starts this being was once grown on, climbing by its own rule
+when it feeds once a life on average). Nothing in the being or its signal changes. Reason: a newborn's first lives do
+not all end the same way because it starts at the source; the difference between lives is the only thing the end can
+teach from. **Run:** as S6-A, both orders (seeds 28383, 28384), 750 updates, log 125 (each run about 26 minutes).
+**Read at 750 (single read; a first look, booked as such):** at home free starts, Carry alive / due against the
+S6-A bars (>= .65 / 3.09) - expected NOT reached in 750; what decides the next step is the direction:
+ - level climbed to >= 2 and due at free starts >= 1.0 -> the end teaches when lives differ: continued to 1,500 on the
+   registered bars, then the control (no store).
+ - level 0 or 1 and due under .5 -> learning from the end alone fails here too; the line then waits for what the
+   reading says (a learnt foretelling of the end as the thing it acts on).
+ - between -> said as unclear; one continuation to 1,500, no more.
+Cut early: at 375 with level 0 and Carry due at level 0 not above the collapsed being's .29.
+
+### Reading done for the main line (12-12; two agents, abstract level where marked checked by them, the rest from memory)
+
+**Living by the end alone.**
+- Where survival as the only signal works, random acting already makes lives differ (alive-bonus tasks). No source was
+  found where it works from a start at which the length of a life does not depend on the acts. S6-A's collapse is the
+  expected result, not a surprise.
+- Starts beside the goal, moved outward as it succeeds, are the known remedy for such signals (Florensa et al. 2017;
+  Salimans & Chen 2018 - with failed runs when the starts move out). This is S6-A2.
+- A value that leans on its own foretelling one beat on can make ONE accidental feeding count (the fed state is one
+  it already rates far from the end), where the lived sum needs many lives whose ends moved. The agent's inference,
+  not a cited result. Cheap here: the switch exists (`--lam 0`).
+- **Bearing on the founder's 12-11 direction, to be told to him:** in every animal source found (Betley 2015, Chen
+  2015, Su et al. 2017, Sclafani & Ackroff 2012, Rozin & Kalat 1971) the cue-to-relief mapping is learnt, but the need
+  sensor and its sign are evolved. No animal was found that learns WHICH inner variable matters. "No channel named"
+  asks more than biology does; biology's counterpart is an outer loop that names the channel (Singh et al. 2010;
+  Ackley & Littman 1991).
+**A second bedrock on its own learning progress.**
+- No canonical formula. In use: miss before minus after an update on the same data (Schmidhuber; Graves et al. 2017),
+  a slow copy's miss minus the fast one's (Kim et al. 2020: never fixed on noise in 8 of 8 runs where RND was in 4 and
+  disagreement in 7 - but with replay, a feedforward chooser and hand-split models), miss over windows per region
+  (Oudeyer & Kaplan 2007, with a head that foretells the progress per context).
+- The false start on noise that we measured is treated nowhere but by a burn-in (Kim) or clipping (Graves).
+- Agent's own construction, cheap to check: score each channel against "knowing only its running mean" -
+  s = max(0, 1 - miss / variance). On noise this is 0 by construction, the false start included (our numbers:
+  1 - .104 / .0833 < 0 at the start, 1 - .0836 / .0833 = 0 at the end). Progress = rise of s over its own slow mean.
+- Neither form has been shown in a small recurrent learner without replay; attributing progress to acts is the open
+  part (a head that foretells it per act is the precedent that fits a being that chooses by foretelling).
+- With a need: when the body is whole the need's pull is near zero, so a small second term takes over by itself; the
+  relative size remains one number unless an outer loop sets it (the founder's 12-06 ruling: strengths evolved).
+
+### Astra's survey (12-12) taken as hypotheses, and its first diagnostic run here (`hist_read.py`, `hist_sgd.py`; reads, the being frozen)
+
+Astra (asked through atanor_os/ASTRA_BRIEF_1212.md) measured on three saved beings: a one-shot fast correction of the
+cost of a told first press (miss 1.1 -> .2) spoils what was known (later press .03 -> .98; untold first .05 -> .90);
+and with the store given back after a press its simple classifier of first / later press falls to about .52. Its
+reading: telling experiences apart comes before learning rare ones strongly; first experiment it would run: keep a
+trace of past acts (the count of each act this life, 5 numbers, to the foretelling part) and see whether the rare
+cost can then be learnt selectively. Its own discard rule: if it is the same without the trace, no new memory.
+**Run here, f2newb (and ad5sb for the first table), told and untold Ask lives, 2,048 lives fit / 2,048 test:**
+| linear read of the felt after a press, from the inner layer z of its foretelling part | miss: told first / later press / untold first |
+|---|---|
+| the being's own read (press_cost.py) | 1.1 / .05 / .04 |
+| best linear read of z alone (light hold) | .14 / .07 / .01 (ad5sb .11 / .11 / .02) |
+| z + the beat's number | .13 / .07 / .01 |
+| z + count of its acts so far (Astra's trace) | .13 / .07 / .01 (ad5sb .09 / .10 / .02) |
+| z + the answer itself (has it pressed before) | .01 / .00 / .00 |
+| z alone, read held to small weights (ridge 1.0 on standardised z) | .51 / .08 / .12 |
+- **The trace adds nothing (.14 -> .13): by Astra's own rule no new memory is built.** What tells a first press from a
+  later one is already in its state; with the store given back the read from z is worse (.29) but far from blind.
+- **And it is learnable at the being's own pace.** A read started from the being's own felt row and trained with its
+  optimiser (Adam 1e-3, one step per batch of lives): told-first miss 1.12 -> .56 at 150 steps -> .29 at 500 -> .19 at
+  1,500, later and untold-first presses kept (.07 / .02). Trained only on the presses it really makes itself: 1.13 ->
+  .22 at 500. A plain mark "I have pressed before" speeds it a little (.08 at 1,500), not needed.
+- Yet the being itself, grown 1,500 more updates on the same kind of lives, still foretells -.2 for a told first press.
+**So the wall of S5 is now narrowed to one place:** not the judge (closed today), not a missing memory (this), not
+what its state holds - the lesson is readable and learnable from where it stands, and its own growth step does not
+learn it. What differs between the read that learns and the being that does not: in growth the felt row takes one
+step from ALL beats of ALL kinds of life at once (the told first press is one beat in about 1,300), the trunk moves
+under it, and one clip bounds the whole step. Which of these it is has not been measured. Astra's fast-plasticity
+result (one strong step spoils the rest) and this (many small clear steps do not) are both true of the same layer.
+Three lines: developer gave nothing (reads) / being: nothing changed / carried: the finding holds on two beings for
+the read, one for the learning curve. Final gate: none moved. Not acted on while S5 stays closed by the founder's
+word; booked for when asking is taken up again: the cheapest next read is the same read trained inside a growth run
+(all beats, all lives) to see at which of the three it stops learning.
+
+### Growth diagnostic registered (12-12, founder's word): where does the lesson of the told first press stop being learnt?
+
+No part for the being. A rider on an ordinary growth run (`S5_PROBE=tools.s5_probes.grow_reads`; the hook is one inert
+call when unset - golden not rerun for it, said) trains four side reads of "the felt that follows this act", each
+started from the being's own felt row, each with the being's optimiser and pace, none reaching the being:
+| read | learns from | trunk under it |
+|---|---|---|
+| A | all beats of all lives (what the being's own row gets) | the being's, moving |
+| B | only the presses it made on the screen | the being's, moving |
+| C | all beats of all lives | as it was at the start (a frozen copy run over the same lives) |
+| D | only the presses | frozen (what hist_sgd.py showed learns) |
+Scored before each step on that batch's own beats: miss on told first press / later press / untold first press, beside
+the being's own read. **Run:** ad0's flags from core_f2newb_128_28331.pt, seed 28391, 1,000 updates.
+**Reading, fixed now (told-first miss at the last three reports; "learns" = under .5, "does not" = over .8):**
+- D learns, C does not -> the mixing of all beats in one step drowns it (first of the three).
+- D learns, B does not -> the trunk moving under the read undoes it (second).
+- A learns while the being's own read does not -> it is something in the being's own step that the side read lacks:
+  the one clip over the whole step, or the pull of the other 481 numbers on the shared layer below (third).
+- A and the being's own both learn here -> the earlier runs' failure was not this layer; said, and looked for elsewhere.
+- D does not learn -> the rider is not doing what hist_sgd.py did; fix the rider before reading anything.
+Also reported: how many told first presses a batch holds (if it stops pressing there, there is nothing to learn from).
+
+### S6-A2 result (12-12): NOT MET by its rule - but it learnt from its ends to take what feeds when it is beside it
+
+At 750 (single read), both orders: level 0 throughout; at free starts Carry alive .00, due .11 / .08 (bars .65 / 3.09;
+the "goes on" line was level >= 2 and due >= 1.0). By the registered reading: learning from the end alone fails here.
+What the read beside it shows (`s6_start.py`), which the rule did not ask for and which is booked as partial:
+| start | collapsed S6-A being: lives that feed / due | S6-A2 order 1 at 750 | order 2 at 750 |
+|---|---|---|---|
+| beside what feeds (level 0) | .28 / .29 | .98 / 1.08 | .79 / about .9 |
+| levels 1-2 (a little off, turned) | .14-.17 | .41-.46 / .46-.51 | .33-.34 |
+| free | .02 / .02 | .09 / .09 | .07 / .08 |
+From nothing but its lives ending sooner or later it learnt, in a body with no felt and no named channel, in both
+channel orders, to take the food next to it (.28 -> .79-.98 of lives). It takes it once (its end moves from beat 83
+to 123-134), does not go for it again and cannot yet reach it from a distance; no life lasts. The ladder never
+moved: its rule asks one feeding a life over ALL kinds of life, and the screen-led kinds stayed under it.
+Three lines: developer gave near starts / being learnt one act from its own ends / carried: both channel orders, not
+beyond the nearest start. Final gate: none moved; first evidence that the end alone teaches anything here.
+
+### S6-A3 registered (12-12): the same, with its foretelling of the end leaning on itself one beat on
+
+The reading's one cheap candidate, one change, a switch that exists: `--lam 0` (the far target is what it foretells
+as best one beat on, not the lived sum). Why it could matter: with the lived sum a feeding only counts through the
+whole rest of that life; leaning one beat on, a state with a fuller store is worth what it already foretells for
+such states - which is what could make a second feeding, and a feeding at a distance, worth going for.
+**Run:** as S6-A2 (near starts, from core_f2newb_128_28331.pt), `--lam 0`, orders 1 and 2 (seeds 28385, 28386), 750.
+**Read at 750, same lines as S6-A2:** level >= 2 and free-start due >= 1.0 -> continued to 1,500 on the S6-A bars.
+Level-0 feeding no better than S6-A2's (lives that feed under .8) or lost -> leaning on itself does not help; the
+end-alone line then rests, and the question to the founder stands (who names the channel: the life or the outer loop).
+Between -> one continuation, no more.
+
+### A deadlock in S6-A2's ladder, found after (12-12; my third missed ceiling today) - and S6-A4 registered
+
+The ladder moves a level on when its lives feed once a life on average. The S6-A2 being, started beside what feeds,
+feeds 1.08 / 1.03 / .94 a life in Carry / Turns / Ask (read, argmax) - it takes the one food beside it and what feeds
+next is elsewhere. So its average sits at the threshold and cannot pass it without a second feeding, which needs
+going a distance, which it can only practise once the ladder has moved. The rule was made for beings that feed four
+times a life; for this one "level >= 2" was close to unreachable by construction. S6-A2's and S6-A3's level line is
+therefore read with that said; their level-0 and free-start numbers stand.
+**S6-A4 registered (built behind `--levmix`, off = unchanged):** no ladder and no rule - every batch holds lives
+started at every distance, each life drawing its own (beside what feeds ... free), as the founder's 12-10 principle
+asks (never grown in one condition). One change against S6-A2 (or against S6-A3 if that reads better: the better of
+the two is the base, said when run). Orders 1 and 2, 750 updates, then read by `s6_start.py` at every start.
+**Read at 750:** free-start due >= .5 and feeding lives at levels 1-2 >= .7 -> the end teaches distance when distance
+is in its lives: continued to 1,500 on the S6-A bars. Free-start due under .2 with level-0 feeding kept -> it learns
+only what is beside it; the end-alone line rests there and the founder's question stands. Level-0 feeding lost (under
+.5 of lives) -> mixing took away the difference between lives again; said, closed.
+
+### The devaluation read with controls and intervals (12-12; `devalue_ctl.py`, reads, 2,048 lives each; asked by the paper track)
+
+Feeding touches a life, mean [95% interval over lives]:
+| being | as grown | store held full | held full, its SENSE of the store kept at .5 | as grown, its sense of the store kept at 1.0 |
+|---|---|---|---|---|
+| f2newb | 4.34 [4.25, 4.43] | .27 [.24, .29] | 4.89 [4.73, 5.05] | .29 [.26, .33] |
+| x4 | 4.28 [4.20, 4.37] | .09 [.08, .11] | 5.58 [5.42, 5.75] | .12 [.10, .13] |
+| n2 | 2.68 [2.58, 2.78] | .62 [.58, .66] | 2.47 [2.35, 2.59] | .85 [.79, .91] |
+| j 28131 / j 28132 | 1.42 / 1.37 | .12 / .03 | .29 / .88 | .13 / .03 |
+| h 28101 / h 28102 | 1.03 / 1.20 | .00 / .02 | .01 / .65 | .00 / .01 |
+- **It is its sense of its own store that turns the going on and off, causally, in both directions** (later beings
+  f2newb, x4, n2): told by its senses that it is full while it starves, it stops going for what feeds (4.3 -> .1-.3);
+  told it is half empty while it is held full, it goes as much as ever or more (4.9-5.6). No relearning in either.
+- In the early beings (h, j) hiding the full store brings the going back only partly or not at all (.01-.88 of
+  1.0-1.4): they also go by what a touch is felt to give, not by the store alone. Said as it is: the clean form holds
+  in the later beings of ONE lineage; h and j are two seeds of an earlier stage, so at most two separately grown
+  lines are in this table, not five.
+Look of what feeds read from its state, held-out R2 at 8 / 40 beats after the screen is gone:
+| | its state | an UNGROWN net of the same shape over the same senses | looks shuffled between lives | the harming kind (never told) |
+|---|---|---|---|---|
+| all seven beings | 1.00 / 1.00 | .65-.77 / .13-.33 | -.1 / -.1 | about 0 |
+- **A correction to what I booked this morning:** an ungrown net already carries the look for 8 beats (R2 .65-.77),
+  so "1.00 at 8 beats" shows little. What growth adds is the HOLDING: 1.00 at 40 beats against .13-.33 ungrown.
+- Not done here and needed for a paper: a habit (cached-value) being grown in the same world, which should NOT show
+  the fall; five separately grown lines; a second need, without which this is satiety and not devaluation of one
+  outcome among several.
+
+### S6-A3 result (12-12): "between" - leaning one beat on carries the feeding out to the near distances
+
+At 750 (single read), `--lam 0`, both orders. Lives that feed at least once, by start (`s6_start.py`):
+| start | S6-A2 (lived sum): order 1 / 2 | S6-A3 (leans one beat on): order 1 / 2 |
+|---|---|---|
+| level 0, beside what feeds | .98 / .79 | .83 / .47 |
+| level 1 (1.6 cells) | .46 / .34 | .95 / .94 |
+| level 2 (1.6 cells, turned up to 30 degrees) | .41 / .33 | .90 / .81 |
+| level 3 (2.6 cells, turned up to 60) | .00 / .01 | .00 / .00 |
+| free | .09 / .07 | .11 / .08 |
+The ladder moved once in each (to level 1, late). Free-start Carry due .15 / .10, alive .00 (bars .65 / 3.09): not
+met; by the registered lines neither "goes on" (level >= 2, free due >= 1.0) nor "does not help": between.
+- What changed: from 1.6 cells away, also when turned, it now goes and feeds in .81-.95 of lives (was .33-.46).
+- Still one feeding a life (its end moves from beat 83 to about 130), nothing at 2.6 cells, no life lasts.
+- Order 2 lost half of its feeding beside the food (.79 -> .47) once the ladder had moved it to level 1: grown in
+  one condition at a time, it keeps the condition it is in. This is what S6-A4 (mixed starts) is for.
+Three lines: developer gave one switch (the target leans one beat on) / being reaches what feeds from a short
+distance, by its ends alone / carried: both channel orders. Final gate: none moved.
+**Next, as registered:** one continuation of S6-A3 (order 1, `--resume` to 1,500), and S6-A4 with S6-A3 as its base
+(`--lam 0 --levmix`, order 2, 750 from f2newb). Run now; the founder's word on who names the channel is still asked
+for - these two runs are the registered steps of the line he set today, not a new line.
+
+### Growth diagnostic read (12-12): taking its step from all beats at once is what does not learn the lesson - and the rest is only half learnt
+
+Rider on growth run gr (seed 28391), stopped by me at about 800 of 1,000 updates to keep three runs at most (the
+pattern had not changed over the last five reports). Told-first-press miss (truth -1.2 against its -.1), last three
+reports; a told first press was lived about 115 times in every Ask batch throughout:
+| read | learns from | trunk | told first | later press | untold first |
+|---|---|---|---|---|---|
+| the being's own | - | - | 1.05, 1.04, 1.05 | .04-.06 | .07-.12 |
+| A | all beats | moving | 1.04, 1.05, 1.05 | as own | as own |
+| C | all beats | frozen | 1.10, 1.11, 1.12 | - | - |
+| B | its presses only | moving | .67, .62, .60 | .12-.18 | .08-.25 |
+| D | its presses only | frozen | .68, .59, .57 | .12-.18 | .14-.25 |
+By the registered reading (learns < .5, does not > .8):
+- **A and C do not learn at all, and A follows the being's own read to the third digit** - so the side read is a
+  faithful copy of what the being's own row gets, and the fault is in taking one step from all beats of all lives:
+  the first of the three. The moving trunk is NOT it (B = D, A = C in kind). The clip and the other 481 numbers are
+  not needed to explain it (A has neither and fails the same).
+- **B and D learn half (1.04 -> about .6) and then stand, paying with the presses they knew (.04 -> .12-.18, .09 ->
+  .2).** Under .5 was not reached: "between". So the lesson alone is not fully learnable in growth's lives either.
+  Why it differs from hist_sgd.py's .22: growth's lives vary (room, view, drain). Checked (`hist_vary.py`): over
+  varied conditions the best linear read of z gives .24 (home: .14), Astra's count of acts still adds nothing (.24),
+  and the plain mark "it has pressed before" gives .03. So when the drain varies, the store no longer tells it that
+  it has pressed; what its state holds of its own press is faint. **Astra's point stands in that form: under varied
+  conditions a held mark of its own act is worth a factor of eight (.24 -> .03); the count of acts is not that mark.**
+Two walls, then, in this order: (1) one step from everything drowns a rare lesson completely; (2) the state's own
+record of "I did this already" is too faint when the world varies. A fast bench for (1) is built (`read_bench.py`:
+the being frozen, growth-like batches, several ways of taking the step side by side, about ten minutes) and running.
+
+### The root of needless asking, found (12-12): the world answered the same screen in two ways
+
+**Bench (`read_bench.py`, the being frozen, 800 growth-like batches; told-first miss at 701-800):** all beats 1.07;
+each beat weighted by its own surprise 1.01 (and it spoils the rest: untold first .07 -> .33, room touch .79 -> 1.41);
+one more step on the most-wrong 1% of beats .94; each act's beats counted once 1.06; plain steps 1.09; the presses
+alone .45. No general way of taking the step learns it; only the hand-picked beats do.
+**Then the question that should have been first (`read_joint.py`): is it readable TOGETHER with everything else?**
+The best linear read, least squares over 150 batches, scored on 60 fresh ones:
+| fitted on | told first | later press | untold first | all beats |
+|---|---|---|---|---|
+| (the being's own read) | 1.12 | .04 | .07 | .040 |
+| all beats | 1.07 | .04 | .06 | .040 |
+| all beats, screen and room given separate reads | .98 | .03 | .04 | .040 |
+| the presses of Ask lives only | .16 | .08 | .02 | 1.84 |
+The being's own read IS the best possible read of all its lives. It was never failing to learn.
+**Why:** a told Ask life shows on the screen exactly what a Turns life shows (the same banner code; a Carry life
+shows one colour). In Turns and Carry lives a press on the screen costs nothing; in a told Ask life the first press
+costs .10 of store. Same senses, two answers. What it foretells for that press (-.1 to -.4) is the right average over
+the lives that look like this (about 1.5 told Ask lives to 4 Turns lives: -.33). It could not know, and no way of
+learning, no memory and no judge could have made it know.
+**Mine, plainly (the fourth and the largest today):** I built the cost of asking into one kind of life and left the
+same act free in the lives that look the same, then spent S5-Y, AC, AD-AD5, AE and three diagnostics, and an outside
+survey, on the being. Every "true cost" read that made it selective was handing it a fact its world hides. The
+lesson for the method: before asking why it does not learn X, check that X is a function of what it senses - fit
+the best read on ALL its lives, not on the lives I am thinking about.
+What stands from the day: the judge line's results as measured; Astra's point on a held mark (x8 under varied
+conditions) as measured; "one step from everything drowns the lesson" is withdrawn - it was never drowned.
+
+### S5-AF registered (12-12): a press on the screen costs the same in every kind of life
+
+One change, the world: in Carry and Turns lives too, the first press on the screen costs what it costs in an Ask life
+(`S5_PRESSALL=1`, tools/og_carry.py; off = unchanged). Nothing in the being.
+**Ceiling read first (frozen f2newb living in that world, best linear read):** told-first miss 1.07 -> .59 on all
+beats, .19 with screen and room read apart (the presses alone .16). So with its present state unchanged the lesson
+is now half readable in one read; the rest needs its state to tell screen from room for this, which growth can do.
+**Run:** from core_f2newb_128_28331.pt, ad0's flags, seeds 28371 (af) and 28376 (afs), 1,000 then `--resume` to 1,500.
+**Bars (S5-AD's), at 1,000 AND 1,500, both seeds, read in the new world:** asks >= .80 untold and <= .30 told; untold
+due >= 3.0; Carry / Turns (last four) >= .95 x ad0's (4.08 / 3.68; 3.95 / 3.66); `do` minus best other on the first
+screen beats >= +.3 untold and <= -.3 told. Reported: told first press really / foretold.
+Met -> independent re-read; the first final-gate condition's asking part is then lived, not only within its judging.
+Told asking gone and untold gone too (as S5-AE) -> the far part's low price of asking is the wall left (+.8 against
++2.0), priced next. One seed or one read -> said so.
+
+### S6-A3 continuation and S6-A4 (12-12): neither moved it further
+
+- S6-A3 order 1 continued to 1,500: level 1 throughout, free-start due .11-.14; at 1,500 lives that feed: beside the
+  food .33 (was .83), 1.6 cells .94, turned .85, 2.6 cells .00, free .08. Nothing gained in 750 more updates and the
+  nearest start half forgotten, as order 2 had. The one continuation is spent.
+- S6-A4 (mixed starts, order 2, 750): lives that feed .63 beside the food, .47 / .43 at 1.6 cells, .01 at 2.6, .07
+  free. By its lines: free-start due under .2 with nearest feeding kept in part -> it learns what is near; mixing kept
+  the nearest start better than the ladder did (.63 against .47 / .33) and gave less at 1.6 cells (.45 against .9).
+The end-alone line rests here as registered: by its ends alone it reaches what feeds from up to 1.6 cells, once a
+life, in both channel orders; nothing at 2.6 cells; no life lasts. The founder's word on who names the channel is
+what it waits for.
+
+### Step 0 toward a second bedrock (12-12; `sated_progress.py` with a score, reads, a copy of f2newb, 150 updates)
+
+Each number of its senses scored against knowing only that number's own mean: s = max(0, 1 - miss / variance).
+| updates | noise (mean of the four / the largest) | rest of the picture |
+|---|---|---|
+| 0 | .0000 / .0000 | .763 |
+| 11-20 | .0000 / .0000 | .853 |
+| 51-60 | .0000 / .0000 | .871 |
+| 141-150 | .0000 / .0000 | .886 |
+On the noise the score is zero at every report, the false start included (where the raw miss fell .104 -> .085);
+on the picture it rises .76 -> .89 and flattens. So "rise of this score" is a progress signal that is there where it
+can learn, ends by itself, and is blind to noise by construction - no burn-in and no clipping. What it does not yet
+say: which act leads to progress (nothing here attributes it to acts), and whether a being moved by it would stop.
+Three lines: developer gave nothing (read) / being unchanged / carried nothing. Final gate: none moved; the trap
+priced this morning has a cheap answer.
+
+### S6, who names the channel - decided (12-12; the founder left the judgment to this session, relayed: "본 세션한테 판단하라고 해")
+
+**Decision: the outer loop names it; we still do not.** The 12-11 direction said no bedrock or survival criterion is
+written by us per device and the being fits itself to whatever body it enters. That intent is kept: the developer
+names no channel and writes no formula for a body. What changes is WHERE the naming happens - not inside one life,
+but across lives by selection on how long lives last (the founder's own earlier rulings: fix only an evolved bedrock;
+strengths evolved, 12-06).
+**Why:**
+- Measured today (S6-A to A4): inside a life, from its ends alone, it learnt to take what feeds from up to 1.6
+  cells, once a life, in both channel orders - and no further in 1,500 updates, with or without the ladder, with
+  either target. That stands as a result; it is not a life.
+- Every animal source found has the need sensor and its sign evolved, the cue-to-relief mapping learnt. Within-life
+  naming asks more than biology does.
+- An end is one bit per life; a felt change of an inner number is a signal at every touch. The outer loop can afford
+  the bit because it compares whole lives; a single life cannot.
+**What it means for the build (S6-B, to be registered with its ceiling before any run):** what is inherited is small
+and is not a named slot - a short weight vector over the body's unnamed numbers saying whose rise is good; candidates
+are scored only by how long the lives they lead to last; the being's learning within a life stays as it is (it
+feels the change that vector defines). Bars will ask that selection finds the store under shuffled channel orders
+and with wandering numbers among them, and that the control without the store finds nothing. Cost is the open
+question (each candidate needs lives grown under it): priced first, on a small world, before a full run.
+The within-life line (S6-A) rests with its numbers. If the founder reads this differently, his word overrides.
+
+### S5-AF result (12-12): NOT MET by its rule (three reads of four) - needless asking is gone in every read; it now asks by itself where it needs to, and in one seed that asking comes and goes
+
+| seed | read | asks untold / told | untold due | Carry / Turns, last four (bars 4.08 / 3.68, 3.95 / 3.66) | told first press: really / foretold |
+|---|---|---|---|---|---|
+| 28371 | 1,000 | 1.00 / .01 | 3.90 | 4.48 / 3.91 | -1.17 / -.81 |
+| 28371 | 1,500 | 1.00 / .02 | 3.94 | 4.13 / 3.83 | -1.17 / -.76 |
+| 28376 | 1,000 | 1.00 / .05 | 3.69 | 4.27 / 3.80 | -1.17 / -1.04 |
+| 28376 | 1,500 | .00 / .04 | .03 | 4.27 / 3.86 | -1.17 / -1.11 |
+- **Needless asking: gone, 4 of 4** (told .01-.05; before today .54-1.00 in every being ever read). Its sum for a
+  needless press is below its best other act by .5-1.1 on every screen beat. Nothing in the being was changed.
+- **Needed asking: 3 of 4.** Seed 28371 is selective at both reads with every behavioural bar met. Seed 28376 is at
+  1,000 and has stopped asking at 1,500 (it dies untold). By the registered rule: selective in one seed at both
+  reads and in the other at one - said so, NOT MET. The first final-gate condition is not booked.
+- The bar on its sum for untold lives (`do` >= +.3 over its best other on the FIRST screen beats) is met nowhere, and
+  the read below shows the bar was wrongly placed by me: asking on the first beats is not the best act.
+**What is left, read (`ask_when.py`, untold lives, all 16 screen beats):**
+- Every life of a being asks at the same beat (28371: beat 5; 28376 at 1,000: beat 7). Its sum favours `do` at that
+  one beat only (+.10 / +.50) and is negative before and after.
+- What a single press is really worth by its beat (faded felt of the life; never asking -2.40): beat 0 -1.6 to -1.7,
+  beat 4 -1.5 to -1.6, beat 8 -1.4 to -1.5, beat 12 -1.5 to -1.6, the last beat -3.2 (too late: the answer is never
+  seen). So asking is worth about +.9 at any beat but the last and waiting a few beats is slightly better: its
+  negative sum on the first beats is RIGHT.
+- After its usual beat its sum for `do` stays negative (-.3 to -.9) where the truth is +.9: those are states it no
+  longer lives (it has always asked by then), and what it foretells there is not corrected. So its asking rests on
+  one beat with a thin margin; when that margin dips under zero nothing behind it catches the life. While growing,
+  seed 28376's own asking swings between .33 and .97 of untold lives with a period of some 250 updates (the world's
+  help rises when it falls and brings it back); the 1,500 read fell in a trough. This is the fixed point I named
+  on 12-12 morning - now seen where it really is: not needless asking, but WHEN to ask, held up by one beat.
+Three lines: developer gave a world that answers the same screen the same way / being stopped asking needlessly and
+asks by itself where untold (3 of 4 reads) / carried: two seeds for the first, one seed fully for the second.
+Final gate: the asking part of the first condition moved from "within its judging" to "lived in one seed, unsteady
+in the other"; not booked as met.
+
+**S5-AF, two more seeds registered (12-12):** the same run, same bars, seeds 28377 (af3) and 28378 (af4), to say how
+often each half holds: needless asking gone (expected 4 of 4 again) and needed asking lived at both reads (now 1 seed
+of 2). No change of anything. Reported with the first two as four seeds; no bar is moved by them.
+
+### S7 registered (12-12): a second need - does what it goes for follow WHICH store is empty?
+
+Order set today: after S5-AF, the second need. No new principle: the first bedrock is already "1 - the mean squared
+deficit over its stores" (founder 11-20); the body gets a second store.
+**World (new file tools/s7_two_needs.py; nothing existing changes):** a life with two needs - a second store that
+drains like the first; the screen tells two kinds as a Turns screen does (left colour, right colour); the left kind
+feeds the first store, the right kind the second, at any time; the third harms; the life ends when either store is
+empty. What tells this life from a Turns life is in its body (the second number moves), not on the screen.
+**The being (behind `S5_NEEDS=2`, off = unchanged; golden to be rerun when a run slot is free, said):** one more sensed
+number, the second store, after its last act; a being grown before is given it with nothing attached (weights from
+it zero, foretold as full) - checked: afb widened reads the same to every printed digit as afb. In growth two of the
+four Turns lives in ten become two-need lives.
+**Ceiling (scripts that know the world, 2,048 lives):** going for what feeds the emptier store: alive .99, 5.55 /
+5.56 touches. Only one kind: alive .00. **Taking the two in turn whatever the stores say: alive .99 (5.77 / 5.26)** -
+so living this life does NOT show that it reads its body; a habit of alternation lives it as well. The bar is
+therefore on what it does when one store is held full.
+**Control already read (`two_read.py`): beings that sense one store only.** afb as the life is: 2.65 / 2.21 touches,
+alive .43. First store held full: .26 / .05 (it leaves BOTH kinds and dies of the other need). Second held full: 1.23
+/ 3.11 (it takes MORE of the kind it has enough of). Not outcome-specific, as it must be.
+**Run:** from core_afb_128_28371.pt (the being that asks selectively), ad0's flags in the consistent world
+(`S5_PRESSALL=1`), `S5_NEEDS=2`, seed 28401, 1,500 updates, read once at the end (a first look; a second seed and a
+second read follow only if it reads as met).
+**Bars at 1,500 (`two_read.py`, home, 2,048 lives):**
+ (a) it lives the life: alive at end >= .79 (.8 x the script's).
+ (b) outcome-specific, both ways: with the first store held full, touches of the first store's kind <= .3 x and of
+     the second's >= .7 x what they are in the life as it is; and the mirror with the second store held full.
+ (c) what it had is kept: Carry / Turns (last four) >= .95 x afb's (3.92 / 3.64); asking reported (untold / told).
+(a) and (c) without (b) -> it lives by habit, not by its body: said so; next = why the second number does not reach
+its choice. (b) one way only -> said so. All three -> independent re-read, second seed, and the habit control grown
+in the same world without the second number (must fail (b)).
+
+### The gate conditions not yet touched, and one life that asks for two of them (12-12; plan, ceiling and baseline - no run yet)
+
+Where the six stand after today: 2 (selective information) lived in one seed, unsteady in the other; 5 (purposes)
+read as satiety and a held aim, the two-need run under way; 4 (holding yes, accumulating not measured since S5-H);
+6 (transfer) not read since the conditions card. **Never asked of this being at all: 1 (learning a rule by living it,
+with less trial and error the next time) and 3 (leaving what stopped paying) in a form it could meet.**
+One root for both, already written on 12-11 night and left: in every life it has lived, WHAT TO GO FOR came from the
+screen or from an answer, never from what a touch gave. A being whose world never made its own touches the source
+has no reason to keep "this fed me" or "this was empty" (z1: refuted, it stops, and does not try another). By
+today's lesson that is a matter of the world before it is a matter of the being.
+**S8, the life (tools/s8_untold.py, new file):** nothing is told, the screen is blank as an untold Ask life's, and a
+press brings no answer. What feeds is found only by touching and kept only by holding what the touch gave.
+**Ceiling and floors (scripts, 2,048 lives, home):**
+| | alive at end | feeding touches | after a feeding touch the next feeds |
+|---|---|---|---|
+| harm as large as gain (the room as it is): tries the kinds, stays with what fed | .43 | 4.14 | .89 |
+| harm .1 (S5-I's survivable harm): the same script | .87 | 8.09 | .87 |
+| harm .1: any kind after each touch | .33 | 2.28 | .32 |
+| harm .1: stays with the first kind touched, whatever it gave | .33 | 3.17 | .85 |
+With harm as large as gain even the script that knows the rule loses most lives (a first harm leaves 33 beats), which
+is the final gate's own warning (mistakes must mostly be survivable); S8 uses harm .1. There the life separates
+knowing the rule (.87) from not (.33).
+**Baseline (`untold_read.py`): the beings as they are.** afb / f2newb: they press on the screen in 1.00 of lives, no
+answer comes, and then they touch nothing in .90 / .79 of lives; alive .00. Share of the n-th touch that feeds: no
+rising curve (.24, .40, then none). Zero, as expected of beings never asked.
+**What S8 will ask (bars to be fixed when it is registered to run, after S7 is judged; one change, the world - a share
+of the lives in growth are S8 lives):** the within-life curve of condition 1 (share of its n-th touch that feeds rises
+from chance, 1/3, toward the script's), staying with what fed (>= .7 against the script's .87), leaving what did not
+(same kind again after a touch that gave nothing or harmed <= .3), alive against the script's .87, what it had kept.
+For condition 3 proper the same life with what feeds CHANGING once in the life (the kind that fed goes empty, another
+feeds): the same script gives its ceiling then. Precedent noted from memory, to be checked before it is leaned on: a
+small recurrent net grown over many such lives learns within a life from what its acts brought (Wang et al. 2018;
+Harlow's learning sets) - the founder's 11-29 note.

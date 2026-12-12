@@ -23,6 +23,7 @@ from tools import j3_dev as JD
 
 SAMPLE = None                                                                            # C7: a torch.Generator = act by sampling its own policy; None = argmax
 OUT, E, SHOW = A.OUT, 6, C.SHOW
+EACH = os.environ.get("S5_ASKEACH", "0") == "1"                                           # S5-AE: every press on the screen costs, not only the first (off = as before)
 PAIRS = list(itertools.permutations(range(3), 2))                                           # over shown colour slots
 
 
@@ -46,9 +47,9 @@ class TurnsAsk(T.Turns):
     def step(self, a):
         if self.t >= SHOW:
             return T.Turns.step(self, a)
-        w0 = O.whole(self.store); ask = (a == 4) & ~self.asked & self.alive; self.asked |= ask
-        self.store = (self.store - A.COST * ask.float()).clamp(0, 1)
-        r, kind, died = O.Room.step(self, torch.zeros_like(a))
+        w0 = O.whole(self.store); press = (a == 4) & self.alive; ask = press & ~self.asked; self.asked |= ask
+        self.store = (self.store - A.COST * (press if EACH else ask).float()).clamp(0, 1)
+        self._act = a; r, kind, died = O.Room.step(self, torch.zeros_like(a)); del self._act   # the act it took on the screen still costs what acting costs (S5-AA; nothing when ACTCOST is 0)
         return (O.whole(self.store) - w0) * (self.alive | died).float(), kind, died
 
 

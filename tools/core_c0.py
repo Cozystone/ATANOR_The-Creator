@@ -35,6 +35,11 @@ ONE = False
 SURP = 0.
 KEEP = 0.                                                                         # C17: two speeds in the same weights - a slow self trails the fast one (decay KEEP); the fast self must keep what the slow self's state holds readable
 SLOW = None
+SIGNS = False                                                                     # C18: the banner does not show the two colours themselves but a fixed arbitrary sign for each colour family (a word it has to learn)
+HOLD = False                                                                      # C18: four ordered sign pairs are never given while it grows
+PROTO5 = torch.tensor([[.9, .1, .1], [.1, .9, .1], [.1, .1, .9], [.9, .9, .1], [.6, .1, .9]])   # five colour families (kind k is always of family k, with a little spread)
+SIGN5 = torch.tensor([[.2, .8, .5], [.7, .3, .9], [.9, .6, .2], [.1, .4, .1], [.5, .9, .8]])    # their signs: fixed, arbitrary, unrelated to the colours
+HELD = ((0, 1), (1, 2), (2, 3), (3, 4))                                           # held-out ordered pairs (each sign still met in both places in other pairs; no reversed pair is held)
 BLINK = 0.                                                                        # C14: its senses blank for 1-3 beats now and then (channels 0:15; its body - felt, store, last act - is always felt); it still foretells the real next input
 AHEAD = 0                                                                         # C12: it foretells what it will feel over the next AHEAD beats from its state and its act now (shapes its state)
 
@@ -67,6 +72,21 @@ class Life:
         elif cm == "clus":                                                              # read only: two tight clumps far apart (a whole-life spread cannot bring out what is inside a clump)
             s.col = torch.rand(n, 2, 3, generator=g, device=DEV)[:, [0, 1, 0, 1, 0]] + .15 * s.col
         p = torch.rand(n, 5, generator=g, device=DEV) + (torch.arange(5, device=DEV)[None] >= s.K[:, None]).float() * 9; o = p.argsort(1); s.two = o[:, :2]   # x, y among the life's kinds
+        if SIGNS:
+            s.col = PROTO5.to(DEV)[None] + .08 * torch.randn(n, 5, 3, generator=g, device=DEV)
+        if HOLD:                                                                        # a held-out pair is turned round (its reverse is never held), before the other's presses are drawn
+            hm = torch.zeros(n, dtype=torch.bool, device=DEV)
+            for hx, hy in HELD:
+                hm |= (s.two[:, 0] == hx) & (s.two[:, 1] == hy)
+            if HOLD == "redraw":                                                        # C18b: a held-out pair is drawn again (not turned round), so its reverse is met no more often than any other pair
+                for _ in range(6):
+                    if not hm.any():
+                        break
+                    p2 = torch.rand(n, 5, generator=g, device=DEV) + (torch.arange(5, device=DEV)[None] >= s.K[:, None]).float() * 9; s.two = torch.where(hm[:, None], p2.argsort(1)[:, :2], s.two)
+                    hm = torch.zeros(n, dtype=torch.bool, device=DEV)
+                    for hx, hy in HELD:
+                        hm |= (s.two[:, 0] == hx) & (s.two[:, 1] == hy)
+            s.two = torch.where(hm[:, None], s.two.flip(1), s.two)
         s.phase = torch.zeros(n, dtype=torch.long, device=DEV); s.store = torch.full((n,), .5, device=DEV); s.asked = torch.zeros(n, dtype=torch.bool, device=DEV)
         s.told = torch.zeros(n, dtype=torch.bool, device=DEV) if told is None else told.clone(); s.mode = mode; s.deaf = torch.zeros(n, dtype=torch.bool, device=DEV);   # deaf: nobody there to answer (C8)
         s.ask_beat = torch.full((n,), -1, device=DEV); s.delay = torch.zeros(n, dtype=torch.long, device=DEV); s.quiet = torch.zeros(n, dtype=torch.bool, device=DEV); s.lag = torch.zeros(n, dtype=torch.long, device=DEV); s.show = torch.zeros(n, dtype=torch.long, device=DEV); s.pend = torch.zeros(n, T + 32, device=DEV)   # C11: lagged lives - a press's gain or harm lands `lag` beats later   # C10: quiet lives - its presses' outcomes are not felt (store and felt unseen)   # C9: beats between asking and the answer showing
@@ -94,6 +114,8 @@ class Life:
         b = s.told | (s.asked & (s.t >= s.ask_beat + s.delay))
         on = torch.where(s.told, torch.full_like(s.ask_beat, E), s.ask_beat + s.delay + 1); b = b & ((s.show == 0) | (s.t < on + s.show))   # C13: brief lives - the answer shows for `show` beats, then is gone (told: the first `show` beats of work)
         x[b, 8:11] = s.col[s.ar, s.two[:, 0]][b]; x[b, 11:14] = s.col[s.ar, s.two[:, 1]][b]; x[:, 14] = b.float()
+        if SIGNS:
+            x[b, 8:11] = SIGN5.to(DEV)[s.two[:, 0]][b]; x[b, 11:14] = SIGN5.to(DEV)[s.two[:, 1]][b]
         x[:, 15] = felt; x[:, 16] = s.store; x[:, 17:20] = last; s.seen0 = s.store.clone() if s.t == E else getattr(s, "seen0", s.store); q = s.quiet & (s.t > E); x[q, 15] = 0.; x[q, 16] = s.seen0[q]; return x   # C10b: quiet = the gauge freezes at what it showed when work began
 
     def step(s, a):
@@ -177,7 +199,12 @@ def run(net, R, learn=False, opt=None, gen=None):
     n = R.n; h = torch.zeros(n, net.hid, device=DEV); felt = torch.zeros(n, device=DEV); last = torch.zeros(n, 3, device=DEV); lps, vs, rs, ents = [], [], [], []
     xs, hs = [], []; st = {}
     for t in range(T):
-        x0 = R.see(felt, last); x = adapt(x0, st) if ADAPT else x0; xin = x
+        x0 = R.see(felt, last)
+        if SIGNS and ADAPT:                                                             # signs are not seen colours: they do not pass through the adapting eye nor enter its running mean
+            xe = x0.clone(); xe[:, 8:15] = 0.; x = adapt(xe, st); x[:, 8:15] = x0[:, 8:15]
+        else:
+            x = adapt(x0, st) if ADAPT else x0
+        xin = x
         if BLINK and learn:
             if t == 0:
                 bl = torch.zeros(n, dtype=torch.long, device=DEV)
@@ -251,9 +278,9 @@ def read(net, n=4096, seed=27391):
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("--hid", type=int, default=64); ap.add_argument("--updates", type=int, default=4000); ap.add_argument("--seed", type=int, default=27301); ap.add_argument("--n", type=int, default=1024); ap.add_argument("--mem", action="store_true"); ap.add_argument("--foretell", type=float, default=0.); ap.add_argument("--imagine", action="store_true"); ap.add_argument("--precision", action="store_true"); ap.add_argument("--varied", action="store_true"); ap.add_argument("--compare", action="store_true"); ap.add_argument("--masked", action="store_true"); ap.add_argument("--adapt", default=""); ap.add_argument("--long", type=float, default=0.); ap.add_argument("--both", action="store_true"); ap.add_argument("--fardet", action="store_true"); ap.add_argument("--one", action="store_true"); ap.add_argument("--mislead", type=float, default=0.); ap.add_argument("--noask", type=float, default=0.); ap.add_argument("--surp", type=float, default=0.); ap.add_argument("--late", type=float, default=0.); ap.add_argument("--quiet", type=float, default=0.); ap.add_argument("--lag", type=float, default=0.); ap.add_argument("--ahead", type=int, default=0); ap.add_argument("--brief", type=float, default=0.); ap.add_argument("--blink", type=float, default=0.); ap.add_argument("--chrono", action="store_true"); ap.add_argument("--freeze", action="store_true"); ap.add_argument("--replay", type=int, default=0); ap.add_argument("--keep", type=float, default=0.); ap.add_argument("--src", default=""); ap.add_argument("--tag", default="")
+    ap = argparse.ArgumentParser(); ap.add_argument("--hid", type=int, default=64); ap.add_argument("--updates", type=int, default=4000); ap.add_argument("--seed", type=int, default=27301); ap.add_argument("--n", type=int, default=1024); ap.add_argument("--mem", action="store_true"); ap.add_argument("--foretell", type=float, default=0.); ap.add_argument("--imagine", action="store_true"); ap.add_argument("--precision", action="store_true"); ap.add_argument("--varied", action="store_true"); ap.add_argument("--compare", action="store_true"); ap.add_argument("--masked", action="store_true"); ap.add_argument("--adapt", default=""); ap.add_argument("--long", type=float, default=0.); ap.add_argument("--both", action="store_true"); ap.add_argument("--fardet", action="store_true"); ap.add_argument("--one", action="store_true"); ap.add_argument("--mislead", type=float, default=0.); ap.add_argument("--noask", type=float, default=0.); ap.add_argument("--surp", type=float, default=0.); ap.add_argument("--late", type=float, default=0.); ap.add_argument("--quiet", type=float, default=0.); ap.add_argument("--lag", type=float, default=0.); ap.add_argument("--ahead", type=int, default=0); ap.add_argument("--brief", type=float, default=0.); ap.add_argument("--blink", type=float, default=0.); ap.add_argument("--chrono", action="store_true"); ap.add_argument("--freeze", action="store_true"); ap.add_argument("--replay", type=int, default=0); ap.add_argument("--keep", type=float, default=0.); ap.add_argument("--signs", action="store_true"); ap.add_argument("--hold", nargs="?", const="flip", default=""); ap.add_argument("--src", default=""); ap.add_argument("--tag", default="")
     a = ap.parse_args(); assert not 90000 <= a.seed <= 99999; FORETELL = a.foretell; IMAGINE = a.imagine; PRECISION = a.precision; COLMODE = "varied" if a.varied else "plain"; MASKED = a.masked; ADAPT = a.adapt or False; LONG = a.long; BOTH = a.both; FARDET = a.fardet; ONE = a.one; SURP = a.surp; torch.manual_seed(a.seed); g = torch.Generator(device=DEV).manual_seed(a.seed); net = (CoreC(a.hid) if a.compare else CoreM(a.hid) if a.mem else Core(a.hid)).to(DEV); tag = ("c4b" if a.both else "c4") if a.long else "c3" if a.adapt else ("c2b" if a.masked else "c2") if a.compare else ("c1" + ("m" if a.mem else "") + ("v" if a.varied else "")) if (a.precision and (a.mem or a.varied)) else "c0f" if a.precision else "c0e" if a.imagine else ("c0d" if a.mem else "c0c") if a.foretell else ("c0b" if a.mem else "c0"); tag = a.tag or tag
-    AHEAD = a.ahead; BLINK = a.blink
+    AHEAD = a.ahead; BLINK = a.blink; SIGNS = a.signs; HOLD = a.hold or False
     if AHEAD:
         net.ahd = nn.Linear(a.hid + 3, AHEAD).to(DEV)
     if a.chrono and not a.src:                                                         # C15: born with its units' own time spans spread from 1 to 48 beats (keep-gate bias = log(span - 1)); nothing else differs

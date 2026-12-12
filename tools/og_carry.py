@@ -12,6 +12,7 @@ from tools import og_panel as PN
 N, EVAL, SHOW = 256, 250, 16
 OUT = O.OUT.parent / "og_cross"
 BLANK = False
+PRESSALL = __import__("os").environ.get("S5_PRESSALL", "0") == "1"                          # S5-AF: off = as before
 
 
 class Carry(O.Room):
@@ -25,7 +26,15 @@ class Carry(O.Room):
         return img.permute(0, 3, 1, 2).contiguous()
 
     def step(self, a):
-        return super().step(torch.zeros_like(a) if self.t < SHOW else a)      # on the screen its acts move nothing in the room
+        if PRESSALL and self.t < SHOW:                                                       # S5-AF: a first press on the screen costs here what it costs in an Ask life (the screens look the same; the world now answers the same)
+            from tools import og_ask as A_
+            if not hasattr(self, "pressed"):
+                self.pressed = torch.zeros(self.n, dtype=torch.bool, device=O.DEV)
+            w0 = O.whole(self.store); p_ = (a == 4) & self.alive & ~self.pressed; self.pressed |= p_; self.store = (self.store - A_.COST * p_.float()).clamp(0, 1)
+            self._act = a; r, kind, died = super().step(torch.zeros_like(a)); del self._act
+            return (O.whole(self.store) - w0) * (self.alive | died).float(), kind, died
+        self._act = a; out = super().step(torch.zeros_like(a) if self.t < SHOW else a); del self._act      # on the screen its acts move nothing in the room (they still cost what acting costs when ACTCOST > 0)
+        return out
 
 
 def world(n, g):

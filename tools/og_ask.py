@@ -35,7 +35,7 @@ class Ask(C.Carry):
             return O.Room.step(self, a)
         w0 = O.whole(self.store); ask = (a == 4) & ~self.asked & self.alive; self.asked |= ask
         self.store = (self.store - COST * ask.float()).clamp(0, 1)
-        r, kind, died = O.Room.step(self, torch.zeros_like(a))
+        self._act = a; r, kind, died = O.Room.step(self, torch.zeros_like(a)); del self._act   # the act it took on the screen still costs what acting costs (S5-AA; nothing when ACTCOST is 0)
         return (O.whole(self.store) - w0) * (self.alive | died).float(), kind, died
 
 

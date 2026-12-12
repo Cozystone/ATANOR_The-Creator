@@ -6,7 +6,7 @@ $ES_CONTINUOUS = [uint32]"0x80000000"; $ES_SYSTEM_REQUIRED = [uint32]1
 $idle = 0
 while ($idle -lt 20) {
     [void][Win32.Power]::SetThreadExecutionState($ES_CONTINUOUS -bor $ES_SYSTEM_REQUIRED)
-    $n = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Object { $_.CommandLine -match 'tools\.(core_c0|s5_room_core|core_s4|core_s2_read)' }).Count
+    $n = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Object { $_.CommandLine -match 'tools[\./\\](core_c0|s5_room_core|core_s4|core_s2_read)' }).Count
     if ($n -gt 0) { $idle = 0 } else { $idle++ }
     Start-Sleep -Seconds 30
 }

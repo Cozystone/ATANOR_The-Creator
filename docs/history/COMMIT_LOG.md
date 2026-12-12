@@ -3295,3 +3295,129 @@
 - 2026-12-10 `e6af0694` Final gate: follow-on gate proposed (learning through symbols), the smallest linking experiment scheduled after revision-on-counter-evidence, a principle reading to be confirmed by the founder
 - 2026-12-10 `68f684e1` Principle clarified (founder's wording): no symbols put in by the developer; acquired expressions allowed and checked by new combinations; experiment boundary and held-out-combination rule; order agreed
 - 2026-12-10 `a6025eab` README rewritten from scratch (public and dev); principles and roadmap renewed; export tidied: archive/2026-11 for the November stage, docs/FINAL_GATE and docs/research, the room core's dependencies added so it runs from the public repo
+- 2026-12-10 `19186097` S5-I registered: survivable harm and telling that turns wrong (revision on counter-evidence); price: beings feed .2-.3 where a scripted reviser feeds 7.5
+- 2026-12-10 `768dfcfe` C18 registered: the smallest combination test on the bench - arbitrary signs for colour families, four ordered pairs held out of growth
+- 2026-12-10 `1ca6a9f5` Twin probe: its expectation follows its store, not the evidence (after three empty touches it expects more) - foretelling, not choosing, fails; probe added to S5-I's read; L1 milestone scene recorded
+- 2026-12-10 `d05577c5` C18: arbitrary signs learnt (bar 1 met, 3/3); unseen orders only in part (bar 2 missed; my hold-out doubled the reversed pairs); C18b registered without that bias
+- 2026-12-10 `98f02170` iPhone: xtool set up in WSL (Swift 6.4.3, xtool 1.24.0, usbmuxd); first app HelloATANOR created (com.atanor.hello); waits for Xcode 27.1 xip and Apple ID sign-in
+- 2026-12-10 `23d5e39a` iPhone: SideStore path chosen (free Apple ID, on-device refresh); xtool builds unsigned ipa only, SDK from xip without Apple login; home steps written
+- 2026-12-10 `98e02847` S5-G3 booked as the one-condition baseline: G2 not met (28092 misses Carry by .01), wrong touches halved
+- 2026-12-10 `e72b97c6` C18b not met: composition partial (.53-.82 of grown) with an unbiased hold-out; signs learnt in 6/6 lineages; test form closed
+- 2026-12-10 `aedb3146` iPhone line paused by the founder; state and the Expo Go alternative noted
+- 2026-12-11 `f23593cf` Watch: first real session works - bridge 0.51 (logged link methods, SDP refresh) links by secure SPP; real watch accepts our handshake; battery, device info and realtime stats arrive encrypted
+- 2026-12-11 `a30af3bf` Watch remote events verified: watch's music buttons (pause, volume) reach the PC; camera_remote + music_info added; music screen shows ATANOR when answered as playing
+- 2026-12-11 `48becadc` Watch: read menu items (DisplayItems) and vibration patterns via --probe; o65w announces Airoha SoC (airoha_elpo), not SiFli; remote/read findings in HOME_TEST
+- 2026-12-11 `895d4a98` Watch: configure.py reads/saves/blanks the app menu (DisplayItems 29/30); watch now shows only settings, original saved for --restore
+- 2026-12-11 `d21d85d3` Watch firmware analysis (o65 full): signed (RSA/ECDSA/SHA256) and apparently encrypted (99% high-entropy, no FS signatures), Vela/NuttX; modification not feasible, glitching physical/destructive - stay on the protocol path
+- 2026-12-11 `93fea987` Watch firmware: correct earlier claim - it is ZIP-compressed (JS quick apps + resources + NuttX core), not encrypted; contents extract cleanly with Kali binwalk; still signed so no reflash; real extension path is our own Vela quick app over rpk
+- 2026-12-11 `1cbe66db` S5-I not met, but an empty touch now lowers what it expects (twin probe: 2.50 -> .82); S5-I2 registered (grow on, cut rule)
+- 2026-12-11 `7d1889e9` Watch quick-app install: protocol mapped (THIRDPARTY_APP 20, MASS 22; no rpk re-signing per AstroBox-NG); but watch gates these on bind state - our byte-identical GET_INSTALLED_LIST is ignored. Fixed app_capability 224->0xFFFFFFFF; added installed_apps(); bind flow is the remaining gate
+- 2026-12-11 `b2b0d87a` watch-link: port miwear local bind handshake (AccountID 17/18/19/25)
+- 2026-12-11 `e89efd55` S5-H: across-condition growth widens it (7->10, 18->20) and home rose; weak conditions partly moved; locating read next
+- 2026-12-11 `27104b32` Locating read: it fails at going (walks 2-7 cells, values of acts nearly tied); S5-J registered (action-gap term in the far target)
+- 2026-12-11 `34219d76` S5-I2: stops on counter-evidence (all three twin criteria met, empty re-touches .49 -> .18) but does not try another kind; second-lineage replication registered
+- 2026-12-11 `d7a84028` S5-J: not met (gap doubled, going unchanged; line closed). Reads: 68-86% of turns undo the last; foretold +1 vs followed -1.2..-2. S5-K price run registered (--lam: part of the far target is what really followed)
+- 2026-12-11 `b7666c29` S5-K price run: values made honest (foretold-followed 2.71 -> .15) but the wagging stays - not worth building, line closed. Read: state does not hold the view just left. Diagnostic registered (--picw 10)
+- 2026-12-11 `97ddd232` Diagnostic: not pressure (picture x10 leaves turn-back miss ratio .96). S5-L price run registered (--skip: foretelling head also reads the present senses)
+- 2026-12-11 `6226e475` Revert "watch-link: port miwear local bind handshake"
+- 2026-12-11 `bb05214a` S5-I replication: not replicated on the second lineage (one of two). S5-L first arm: the wire does not make it hold the view (.99), line closed. Diagnostic registered: is holding learnable at this size at all (fresh core on its own lives, five arms)
+- 2026-12-11 `b43f7ebd` Holding diagnostic: learnable at 128; the being's loss under-pays it (plain picture loss .0034 vs .0066; my ratio measure was half wrong). Arms f, g registered (one variance for the whole picture)
+- 2026-12-11 `a91402f1` Arms f, g: per-pixel scaling innocent (my guess wrong); the other targets weaken holding. Four locating arms registered (h, i, j, k). --onevar in code, unused
+- 2026-12-11 `5af10a0e` Locating arms: body stream stalls holding, weight cures it fresh; 300-update picw verdict withdrawn. S5-M price run registered (m1 picw 10, m0 plain, 2,000 updates) + no-clip arm
+- 2026-12-11 `6b271d8c` S5-M price run: not met (old being takes up no holding from the weight, Carry due .85x); no-clip arm leans. Fresh arms registered: own precision (p, q), a and m to 4,000
+- 2026-12-11 `f23f303d` Fresh arms: own precision closed, clip innocent, arm a was not stalled (.0043 at 4,000) - my stall reading withdrawn. Arm r registered (being's own weights on the recorded lives)
+- 2026-12-11 `86a2193b` Arm r: the old state is not stuck (.0063 -> .0041 in 500 updates on recorded lives). Arms s, t, u registered: which lives of live growth keep it from holding
+- 2026-12-11 `1c1dfb9e` Arms s, t, u: sampled acts keep it from holding the view (ratio 1.00 vs .59 on its own argmax lives) - it grows on lives unlike the ones it leads. S5-N price run registered (--asis .5 / 1)
+- 2026-12-11 `0999a811` S5-N: holding not met (ratio 1.0), but Carry due 1.30 -> 2.70 with growth lives led as it leads them (lead only, unregistered). Registered: repetition on the second lineage (n3 / m3), arm v
+- 2026-12-11 `773cab10` S5-N replicated on the second lineage by the registered rule (Carry due 1.32 -> 2.60, alive .22 -> .49; due share fell .83 -> .74 there). Arm v: shared clip is not it. Arms w, x registered (fresh lives of its changing self; cycle of jobs)
+- 2026-12-11 `87ae309a` S5-N independent re-read: holds in part - reach doubled on both lineages (13/13 conditions), not choice; --asis 1 = growth without sampled acts; parents read (plain had stopped moving)
+- 2026-12-11 `2124f863` Arms w (in between: holding learnt from fresh own lives, slower), x void (variance from Carry lives only - my error). Registered: arm y, o1 (--only carry, diagnostic)
+- 2026-12-11 `dd590ae7` Arm y and o1: the cycle of jobs keeps holding from forming (offline .0070/.91; real growth on Carry alone .0042/.81); worlds checked (turn back returns the view in all jobs). Arms T, K registered
+- 2026-12-11 `6d9f45ce` Arms T (between), K (Ask lives keep holding from forming). Registered: w, T, K repeated with reads on Turns and Ask home lives
+- 2026-12-11 `8489dee1` S5-P registered: n2 grown 4,000 more updates on its own lives; locating arms from the being's weights judged at 500 from now on
+- 2026-12-11 `d714e550` Arm K: holding hardly learnt even on Ask lives; S5-N's size restated by the mean of late logged reads (1.7x, swings +-.4); no restart shock (my guess withdrawn)
+- 2026-12-11 `b522c4e3` Registered arms P, Q (Ask lives: does the felt miss crowd out the picture's learning?)
+- 2026-12-11 `467f9c65` Course set: holding chain closes with P/Q; S5-Q registered (slow averaged copy of the being, read only) with --slow
+- 2026-12-11 `888b94db` S5-R registered: growth on Carry and Turns only (--jobs) - untold lives or several jobs?
+- 2026-12-11 `12d919ae` Audit and literature recorded; S5-P cut at 1,000 (level reset, read phase); S5-S registered (reads across the job cycle, --lev)
+- 2026-12-11 `c6f93423` Arms P, Q: untold lives' unforetellable body miss crowds out the picture's learning (not the clip); holding chain closed. Registered V, U: the being foretells its own spread
+- 2026-12-11 `aa364236` S5-S: swings are weight noise around a steadier being (slow copy sd .05 vs .25, mean 2.47 vs 2.26); level kept removes the restart dip; phase nearly innocent. S5-U registered (slow self leads the lives)
+- 2026-12-11 `ca733803` V, U not met (spread head faulty as built); retry X, Z registered. S6 registered and priced: end of its own stream is foretellable from unnamed channels (AUC .94)
+- 2026-12-11 `a02c7fb0` Far conditions priced: no revision (told kind again .64 after an empty touch), asks in 0.00 of untold lives though asking is worth it by its own measure; root = never tries what it foretells as worse. S5-V registered (--askshare price run)
+- 2026-12-11 `d5892b43` Human research note (three agents) and two reads against its falsifiers: no 'I do not know' in its margin; refutation is in its state (AUC .96) but not taken by choice; abilities were left in separate lineages
+- 2026-12-11 `1f640458` S5-U not met: led by its slow self while growing it falls (2.47 -> 2.07); --slowacts closed
+- 2026-12-11 `32a63211` Structural plasticity priced: 9 of 128 units truly idle across jobs (free when held), state spans 12-18 directions; weak case, not registered as a lever now
+- 2026-12-11 `0b232275` The day seen whole: jobs do not conflict in the weights (cos .96), Ask's unlearnable pull is 5x; world knowledge and self-foretelling come apart by whose lives it learnt from (table); roots A-E; research note extended
+- 2026-12-11 `0aa6d619` Arms X, Z not met; own-spread head in this form closed
+- 2026-12-11 `eb7f7e30` S5-V: lived asks do not make it ask - far target never contains what really followed (LAM 0). S5-W registered (--lam 1 with and without asked lives)
+- 2026-12-11 `d6b151a5` S5-R met: Carry + Turns without Ask lives reach 2.66 / 2.35 (three jobs 1.92 / 1.63) - the cost is the untold lives, not several jobs
+- 2026-12-11 `cbf3812c` S5-W: with the lived far target plus asked lives it asks by itself in 1.00 of untold lives (was .00) and does the untold job (due .51 -> 2.63); not selective (asks when told too). S5-X registered (re-read, second lineage, longer)
+- 2026-12-11 `83296505` S5-W re-read holds: asks by itself and lives on the answer (block controls); not selection by need. x2 cut. S5-Y registered: told Ask lives in growth (--asktold)
+- 2026-12-11 `2f908962` S5-X second lineage: not replicated (n3 cannot use an answer: told Turns at chance). Registered x3 (new seed from n2) and x4 (from r1)
+- 2026-12-11 `05dabfdc` S5-X replicated 2 of 2: new seed and the never-asked r1 lineage both ask by themselves (untold due 2.89 / 3.24); three jobs together now above the single-job being (x4 3.59 / 3.03)
+- 2026-12-11 `d66d6ddb` S5-Z registered: from x4, lives with tellings that turn false (with and without soft harm)
+- 2026-12-11 `42095b31` Eye app 0.74: exposure compensation -1.5 EV on the preview and HD still requests
+- 2026-12-11 `08831f5a` Eye app: remove the local Wi-Fi suggestions added in 0.72
+- 2026-12-11 `adc9c80c` S5-Y not met: still asks when told (.90); priced - a needless ask costs 1.1 by its own measure but it foretells only .1-.2 of the told/untold difference; slow copy loses asking. y2 registered
+- 2026-12-11 `daff63b1` Eye app 0.75: bring back the local Wi-Fi suggestions
+- 2026-12-11 `1d4e91c7` y2 stopped; three no-training reads (need is visible in its own world model 7x; far head values act names; one-step imagination as is fails); offline pricing registered: judge reads foretold outcome vs act name
+- 2026-12-11 `fc8fa26a` Foretold-outcome judge priced: not met, bar ill-posed (always-pressing is a fixed point of single tried acts); acting is free in this world. S5-AA registered: world where acting costs (S5_ACTCOST, off by default)
+- 2026-12-11 `9f421f4a` Housekeeping 1: the 41 probe scripts that produced ledger numbers brought into the repo (tools/s5_probes, temp paths removed); wiring audit kept (atanor_os/WIRING_AUDIT_1211.md); golden regression test added (tools/s5_golden.py)
+- 2026-12-11 `37a5733e` S5-AA not met: costly acting halves what it does and does not make asking selective; closed. Noted: back-and-forth turning is gone in the x4 lineage (undoes .14)
+- 2026-12-11 `d8db8d4a` Housekeeping 2: registered result logs tracked (s5, core_c0, og_cross), s5 run logs ignored, repo inventory kept (atanor_os/REPO_INVENTORY_1211.md), export also leaves out the RACE_CVE note
+- 2026-12-11 `e67659fd` Housekeeping 3: 852 scripts of earlier lines moved to tools/archive/2026-11 (moves only; nothing kept imports or names them; smoke 6/6, main-line imports and glasses compile checked)
+- 2026-12-11 `bceb82b7` Export: glasses and watch notes (glasses/*.md) stay out of the public repo (founder 12-11)
+- 2026-12-11 `1ec8d359` S5-Z not met: with false tellings lived it stops more (.75 -> .47 again) but does not turn to another kind; nothing lost
+- 2026-12-11 `9ad8662d` Research note: what makes self-formed wanting possible (biology, psychology, computation) - wanting is redirected, not invented; a second inborn sensitivity is in every known case
+- 2026-12-11 `739a4046` Golden reference saved on the committed code: 9 cases, 551 numbers, repeated bit-for-bit on a second run
+- 2026-12-11 `00990fdb` Rewiring 1+2 (same numbers: 11 golden cases, 706 numbers): one roll() holds the beat of life and live() calls it through hooks; the far head's unused best-foretelling pass is skipped when the target is the lived sum
+- 2026-12-11 `ef958abc` Rewiring 3 (same output): the conditions reader lives its lives through roll(); roll takes a body with no being for the floor
+- 2026-12-11 `f7e2da55` Ledger: check-and-rewire progress and x4's 26-condition read
+- 2026-12-11 `ae26adc8` Rewiring 4a (same output): far_price, ask_need, parts live through roll() - forcing or blocking an act is a hook, not a copy of the loop
+- 2026-12-11 `911d3456` Rewiring 5 (same numbers, 11 golden cases): the being is kept at every logged line with what a restart needs (level, both learners, slow copy, update count, draws) and a note that describes it (flags, source, commit, world cost); --resume goes on as if never stopped - checked: 10 + restart + 10 updates = one run of 20, bit for bit (93 numbers, weights, slow copy)
+- 2026-12-11 `68f3d5a7` Ledger: rewiring 4a and 5
+- 2026-12-11 `420aa423` Rewiring 4b (same output): the shared recorder in hold_live lives through roll(); 25 old probes set aside in tools/s5_probes/old; README says which probes are on the one loop
+- 2026-12-11 `a6d74ee5` Fix 1 (changes read numbers only; golden reference re-saved): the logged read places bodies on free floor as growth and the conditions read do - x4 now logs 4.27 / 3.83 (was 3.76 / 3.32), agreeing with its conditions read
+- 2026-12-12 `d156b8be` Fix 2 registered and built behind a switch: one alive mask (the beat of dying is learnt from; dead beats out of the running variance, the logged misses and the far loss). --oldmask keeps the old behaviour (golden unchanged with it); default stays to be decided by the paired run
+- 2026-12-12 `8235a415` Rewiring 4c (same output): ask_price and effect live through roll(); roll can stop after a given number of beats
+- 2026-12-12 `74d3b6eb` Fix 2 at 500: not met by the registered bars (logged Carry mean, felt miss on do), with wrong touches halved and untold share .80 -> .93; both arms continued by --resume to 1,500, same bars
+- 2026-12-12 `b2129d82` Fix 2 met at 1,500 updates: one alive mask is the base (Carry / Turns within .95, untold due 4.01 share .94, wrong touches .53 -> .30; under the old mask asking was lost). Re-read and second pair owed before choice is booked
+- 2026-12-12 `5816731b` Fix 2 re-read: code right, graded gains hold in 13 conditions; asking difference not attributable to the mask from one run; one-mask being perseveres more after refutation (.94)
+- 2026-12-12 `227285c3` Golden reference re-saved with one alive mask as the default (fix 2)
+- 2026-12-12 `87c557f5` Persevering after a false telling priced: no updating without having lived it (.92 through four failures), trying another is worth +.55 but never tried, and it does not stay with what fed it; design S5-AB noted (not registered to run yet)
+- 2026-12-12 `5bc792c9` Fix 2 second pair: graded gains repeat (wrong touches .50 -> .33, untold share .87 -> .93); loss of asking under the old mask not repeated. Booked as a small gain in choice
+- 2026-12-12 `f065f7b1` Fix 3: forced asks only in untold lives (S5-Y ran with the fault - to be run again); unknown kinds and jobs refused. Golden re-saved for the two --asktold cases, nine others unchanged
+- 2026-12-12 `08d03e70` S5-Y2 registered: told Ask lives on the corrected world, from the one-mask base
+- 2026-12-12 `6c877d98` S5-Y2 not met and turned round (untold asks .00, told .82): the world's help taught that not pressing costs little. S5-AC registered: the help fades as it asks by itself (--askfade)
+- 2026-12-12 `f5b083c1` S5-AC at 1,000: not met; under fading help asking returns by itself (untold 0 -> 1.00) and needless asking halves in ac1 (.82 -> .49); ac1 continued to 2,500 on the same bars
+- 2026-12-12 `e9efaa78` S5-AC closed: needless asking fell and needed asking fell with it (worth of a press moves together for told and untold). Priced offline on honest data: the distinction is learnable; an outcome-reading judge gets the sign at once; the best-of-four-copies handicap named. S5-AD noted
+- 2026-12-12 `cdcaee17` Rewiring 6a (same numbers, 11 golden cases): three closed switches removed (--picw, --onevar, --gap)
+- 2026-12-12 `bea79055` Ledger: rewiring 4c and 6a
+- 2026-12-12 `0a2f34f5` S5-AD registered and built behind a switch: the far head reads the outcome it foretells for an act (--farout, --farwarm), kept with the being and loaded by RC.being(); golden unchanged with the switch off
+- 2026-12-12 `15eac71c` S5-AD not met: the being collapsed at the change of judges (new head foretold its lives worse than the old at hand-over; my warm-up number). S5-AD2 registered: grow the new head with no hand-over, read a switched copy every 500 updates
+- 2026-12-12 `bd5cff6d` S5-AD2: outcome-reading judge never carries the walking life, but its switched copy asks selectively (1.00 untold / .03-.15 told) for the first time. S5-AD3 registered and built behind --farboth: one judge reads act and foretold outcome; keep_awake sees runs started by path
+- 2026-12-12 `86e6ca79` S5-AD3 not met in both seeds (AD2's selective copy not replicated); protocol flaw named (passive second head); S5-AD4 control registered and built behind --farname
+- 2026-12-12 `cbe732a4` S5-AD4 control: no passively grown second head carries the life (AD-AD3 tested the hand-over, not outcome-reading). S5-AD5 registered and built behind --farsum: foretold outcome enters the judging as a correction starting at zero
+- 2026-12-12 `467726c6` S5-AD5 not met (life kept, not selective; outcome part blind to the act) - judge line closed. Found: the near part does not foretell the cost of a needless press (-.1 to -.3 against -1.2); with the true cost four of six beings ask 1.00 untold / .00 told. S5-AE registered: every ask costs (S5_ASKEACH)
+- 2026-12-12 `6297a87d` S5 closed by the founder on the ceiling read (S5-AE stopped unjudged, booked as within its judging, not lived). Devaluation read: going for food follows its body's state (4.3 -> .2-.8 held full), aim held 40 beats (R2 1.00, control 0)
+- 2026-12-12 `ee4bcbf6` S6-A built behind --s6 (no felt, no named body channel; it chooses by how long it foretells its stream goes on) and registered with bars; golden unchanged. Sated-life observation: learning progress exists where it can reach and fades, short false start on noise, it turns on the spot. Correction: S5-AE had a 1,000 read (asking gone both ways)
+- 2026-12-12 `96fe22a0` S6-A: collapse to the floor in both orders, cut at 750 (every life ends alike at free starts; the reused far head lost its ranking in the first 125 updates). S6-A2 registered: same body, near starts (--lev 0)
+- 2026-12-12 `7517f4ff` Reading for the main line: living by the end alone, and a second bedrock on learning progress (what is known, what is cheapest here)
+- 2026-12-12 `4c061658` Astra's survey run as hypotheses: the act trace adds nothing (its own discard rule); the cost of a told first press is linearly readable from its state and learnt in 500 steps by a read at its own pace - its growth step is what does not learn it
+- 2026-12-12 `d221c3f6` Growth diagnostic registered and built: four side reads riding on a growth run, to find where the lesson of the told first press stops being learnt (inert hook S5_PROBE)
+- 2026-12-12 `683ed3fd` S6-A2: not met by its rule; from its ends alone it learnt to take the food beside it (.28 -> .79-.98 of lives), once, not from a distance. S6-A3 registered: --lam 0
+- 2026-12-12 `9a5bd5ae` S6: ladder deadlock found (a being that takes the one food beside it cannot pass 'one feeding a life'); S6-A4 registered and built behind --levmix (every batch holds lives started at every distance)
+- 2026-12-12 `136e3696` Devaluation read with controls and intervals: its sense of its own store turns the going on and off causally in both directions (later beings); an ungrown net already holds the look 8 beats, growth adds holding at 40
+- 2026-12-12 `e7a53ce6` S6-A3: between - leaning one beat on, it feeds from 1.6 cells in .81-.95 of lives (was .33-.46); one feeding a life, nothing at 2.6 cells; order 2 forgot the nearest start once moved on
+- 2026-12-12 `3673ce5b` Growth diagnostic: one step from all beats does not learn the told-first-press lesson at all (side read A = the being's own to the third digit); lesson-only reads learn half; under varied conditions a held mark of its own act is worth x8, the act count nothing. Fast read bench built
+- 2026-12-12 `8f07b71b` Root of needless asking found: a told Ask screen is the same as a Turns screen, where a press is free - its foretelling was the right average all along (the being's read is the least-squares best over all its lives). S5-AF registered: a screen press costs the same in every kind of life. S6-A3 continuation and S6-A4: no further
+- 2026-12-12 `a401510a` Step 0 toward a second bedrock: scored against its own mean, noise gives exactly zero throughout (false start included); the picture rises .76 -> .89 and flattens
+- 2026-12-12 `0f947abd` S6: who names the channel decided (judgment left to this session): the outer loop names it by selection on how long lives last; the developer names nothing; S6-B to be registered with its ceiling first
+- 2026-12-12 `7b98f36b` S5-AF: not met by its rule (3 reads of 4) - needless asking gone in every read with nothing changed in the being; needed asking lived in one seed at both reads, comes and goes in the other (it rests on one beat with a thin margin)
+- 2026-12-12 `76cd830b` S5-AF: two more seeds registered (28377, 28378), same run and bars
+- 2026-12-12 `55aaaad8` S7 registered and built: a life with two needs (second store, sensed behind S5_NEEDS=2, off = unchanged); ceiling read - alternation by habit lives it as well as reading the body, so the bar is outcome-specific devaluation; one-store beings read as control
+- 2026-12-12 `4612d021` Gate conditions 1 and 3 (never yet asked of the being): one life for both - nothing told, no one answers (S8); ceiling .87 against floors .33 with survivable harm; present beings touch nothing there (alive .00)
+- 2026-12-12 `6211a8cc` Status of 12-12 in one page, README brought up to date; the two side notes of the day (publishable milestones, the minimal seed of a human infant) added
+- 2026-12-12 `6c3df5c7` ASTRA brief: weight count corrected (387,880 registered, 236,928 in the recurrent cell)
+- 2026-12-12 `cb1928e4` Weight count settled (main session's breakdown): 387,880 registered parameters including an unused path, of which the recurrent cell is 236,928; README and status page corrected
+- 2026-12-12 `e6525295` Before the public export: the founder's personal plans and home devices taken out of the two notes; public README brought to 12-12 (what moved, the weight count, the next order)
