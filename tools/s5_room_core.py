@@ -257,6 +257,9 @@ def body6(net, R, t):
     return (W6[:, 0], R.store) if k == 1 else (R.store, W6[:, 0]) if k == 2 else (W6[:, 0], W6[:, 1])
 
 
+FIX4 = __import__("os").environ.get("S5_FIX4") == "1"   # 12-12 night, from the outside code review: on the screen beats a turn does not turn the body further (it used to, in bodies with an extra turn), and `own asking` counts only its own first press. Off = as before
+
+
 def roll(net, R, grad=False, act=None, beat=None, beats=None):
     """One life of a batch of bodies - THE one place that holds a beat of life (rewiring 12-11; growth, reads and probes call this):
     what the world shows -> sense -> cell -> its sum per act -> the act -> the world's step -> this body's extra turn -> felt and last act.
@@ -274,7 +277,7 @@ def roll(net, R, grad=False, act=None, beat=None, beats=None):
             a = lg.argmax(1) if act is None else act(t, lg, x, h)
             al = R.alive.clone(); d = S5.due_of(R); r, kind, died = R.step(a)
             if TURN_EXTRA:
-                R.head = (R.head + ((a == 3).float() - (a == 2).float()) * al.float() * TURN_EXTRA) % (2 * 3.141592653589793)   # this body turns further or less far per turn
+                R.head = (R.head + ((a == 3).float() - (a == 2).float()) * al.float() * TURN_EXTRA * (0. if FIX4 and t < SHOW else 1.)) % (2 * 3.141592653589793)   # this body turns further or less far per turn
             felt = r * 10
             if fast is not None:                                                            # how wrong was it about the act it took? that much, at once, onto that act in states like this one
                 with torch.no_grad():
@@ -303,7 +306,7 @@ def live(net, R, g, learn=False, opt=None, carried=None, og=None):
             with torch.no_grad():
                 S["hA"] = ACTOR.cell(x.detach(), torch.zeros_like(h) if t == 0 else S["hA"]); a = ACTOR.logits(S["hA"], x.detach()).argmax(1)
         if learn and hasattr(R, "asked") and t < SHOW:                                               # S5-AC: did it press on the screen by its own choice in a life where it had not been told
-            S["own"] = S.get("own", torch.zeros(n, dtype=torch.bool, device=DEV)) | ((a == 4) & ~R.told)
+            S["own"] = S.get("own", torch.zeros(n, dtype=torch.bool, device=DEV)) | ((a == 4) & ~R.told & (~R.asked if FIX4 else True))   # FIX4: only its own FIRST press counts (a press after the world had pressed for it used to count as its own asking)
         if ASKSHARE and learn and hasattr(R, "asked"):                                               # S5-V (price run): in this share of untold lives the world presses `do` for it once on the screen (as a carried beat: its body is moved, nothing is a target)
             if t == 0:
                 S["fa"] = torch.rand(n, generator=og, device=DEV) < (ASKSHARE if ASKNOW is None else ASKNOW); S["tb"] = torch.randint(1, SHOW - 1, (n,), generator=og, device=DEV)

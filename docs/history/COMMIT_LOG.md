@@ -3468,3 +3468,7 @@
 - 2026-12-12 `1db14538` Astra's answer taken in; its read D run: the within-life rise was survivorship (cohort curve falls, fast share eats less) - claim withdrawn, S8d not met
 - 2026-12-12 `320723c8` Brief for Astra: where this structure cannot pass in principle - five bottlenecks, cheapest falsifying experiments, minimal additions
 - 2026-12-12 `612619f0` Public export: a reviewer's guide (docs/REVIEW_GUIDE.md), the new lives and the reads on saved beings added for outside code review
+- 2026-12-12 `fb11bd15` S8d final: not met; the fast share on the state closed for T0; reviewer's guide published
+- 2026-12-12 `9725c0df` Astra's second answer taken in; read: the being records and keeps what fed it (R2 .41-.83 over 64 beats) but does not match it with what is in front (foretells +.3 for every kind)
+- 2026-12-12 `d15e3cda` Outside code review taken in: three findings confirmed in the code (own asking, argmax growth, turning on the screen), claims corrected; memory read redone without later touches (stands); one axis for the main line with eight rungs - the room stands at rung 3, stuck at 4
+- 2026-12-12 `cace0da4` Public front page: NOW.md (the one question, ten rungs, what stands / withdrawn / being fixed / resting); two review fixes behind S5_FIX4 (off = as before)

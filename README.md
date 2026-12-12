@@ -1,5 +1,7 @@
 # ATANOR — The Creator
 
+> **지금 살아 있는 것 한 장: [docs/NOW.md](docs/NOW.md)** - 본선의 물음 하나, 계단 열 개 중 어디까지 섰는지, 물린 것, 고치는 것, 쉬는 것. 아래 본문은 12-10에 쓴 것이라 그 뒤의 일은 NOW가 우선한다.
+>
 > 코드를 정밀하게 검토하려는 사람은 [docs/REVIEW_GUIDE.md](docs/REVIEW_GUIDE.md)부터: 지금 본선의 파일과 읽는 순서, 선 것과 안 선 것, 보아 주었으면 하는 것.
 
 **A**utonomous **T**hought **A**nd **N**on-reward **O**ntology **R**easoning

@@ -8598,3 +8598,105 @@ Next for T0, in Astra's order: (1) how far one correction spreads - same kind el
 same place - for candidate keys (state, picture, picture with its mean taken out, local features shared over
 places); (2) touch against approach at three distances; then one structure: a fast association whose recall enters
 the cell as a sense, on a key growth can shape.
+
+**S8d final (2,000 updates): NOT MET.** Untold life: n-th touch feeds .33 .34 .37 .40 .45 (over all touches - and
+that rise is who survives, see above), same kind again after a feeding touch .43 (bar .70), after a touch that did
+not feed .38 (bar .30), alive .21 (bar .70); asking gone (untold .00). Old lives kept. The fast share on the state,
+without a gradient, is closed as a structure for T0.
+The public repository carries a reviewer's guide from tonight (docs/REVIEW_GUIDE.md: the present line's files in
+reading order, what stands and what does not, what to look for), with the new lives and all reads on saved beings.
+
+### Astra's second answer ("where this structure cannot pass in principle") and its first question read on the room (12-12 night)
+
+Brief: ASTRA_BRIEF_1212_WALLS.md. Taken as hypotheses. Its map: (1) within-life learning - passable; the size is
+not shown to be the limit; what is missing is a path by which what was lived changes the next judgment; first add
+one learnt fixed-size associative memory whose recall enters the recurrent state (key shaped by growth, gradient
+through the life), and drop even that if a plain GRU does it on a cheap bench. (2) accumulation - passable for a
+finite, compatible set; tell forgetting from swing from contradiction; swap state-maker and judging part between a
+high and a low checkpoint; first structure = plasticity set per connection by its own past. (3) needs and purposes -
+the one clear wall of principle: a need that never changes whole() can be understood and never wanted; before
+need-specific heads, check that the REAL best act crosses over between the two lacks; change the body (two stores
+that each really limit its working) rather than add weights of ours; a purpose while sated that serves no future of
+the body needs the "one judge" principle widened - decide only if the first two readings cannot give the behaviour.
+(4) culture - does not follow from (1); what one generation adds must exceed what one handing-on loses (fidelity
+.9 leaves .35 after ten); measure a one-generation table (model at level 0 / 1 / 2 -> child's level) before any
+chain; check that watching + copying + improving fits in 192 beats. (5) another body - passable where the channels
+differ in how they move with its acts and its body; read how many beats it takes to tell them. One root for (1),
+(4), (5): a relation that holds only in THIS life must be found, kept and used. Where we may be fooled: asking told
+apart by the screen's look rather than by what it knows (test: same screen, different past); satiety may damp all
+acting, not the worth of food; the progress score may be zero on noise by its definition; the ordered job may be
+done by timing; one root for all beings.
+
+**"The same present, a different past" - read on being s8c, 8,192 untold lives (tools/s5_probes/past_read.py,
+past_use.py):**
+| beats after its first feeding touch | 1 | 4 | 8 | 16 | 32 | 64 |
+|---|---|---|---|---|---|---|
+| colour of what fed it, from its state (R2, held-out) | .83 | .64 | .59 | .53 | .48 | .41 |
+| from the present picture alone | .04 | -.03 | .03 | .03 | .06 | .04 |
+| an ungrown net over the same senses | .84 | .61 | .25 | .12 | .11 | .11 |
+It RECORDS and KEEPS what fed it (growth made this: the ungrown net loses it by 8 beats). It does not USE it: at
+24,000 later touches, what it foretells for the touch is the same whatever is in front -
+| the thing in front | really felt | it foretold | a fresh nonlinear read of its state, trained on half the touches |
+|---|---|---|---|
+| the kind that fed it before | +2.45 | +.33 | +1.07 |
+| a harmful kind | -1.42 | +.30 | +.38 |
+| an empty kind | -.07 | +.32 | +.48 |
+(its own foretelling R2 -.02; the fresh read R2 .17; the picture alone .00). Touches are made by `do` (1.00).
+**Reading:** not recording, not keeping - the missing step is the MATCH between what is in front and what is
+remembered. Both colours are in the state (present .79, past .41-.59) yet "is this the one" is hardly there even
+for a fresh read, and growth by next-sense prediction did not build it in three runs. This is Astra's row
+"remembers but does not carry it into foretelling", and it is the operation an associative memory does by
+construction (the present thing as key, its recall as a sense). Correction to an earlier note of mine: Beat carries
+the state the act was chosen FROM in the same beat; my "state just before the touch" in the likeness read above was
+one beat earlier than said (the conclusion is not changed by it; to be reread with the next structure).
+Next: Astra's 30-minute bench (plain GRU / present fast share / differentiable associative memory with recall into
+the cell; pictures, no ids; next-sense prediction only) asked of the side session; the room's structure is
+registered only after it.
+
+### Outside code review of the public repository (Astra, 12-12 night; kept in atanor_os/ASTRA_REVIEW_1212.md) - what was checked here, what is corrected
+
+Nineteen findings, with code lines and reruns on saved beings. Checked here so far:
+- **(2) "own asking" counted a press made after the world had pressed for it - CONFIRMED in the code** (live():
+  `S["own"] |= (a == 4) & ~R.told`, with no regard to whether the screen had been pressed already). That number
+  also sets how much the world helps (--askfade), so the fault fed back into growth. How much it moved past runs
+  cannot be told from the logs.
+- **(3) the growing lives of the AF line are led by argmax, not sampled - CONFIRMED** (`--sample --asis 1`: the last
+  line overwrites every life with its best act). My sentences of today that speak of "soft choice already in use"
+  in the R3 notes are wrong; and the "lowest own asking .31" is the lowest of a running mean printed at 60 of 300
+  batches, of a number that is itself faulty by (2). The swing is seen; its size, period and cause are NOT settled.
+  The R3 check (afq) verdict "equal optimiser memories do not stop it" is withdrawn to "not shown either way".
+- **(7) in bodies with an extra turn, turning on the screen beats turned the body in the room - CONFIRMED** (the
+  extra turn in roll() uses the act as chosen, while the world itself holds the body still on the screen).
+- **(5) later touches renew what is read as "kept since the first touch"** - true of touch_hold.py (its .93 at 16
+  beats is withdrawn as evidence of keeping). My read of tonight (past_read.py) had the same hole; redone with
+  every life left out from its next touch of anything: the colour of what fed it is read from the state at R2
+  .83 / .67 / .64 / .62 / .59 / .55 at 1 / 4 / 8 / 16 / 32 / 64 beats (588 lives left at 64), from its store and
+  felt alone .00, from an ungrown net .00 by 16 beats. **"It records and keeps what fed it" stands on this being**
+  (s8c); "it does not carry it into what it foretells" stands too (the same foretelling for every kind).
+- (4) probes that build a world directly take the press cost .25 where growth takes .10 (S7 / S8 reads): their
+  absolute numbers are off; the reviewer's rerun with the cost matched leaves S7 not met (.22 / .27 against .79).
+- (6) the five-touch cohort is still a selected group, different with the fast share on and off (12.7% of lives in
+  both); what stands is the count over ALL lives: the fast share feeds less and fewer live.
+- (1) ask_when.py compared the score after an answer with a first asking: with asking withheld until then the
+  being still scores `do` above its best other act at beats 6 and 8 (+.29, +.23). "No later chance to ask" is
+  withdrawn, and with it the R3 remedy built on it.
+Not yet checked here: 8-19 (parts.py's handling of the beat of dying, T1's read at +24 beats seeing the mark
+again, T1's script ceiling using inner values, 14% of default births off the floor, noise score "exactly 0" by
+clipping, random streams changed by reads, harm and loss weights differing by kind of life).
+**Fixes, behind a switch until the running chunked growth ends (S5_FIX4=1; off = as before):** no extra turn on the
+screen beats; own asking = its own FIRST press only. From the next registered run on, the switch is on; every read
+builds its world through RC.make(); a read of "kept since" leaves a life out at its next exposure.
+
+### One axis for the main line (Astra's comment on the research, taken up; founder: "참고해")
+
+The main question for now: **does one lived event change what it expects and does the next time it meets the same
+thing?** Rungs, each a read with its own failure meaning - 1 tells two new things apart / 2 keeps what a touch gave
+/ 3 keeps WHICH thing gave it / 4 expects differently on meeting it again / 5 chooses by that / 6 goes to it from
+afar / 7 revises when it stops feeding / 8 the same with new colours, places, layouts / 9 learns it from another's
+event / 10 hands it on. Where the room stands tonight (being s8c): 1 yes (colour in the state .79), 2-3 yes (the
+colour of what fed it kept, .55-.83), **4 no** (foretells +.3 for every kind) - so 5-8 cannot stand. T0 = rungs
+1-8, T2 = 9, T5 = 10. Two rooms only: a small lab (8-32 beats, two things, the same cell, minutes; the side
+session's bench) and the real room (192 beats); what does not work in the lab is not grown in the room, and a lab
+pass is never booked as the being's. Resting until rung 5 stands in the room: the eye, further needs, sound, chains
+of generations, size, longer growth, more than one new learning rule at a time. Every failed run must name the rung
+it failed at.
