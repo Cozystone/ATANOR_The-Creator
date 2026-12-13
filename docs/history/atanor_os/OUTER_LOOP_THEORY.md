@@ -10130,3 +10130,61 @@ It says what the two missing halves of rung 7 are worth and that they can be had
 Both are of the kind R1 was (within-life, no gradient), now keyed by thing; E0 says a key by thing is at hand at arm's length (.92-.95).
 Whether these are inborn in the sense of the ledger of hand parts (an infant's surprise-driven exploration; violation of expectation)
 is for the founder and the outside review; evidence to be looked up before anything is built in.
+
+### 12-16 (evening) - evidence looked up for the two priced parts; T0-7H registered (grow WITH the within-life miss record on lives that change)
+
+**Evidence (looked up today, one search each; not full texts):**
+- Stahl & Feigenson 2015 (Science 348:91-94): 11-month-olds learn more about, and explore more, an object that violated their
+  expectation, and test it in ways that fit the violation. Supports part (1) - a miss against its own foretelling, bound to THAT thing,
+  drives what it learns about that thing. It does not show part (2): the infants turned TO the surprising thing, not to the others.
+- Lose-shift (after no reward, go to another option): robust in adult rats, appears in rat pups only at 18-21 days (not at 12-15),
+  found in puppies and dogs; nothing found for human infants in this search. So part (2), "doubt sends it to what it has not checked",
+  is NOT shown to be inborn by what I found. By the founder's rule it is not built in; it has to be learnt, or wait for his word.
+**Part (1) already exists in the code:** the fast share R1 (12-12) is a within-life record of its own miss on the felt of each act,
+keyed by its state (E0: the state knows a thing again at arm's length in .95), empty at birth, no gradient, its rate set by the size of
+the surprise. It was closed on 12-12 because with it the being "feeds less and lives less" - which today's price read explains: a record
+of its miss makes it LEAVE and, in lives that never change, there is nothing to leave for. Read at 12-14 on changing lives it did what
+the hand record does: left OLD sooner, fed less.
+**T0-7H, registered before running. One change: growth WITH the fast share (`--fast`), on the lives that change.** Being otherwise the
+plain cell; lives and round as T0-7A / T0-7F (woven, half of the untold lives change once). Why: with the record it leaves what stopped
+feeding and then starves unless it seeks - so for the first time the lives pay, clearly and at once, for SEEKING; whether the far share
+learns that is the question. (Without the record the pressure was spread thin: it kept returning to OLD and the worth of leaving was never lived.)
+From the main-line files (28422 `t7mb`, 28423 `t7nd`), +1,000, read every 500, at the file and 8 updates on.
+- rung 7 by the read of 12-16 (rung7_cross.py, "both" branch: NEW ahead in what it foretells; own `do` before NEW .25 over OLD; let go,
+  first touch NEW at least .50 with OLD at most .25) and beside it the all-lives read (after one miss: next touch; feeding after; alive);
+- kept: rung 5 .50, D4 .40, Carry 3.0, Turns 2.75; own-life a not under .50;
+- stop rule: at +1,000, in changed lives, feeding touches after the moment not above the plain main line's (1.24 / 0.96) AND next touch
+  NEW not at least .05 over it (.14 / .12): closed.
+Guess: at +500 it feeds less than the plain line (the record alone); by +1,000 next touch NEW about .20, feeding back to about the plain
+line's; not a pass. The old lives may fall (R1 fed less in stationary lives).
+
+### 12-17 (morning) - T0-7H at +1,000: NOT MET for rung 7, closed by its stop rule; with the fast share rung 5 and the old lives are the best so far
+
+| seed | update | rung 7 "both" branch: let go, first touch OLD / NEW (file ; 8 on) | NEW over OLD foretold | old read: leaving | changed lives: feeding after (old read) | D4 | rung 5 (four reads) | own a / b by life | Carry / Turns |
+|---|---|---|---|---|---|---|---|---|---|
+| 28422 | start (plain main line) | .42 / .38 ; .45 / .35 | −.09 / −.15 | +.07 / +.09 | 1.24 (all lives) | .53 | +.67 to +.71 | .52-.59 / .48-.51 | 4.64 / 4.36 |
+| 28422 | +500 | .38 / .40 ; .43 / .32 | −.01 / −.10 | −.07 / −.03 | .63 / .59 | .54 | +.78 to +.81 | .49-.50 / .52-.53 | 3.94 / 3.61 |
+| 28422 | +1,000 | .41 / .38 ; .38 / .42 | −.14 / +.04 | −.05 / −.02 | .54 / .69 | .55 | - | .53-.54 / .56 | 4.27 / 3.91 |
+| 28423 | start | .45 / .35 ; .50 / .33 | +.01 / −.11 | +.02 / +.05 | 0.96 (all lives) | .54 | +.60 to +.71 | .48-.52 / .43-.45 | 4.35 / 3.98 |
+| 28423 | +500 | .39 / .41 ; .43 / .35 | +.07 / −.14 | −.07 / −.04 | .69 / .74 | .53 | +.75 to +.81 | .46-.49 / .48-.52 | 4.40 / 3.99 |
+| 28423 | +1,000 | .44 / .34 ; .41 / .40 | −.06 / −.06 | −.02 / −.09 | .62 / .62 | .55 | +.76 to +.82 | .46-.48 / .48-.50 | 4.73 / 4.11 |
+- Rung 7 (registered: NEW ahead; first touch NEW .50 with OLD .25): NOT MET; even, as before. Stop rule (feeding after in changed lives
+  above the plain line's, or next touch NEW +.05): neither - CLOSED. In 1,000 updates the far share did not learn to seek; it feeds less
+  in changed lives all through, as the read-time record did. My guess (back to the plain line's feeding by +1,000) was wrong.
+- What the fast share did give, on both seeds and at every read: rung 5 at +.75 to +.82 (plain main line +.60 to +.71), D4 .53-.55,
+  the old lives as high as ever (Carry to 5.05, Turns to 4.51 on 28423), own-life b a little up on 28422 (.56). Grown on lives that
+  change it no longer costs what it cost on 12-12 in lives that never do.
+- (In the "both" read its own `do` before either thing is .95-1.00 with the fast share on: the store is set by hand just before that
+  read, a jump its within-life record has never met; that column is not to be read for these files. The first touch after letting go is.)
+**Rung 7 after nine tries.** Not met. Leaving can be had (a record of its own miss; the plain cell a third of it). Seeking cannot be had
+from anything tried: not from lives (three kinds), not from more growth, not from the far target, not from a memory, not from growing
+with the miss record. By hand, doubt after a miss does it (+.34 on the first read's terms; alive in changed lives .40 -> .58) - and
+doubt is the one part for which I found no evidence that a human is born with it (rat pups: from day 18; dogs; nothing on infants).
+That is a decision for the founder, not for me: build doubt in as inborn on the evidence from other animals, or find lives that teach it.
+Developer gave: the fast share in growth. Being got: sharper rung 5, stronger old lives; nothing on rung 7. Final-gate condition 3: not met.
+
+**Correction of dates (my mistake).** The headings above written "12-15", "12-16" and "12-17" are wrong: the clock read 2026-12-14 all
+through. I counted a new day at each long stretch of work without looking. Everything from "second outside review (fork)" to this line
+was done between the evening of 12-13 and the morning of 12-14 (git commit times are right). The headings are left as written so that
+references in commit messages and in the public repo still find them; read them as "12-14, in the order written". The probe files'
+docstrings carry the same wrong dates.

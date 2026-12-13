@@ -3626,3 +3626,6 @@
 - 2026-12-14 `385e9d93` Lab: record with an unlearnt picture key 0 of 6 - void by construction (things move in the lab's picture)
 - 2026-12-14 `b5a7f8dd` Price of a record of its own miss by thing: it leaves what stopped feeding (-.14 to -.26), harmless when nothing changed - and feeds less: leaving without seeking
 - 2026-12-14 `480ead58` Price of record + doubt after a miss: next touch NEW over OLD (.31 / .27), alive in changed lives .40 -> .58, small cost when nothing changed (hand-added, perfect key)
+- 2026-12-14 `2b136ed8` Evidence for the two priced parts looked up; T0-7H registered (growth with the fast share on lives that change)
+- 2026-12-14 `8faa8a73` T0-7H not met for rung 7, closed; with the fast share rung 5 +.75 to +.82 and old lives the best so far; rung 7 after nine tries
+- 2026-12-14 `ba47c7f6` Correction: the ledger headings dated 12-15 to 12-17 are all 2026-12-14 (my miscount)
