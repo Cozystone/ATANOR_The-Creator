@@ -10317,3 +10317,45 @@ The read of rung 6 asks for more than the world pays for. Two honest ways on, fo
   (2) the READ of rung 6 counts "reaches what fed it" and reports the presses on the way beside it - a change of what the rung means.
 I do not choose between them here.
 Developer gave: a read. Being got: nothing. Final-gate condition moved: none.
+
+### 2026-12-14 08:10 - independent re-read of the rung 8 read: stands in the between condition; in the beyond condition rung 4 stands on the lives that survive, rung 5 is AT the bar, not over it; a new limit found (a hungry body)
+
+A reviewer who had not seen my reasoning; own copy of the led protocol (D4 and rung 5 read in the same lives), three new life seeds
+(24,576 lives a cell, bootstrap over lives), scripts in the session scratchpad `reread3/`; nothing in the repo touched.
+**Checked and confirmed:** the condition is really applied inside the probes (home 9x9 / 30 degrees / .0060; between 8x8 / 37 / .0070;
+beyond 13x13 / 60 / .0090; leader tolerance half the turn); HELD values are in no growth draw (VARY and HELD defined in one commit,
+unchanged; the source chains of the three files walked: all `--vary`; the earliest ancestor has no record). My figures reproduce exactly.
+| condition | seed | D4, gap 8 / 24 | rung 5, gap 8 / 24 | lives read |
+|---|---|---|---|---|
+| HELD_between | 28422 | .53 / .51 | +.54 / +.57 | 99.7% / 95.7% |
+| | 28423 | .53 / .51 | +.69 / +.64 | |
+| | 28424 | .59 / .57 | +.67 / +.67 | |
+| HELD_beyond | 28422 | .47 / .45 | +.60 / +.58 | 24.2% / 7.5% |
+| | 28423 | .49 / .46 | +.55 / +.47 | |
+| | 28424 | .49 / .47 | +.57 / +.54 | |
+| floor s8c, both | | .00-.01 | −.02 to .00 | |
+State zeroed at the end of the standing: D4 and rung 5 at zero in both conditions - it is memory in the state. Still "what fed it
+against the rest": it foretells about −.3 for anything it touched that did not feed, harm (really −1.4) or nothing alike.
+**The selection in HELD_beyond:** every life that does not arrive DIED (none ran out of beats): the screen beats cost .144 of the .5
+store, the room is 11 x 11 with 60-degree turns, and three led walks barely fit in a life. Who arrives is decided by the world's
+geometry (the body is led; the counts are the same for every file, the floor too) - not by the being; but those who arrive are the
+short, starving lives (start 3.8 cells from the fed thing against 6.4; store at the read .115).
+Reads that admit more lives in beyond's room: started near (72% / 59% / 30% arrive): rung 5 +.51 to +.63; with the home drain (78% / 58%):
++.52 to +.59; with a store of .65 at birth (49% / 26%): +.55 / +.45, +.50 / +.41, +.55 / +.53. D4 at or over .41 in every one.
+For two of the three seeds rung 5 is not even over the lives: in the latest, emptiest third it falls to .26-.35.
+**Verdict of the re-read.** HELD_between: rungs 4 and 5 stand on all three seeds (led, at arm's length, fed against the rest).
+HELD_beyond: rung 4 stands on the lives that can be read (7-35%, up to 78% in easier variants; nothing can be said of the rest);
+rung 5 stands with caveat on 28422 and 28424, does NOT stand on 28423 - "2 of 3 as registered" replicates, but as a statement about
+that condition rung 5 is at the bar (+.41 to +.63 by variant and seed), not clearly over it. My original figures rested on 150 lives an
+arm at gap 24 (sd about .05): the passes at +.51 and +.53 and the miss at +.43 were within one sd of the bar - 2 of 3 was near a coin toss
+at that n. I should have printed the n beside them.
+**A new limit, at home too:** with the store full at birth (1.0) rungs 4-5 nearly vanish - at home D4 .06-.14, rung 5 +.08 to +.30 -
+because a feed is then hardly felt (+1.1 against +3.4). Rungs 4-5 are abilities of a HUNGRY body. Not in any caveat so far; added.
+**Also from the re-read:** the led probes test little of a condition (the script that reads the world carries the body; for the being
+what differs is the view, the picture change per turn and the drain) - "holds in a room of 13 with 60-degree turns" overstates it, and
+by its own acts in beyond it is at a blind toucher's level (a .24-.38, b .12). in_cond.py trusts the probe to use the swapped
+condition and asserts nothing; the leader loses beats after a standing (its stuck-detector fires); the flood is capped at 24 steps;
+the eye's rays stop at 12 cells. To be fixed.
+**Booked wording (rung 8):** "Rungs 4-5, conditional transfer: in a condition between those it grew in, they hold on three seeds
+(led to the reunion). In a condition beyond them, rung 4 holds on the lives that survive to be read and rung 5 is at its bar."
+Not booked as rung 8 standing; no final-gate condition moved.

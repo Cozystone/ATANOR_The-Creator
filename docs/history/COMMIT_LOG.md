@@ -3635,3 +3635,7 @@
 - 2026-12-14 `ddf1efd6` Rung 8 read: rungs 4-5 hold in both held conditions (3 of 3, 2 of 3) - met as registered for what rungs 4-5 are; not booked
 - 2026-12-14 `e54f8519` NOW.md: rung 8 read, T0-7H, the two priced parts
 - 2026-12-14 `5d73dc92` Fourth review taken in (order share corrected to .61-.625); rung 6 taken apart: lost at things it already knows do not feed (pressed again .57-.76), which the world does not price
+- 2026-12-14 `8c2c655e` Anticipatory gaze NOT MET (X lead -1.50 vs control -1.34); diagnostic: expectation jumps land ~42 px from the hand, now or next
+- 2026-12-14 `5ea9eda2` NOW.md rewritten as four lists (stands / conditional / not met / not read); withdrawn readings left to the ledger
+- 2026-12-14 `835f5cb8` Blur check: predicted change smeared (corr .30, peak 41 px from hand vs 21.5 for real change); not a shared blur - the foreteller does not localise its act's effect
+- 2026-12-14 `0f196a79` Independent re-read of the rung 8 read: stands between; beyond - rung 4 on surviving lives, rung 5 at the bar; rungs 4-5 need a hungry body

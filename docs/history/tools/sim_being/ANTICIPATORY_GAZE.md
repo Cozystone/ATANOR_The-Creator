@@ -34,3 +34,32 @@ The bars are read over the last 3,000 steps of each arm.
 - One seed per arm.
 - In a 150-step smoke test the hand was countable only about once every 25 steps, so the samples are thin.
 - C can show a negative lead: a reflex eye chases motion and lags behind it.
+
+## Result (12-14 07:20; X sim_antic_X_1797198253.jsonl, C sim_antic_C_1797199345.jsonl)
+Last 3,000 steps:
+| arm | counted steps | lead (px) | SE | oracle ceiling | eye at the next hand position |
+|---|---|---|---|---|---|
+| X (expectation) | 460 | -1.50 | 0.45 | 12.47 | 11.7% |
+| C (reflex only) | 207 | -1.34 | 0.63 | 10.08 | 15.5% |
+
+X made 229 expectation jumps. VERDICT: NOT MET. X's lead is below 0 and no better than C. Both eyes lag the hand slightly.
+
+Diagnostic, done after the verdict to explain it and not a bar: a 1,500-step run of X with SEED 1.
+- Expectation jumps that had the hand in view (73) landed on average 42.6 px from where the hand was and 42.2 px from where it went.
+- The fovea is 16 px wide, so the jumps were going to neither place. The expectation does not point at the hand.
+- Likely causes, not yet tested:
+  1. The magno foreteller's predicted change for one act is smeared across the frame. The camera being showed the same blur.
+  2. The 24 landing places are about 28-36 px apart and lie only within ±30 deg, so the hand is often off the grid.
+
+## Blur check (12-14, founder "블러 먼저 확인"; tools/sim_being/blur_diag.py; X being, 400 random arm acts, fixation at centre)
+| map | correlation with the real change | mass in the top-5% real-change cells | peak distance to the next hand |
+|---|---|---|---|
+| A: predicted minus now (the map the eye used) | 0.30 | 24% | 41 px |
+| B: predicted minus the predicted stay | 0.28 | 24% | 41 px |
+| real change itself | 1 | - | 21.5 px |
+| uniform / a random point | 0 | 16% | 111 px |
+
+- **The predicted change is smeared.** It puts only 1.5× the uniform share where things really change, and its peak lands about twice as far from the hand as the real change's peak. The eye's jumps landed at 42 px, which matches this peak, so the prediction is where the loss happens. The landing grid is a smaller part of it.
+- **The smear is not a shared blur.** Subtracting the predicted stay (B) does not help, unlike the camera being's fix. The foreteller does not know well WHERE one act changes the picture.
+- **Even the real change's peak sits 21.5 px from the jaw point**, because change appears both where the arm leaves and where it arrives, along the whole arm. So a ceiling below perfect exists for any change-led eye at this grid.
+- **Likely reason, not tested:** the magno foreteller is 3 conv layers of 3×3 on 40×64 (receptive field about 7 cells), with the act broadcast to every cell. Each cell must guess from a small patch whether the moving arm will pass through it.
