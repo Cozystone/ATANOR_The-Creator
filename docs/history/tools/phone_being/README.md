@@ -19,3 +19,10 @@ signing key outside the repo). Installed over home Wi-Fi from a PC page (`http:/
 PC checks (headless Java, scratch): inner world - learned eye 45 -> 52% / 27 -> 45% good touches vs a hand-made colour eye
 69% / 58% (the eye is the weak part); fake organs - after 8,000 beats it wears exactly the moved senses (shake -> 3 tilt,
 hum -> 3 sound, shine -> light + 40 camera, glow -> none) with no false ones.
+
+Mobile test (Rovee-Collier, 12-13 19:20-20:40, `mobile_test.py`):
+- Phases: baseline 20 min, mobile tied 40 min (physical act 'hum' also moves compass-x), untied 20 min.
+- Result: **0 acts in all three phases (9,434 beats)**, so it never found the mobile.
+- A drive based only on learning progress goes silent once the being's own acts are learnt, and it stops re-checking a world that changed.
+- Missing: spontaneous activity and the 12-07 "my act changes the world" bedrock. Sent to the main session the same day.
+

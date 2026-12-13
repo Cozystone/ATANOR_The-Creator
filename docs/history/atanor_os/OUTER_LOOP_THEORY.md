@@ -9460,3 +9460,167 @@ the same lives as a DIET - lives with nothing told only, half of them changing (
 - if leaving is under +.15 even on the diet: the plain cell does not rewrite what it holds from these lives -> the question goes to the
   being; first candidate is the memory that writes under a key (T0-4C, lab wiring S5_AM=3: a new value under the same key replaces the old),
   which was left out for rung 4 because the plain cell did not need it.
+
+### 12-14 (night) - outside review (Astra) of rungs 4-7 taken in; wording corrected; rung 7 re-read over all lives
+
+**Verdicts of the review (code and records read, nothing re-run by the reviewer):** rung 4 may be booked, for what fed it; rung 5: the
+difference in acts may be booked, the "because of what it foretells" is not shown; the change of the rung 6 read is legitimate (two reads
+of two abilities, both kept); T0-7A / 7B are legitimate lives, not an answer written in; next: finish 7B, then reads without growth, a
+change of structure only if those ask for it.
+**Booked wording (adopted as the reviewer gave it):**
+- **Rung 4 - stands, for what fed it.** In a life with nothing told it keeps in its state that a kind (a colour of this life) fed it and
+  foretells a different felt for that kind against the others when it meets it again. Three growth seeds, empty gaps to 24 beats.
+  Telling harm from nothing: not shown. (D4 is a share of the real difference, not accuracy; "a thing" means a kind, not one object.)
+- **Rung 5 - the difference in acts stands, for what fed it.** Its first act before the kind that fed it and before the others differs
+  (`do` share, +.59 to +.80, three seeds), carried by its state. Whether the near foretelling or the far one causes it: not read.
+  Lasting avoidance: NOT granted (over 12 beats it presses what harmed it in 29-54% of lives).
+  The roadmap's wording "because of that expectation" is therefore not yet earned.
+Final-gate conditions: still none booked (rungs are steps under conditions 1 and 3).
+**Corrections to my own entries:**
+- Rung 6 own-life read: as first registered, b had no "not the nearest thing" clause; I applied it to both a and b in the verdict tables.
+  That is a change of definition (to the harder side); both definitions are not met (b all moments .44-.54; not-nearest .36-.47).
+- rung6_own.py counts touch-moments, not lives (a life that goes about a lot counts many times), and treats any touch of the feeding
+  kind as "fed" (rung7.py asks for a felt gain; at a full store they differ). To be read per life and with both definitions.
+- rung6_own.py does not show STEERING from afar: refusing near things and pressing the fed kind when it turns up (rung 5) would score too.
+- rung7_fore.py: "four misses in a row" is not what it shows - the rows are pooled over the lives that reached that count, the 4th+ row
+  counts a life many times, and NEW may have been found in between; the store printed is the store after the act. What stands: before the
+  changing lives the pooled foretelling for OLD does not fall with the count (+1.0 throughout); after 1,000 updates it does (+.94 / +.61 / +.49).
+- "A miss writes nothing" / "it holds ONE thing" (my picture of 12-14 evening): the first half is well supported, the second is a
+  HYPOTHESIS, already in doubt after T0-7A.
+- NOW.md rung 7 line: true of the files before T0-7A only.
+- torch.randint(64, 128) is beats 64-127.
+**Rung 7 over all lives (`tools/s5_probes/rung7_all.py`, the review's first point: rung7.py's `leaving` needs two touches of OLD and a
+further touch, so a life that revises after ONE miss is dropped).** Every life in which the moment came is counted:
+| being | after ONE touch of OLD since the moment, next is OLD again: changed / control | changed lives: OLD touched twice or more | feeding touches after: changed / control | alive at end: changed / control |
+|---|---|---|---|---|
+| script that revises | .00 / 1.00 | .27 | 4.27 / 5.84 | .83 / 1.00 |
+| 28422 before (5,000) | .83 / .83 | .86 | 0.46 / 3.18 | .18 / .95 |
+| 28422 after T0-7A (6,000) | .74 / .82 | .79 | 0.63 / 3.05 | .25 / .94 |
+| 28423 after T0-7A (5,500) | .76 / .76 | .78 | 0.77 / 2.90 | .30 / .91 |
+No hidden quick revisers: after one miss it goes back to the same kind as often as when nothing changed (+.00 / +.07 / −.00); next NEW
+.06-.09. The verdict of rung 7 stands on the fuller denominator. What it costs is now plain: in the changed lives .18-.30 are alive at
+the end against .91-.95. No life has 24 touches after the moment.
+**Order of work adopted from the review:** (1) T0-7B to its 1,000 on both seeds; no further diet after it whatever it shows; harm is not
+made stronger at the same time. (2) done above. (3) the branch read: one being, one past, ONE outcome made different (goes on feeding /
+gives nothing / harms / not touched, time alone) - then what it foretells for that kind and for the others, its sum for `do` against the
+best other act, and where it heads from out of reach; on the files before 7A, after 7A, after 7B. (4) rung 6: the two far things swap
+colours, everything else equal - does its heading follow the colour. (5) rung 5: the near share and the far share swapped or made common
+one at a time. (6) only if (3) shows no kind-wise rewriting: the keyed memory against the plain cell - and then with reads of the keys
+themselves (S5_AM=3 is not a plain overwrite: M' k = (1 − eta) M k + eta v, like keys bleed, it writes every beat under this beat's key).
+
+### 12-14 (night) - the branch read: same past, ONE outcome different (`tools/s5_probes/rung7_branch.py`, seed 28422)
+
+The same lives four times (same seeds): own untold life to its second feeding touch; then led to that kind (OLD) k times, the touch
+giving by branch: fed again / nothing / harm / no touch (stands before it); then led before one kind and read WITHOUT pressing. The store
+is set equal (.55) as the test begins (without that the branches differ by what they ate: a fuller store foretells less from the same food,
+and the first run - store left as it fell - cannot be read).
+**What it foretells as the felt of `do` before OLD (near), and its own `do` there:**
+| being | k | fed again | gave nothing | harmed | no touch | gave nothing − no touch | same difference before the other two kinds | own `do`: nothing / no touch |
+|---|---|---|---|---|---|---|---|---|
+| before the changing lives (5,000) | 1 | +1.17 | +.85 | +.47 | +.78 | +.07 | −.04 / −.04 | .81 / .83 |
+| | 3 | +.77 | +.58 | +.22 | +.60 | −.02 | −.06 / −.04 | .80 / .84 |
+| after T0-7A (6,000) | 1 | +1.06 | +.55 | +.37 | +.76 | −.21 | −.07 / −.07 | .86 / .90 |
+| | 3 | +.65 | +.24 | +.21 | +.56 | −.32 | +.01 / +.02 | .76 / .91 |
+- **Before:** a touch that gives nothing leaves what it foretells for that kind where time alone leaves it (+.07, −.02): a miss writes
+  nothing - now shown with one past and one differing outcome, not pooled. A feeding touch writes (+.39 over no touch at k = 1). A harming
+  touch writes some (−.31 / −.38 for that kind, −.12 for the others): partly kind-wise, partly a general lowering.
+- **After 1,000 updates of lives that change:** one miss lowers what it foretells for THAT kind by .21, three by .32, and leaves the other
+  kinds where they were (+.01 / +.02 at k = 3). Kind-wise rewriting by a miss exists now, and grows with the count. It reaches the acts a
+  little: `do` before OLD .91 -> .76 after three misses, sum for `do` over the best other +.51 -> +.28.
+- It is too small to turn the choice: after three misses OLD is still foretold +.24 and the others −.45; the act with the highest sum is
+  still `do`. A reviser would be at or under the others after one or two.
+- Harm after T0-7A: no better than a miss (+.37 / +.21) - it has learnt "this kind stopped giving", not yet "this kind hurts".
+By the review's table: the foretelling for the old kind alone falls and the acts begin to follow -> the structure stays; the lives are
+teaching it; what is missing is size. That is what T0-7B (the diet) tests. Not read here: its heading from out of reach (review's 4th read).
+Developer gave: a read. Being got: nothing (read only). The answer to "does one differing outcome change how it sees the same thing next":
+before the changing lives no; after them yes, a little, and for that kind only.
+
+### 12-14 (night) - note from the side session (small-lab benches and the phone being), for judgement only; three points bear on this line
+
+Full text: atanor_os/ideal/SUMMARY_1213.md (side session, local commits). Taken in here as things to CHECK, nothing booked:
+- **Shortcuts in how lives are drawn** (twice in their benches a small regularity broke the test: "A always feeds, B always harms" taught
+  "the other is the opposite"; "one of each first" taught "use memory only once both are met"). Same warning as the outside review's on
+  T0-7A / 7B: in the changing lives it is ALWAYS the feeding kind and the nothing kind that swap, the harming kind never, at most once, in
+  beats 64-127. A being could learn "when the fed one stops, it is the one that gave nothing" or a timetable. The reads without growth
+  that tell these apart (change before beat 64 / after 127; OLD stops and nothing new feeds; OLD goes on and a second kind feeds too; OLD
+  turns to harm) are owed before rung 7 is called anything.
+- **A drive made only of learning progress goes silent** (their phone being stopped acting once it had learnt its acts and never found a
+  new contingency). Bears on rung 6's "no touch" lives and on the closed DV2 read; not re-opened here.
+- **Skill as recall of met things under keys from an eye trained on slowness merges and is not overwritten** (weights are). Bears on wall B
+  and on the keyed-memory candidate; their toy world, not the room.
+Founder's confirmed readings (ideal/, 12-13): memory = store large, activate small; inborn stays human-like; one sovereign self; raise it like a child.
+
+### 12-14 (late) - T0-7B (the diet) at +1,000: NOT MET, lives line closed; where the rewriting stops: the far share; T0-7C registered
+
+**T0-7B (untold lives only, half of them changing), +1,000 from the T0-7A files:**
+| seed | leaving (changed − control), rung7.py, two files | all lives: after ONE miss goes to OLD again, changed / control | from the 5th touch on NEW / OLD | feeding touches after (ceiling 4.27) | alive at end, changed lives | D4 | rung 5 | Carry / Turns |
+|---|---|---|---|---|---|---|---|---|
+| 28422 (7,000) | +.06 / +.11 | .71 / .77 | .39 / .46 | 1.41 | .48 | .56 | +.57 to +.72 | 3.90 / 3.33 |
+| 28423 (6,500) | +.09 / +.11 | .72 / .76 | .45 / .40 | 1.43 | .51 | .57 | +.53 to +.71 | 2.83 / 2.39 |
+Bars (+.50; NEW .50 / OLD .25): NOT MET. Stop line (+.15): under it on both seeds. As agreed with the outside review: no further diet.
+What the diet did give: in changed lives feeding after the moment went .46 -> 1.41 and being alive at the end .18 -> .48-.51. But not by
+leaving what stopped feeding (after one miss it goes back to it .71 against .77 unchanged): it presses the other kinds more in general
+(`do` before a kind that never fed it .11 -> .26; control lives too). A looser hand, not a revision. Old lives fell on the diet as expected
+(28423 under its bars): these two files are not main line; the main-line files stay the T0-7A ones (6,000 / 5,500).
+**Branch read on the diet beings (store made equal, what it foretells for `do` before OLD, gave nothing − no touch):** 28422 −.18 (k = 1),
+−.27 (k = 3); 28423 −.28, −.44. Before the other kinds: +.06 (it rises a little: the right direction). Own `do` before OLD: .82 against .77 - unmoved.
+**Where it stops (branch read with the sum split into its near and far share, k = 3, seed 28422, before OLD):**
+| being | branch | `do`: near / far | its best other act: near / far | `do` minus best other | own `do` |
+|---|---|---|---|---|---|
+| after T0-7A | no touch | +.56 / −.41 | −.04 / −.32 | +.51 | .91 |
+| | gave nothing x 3 | +.24 / −.77 | −.05 / −.76 | +.28 | .76 |
+| after T0-7B | no touch | +.61 / −.18 | −.05 / +.13 | +.35 | .77 |
+| | gave nothing x 3 | +.34 / −.47 | −.06 / −.42 | +.35 | .82 |
+The near share does what a reviser's would: three misses take .27-.32 off `do` on that kind. The far share takes MORE off every other
+act (−.44 / −.55) than off `do` (−.29 / −.36): after the misses it holds that whatever else it does from here is worth less. So the sum
+keeps `do` on top. By the review's table this is the row "the foretelling for the old kind falls, the order of the sums does not".
+**Why the far share says that (reading of the code, to be tested):** it learns the faded sum of what was really felt after each lived
+[state, act] (`--lam 1`), and every growth life is led by its own highest sum (`--asis 1`, no sampled acts since S5-N). What followed
+"anything else" after misses, in its own lives, is what IT did next - going back to the old kind and starving. The worth of leaving is
+never lived, so never learnt: values of its own policy, in a place where its policy is the problem. (The led half of the untold lives
+does go elsewhere, but T0-6C showed what a led life teaches is the worth of acts when led.)
+Sampling its acts instead was tried and dropped (S5-N: at its own precision, sqrt(msq2) = 1.34 against sum gaps of .3-.8, it is close to a random walk).
+
+**T0-7C, registered before running. One change, to what the far share learns from (not to the being's parts, not to the lives):**
+`--lam 0` - the far target becomes what it foretells as its best one beat on (S5-F, an existing switch) instead of the lived sum. Then the
+worth of an act is carried back from the best thing it could do next, not from what it did do next; a kind found to feed gives worth to
+the way there even where it never walked it. Everything else as T0-7A (woven round, half of the untold lives changing).
+From the T0-7A files (28422 at 6,000, 28423 at 5,500), +1,000, read every 500 at the file and 8 updates on.
+- rung 7 as registered (leaving +.50; NEW .50 / OLD .25); read beside: all-lives numbers, the near / far split, own-life a and b;
+- kept: rung 5 .50, D4 .40, Carry 3.0, Turns 2.75; and the asking (S5-W took `--lam 1` for it): own asking in untold Ask lives is read beside;
+- stop rule: leaving under +.15 at +1,000 AND the far split unchanged = closed; then the fork goes to the outside review
+  (choosing by foretelling several beats ahead / a share of spontaneous acts / the keyed memory).
+My guess, written down: the far split changes (the gap between `do` and the rest after misses shrinks), leaving reaches +.1 to +.3; the old lives may wobble.
+
+### 12-14 (late night) - T0-7C (`--lam 0`) at +1,000: NOT MET, closed; world variants; the fast share at read time; the fork
+
+**T0-7C (far target = its best foretelling one beat on; woven round with changing lives; from the T0-7A files):**
+| seed | leaving (changed − control), two files, +500 / +1,000 | from the 5th touch on NEW / OLD | feeding after | D4 | rung 5 | Carry / Turns | own a / b (not nearest) |
+|---|---|---|---|---|---|---|---|
+| 28422 | +.07 / +.07 ; +.04 / +.03 | .35 / .51 | 0.92 | .52 | +.75 to +.80 | 3.65 / 3.28 | .63 / .41 |
+| 28423 | +.04 / −.01 ; +.01 / +.06 | .37 / .48 | 1.25 | .48 | +.74 to +.83 | 4.10 / 3.74 | .59 / .40 |
+Under +.15 on both seeds. The near / far split after three misses (store equal, before OLD): 28422 `do` near +.39 far −.31, best other
+near −.05 far −.17 (no touch: +.78 / +.08 and −.03 / +.41): the far share still takes more off the other acts (−.58) than off `do` (−.39).
+28423: `do` +.45 / −.12, other −.08 / −.00 (no touch +.78 / +.08, −.07 / +.43). Unchanged in kind. Both clauses of the stop rule hold: CLOSED.
+My reading "the far share cannot learn the worth of leaving because it learns only what it lived" is NOT supported: with the target
+taken from its best foretelling instead, nothing moved. My guess (leaving +.1 to +.3) was wrong. Rung 5 is the highest so far on these
+files (+.74 to +.83); own-life a slipped a little (.59-.63).
+**World variants (rung7_all.py, main-line being 28422 at 6,000; after ONE touch of OLD, goes to OLD again, control − changed):**
+as grown (2nd feeding touch) +.07 | at the 1st feeding touch +.13 | at the 4th −.12 | OLD stops and nothing new feeds +.08 | OLD goes on
+and a second kind feeds too +.01 | OLD turns to harm +.18. Nowhere a revision of any size; no sign yet of a learnt timetable or of
+"the one that gave nothing is next" - but with so little revising there is little for a shortcut to show in. To be re-read when rung 7 moves.
+**The fast share switched on at read time (`with_fast.py`; R1 of 12-12, needs no growing):** after one miss goes to OLD again, control −
+changed: 28422 before the changing lives +.08, after T0-7A +.18 (without it +.07), 28423 +.04. It stops pressing OLD sooner (no further
+touch .29 against .11) but does not go to NEW (.07), feeds less after (.48 against .63), and fewer lives reach the moment at all (it eats
+less from the start - the reason it was closed on 12-12). Not an answer as it stands.
+
+**Where rung 7 stands after three tries (two kinds of lives, one change to the far target):**
+- what it foretells for the kind that stopped feeding now falls with each miss, for that kind only (near: −.2 after one, −.3 to −.4 after three);
+- that is about a third of what turning the choice needs (after three misses still +.3 to +.4 for `do` there, −.2 to −.3 for the others);
+- the far share moves against it; changing its target did not help;
+- its acts: after one miss it returns to the same kind as often as if nothing had changed (difference +.01 to +.07; a reviser: +1.0).
+The fork, for the outside review: (a) the SIZE of the within-life rewriting - a keyed memory whose write replaces part of the old value
+at once (with reads of the keys themselves), against the plain cell; (b) the CHOICE - by foretelling several beats ahead instead of a far
+share that sums the past; (c) an inborn share of spontaneous acts, so that what it never does can be lived; (d) the lives - more kinds of change.
+Developer gave: lives that change, a diet of them, another far target. Being got: a kind-wise fall of its near foretelling after misses;
+a looser hand (alive at end in changed lives .18 -> .25-.50). Carried: rungs 4-5 through all of it. Final-gate condition 3 (leaving what stopped paying): not met.
