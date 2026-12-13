@@ -3619,3 +3619,5 @@
 - 2026-12-14 `9d769316` Note: anticipatory-gaze measure cannot pass with a reflex-only eye; choice left to founder
 - 2026-12-14 `5f89b64b` T0-7G not met, closed (road of lives for rung 7 closed): revising bought with holding; rung 7 after eight tries ends at even
 - 2026-12-14 `17a63a34` NOW.md: 12-16
+- 2026-12-14 `6a1e8da0` Order read: it holds mostly how much, about a quarter when (order / amount .22-.25); lives with several changes did not raise it
+- 2026-12-14 `ae1ea9c6` Harm-only read; E0: the same thing is found again from another side with no outcomes (.89 picture, .95 state) - a key that follows the thing is already there

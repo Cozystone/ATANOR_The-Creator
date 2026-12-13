@@ -9969,3 +9969,62 @@ review's choice: a record by thing (keys that follow the thing), with the order 
 Developer gave: three kinds of lives that change, and more of them. Being got: from "a miss writes nothing" to "even after one of each".
 Carried: rungs 4-5 and the old lives on the main-line files (T0-7F ends: D4 .54, rung 5 +.60 to +.71, Carry 4.35-4.64). Final-gate condition 3: not met.
 Main-line file from here: the T0-7F ends (28422 `t7mb`, 28423 `t7nd`), not the T0-7G files.
+
+### 12-16 (morning) - the order read: same outcomes, other order - it holds mostly HOW MUCH, a little WHEN (`tools/s5_probes/rung7_order.py`)
+
+Own untold life to its second feeding touch (OLD); then led to OLD twice more, the same moves; only what the two presses give differs.
+The store is set to .55 before each press and before the test, so a feed is felt as one every time (+2.3) and a miss as a miss (−.06).
+| being | fed, fed | nothing, then fed | fed, then nothing | nothing, nothing | ORDER (2nd col − 3rd) | AMOUNT (1st − 4th) | order as a share of amount |
+|---|---|---|---|---|---|---|---|
+| 28422 main line (T0-7F end) | +1.28 | +.84 | +.64 | +.39 | +.20 | +.89 | .22 |
+| 28423 main line (T0-7F end) | +1.12 | +.72 | +.53 | +.32 | +.19 | +.80 | .24 |
+| 28423 after T0-7G (several changes) | +1.28 | +1.02 | +.85 | +.61 | +.17 | +.67 | .25 |
+(what it foretells as the felt of `do` before OLD)
+- A learner for whom only the latest outcome counts would give "nothing, then fed" = "fed, fed" and "fed, then nothing" = "nothing,
+  nothing": order = amount, share 1. One that only adds up would give the two mixed orders the same: share 0. It is at .22-.25:
+  mostly it adds up; the later outcome counts a little more. This is the "one dial" of the last entry, measured: it is not that it
+  holds nothing of when, but about a quarter.
+- Lives with several changes (T0-7G) did not raise that share (.25 against .24); they lowered the whole scale (amount .80 -> .67) -
+  which is the loss of holding seen there.
+- Its acts do not follow any of it here: own `do` before OLD .80-.86 in every branch - also after two misses in a row, with nothing
+  else known to feed - and let go its first touch is OLD in .54-.77. (Same as the clamp read: with no known alternative, pressing what
+  might still feed costs nothing but the beat.)
+So what rung 7 lacks, in one number: the weight of the latest outcome, .22-.25 where a world that changes for good asks for nearly 1.
+To be put to the outside review with the lab's key work: a record by thing should hold the outcomes in their order, or the last one.
+
+### 12-16 (morning) - two reads without growth: what it knows of harm after harm alone; E0 - the same thing seen again from another side, no outcomes
+
+**`tools/s5_probes/harm_only.py`** (the arm the independent re-read found missing): one led touch of ONE kind, 8 beats, then led before a
+kind and read. Main-line being 28422 (T0-7F end), harm .1 as in every read:
+| touched once | before the touched kind: foretells / own `do` | before a never-touched kind (the two) |
+|---|---|---|
+| the harming kind (felt −1.5) | +.30 / .68 | +1.17 / .78 ; +1.21 / .79 |
+| the kind that gives nothing (felt −.08) | +.24 / .75 | +.53 / .78 ; +.54 / .79 |
+| the feeding kind (felt +3.2) | +1.49 / .98 | −.29 / .39 ; −.27 / .41 |
+After harm alone it foretells .9 less for the harmed kind than for an untouched one - it has taken something from the harm - but still
+a gain (+.30 where the truth is −1.5), and presses it in .68 of lives. A touch that gave nothing lowers that kind by .3 and, oddly, the
+untouched ones too (+.5 against +1.2 after harm): what it foretells for a thing it has not touched depends on what the life has been
+like so far. With the room's own harm (.3) in the read almost every life dies of that one touch (231 of 8,192 reach the read) - the
+reason harm was softened; restoring it is not a road.
+**E0 - `tools/s5_probes/e0_views.py`** (the review's first step for keys that follow the thing; nothing changed, nothing learnt for it):
+the body is led round the three things twice WITHOUT pressing (no outcome is ever felt, nothing is moved); each time a thing is straight
+ahead within reach the beat is kept; the second round comes to each thing from another thing's place. For each second-round view: which
+first-round view is it most like (cosine) - a third by chance.
+| being | picture | picture, life's mean view taken away | state | state, mean away | key drive | key drive, mean away |
+|---|---|---|---|---|---|---|
+| 28422 main line | .89 | .92 | .92 | .95 | - | - |
+| 28423 main line | .89 | .92 | .93 | .95 | - | - |
+| s8c (source) | .89 | .92 | .91 | .94 | - | - |
+| memory 28422 (T0-7D) | .89 | .92 | .93 | .95 | .79 | .83 |
+| memory + S5_AMC 28422 (T0-7E) | .89 | .92 | .92 | .95 | .82 | .82 |
+(likeness to the same thing / to another: picture +.98 / +.95, mean away +.59 / −.39; state +.94 / +.78, mean away +.60 / −.43; key
+drive without the switch +.99 / +.98, mean away +.62 / −.39. 753 of 4,096 lives got all six views.)
+- Before any outcome, at arm's length and from another side, the same thing is found again in nine cases of ten from the bare picture
+  and in .95 from the state. The review's question "can it know a thing again that has neither fed nor harmed it" is answered YES for
+  the eye and the state as they are - at arm's length, for things that differ by colour, in the home room. Not read: from afar, in other
+  rooms, things that differ by more than colour.
+- The memory's key holds it too (.79-.83). What was wrong with the key is only that one common direction swamps the inner product
+  (same +.99, another +.98); with it away the same views are +.62 / −.39.
+So E1 (learning a key that follows the thing) is not what is missing: the thing-following code is already there to be used. What is
+open is E2 and after: a record that USES it - written by thing, holding the later outcome - and a being that draws on that record when
+it chooses. T0-7E showed that keys which part are not by themselves enough to make the cell draw on the record.
