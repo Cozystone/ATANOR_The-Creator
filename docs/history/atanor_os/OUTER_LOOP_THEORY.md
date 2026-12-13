@@ -9624,3 +9624,156 @@ at once (with reads of the keys themselves), against the plain cell; (b) the CHO
 share that sums the past; (c) an inborn share of spontaneous acts, so that what it never does can be lived; (d) the lives - more kinds of change.
 Developer gave: lives that change, a diet of them, another far target. Being got: a kind-wise fall of its near foretelling after misses;
 a looser hand (alive at end in changed lives .18 -> .25-.50). Carried: rungs 4-5 through all of it. Final-gate condition 3 (leaving what stopped paying): not met.
+
+### 12-14 (late night) - rung 6 in its own life, counted BY LIFE (the review's point: the read pooled touch-moments)
+
+Not-nearest moments only; a = after a feeding touch the next touch is the kind that fed, b = the same after a touch that did not feed.
+| being | a: lives with such a moment | a: each life once | a: the life's first such moment | a: pooled (as before) | b: lives with such a moment | b: each life once | b: first | b: pooled |
+|---|---|---|---|---|---|---|---|---|
+| s8c (source) | .49 | .16 | .21 | .22 | .37 | .16 | .14 | .13 |
+| 28422 (main line, 6,000) | .65 | .63 | .71 | .67 | .24 | .55 | .51 | .47 |
+| 28423 (5,500) | .66 | .57 | .66 | .63 | .27 | .45 | .41 | .37 |
+| 28424 (3,500) | .66 | .51 | .60 | .58 | .32 | .46 | .44 | .39 |
+Counting each life once lowers a by .04-.07 (the lives that go about a lot were carrying the pooled figure) and raises b by .07-.08.
+Only a quarter to a third of lives ever have a b-moment. Verdict unchanged: rung 6 in its own life NOT MET on either count (bar .70).
+Still owed for rung 6: steering from out of reach (two far things swap colours, all else equal).
+
+### 12-14 (late night) - T0-7D registered before running (the candidate named on 12-14 night for this case): the keyed memory against the plain cell, on the changing lives
+
+Fork (a): the SIZE of the within-life rewriting. One change, to the being: the small memory that writes under a key (T0-4C, lab wiring
+`S5_AM=3`; 16 values under 32-wide keys, born empty every life, its way into the state starting at zero - the same being until it learns
+to use it; 3,000 more weights). Left out for rung 4 because the plain cell did not need it. Lives and way of growing as T0-7A (woven
+round, half of the untold lives changing, `--lam 1`).
+From the T0-7A files, +1,000: memory on seeds 28422 (6,000) and 28423 (5,500); control = the plain cell grown on the same way from the
+same 28422 file (the comparison T0-7A never had at this update count).
+- rung 7 as registered (leaving +.50; NEW .50 / OLD .25); all-lives read beside;
+- the mechanism read (rung7_branch.py, store equal): what it foretells for OLD after one touch that gave nothing, against no touch -
+  the memory arm falls at least twice as far as the plain control (plain so far −.2), and the other kinds stay;
+- kept: rung 5 .50, D4 .40, Carry 3.0, Turns 2.75;
+- stop rule: at +1,000 leaving under +.15 AND the fall after one miss not larger than the plain control's = closed (the memory as wired
+  does not give the size); then fork (b) or (c) by the outside review's word.
+Owed with it, as the review asked: reads of the keys themselves (same kind met again, other kinds, recall before and after a write,
+what a write does to other keys) - to be written while it grows, read at the end.
+My guess: the fall after one miss about doubles (the delta write is made for this); leaving +.1 to +.25; not a pass.
+(T0-7D, a note before the run: the memory adds weights, so the kept optimiser state of the source does not fit; all three arms therefore
+start a fresh count - updates 0 to 1,000, fresh optimiser, the world's help with asking back at its start value - the plain control too,
+so the arms differ in the memory alone. First start with the kept state failed at load on the two memory arms; nothing was grown.)
+
+### 12-15 - second outside review (fork): its choice (a) with a read first; the read speaks against (a); T0-7D stopped unread
+
+**The review (commit a77f8c6) chose fork (a), the keyed memory - on condition of one read without growth first: make the near
+foretelling RIGHT by hand and see whether it then leaves; if not, do not attach the memory.** Also taken from it:
+- my branch read's "no touch" arm is not a clean control for time: a press moves the thing, standing does not, so the arms differ in
+  walking, sights and elapsed beats as well as in the outcome; the store is made equal only as the test begins; same seeds do not make
+  the lives twins to the end (the placing draws from one shared generator). Wording corrected: "after three misses AND walking to it
+  again, against standing before it unpressed, what it foretells for that kind is .3-.4 lower". Owed: arms with the same moves.
+- at the moment read, the far share is slightly AGAINST `do` (−.01 to −.14); the wrong order comes mostly from the near share
+  (+.29 to +.53 for `do`). My sentence "the far share moves against revising" was about changes, and overstated.
+- `--lam 0` still gives no worth to an act it never took at THAT beat; and the far head reads a detached state (`H.detach()`), so it
+  cannot ask the cell for what it needs. Both stand as open explanations.
+- I had started T0-7D (memory x 2 seeds + plain control) before the review came. Order should have been the read first.
+**The clamp read (`tools/s5_probes/rung7_clamp.py`; diagnosis only).** Changed lives; from the first miss on, whenever OLD is straight
+ahead within reach, its sums are altered before the act: A = the near share of `do` set to what a touch that gives nothing really feels
+like there; B = set to what it foretells on average for `do` before a kind that never fed it; C = the far share made equal over acts;
+D = A and C.
+| being | arm | next touch after the first miss: OLD / NEW / HARM / none | feeding touches after | alive at end |
+|---|---|---|---|---|
+| 28422 main line (6,000) | as it is | .75 / .08 / .07 / .09 | 0.73 | .27 |
+| | A | .62 / .12 / .08 / .19 | 0.68 | .26 |
+| | D | .49 / .13 / .11 / .27 | 0.43 | .19 |
+| 28423 main line (5,500) | as it is | .74 / .10 / .08 / .08 | 0.74 | .29 |
+| | A | .56 / .12 / .10 / .22 | 0.75 | .29 |
+| | D | .51 / .13 / .09 / .27 | 0.58 | .25 |
+| 28422 after the diet (7,000) | as it is | .67 / .15 / .13 / .05 | 1.51 | .50 |
+| | A | .58 / .18 / .16 / .09 | 1.44 | .48 |
+| | D | .57 / .20 / .12 / .11 | 0.91 | .33 |
+(B: −.00 to −.09 on OLD; C alone: nothing. The five runs are not exact twins: 1,243-1,449 changed lives per run, differing by about 1%.)
+- With the near foretelling made exactly right, it goes back to OLD less (−.10 to −.18, under the review's .20 line), does NOT go to NEW
+  (+.03), does NOT feed more (−.07 to +.01); what rises is touching nothing. With the far share flattened as well it refuses more and feeds LESS.
+- By the review's table this is the row "OLD falls, only no-touch rises: it can refuse, it cannot go to the alternative". Fork (a) is not
+  supported: a memory can at best make the near foretelling right, and right is not enough.
+- One reason is in the world: a touch that gives nothing costs nothing beyond the beat (acting costs no more than standing), so a right
+  near foretelling makes `do` there merely EQUAL to every other act. What must turn it is the worth of going elsewhere - and NEW, as far as
+  it knows, is a kind that gave nothing (or was never touched).
+**T0-7D stopped** (all three arms, at about update 300, before any read; files removed). Not a verdict on the memory as a part; the read
+that was to justify it did not.
+**Where this leaves rungs 6 and 7:** the shared trouble is not what it holds about the old thing but GOING TO SOMETHING ELSE - after what
+it knows fails (rung 7), after touching another thing (rung 6 b), and in "touches nothing" lives. Owed reads without growth, in the
+review's order: (3) OLD stops and NEW has already fed it once / twice - does it then leave OLD (a missing alternative, or a latch);
+(4) from out of reach, the two far things swap colours - does its heading follow the colour, after feeding and after a miss.
+
+### 12-15 - read (3): OLD stops, NEW has already fed it - it still goes back to OLD (a latch); T0-7D restarted with this read as its test
+
+`tools/s5_probes/rung7_newfed.py`: own untold life to its second feeding touch; there OLD stops and NEW feeds; its body is led to NEW and
+presses it J times (it feeds; J = 0: led before it and stands), then let go. Its own touches from then on, all lives:
+| being | NEW pressed | 1st own touch: OLD / NEW / HARM / none | 2nd | a life's share on NEW (first four) |
+|---|---|---|---|---|
+| 28422 before the changing lives (5,000) | 0 | .72 / .19 / .07 / .03 | .74 / .10 / .06 / .10 | .13 |
+| | 1 | .74 / .14 / .08 / .05 | .69 / .13 / .06 / .12 | .16 |
+| | 2 | .69 / .13 / .08 / .10 | .57 / .10 / .05 / .28 | .16 |
+| 28422 main line after T0-7A (6,000) | 0 | .64 / .25 / .08 / .03 | .66 / .14 / .07 / .14 | .19 |
+| | 1 | .63 / .23 / .11 / .02 | .55 / .23 / .08 / .14 | .29 |
+| | 2 | .59 / .22 / .11 / .08 | .44 / .18 / .09 / .29 | .27 |
+| 28423 main line (5,500) | 0 | .59 / .27 / .11 / .03 | .65 / .15 / .08 / .12 | .20 |
+| | 1 | .59 / .24 / .12 / .05 | .51 / .22 / .10 / .17 | .29 |
+| | 2 | .55 / .22 / .12 / .11 | .43 / .16 / .09 / .32 | .29 |
+A kind that has just fed it once or twice is NOT taken up: its first own touch is still the old kind in .55-.74 of lives, the new one in
+.13-.24 - no more than when NEW was only stood before (.19-.27; that it stands near NEW when let go is what those figures are).
+(After two feeds the store is full and it touches less: read the first touch.) By the review's row: it keeps choosing OLD though NEW fed
+it twice -> not a missing alternative; what fed it FIRST in a life stays on top. Caveat: NEW's feeds came while led.
+**So the two reads together:** making what it foretells for OLD right does not move it (clamp), and letting NEW feed it does not move it
+(this read). What it holds is written by the first feeder of a life and is not rewritten by a later one - a latch, as every life it
+grew on before T0-7A rewarded (one kind fed, to the end). The changing lives have loosened it a little (share on NEW .16 -> .29).
+**T0-7D restarted, as registered, with one amendment written before the run.** I stopped it on the clamp read, which tested only the
+OLD side (lowering). This read says the missing half is the NEW side: TAKING UP a second feeder - a write, which is what the memory is
+for. So the clamp does not settle it and the registered run stands. Amendment: the mechanism test is now this read - after NEW pressed
+once, first own touch NEW at least .15 over the plain control's (plain: .23) - beside the one registered (fall for OLD after one miss
+twice the control's). Stop rule as registered. My flip (start, stop, start within three hours) is on me: I acted before the review, then
+over-read one diagnostic.
+
+### 12-15 (night) - a fast check in the small lab while T0-7D grows (`tools/bench/reunion_switch.py`; NOT the being; foretelling only, no acts)
+
+Founder: "can it not be checked faster - that one may fail too". Lab: two things of never-seen colours, A feeds (+1), B gives nothing;
+met 8 times in a life, 4-16 beats of other scenes between; in half of the lives, from a meeting drawn from 3..5 on and without a sign,
+A gives nothing and B feeds. Read: what it foretells at a meeting, by how many meetings with that thing since the change.
+First run (5 arms, 3,000 updates) was void and is my mistake: I left out the lab's start-up stage (reunions 1-2 beats apart first) and
+nothing learnt anything, changed lives or not (.50 for both things everywhere). Second run with the stage (first 500 updates):
+| model, seed | at 3,000: A (stopped feeding), 1st / 2nd / 3rd meeting since the change | B (now feeds) | unchanged lives: A / B |
+|---|---|---|---|
+| keyed memory (lab wiring), seed 2 | .55 / .14 / .14 | .46 / .83 / .87 | .79-.85 / .14-.20 |
+| keyed memory, seeds 1 and 3 | .50 / .50 / .50 (never started) | .50 | .50 / .50 |
+| plain cell, seed 1 | .50 / .50 / .50 (never started; as on 12-12, the plain cell does not start in the lab) | .50 | .50 / .50 |
+- Where the memory starts at all (one seed of three, from update 2,500; still rising at 3,000: rewrite .26 -> .41, take-up .27 -> .37),
+  ONE miss takes what it foretells for that thing from .55 to .14 and ONE feeding touch of the other lifts it from .46 to .83, with the
+  unchanged lives kept apart (.8 / .15). The keyed write can rewrite a thing's worth in one meeting; the size is there.
+  (Its 1st meeting with A after the change is already down from .8 to .55: it may have met B feeding first - the swap is a regularity.)
+- It is one seed of three and a lab without acts: it says the part CAN, not that the room's being will, and nothing about going elsewhere.
+**T0-7D in the room at +500 (first read):** leaving (changed − control) memory +.00 / +.05, plain control +.06; after NEW fed it once,
+first own touch NEW: memory .24 / .31, plain .28. No difference yet at 500. Grown on to 1,000 as registered.
+
+### 12-15 (late) - T0-7D at 1,000: NOT MET, closed by its stop rule - and not a test of a KEYED memory: the keys never part the kinds
+
+| arm (woven round with changing lives, fresh count, +1,000) | leaving (changed − control), two files | after NEW fed it once, first own touch NEW | D4 | rung 5 | Carry / Turns | own a / b by life |
+|---|---|---|---|---|---|---|
+| memory, 28422 | +.00 / +.04 | .29 | .46 | - | 4.23 / 4.08 | .51-.61 / .49-.54 |
+| memory, 28423 | +.03 / +.04 | .30 | .53 | +.71 / +.66 | 4.26 / 3.89 | .55-.62 / .50-.53 |
+| plain control, 28422 | +.11 / +.06 | .27 | .46 | +.54 to +.77 | 4.17 / 3.96 | .54-.60 / .49-.51 |
+Registered: leaving +.50 (not met); take-up at least .15 over the control (.02-.03: not met); stop rule (leaving under +.15 and no larger
+effect than the control): CLOSED. My guess (the fall doubles, leaving +.1 to +.25) was wrong.
+**Where it failed (`key_read.py`):** likeness of two keys within a life - the same kind touched twice +1.00 / +.98, two different kinds
++.99 / +.97 (28423 / 28422); the key on meeting a thing against the key written after an earlier touch: same kind +.99 / +.98, another
+kind +.99 / +.98. It writes (strength .42) and the recall has a way in (1.5), but every key is the same key: one slot, not a memory by
+thing. Read on the earlier memory beings too (the ones that had "turned on" for rung 4): same kind +.93 to +.95, other kind +.87 to
++.92; on meeting against written: +.65 to +.89 against +.63 to +.87 - a gap of .02. In no room being so far has the key told the kinds apart.
+So T0-7D says: the memory AS WIRED AND GROWN IN THE ROOM does not give rewriting. It does not say a memory keyed by thing would not.
+The small lab (same day) shows the write can rewrite in one meeting where keys form; the side session's benches (12-13) found what made
+keys follow the THING there: an eye trained only on "what follows is the same thing" - and that keys learnt from pictures follow the place.
+As the review asked: no tuning of key size or write rate. The path is closed here with its place of failure written down: THE KEY.
+
+**Rung 7, state of play after five tries** (lives mixed in, a diet, another far target, the memory, and reads between): not met.
+What is known: (1) before lives that change, a miss writes nothing; (2) after them the plain cell lowers what it foretells for that kind
+alone, by about a third of what is needed, slowly growing with growth; (3) made right by hand, it refuses and does not go elsewhere;
+(4) a second kind that feeds it is not taken up - what fed first stays on top; (5) the room's memory has no keys by thing.
+Open, for the outside review: fork (b) choosing by foretelling some beats ahead; fork (c) an inborn share of spontaneous acts; keys that
+follow the thing (a matter of the eye, not of the memory); or accepting the slow road (2) and growing far longer on lives that change.
+Developer gave: a memory part (did not turn on by thing). Being got: nothing. Carried: rungs 4-5, old lives (4.2 / 4.0). Final-gate condition 3: not met.

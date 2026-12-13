@@ -3588,3 +3588,12 @@
 - 2026-12-13 `19ecf32d` ideal/32: a day with Bori - short story of an everyday ADAM user, with a table of how it differs from cloud LLM agents
 - 2026-12-13 `1831baa8` T0-7C not met, closed; world variants; fast share at read time; rung 7 fork written up
 - 2026-12-13 `d1dbe96c` NOW.md: rung 7 after three tries, the fork
+- 2026-12-13 `73079a79` Rung 6 own-life read counted by life: a .51-.63, b .45-.55; verdict unchanged
+- 2026-12-13 `f48964e1` T0-7D registered: keyed memory against the plain cell on the changing lives
+- 2026-12-13 `b921f664` T0-7D: all arms start a fresh count (optimiser state does not fit the memory)
+- 2026-12-13 `19f1e299` Second review taken in; clamp read: right near foretelling makes it refuse, not go elsewhere - fork (a) not supported; T0-7D stopped unread
+- 2026-12-13 `1063771f` Read 3: NEW fed it once/twice, it still goes back to OLD (first feeder stays on top); T0-7D restarted with this read as its test
+- 2026-12-13 `4c7d30eb` Fast lab check: keyed memory rewrites in one meeting where it starts (1 seed of 3); room T0-7D at +500 no difference yet
+- 2026-12-13 `c88e394f` Camera being on the home camera (eye = canon retina, head = 4 motor ops) that lives in time instead of beats
+- 2026-12-13 `8f33fad5` T0-7D not met, closed: the room's memory has no keys by thing (same kind +.99, other kind +.98); rung 7 after five tries
+- 2026-12-13 `ac84e1cc` NOW.md: 12-15 reads and T0-7D

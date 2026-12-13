@@ -22,7 +22,12 @@ for core in sys.argv[1:]:
     C = torch.zeros(2, 2, 3, device=DEV)                                                   # [after fed / not fed][fed kind nearest: yes / no][next touch: fed kind, another, none]
     D = torch.zeros(2, 2, device=DEV)                                                      # after a feeding touch, the fed kind put far (3 cells or more) / near: [n, next is fed kind]
 
+    PL = torch.zeros(n, 2, 2, device=DEV); F1 = torch.full((n, 2), -1., device=DEV)       # per life, not-nearest moments only: [a / b][moments, next is the fed kind]; the life's FIRST such moment (1 fed kind, 0 not)
     def close(m, hit_fed):
+        idx = m.nonzero()[:, 0]; nn_ = ~nearfed[idx]; ab = (~prevfed[idx]).long(); ok_ = (hit_fed == 0).float()
+        ii, aa, oo = idx[nn_], ab[nn_], ok_[nn_]
+        PL.index_put_((ii, aa, torch.zeros_like(aa)), torch.ones_like(oo), accumulate=True); PL.index_put_((ii, aa, torch.ones_like(aa)), oo, accumulate=True)
+        fresh1 = F1[ii, aa] < 0; F1[ii[fresh1], aa[fresh1]] = oo[fresh1]
         i = (~prevfed[m]).long(); j = (~nearfed[m]).long(); C.index_put_((i, j, hit_fed), torch.ones(int(m.sum()), device=DEV), accumulate=True)
         mf = m & prevfed
         if mf.any():
@@ -51,3 +56,6 @@ for core in sys.argv[1:]:
     print(f"{nm} | own untold life | a  after a FEEDING touch, next own touch is the kind that fed: {sh(C[0].sum(0))} | when that kind is NOT the nearest thing {sh(C[0, 1])} | when it is {sh(C[0, 0])}"
           f" | put 3 cells or more away {float(D[0, 1] / D[0, 0].clamp(min=1)):.2f} ({int(D[0, 0])})", flush=True)
     print(f"{nm} | own untold life | b  after a touch that did NOT feed (a kind fed it earlier), next own touch is the kind that fed: {sh(C[1].sum(0))} | when that kind is NOT the nearest thing {sh(C[1, 1])} | when it is {sh(C[1, 0])}", flush=True)
+    for q, who in enumerate(("a", "b")):
+        has_ = PL[:, q, 0] > 0; per = (PL[:, q, 1] / PL[:, q, 0].clamp(min=1))[has_]
+        print(f"{nm} | own untold life | {who}, not-nearest moments, BY LIFE: lives with such a moment {float(has_.float().mean()):.2f} of all | each life once, its own share {float(per.mean()):.2f} | the life's FIRST such moment {float(F1[has_, q].mean()):.2f} | pooled over moments {float(PL[:, q, 1].sum() / PL[:, q, 0].sum().clamp(min=1)):.2f}", flush=True)
