@@ -9234,3 +9234,197 @@ From the 2,000 file of seed 28422, to 3,000; read at 3,000 and at 3,008 (after t
 If both T0-6B and T0-6C help, the two together are a third run, registered then.
 Caveat written now: rung 6 as probed (led to two touches, then let go) is close to what a led-then-own life looks like; the read that
 counts beside it is its own untold life from the first beat (share of its n-th touch that feeds; a knower: near 1 from the third touch on).
+
+### 12-13 (late night) - T0-6B control (order alone) removes the swing and rung 6 creeps up; T0-6C CUT (rung 6 .06, it stops touching)
+
+**T0-6B control arm (`--weave`, one kind a step, seed 28422, from the 2,000 file):**
+| update | D4 (0/8/24) | Carry / Turns | rung 5 (8 / 24) | rung 6 (8 / 24) | no touch | half a round on: rung 5 | rung 6 | no touch |
+|---|---|---|---|---|---|---|---|---|
+| 2,500 | - .- .51 | - | +.64 / +.66 | .48 / .40 | .22 / .34 | +.64 / +.68 | .50 / .44 | .18 / .27 |
+| 3,000 | .60 .58 .58 | 4.22 / 3.80 | +.73 / +.72 | .54 / .45 | .16 / .26 | +.63 / +.68 | .61 / .55 | .08 / .15 |
+- the swing bar (rung 6 differs by at most .10 between the two places): MET (.02-.04 at 2,500; .07-.10 at 3,000) - by the order alone.
+- rung 5 at least .50 at both places: MET at 2,500 and 3,000. D4 .58, old lives 4.22 / 3.80 (the highest so far).
+- rung 6: under .70; .61 at one place and gap. It rose at every place between 2,500 and 3,000 (+.06, +.05, +.11, +.11) and the lives
+  with no touch fell. Own untold life at 3,000: share of the n-th touch that feeds .33 .47 .61 .69 .73, same kind again after feeding .80.
+  The go-on bar (.60) is met at one of four reads; by my own call (allowed) it goes on to 4,000 - it is the only arm that moves.
+**T0-6C (`--tourknow .67`) at 2,500 - CUT:** rung 6 .06 / .06 and .09 / .08; no touch .83 / .86 (.78 / .80): after the led touches, let
+go, it does not go anywhere. Rung 5 +.70, D4 .53, Carry 3.69, Turns 3.20, its own untold life about as before (.33 .43 .55 .62 .68).
+Read: what the far head learns from a led life is the worth of acts WHEN LED BY THAT LEADER. A leader who knows makes every act in a led
+life look good (whatever the body does next, it ends up fed), so in a state that looks like being led no act stands out. The probe of
+rung 6 begins as a led life. Two lessons: (1) a better leader does not teach it to go - it teaches it that going is taken care of;
+(2) the rung 6 probe measures partly "what it does when the leading stops", which a led life never shows it. My idea was wrong in its
+mechanism; the registered bar says closed.
+Developer gave: an order of lives (weave); a leader who knows (cut). Being got: abilities from different lives no longer undo each other
+within a round; rung 5 at both places. Carried: nothing yet beyond one seed. Final-gate condition moved: none booked.
+
+**Registered next (before running):**
+- T0-6B control goes on, 3,000 -> 4,000, same flags. Rung 6 at least .70 at both places and gaps = met; if the mean of the four reads at
+  4,000 is not at least .05 over the mean at 3,000 (.54) = it has stopped, closed as a road to rung 6 (kept as the order of lives).
+- Same arm on seed 28423 from its 2,000 file, to 3,000: does the swing go and does rung 5 hold at both places on a second seed.
+- The blend arm (four kinds a step) runs to its 2,500 read only; unless it beats the control there, it is cut (four times the cost).
+
+### 12-14 - woven order to 4,000: rungs 4 and 5 hold at every place on two seeds; rung 6 as probed does not rise (road closed); the probe itself is in doubt; own-life read registered
+
+**Woven order (`--weave`), seed 28422, 3,000 -> 4,000:**
+| update | D4 (0/8/24) | Carry / Turns | rung 5 (8 / 24) | rung 6 (8 / 24) | no touch | half a round on: rung 5 | rung 6 | no touch |
+|---|---|---|---|---|---|---|---|---|
+| 3,500 | .60 .59 .59 | - | +.61 / +.64 | .28 / .22 | .44 / .55 | +.67 / +.66 | .49 / .41 | .21 / .32 |
+| 4,000 | .63 .62 .63 | 4.51 / 4.11 | +.69 / +.67 | .32 / .27 | .39 / .48 | +.70 / +.72 | .44 / .38 | .23 / .33 |
+Mean of the four rung 6 reads at 4,000: .35 (3,000: .54). Registered rule: not .05 over -> CLOSED as a road to rung 6. The .61 at 3,008
+was not the start of a rise. Rung 5 is over its bar at every one of the eight reads (+.61 to +.73); D4 .59-.63; old lives the best so far.
+**Woven order, seed 28423, 2,000 -> 3,000:** D4 .60 .59 .59, Carry 4.54, Turns 4.05; rung 5 +.73 / +.70 and half a round on +.61 / +.57
+(2,508: +.61 / +.57 and one read +.56); rung 6 .49 / .41 and .48 / .42.
+**Blend (four kinds a step) at 2,500 - CUT as registered:** rung 6 .43 / .30 and .51 / .42, rung 5 +.69 / +.72: no better than the order alone, four times the cost.
+**So, with the woven order: rungs 4 and 5 are over their bars at both places of the round on two seeds (28422 to 4,000, 28423 to 3,000).**
+Not yet booked: third seed, independent re-read.
+
+**What moves rung 6 as probed is the share of lives that do not touch at all after being let go** (.08 to .55 from file to file; of the
+lives that do touch, the fed kind is first in .52-.66). T0-6C showed the same thing in the extreme (.83 no touch). The probe leads the
+body to two touches and then lets go; in growth a led life is led to its end, so "the leading has stopped" is a moment it never lives.
+Meanwhile its own untold life keeps getting better with the woven order: share of the n-th touch that feeds .33 .47 .62 .72 .77 (3,508;
+at 2,000 it was .33 .45 .55 .61 .66), same kind again after a feeding touch .79-.81.
+The roadmap's rung 6 is "goes to what fed it from afar". Whether it does that in a life of its own has not been read cleanly.
+
+**Own-life read of rung 6, registered before the first run (`tools/s5_probes/rung6_own.py`).** A life with nothing told, its own acts
+from the first beat, free start; a thing is put elsewhere after every touch. Every touch-moment at which a kind has already fed it in
+this life and 30 beats or more are left; its NEXT own touch (none, or death, counts against):
+- a  after a feeding touch, next is the kind that fed - bar .70 on the moments where that kind is NOT the nearest thing;
+- b  after a touch that did not feed (a kind fed it earlier), next is the kind that fed - bar .70 (it has to go back to it).
+Rung 6 in its own life = a and b both. Floors to be read beside: the source s8c and the 2,000 file. Blind: about a third.
+What I know before the read: only the pooled "same kind again after feeding" (.80, nearest and not nearest together). b is unseen.
+The led-then-let-go probe stays in the record as it is (not met); if a and b are met, the two reads are reported side by side and
+booking waits for an independent re-read and the outside review.
+
+### 12-14 - rung 6 in its own life, first read: a just under the bar, b halfway, both rising with growth
+
+| file | a: after feeding, fed kind NOT nearest | a: put 3+ cells away | a: all | b: back after a touch that did not feed, fed kind NOT nearest | b: all |
+|---|---|---|---|---|---|
+| s8c (source) | .22 | .22 | .41 | .13 | .22 |
+| 28422 at 2,000 | .56 | .56 | .66 | .34 | .43 |
+| 28422 at 4,000 / 4,008 (woven) | .69 / .68 | .70 / .69 | .74 / .76 | .48 / .44 | .54 / .52 |
+| 28423 at 3,000 / 3,008 (woven) | .63 / .57 | .63 / .57 | .71 / .69 | .41 / .35 | .48 / .44 |
+Registered bars (.70 on the not-nearest moments): a NOT MET by .01-.02 on seed 28422, b NOT MET. Rung 6 in its own life: not met.
+But unlike the led probe this read moves one way with growth: a .22 -> .56 -> .69, b .13 -> .34 -> .48. In its own life it does go, past
+nearer things and three cells and more away, to what just fed it in about seven moments of ten; going BACK to it after touching something
+else is at about half (a blind toucher: a third; the source: .13).
+The two places of the round differ by .01-.08 here.
+
+**Registered next: the same being grown on with the woven order, nothing changed.** Seed 28422 from 4,000 to 6,000; seed 28423 from
+3,000 to 5,000. Read every 500 at both places. Rung 6 in its own life is met on a seed when a and b (not-nearest moments) are at least
+.70 at both places on the same file, with rung 5 at least .50, D4 at least .40, Carry 3.0, Turns 2.75.
+Stop rule: if b has not risen by .05 over 1,000 updates (mean of the two places), growing on is closed and b needs something else.
+My expectation: a passes within 1,000; b reaches about .55-.60 at 6,000 and does not pass.
+
+### 12-14 (afternoon) - growing on: own-life a sits at the bar, b does not move (seed 28422 stopped by the rule); rungs 4 and 5 at both places on three seeds
+
+Third seed (28424, woven order from its 2,000 file) was started with the other two; not separately registered - same run, same bars.
+| seed, update | D4 (gap 8) | Carry / Turns | rung 5, two places (8 / 24) | own life a, not nearest (two places) | own life b, not nearest (two places) |
+|---|---|---|---|---|---|
+| 28422, 4,000 | .62 | 4.51 / 4.11 | +.69 / +.67 ; +.70 / +.72 | .69 / .68 | .48 / .44 |
+| 28422, 4,500 | .59 | 4.38 / 4.03 | +.75 / +.73 ; +.79 / +.76 | .64 / .71 | .44 / .47 |
+| 28422, 5,000 | .60 | 4.38 / 4.16 | +.76 / +.76 ; +.74 / +.71 | .71 / .67 | .47 / .44 |
+| 28423, 3,000 | .59 | 4.54 / 4.05 | +.73 / +.70 ; +.61 / +.57 | .63 / .57 | .41 / .35 |
+| 28423, 3,500 | .61 | 4.46 / 3.86 | +.73 / +.71 ; +.76 / +.72 | .67 / .65 | .42 / .38 |
+| 28423, 4,000 | .58 | 4.34 / 4.02 | +.73 / +.70 ; +.79 / +.77 | .68 / .72 | .40 / .45 |
+| 28424, 2,500 | .49 | 3.93 / 3.42 | +.66 / +.63 ; +.70 / +.67 | .58 / .54 | .39 / .30 |
+| 28424, 3,000 | .57 | 4.08 / 3.69 | +.67 / +.62 ; +.62 / +.59 | .58 / .59 | .33 / .37 |
+- **Seed 28422, stop rule:** b (mean of the two places) .46 at 4,000, .455 at 5,000 - not risen by .05 -> growing on is CLOSED for b on this
+  seed; run stopped at 5,000. a sits at the bar (.64-.71) and does not clear it at both places. My expectation (a passes, b .55-.60) was too hopeful on both.
+- **Rungs 4 and 5 with the woven order: over their bars at both places of the round on three seeds** (every read in the table: D4 .49-.62,
+  rung 5 +.57 to +.79, old lives over 3.0 / 2.75). Next for these two: independent re-read, then the outside review, before booking.
+- Rung 6 in its own life: NOT MET. It goes to what just fed it past nearer things about seven times in ten; it goes back to it after
+  touching something else less than half the time.
+Developer gave: nothing new (more of the same). Being got: nothing more on rung 6. Carried: rungs 4-5 to a third seed. Final-gate condition moved: none booked.
+
+### 12-14 - rung 7, world first: the read, its ceiling and floor; bars registered before any being is read
+
+`tools/s5_probes/rung7.py`. Its own untold life, own acts, free start. In half of the lives, at the life's second feeding touch (80 beats
+or more left), without a sign: the kind that fed (OLD) gives nothing from now on, the kind that gave nothing (NEW) feeds, the harming kind
+stays. The other half: the same lives, nothing changed (control).
+| | leaving: after the 2nd touch of OLD since the moment, next is not OLD (changed − control) | from the 5th touch on: NEW / OLD | feeding touches after |
+|---|---|---|---|
+| script that revises (goes to the kind whose last touch fed; with none, the kind not touched for longest) | 1.00 − .06 = +.94 | .81 / .09 | 4.27 |
+| script that never revises | .00 − .00 = .00 | .00 / 1.00 | 0.00 |
+The world supports the rung: revising is worth 4.3 feeding touches against 0. (The script's control is not perfect - .06, .76 - because a
+touch of what feeds gives nothing when the store is full: a miss does not always mean the world changed. A being has the same doubt.)
+**Bars, registered now:** rung 7 = leaving (changed − control) at least +.50 AND from the 5th touch on NEW at least .50 with OLD at most .25.
+Floor to be read beside: the source s8c. To be read on the woven-order beings of the three seeds (5,000 / 4,000 / 3,000).
+Guess before the read: leaving +.2 to +.3 (it half stays with what just fed; a miss on it should loosen that), settling on NEW under .40.
+
+### 12-14 - rung 7, first read on the beings: NOT MET, flat (it does not revise at all)
+
+| being | leaving: changed / control (difference) | from the 5th touch on, changed lives: NEW / OLD | feeding touches after: changed / control |
+|---|---|---|---|
+| s8c (source) | .41 / .46 (−.05) | .24 / .54 | 1.08 / 1.54 |
+| 28422 at 5,000 (woven) | .13 / .14 (−.01) | .12 / .82 | 0.46 / 3.18 |
+| 28423 at 4,000 (woven) | .13 / .15 (−.01) | .15 / .79 | 0.58 / 3.21 |
+| 28424 at 3,000 (woven) | .17 / .18 (−.01) | .17 / .75 | 0.70 / 2.99 |
+| script that revises | 1.00 / .06 (+.94) | .81 / .09 | 4.27 / 5.84 |
+Bars (+.50; NEW .50, OLD .25): NOT MET on every seed; the difference is zero. After what fed it stops feeding it goes on touching it
+exactly as if nothing had changed (and holds to it MORE than in the unchanged lives, .75-.82 against .63-.65: with an emptying store it
+goes harder for the one thing it knows). My guess (+.2 to +.3) was wrong: there is no loosening at all.
+Reading: what it holds is "this kind fed me" set by feeding touches; a touch that gives nothing does not unset it. Nothing in the lives it
+grew on asks for that - in every life of its growth the kind that feeds, feeds to the end (and a touch of it at a full store gives
+nothing, so "it gave nothing" has only ever meant "I am full"). Wall B's rule again: it keeps what its world pays for.
+So rung 7 is a question for the LIVES, not the being: lives in which what feeds changes without a sign. The room already has this (og3_room
+`rule` / `flip`). To be registered as T0-7A after rung 6's question is settled; one change (a share of untold lives change once, at a beat
+drawn per life - not at the probe's moment).
+Possibly the same root as rung 6's b (going back after touching something else stays under a half): both ask what a touch that gives
+nothing does to what it holds. Not shown.
+Developer gave: a read. Being got: nothing. Final-gate condition moved: none (condition 3, leaving what stopped paying: measured at zero).
+
+### 12-14 (evening) - independent re-read of rungs 4 and 5: stand on three seeds, with a caveat that changes the wording; growing on closed for rung 6
+
+**Independent re-read (a reviewer who had not seen my reasoning; scripts in the session scratchpad `reread2/`; nothing in the repo touched).**
+Files: woven-order beings of seeds 28422 (5,000 / 5,008), 28423 (4,000 / 4,008), 28424 (3,000 / 3,008); floor s8c.
+- No leak found (colours independent of role; blank screen; arm coin drawn independently; same approach length in every arm; 96-99.5% of
+  lives reach the reunion in every arm, store equal across arms). Three new seed sets agree within ±.02.
+- Re-measured, ranges over new life seeds and gaps: rung 5 +.59 to +.80 (lowest: seed 28424, +.59 to +.67); D4 .51 to .66. Reversed
+  order of the led touches costs .01-.05, never the sign. Every value over its bar.
+- State zeroed at the end of the standing: rung 5 −.02 to +.03, D4 −.03 to +.03. State swapped between lives: −.04 to +.01. The effect
+  is carried by the state. Source s8c: 0. A press-whatever policy: 0 by construction. With no led touch the beings press .80-.97 before
+  any kind: the not-pressing is acquired within the life.
+- Told lives re-read on fresh seeds: Carry 3.80-4.86, Turns 3.32-4.48 (bars 3.0 / 2.75).
+**The caveat (it changes what may be said):** the effect is "the one that fed me against everything else", not knowledge of what harmed it.
+- Touching ONLY the fed kind already gives rung 5 +.60 to +.74 and D4 .50-.60, the harming kind never touched.
+- After a touch of the harming kind ONLY, it still presses it in 85-98% of lives and foretells +.21 to +.83 for it (really −1.46: the
+  wrong sign). Harmed against a never-touched third kind, D4-style: .27-.49 on 28422 / 28423, .07-.08 on 28424.
+- The never-touched third kind is refused almost as much as the harmed one (.22-.38 against .15-.36).
+- Read over 12 beats instead of the one beat, it presses what harmed it in 29-54% of lives; fed minus harmed is then .46-.70 (two files
+  at or under .50).
+- The two "places of the round" are 8 updates apart: one confirmation per seed with a stability check, not two.
+**Flaws of my probes as ranked by the reviewer:** (1) no third-kind arm and no harm-only arm - they cannot tell "knows what harmed it"
+from "knows what fed it and refuses the rest"; (2) rung 5 is read at one beat; (3) always fed-then-harm (harmless as it turned out);
+(4) the standing is empty - holding, not holding under interference; (5) reunion.py's "state alone" read is taken after the cell saw
+the reunion picture. All accepted. Not checked by the reviewer: rung 6, gaps over 24, conditions other than home, growth code and seeds.
+**What may be said now:** rung 4 and rung 5 stand on three growth seeds FOR WHAT FED IT: having been fed by a thing, it foretells and
+acts differently when it meets that thing again, against everything else, through gaps to 24 beats, carried by its state, with the told
+lives intact. For what harmed it: not shown (weak on two seeds, absent on the third). Booking waits for the outside review.
+
+**Growing on, the other two seeds (woven order):**
+| seed, update | D4 | Carry / Turns | rung 5 (two places) | own a, not nearest | own b, not nearest |
+|---|---|---|---|---|---|
+| 28423, 4,500 | .64 | 4.63 / 4.15 | +.76 / +.77 ; +.65 / +.66 | .68 / .66 | .42 / .45 |
+| 28424, 3,500 | .61 | 3.82 / 3.51 | +.68 / +.67 ; +.76 / +.72 | .58 / .60 | .39 / .36 |
+b over the last 500-1,000 updates: 28423 .425 -> .435, 28424 .35 -> .375, 28422 .46 -> .455. Flat on three seeds; a sits at .58-.72.
+Growing on is CLOSED as a road to rung 6; both runs stopped (4,500 / 3,500).
+
+**One picture from the three reads (rung 6 b, rung 7, the re-read):** what it holds is ONE thing - "this kind fed me" - set by feeding
+touches. A harming touch writes almost nothing; a touch that gives nothing unsets nothing. That is enough for rungs 4-5 as probed and for
+going to what just fed it; it is not enough to go back after touching something else, to leave what stopped feeding, or to avoid what harmed.
+The lives never asked for more: what feeds, feeds to the end; harm is mild (.1); a miss has only ever meant a full store.
+
+### 12-14 (evening) - T0-7A registered before running: lives in which what feeds changes
+
+**One change, to the lives (not to the being, not to the way of growing):** in half of the lives with nothing told, once, at a beat drawn
+per life in the room's own window for a change (64-128 of 192), without a sign: the kind that fed gives nothing from now on and the kind
+that gave nothing feeds; the harming kind stays (`--untoldturn .5`; `tools/s8_untold.py` Untold.step). Everything else as the woven-order
+runs. The probe of rung 7 changes the world at the life's second feeding touch, growth at a drawn beat: not the same moment.
+Why: rung 7 measured zero because no life it grew on ever asked for it. The same lives make a touch that gives nothing MEAN something,
+which is what rung 6's b (going back after touching something else) and the missing harm knowledge may also wait for - to be read, not assumed.
+From the woven-order beings: seed 28422 at 5,000 -> 6,000; seed 28423 at 4,500 -> 5,500. Read every 500, at the file and 8 updates on.
+- rung 7: leaving (changed − control) at least +.50 AND from the 5th touch on NEW at least .50 with OLD at most .25 (ceiling +.94, .81 / .09);
+- kept: rung 5 at least .50, D4 at least .40, Carry 3.0, Turns 2.75; own-life a not under .60;
+- read beside (no bar): own-life b; pressing before a harmed thing after harm only (the reviewer's arm, to be added to the probes).
+- stop rule: leaving under +.15 at +1,000 = the lives alone do not give it; then the question goes to the being (what a miss writes).
+My guess: leaving +.3 to +.5 at +1,000 (it is paid 4 feeding touches against 0); a dips, since "stay with what fed" is now sometimes wrong.

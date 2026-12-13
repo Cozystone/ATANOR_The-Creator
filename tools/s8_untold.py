@@ -24,6 +24,13 @@ class Untold(C.Carry):
         img = PN.BG.to(DEV)[None, None, None].expand(self.n, O.H_, O.W_, 3).clone(); img[:, :6] = 0. if DARK else PN.BAN0.to(DEV)                                      # no mark in the middle of the screen: no one is there to ask (every other screen has it). DARK (S8b): the banner itself is dark too - the mark alone is 6 pixels, which the averaged eye hardly senses
         return img.permute(0, 3, 1, 2).contiguous()
 
+    def step(self, a):
+        if hasattr(self, "turn"):                                                        # T0-7A: in the lives marked, at a beat drawn per life and without a sign, the kind that fed gives nothing from now on and the kind that gave nothing feeds (the harming kind stays)
+            m = (self.turn == self.t).nonzero()[:, 0]
+            if len(m):
+                v = self.val[m, :O.K]; fed = v == O.GAIN; nul = v == 0; v = torch.where(fed, torch.zeros_like(v), torch.where(nul, torch.full_like(v, O.GAIN), v)); self.val[m, :O.K] = v
+        return super().step(a)
+
 
 if __name__ == "__main__":
     import tools.s5_room_core as RC, tools.s5_conditions as SC, tools.s5_ceilings as S5

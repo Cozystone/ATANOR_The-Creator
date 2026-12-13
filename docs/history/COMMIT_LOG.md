@@ -3516,3 +3516,26 @@
 - 2026-12-13 `9293ddfd` Rung 6 'fall' was the place in the round (being swings .2 within 16 updates; swing sits in the cell); seed 28424; T0-6B (steps made from four kinds together) registered; --blend / --weave inert
 - 2026-12-13 `f64f0006` Told life against untold life: state holds the same, acts differ (untold: presses with nothing in sight); T0-6C registered (the one who leads knows what the life has shown); --tourknow inert
 - 2026-12-13 `4a8f52f7` NOW.md: 12-13 state (rungs 4-5 over the line on three seeds, swing within the round, rung 6 open, T0-6B / T0-6C running)
+- 2026-12-13 `3de9286c` T0-6B control: order of lives alone removes the swing, rung 5 at both places, rung 6 .54-.61 and rising; T0-6C cut (rung 6 .06, stops touching); continuation and second seed registered
+- 2026-12-13 `2824df35` Split-merge bench B1: memory union keeps both copies' meetings (~82% of reliving), averaging halves both; split-merge design draft
+- 2026-12-13 `ead93c85` Woven order to 4,000: rungs 4-5 at both places on two seeds; rung 6 (led probe) closed as a road; blend cut; own-life read of rung 6 registered
+- 2026-12-13 `dbf7012d` Rung 6 in its own life, first read: a .69 (bar .70), b .48, both rising; growing on registered
+- 2026-12-13 `d111f042` Split-merge bench B2: weight averaging / adding changes lose skills learnt apart; forgetting starts before the merge; reliving with old records keeps the old skill
+- 2026-12-13 `60f19146` Split-merge bench B2b: fly-style random sparse read-out does not keep the old skill nor merge by adding (selection follows the scene, not the thing)
+- 2026-12-13 `e67a45c7` Split-merge bench B2c: skill as recall of similar things merges by store union with no loss when the key separates things; a key learnt on one region does not
+- 2026-12-13 `0c2033f4` Split-merge bench B2d: an eye grown only on 'what follows is the same thing' gives keys with which store union keeps old and both new skills (.90-.95)
+- 2026-12-13 `19e0b32b` SPLIT_MERGE design: what the split-merge benches showed
+- 2026-12-13 `5da6eb64` Phone being v0.2: an Android 4.0 app where a small being lives in an inner world and finds the phone's organs by itself (no storage rights)
+- 2026-12-13 `fed867d0` Phone being v0.3: new acts first, acts while its own foretelling improves, at most one act per 5 s
+- 2026-12-13 `ca670477` Phone being v0.4: lives in a background service, restarts after reboot/update, keyed link on :8080 as our adb stand-in (status, log, sandboxed shell, update); wearing->seeing held back after a PC check
+- 2026-12-13 `4737fa51` phone.py: raw docstring
+- 2026-12-13 `34eaae8e` Growing on: own-life a at the bar, b flat (seed 28422 stopped by rule); rungs 4-5 at both places on three seeds
+- 2026-12-13 `3f9ab22a` Rung 7 world first: read, ceiling (+.94, .81) and floor; bars registered
+- 2026-12-13 `5e46d5d5` Rung 7 first read: not met, flat (leaving -.01 on three seeds; stays with what stopped feeding); a question for the lives
+- 2026-12-13 `f63ab466` atanor_os/ideal: a space for thinking about how a finished ATANOR would behave (speculation, kept apart from results); first three: intruder sense, split selves, wearing organs
+- 2026-12-13 `11316042` ideal/04: JARVIS as a motif for common social competence - a map of what may grow from our bedrocks, not rules; all ideal pieces marked draft
+- 2026-12-13 `8cb94b1d` ideal/01: the founder's human analogy - pain and withdrawal (born), immunity (born + learnt), self-defence and medicine (learnt); only the pain and the lines are set
+- 2026-12-13 `2ae5cd07` ideal/05: raising it like a child - what parenting research says, developer beliefs by upbringing not rules, a self that resists brainwashing (draft)
+- 2026-12-13 `3cd4211e` Independent re-read: rungs 4-5 stand on three seeds for what FED it (not for what harmed it); growing on closed for rung 6 (b flat on three seeds)
+- 2026-12-13 `2578a540` T0-7A registered (lives in which what feeds changes); --untoldturn inert
+- 2026-12-13 `7141de70` NOW.md: 12-14 (rungs 4-5 stand for what fed it; rung 6 own-life read; rung 7 at zero; T0-7A running)
