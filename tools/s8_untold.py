@@ -29,6 +29,11 @@ class Untold(C.Carry):
             m = (self.turn == self.t).nonzero()[:, 0]
             if len(m):
                 v = self.val[m, :O.K]; fed = v == O.GAIN; nul = v == 0; v = torch.where(fed, torch.zeros_like(v), torch.where(nul, torch.full_like(v, O.GAIN), v)); self.val[m, :O.K] = v
+        if hasattr(self, "turns"):                                                       # T0-7G: at each of the beats drawn for this life (up to a few), without a sign, the kind that feeds changes places with one of the other two kinds, drawn by a coin (so what harms may move too)
+            m = (self.turns == self.t).any(1).nonzero()[:, 0]
+            if len(m):
+                v = self.val[m, :O.K]; f = (v == O.GAIN).float().argmax(1); o = (f + 1 + torch.randint(0, O.K - 1, (len(m),), generator=self.g, device=DEV)) % O.K; i = torch.arange(len(m), device=DEV)
+                vf, vo = v[i, f].clone(), v[i, o].clone(); v[i, f] = vo; v[i, o] = vf; self.val[m, :O.K] = v
         return super().step(a)
 
 

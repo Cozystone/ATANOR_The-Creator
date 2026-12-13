@@ -9777,3 +9777,195 @@ alone, by about a third of what is needed, slowly growing with growth; (3) made 
 Open, for the outside review: fork (b) choosing by foretelling some beats ahead; fork (c) an inborn share of spontaneous acts; keys that
 follow the thing (a matter of the eye, not of the memory); or accepting the slow road (2) and growing far longer on lives that change.
 Developer gave: a memory part (did not turn on by thing). Being got: nothing. Carried: rungs 4-5, old lives (4.2 / 4.0). Final-gate condition 3: not met.
+
+### 12-15 (night) - read (4): its heading follows the colour from out of reach - after feeding AND after a miss; why the keys do not part: one common direction
+
+**`tools/s5_probes/colour_swap.py`** - own untold life; after an event, in half of the lives the things OLD and NEW swap colours where
+they stand (both 2 cells or more away); first touch after, by which thing WEARS the old colour.
+| being | event | colours | first touch: wearer of OLD colour / of NEW colour / harming / none | when the OLD-colour wearer is the farther of the two | nearer after 8 beats: to OLD-colour wearer / to NEW-colour wearer |
+|---|---|---|---|---|---|
+| 28422 (6,000) | fed | as they were | .80 / .09 / .09 / .02 | .74 | +.36 / +.21 |
+| | fed | swapped | .77 / .10 / .10 / .03 | .70 | +.40 / +.23 |
+| | miss | as they were | .69 / .08 / .08 / .15 | .61 | +.27 / +.15 |
+| | miss | swapped | .68 / .10 / .07 / .15 | .60 | +.23 / +.18 |
+| 28423 (5,500) | fed | as they were | .76 / .11 / .10 / .03 | .67 | +.36 / +.18 |
+| | fed | swapped | .75 / .12 / .10 / .03 | .64 | +.33 / +.21 |
+| | miss | as they were | .73 / .10 / .08 / .09 | .66 | +.37 / +.23 |
+| | miss | swapped | .70 / .11 / .09 / .10 | .61 | +.38 / +.25 |
+- After feeding: swapped or not, it goes to whatever wears the colour that fed it (.75-.77 against .76-.80), also when that thing is the
+  farther one (.64-.70), and is already nearer to it after 8 beats. Its heading from out of reach FOLLOWS THE COLOUR. Rung 6's steering
+  exists (this is a two-thing read; the registered rung 6 read with three things and "not the nearest" stays as it is, not met).
+- After a miss: it heads for the wearer of the old colour just the same (.68-.70; .60-.61 when farther). The miss does not turn its heading.
+By the review's table: heading changes after feeding, not after a miss -> the passing on of a revision is rung 7's own bottleneck; the
+way from "what I hold" to "where I walk" is not what is broken.
+
+**`tools/s5_probes/key_why.py`** - memory beings; the body led from thing to thing; the drive of the key at every press.
+| being | two keys in a life, as they are: same kind / different | with the common drive taken away: same / different | the common drive, of a drive's length | what the thing gives, read from the key drive (chance .33) |
+|---|---|---|---|---|
+| T0-7D memory 28423 | +1.00 / +.99 | +.31 / +.07 | 1.00 | .42 |
+| T0-7D memory 28422 | +.98 / +.97 | +.50 / +.07 | .99 | .43 |
+| untold-only memory 28423 (12-13) | +.95 / +.89 | +.54 / +.05 | .94 | .41 |
+The kind IS in the key - under one direction common to every press that makes up .94-1.00 of the drive's length. Unit length is taken
+after it, so what tells kinds apart is a hair on a constant: every key calls up, and overwrites, nearly the same record.
+The switch that takes away "what is always there" exists (`S5_AMC`, T0-4G: the key drive minus a slow running mean of itself, no
+gradient). It was closed on the LAB's word (0 of 8 there) and never grown in the room. The room's own read now points at exactly it -
+and the lab has been wrong about the room once already (the plain cell and rung 4).
+
+**T0-7E, registered before running. One change: `S5_AMC=1` on the memory arm of T0-7D.** From the T0-7D memory files (28422 and 28423 at
+their count 1,000), same lives and round, +1,000; control: the same 28422 memory file grown on WITHOUT the switch.
+- first, the mechanism (read at +500 and +1,000): likeness of two keys in a life as they are - same kind minus different kinds at least
+  .30 (now .01); if under .15 at +500 the switch does not part the keys in the room: CUT there;
+- then: after NEW fed it once, first own touch NEW at least .15 over the control; rung 7 as registered (leaving +.50; NEW .50 / OLD .25);
+- kept: rung 5 .50, D4 .40, Carry 3.0, Turns 2.75.
+My guess: the keys part (to about +.5 / +.1); take-up rises a little (+.05 to +.10); not a pass at +1,000.
+
+### 12-16 - third outside review (commit 0fc41ee) taken in; the cross read it asked for: a miss AND a new feeder together move it a great deal - and more with every stage of growth
+
+**From the review:** its choice is keys that follow the thing, proved in the small lab before any room growth; and my read of 12-15
+("a second feeder is not taken up: what fed first stays on top") was too wide - `rung7_newfed.py` never let it MISS on OLD: its evidence
+was OLD fed, OLD fed, NEW fed, and going back to OLD contradicts none of it. Also: J counts presses, not felt feeds (a press at a full
+store feels like nothing); the clamp acts only within reach; T0-7D's registered "fall after one miss against the plain control" was
+never printed (owed); the control pairs only seed 28422; the lab's one success (seed 2) has no plain cell of the same seed beside it (owed);
+`reunion_switch.py` was not in the public tree (the export list lacks tools/bench - owed); a memory being read without S5_AM=3 writes
+under another beat's key - the switches must be kept with the file (owed since 12-13). "Latch" is withdrawn as a finding; it is a hypothesis.
+I had started T0-7E (S5_AMC in the room) before this review came; the review says the mean-removal is for diagnosis only. It is left
+running to its registered +500 gate (do the keys part), which is a read of mechanism, and no further without the reads below.
+**`tools/s5_probes/rung7_cross.py`** - own untold life to its second feeding touch; then the same moves in every branch (led to OLD,
+press; led to NEW, press); only what the presses give differs. Store set equal (.55) before the test. By a coin: led before OLD or NEW
+and read without pressing, or let go.
+| being | branch | before OLD: foretells / own `do` | before NEW: foretells / own `do` | let go, first touch OLD / NEW / none |
+|---|---|---|---|---|
+| 28422 before the changing lives (5,000) | nothing new | +1.40 / .87 | −.62 / .09 | .82 / .07 / .03 |
+| | OLD missed | +1.09 / .86 | −.66 / .09 | .82 / .07 / .05 |
+| | NEW fed (felt +.5: store full) | +1.27 / .86 | −.57 / .11 | .80 / .08 / .04 |
+| | OLD missed, NEW fed | +.50 / .69 | −.47 / .18 | .68 / .14 / .08 |
+| 28422 main line after T0-7A (6,000) | nothing new | +1.29 / .94 | −.48 / .13 | .78 / .09 / .03 |
+| | OLD missed | +.74 / .91 | −.51 / .12 | .73 / .09 / .09 |
+| | NEW fed | +1.18 / .91 | −.38 / .18 | .75 / .12 / .03 |
+| | OLD missed, NEW fed | +.17 / .60 | −.16 / .35 | .52 / .25 / .12 |
+| 28423 main line (5,500) | nothing new | +1.14 / .84 | −.41 / .13 | .74 / .11 / .03 |
+| | OLD missed, NEW fed | +.19 / .53 | −.11 / .29 | .51 / .28 / .12 |
+- The two pieces of evidence do far more together than apart: on the main line a miss alone takes .55 off what it foretells for OLD, a
+  new feeder alone .11, both together 1.12 (and own `do` there .94 -> .60; first touch OLD .78 -> .52, NEW .09 -> .25). One miss may be a
+  full store; a miss while another kind feeds is a changed world - and it treats them so.
+  (Not clean: in "NEW fed" alone the feed felt +.5, in "both" +1.8, because OLD had just filled the store or not.)
+- It is not yet past the crossing: in "both" it still foretells more for OLD than for NEW (−.33 / −.30) and touches OLD first (.52 / .51).
+  By the review's lines (NEW ahead in foretelling; first touch NEW +.20 over "NEW fed" alone): not met (+.14 / +.13).
+**The same read along growth ("both" branch):**
+| being | NEW over OLD in what it foretells | own `do` before OLD / NEW | let go, first touch OLD / NEW |
+|---|---|---|---|
+| 28422 before the changing lives | −.97 | .69 / .18 | .68 / .14 |
+| 28422 after T0-7A (+1,000 woven round with changing lives) | −.33 | .60 / .35 | .52 / .25 |
+| 28422 T0-7D plain control (a further +1,000 of the same) | −.10 | .43 / .33 | .41 / .33 |
+| 28422 after the diet T0-7B (not main line) | −.07 | .57 / .51 | .45 / .38 |
+| 28423 after T0-7A | −.30 | .53 / .29 | .51 / .28 |
+| 28423 after the diet T0-7B (not main line) | +.20 | .40 / .47 | .36 / .49 |
+Every stage of growth on lives that change moves all three columns the same way; on one file (28423 after the diet) it is past the
+crossing: after ONE miss on the old kind and ONE feed from the new one it foretells more for the new, presses it more, and goes to it first.
+The plain cell on the plain road, with the old lives kept (T0-7D control: Carry 4.17, Turns 3.96, rung 5 +.54 to +.77).
+**What this changes:** (1) rung 7 as I registered it - "after two misses on OLD, not OLD again", with NO word about NEW - asks it to
+leave on evidence that in its world is ambiguous (a full store misses too) and for nowhere it knows to be better. The read that fits the
+rung's sentence ("when it no longer feeds, it revises") is this one: both pieces of evidence, then what it foretells and where it goes.
+The old read stays in the record, not met. (2) The review's condition for re-opening the slow road - the same indices improving across
+stages - holds. (3) The memory and the key are not needed for this to move; whether they would make it fast is the review's question (e).
+**Registered, T0-7F (the slow road, re-opened on the review's condition):** the plain cell, woven round, half of the untold lives
+changing - nothing new - grown on from the T0-7D plain control (28422, its count 1,000) and from the 28423 main-line file, +2,000, read
+every 500 with rung7_cross.py beside the standing reads. Rung 7 by this read is met on a seed when, in the "both" branch, it foretells
+more for NEW than for OLD, own `do` before NEW is at least .25 over own `do` before OLD, and let go its first touch is NEW in at least
+.50 of lives with OLD at most .25 - at the file and 8 updates on - with rung 5 .50, D4 .40, Carry 3.0, Turns 2.75 kept. Stop rule: if
+over 1,000 updates "NEW over OLD" does not rise by .10 and first touch NEW by .05, it has stopped: closed.
+Guess: the crossing in foretelling within 1,000 on both seeds; first touch NEW .40-.45 at +2,000; the .50 / .25 line not reached.
+(T0-7E, same hour: its control arm and the 28423 arm were stopped at about update 1,050 to make room for T0-7F; the 28422 arm goes on to
+its +500 gate - do the keys part - and is read there for the mechanism only.)
+
+### 12-16 (night) - T0-7F at +1,000: it has stopped at "even" (not met); given twice, the evidence tips it; T0-7E: the keys part, nothing follows
+
+**T0-7F (plain cell, woven round, changing lives, grown on). The "both" branch of rung7_cross.py (one miss on OLD, one feed from NEW):**
+| seed, update | NEW over OLD in what it foretells (file / 8 on) | own `do` before OLD / NEW | let go, first touch OLD / NEW | rung 7 old read: leaving | D4 | rung 5 | Carry / Turns |
+|---|---|---|---|---|---|---|---|
+| 28422, start (count 1,000) | −.10 | .43 / .33 | .41 / .33 | +.11 / +.06 | .46 | +.54 to +.77 | 4.17 / 3.96 |
+| 28422, +500 | −.08 / +.06 | .49 / .45 ; .44 / .44 | .41 / .35 ; .39 / .37 | +.08 / +.07 | .53 | +.67 to +.71 | 3.84 / 3.53 |
+| 28422, +1,000 | −.09 / −.15 | .56 / .52 ; .61 / .51 | .42 / .38 ; .45 / .35 | +.07 / +.09 | - | - | 4.64 / 4.36 |
+| 28423, start (5,500) | −.30 | .53 / .29 | .51 / .28 | −.03 / −.02 | .53 | +.57 to +.69 | 4.29 / 4.06 |
+| 28423, +500 | −.06 / −.18 | .54 / .44 ; .53 / .41 | .45 / .36 ; .48 / .34 | +.04 / +.04 | .53 | +.43 to +.65 | 4.56 / 4.14 |
+| 28423, +1,000 | −.13 / −.14 | .58 / .46 ; .60 / .48 | .46 / .35 ; .49 / .36 | +.10 / +.09 | - | - | 4.83 / 4.32 |
+- Registered bar (NEW ahead in foretelling; own `do` before NEW .25 over OLD; first touch NEW at least .50 with OLD at most .25): NOT MET.
+- Seed 28422: over 1,000 updates "NEW over OLD" −.10 -> −.12, first touch NEW .33 -> .365: the stop rule holds - STOPPED at +1,000.
+  Seed 28423 came up to the same place (−.30 -> −.135; .28 -> .355) and has stood there since +500; by the letter of the rule it goes on
+  (its last 1,000 are running); I do not expect it to move.
+- So the two seeds meet at one place: after ONE miss on what fed it twice and ONE feed from the other kind, it holds the two about even
+  (what it foretells: +.1 and 0; first touch .45 / .36). My guess (the crossing within 1,000, first touch NEW .40-.45) was half right:
+  it came to the crossing and stayed on it. Old lives the best ever (Carry 4.6-4.8, Turns 4.3-4.4). One read at 28423 +500 had rung 5 at
+  +.43 (24 beats, 8 updates on), under its bar; the others +.51 to +.71.
+**The pair of experiences given twice (`CROSS_K=2`, seed 28422 at +1,000):** before OLD +.08, own `do` .59; before NEW +.16, own `do`
+.62; let go, first touch OLD .37 / NEW .43 (given once: .42 / .38). With more evidence it does tip to the new kind - by little.
+What it does is weigh: OLD fed twice and missed once, NEW missed once (earlier in the life) and fed once - about even, and it is about
+even. In a world that never changed that would be right. In these lives a change is for good, so the latest outcome should count for
+nearly everything; that it has not learnt.
+**T0-7E (S5_AMC on the memory arm, seed 28422, one arm; run on to +1,000 because I was not called back at +500):**
+| update | two keys in a life as they are: same kind / different | the common drive, of a drive's length | after NEW fed it once, first own touch NEW | leaving |
+|---|---|---|---|---|
+| before | +.98 / +.97 | .99 | .29 | +.00 / +.04 |
+| +500 | +.46 / +.20 | .49 | .28 | +.08 / +.07 |
+| +1,000 | +.75 / +.58 | .84 | .28 | +.04 / +.12 |
+The switch does part the keys in the room (gap .26 at +500, over the cut line .15, under the bar .30; .17 at +1,000 as the common drive
+grows back faster than its slow mean follows). Nothing else moves: take-up .28 (plain .27), leaving as the plain cell's. CLOSED, as a
+read of mechanism: keys that part are not, by themselves, what was missing here.
+**Rung 7 after seven tries:** not met by the read registered on 12-14 (leaving +.04 to +.12) nor by the one registered on 12-16
+(first touch after a miss and a new feed: .45 / .36, even). What stands: it does revise - by weighing, slowly, both pieces of evidence
+together - and it stops at even after one of each. What it lacks is to let the LATEST outcome outweigh the earlier ones.
+Developer gave: more of the same lives; a switch on the key. Being got: from −.30 to even on the second seed; nothing from the key.
+Carried: rungs 4-5 and the old lives. Final-gate condition 3: not met.
+
+### 12-16 (night) - the pair given three times; T0-7G registered (lives in which what feeds changes more than once)
+
+`CROSS_K=3`, seed 28422 at +1,000: before OLD +.06, own `do` .58; before NEW +.16, own `do` .62; let go, first touch OLD .33 / NEW .36
+(given once .42 / .38, twice .37 / .43). It does not go on tipping with more of the same evidence: after conflicting outcomes it holds
+BOTH kinds low and about even. So "it weighs counts" (my reading an hour ago) is too simple: what it has learnt is that a kind which has
+both fed and failed is doubtful - old or new alike - not that the later outcome is the one that holds.
+**Why its lives may teach just that.** Half of the untold lives never change; the other half change once. A kind that fed and then
+failed is, in a quarter of what it sees, a full store's miss; and after the one change nothing changes again, so few beats of a life ask
+"which outcome was the LATER one". Lives in which what feeds changes several times make the latest outcome the only thing worth holding.
+**T0-7G, registered before running. One change, to the lives:** every life with nothing told has 0, 1 or 2 changes (drawn evenly), each
+at a beat drawn in 40-159; at a change the feeding kind swaps what it gives with one of the other two kinds, drawn by a coin - so the
+new feeder is not always "the one that gave nothing", what harms may move too, and a kind may come back (`--untoldmany 2`, replacing
+`--untoldturn .5`). The shortcuts named by the review and the side session (always the same pair; never the harming kind; once; a fixed
+window) are thereby taken out of the lives rather than read around. Being and way of growing unchanged (plain cell, woven round).
+From the T0-7F files at +1,000 (28422 count 2,000; 28423 at 6,500), +1,000, read every 500.
+- rung 7 by the read of 12-16 (one miss, one feed; store equal): NEW ahead in what it foretells; own `do` before NEW at least .25 over
+  OLD; let go, first touch NEW at least .50 with OLD at most .25 - at the file and 8 updates on;
+- kept: rung 5 .50, D4 .40, Carry 3.0, Turns 2.75; read beside: own-life a and b (a may fall: "what fed me" is now less sure), the old
+  rung 7 read, the world variants;
+- stop rule: first touch NEW (one of each) not at least .05 over its start at +1,000 (start .365 / .355): closed, and with it the road of lives.
+Guess: first touch NEW rises to about .45, OLD falls to about .35; rung 5 and own-life a fall a little; not a pass at +1,000.
+
+### 12-16 (small hours) - T0-7G at +1,000: NOT MET, closed - and with it the road of lives for rung 7; T0-7F's second seed ended at even
+
+**"Both" branch of rung7_cross.py (one miss on OLD, one feed from NEW; store equal; file / 8 updates on):**
+| run | NEW over OLD in what it foretells | own `do` before OLD / NEW | let go, first touch OLD / NEW / HARM | old read: leaving | D4 | rung 5 (four reads) | own a / b by life | Carry / Turns |
+|---|---|---|---|---|---|---|---|---|
+| T0-7F 28423, +2,000 (same lives, end) | +.01 / −.11 | .50 / .44 ; .65 / .54 | .45 / .35 / .12 ; .50 / .33 / .14 | +.02 / +.05 | .54 | +.60 to +.71 | .48-.52 / .43-.45 | 4.35 / 3.98 |
+| T0-7G 28422, start | −.12 | .56 / .52 | .42 / .38 / .12 | +.07 / +.09 | .53 | +.67 to +.71 | .52-.59 / .48-.51 | 4.64 / 4.36 |
+| T0-7G 28422, +500 | −.06 / −.13 | .54 / .43 ; .51 / .40 | .45 / .34 / .15 ; .47 / .34 / .15 | +.13 / +.07 | .44 | +.59 to +.65 | .58 / .48-.54 | 4.15 / 3.94 |
+| T0-7G 28422, +1,000 | −.07 / −.07 | .63 / .56 ; .74 / .66 | .44 / .34 / .16 ; .43 / .38 / .17 | +.12 / +.10 | .47 | - | .56-.59 / .52 | 4.17 / 3.88 |
+| T0-7G 28423, start | −.13 | .58 / .46 | .46 / .35 / .14 | +.10 / +.09 | .55 | +.53 to +.65 | .57-.59 / .47-.49 | 4.83 / 4.32 |
+| T0-7G 28423, +500 | +.18 / +.26 | .64 / .74 ; .71 / .82 | .37 / .40 / .21 ; .36 / .41 / .21 | +.12 / +.13 | .43 | +.26 to +.39 | .43 / .42-.44 | 4.68 / 4.03 |
+| T0-7G 28423, +1,000 | +.09 / +.11 | .65 / .67 ; .50 / .59 | .38 / .39 / .21 ; .39 / .39 / .20 | +.16 / +.13 | .46 | +.26 to +.57 | .42-.51 / .38-.44 | 4.55 / 3.85 |
+- T0-7F, second seed, to its end: even, as the first. CLOSED on both seeds (more of the same lives does not take it past even).
+- T0-7G bar (NEW ahead; own `do` before NEW .25 over OLD; first touch NEW .50 with OLD .25): NOT MET. Stop rule (first touch NEW at
+  least .05 over its start at +1,000): 28422 .365 -> .36, 28423 .355 -> .39 - not reached on either. CLOSED, and by what I registered
+  the road of LIVES for rung 7 is closed with it.
+- What lives with several changes did do, on seed 28423: NEW ahead in foretelling (+.09 to +.26), own `do` before NEW over OLD at +500,
+  first touch even or NEW by a hair (.39 / .39), the old read's leaving at +.16 on one file (the first time over +.15). And what it cost
+  there: rung 5 under its bar on five of eight reads (+.26 to +.45), own-life a from .58 to .42-.51, first touch of the harming kind .13 -> .21.
+  It bought revising with holding: what it holds of "this fed me" became weaker all round. Seed 28422 hardly moved either way.
+- My guess (NEW .45, OLD .35; rung 5 and a fall a little): the fall was right and larger than "a little"; the gain was half of the guess.
+**Rung 7 after eight tries.** Not met. Three roads of lives (mixed in; a diet; several changes) and growing on all end at the same place:
+after one miss and one new feed it holds the two EVEN (first touch .38-.47 / .34-.40). Lives that ask for more revising make it hold
+less. So in this being "how firmly I hold what fed me" is one dial: turned up, rungs 4-6 and no rung 7; turned down, some rung 7 and
+rung 5 lost. What rung 7 needs is two things at once that this state does not keep apart: WHAT each kind gave, and WHEN (which outcome
+was the later one). That is a statement about what the state holds, and it sends the question back to structure - to the outside
+review's choice: a record by thing (keys that follow the thing), with the order of outcomes kept in it.
+Developer gave: three kinds of lives that change, and more of them. Being got: from "a miss writes nothing" to "even after one of each".
+Carried: rungs 4-5 and the old lives on the main-line files (T0-7F ends: D4 .54, rung 5 +.60 to +.71, Carry 4.35-4.64). Final-gate condition 3: not met.
+Main-line file from here: the T0-7F ends (28422 `t7mb`, 28423 `t7nd`), not the T0-7G files.

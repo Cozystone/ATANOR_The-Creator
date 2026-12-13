@@ -3597,3 +3597,25 @@
 - 2026-12-13 `c88e394f` Camera being on the home camera (eye = canon retina, head = 4 motor ops) that lives in time instead of beats
 - 2026-12-13 `8f33fad5` T0-7D not met, closed: the room's memory has no keys by thing (same kind +.99, other kind +.98); rung 7 after five tries
 - 2026-12-13 `ac84e1cc` NOW.md: 12-15 reads and T0-7D
+- 2026-12-13 `b3f1e20e` Colour swap: heading follows colour after feeding and still after a miss; keys: the kind is under one common direction; T0-7E (S5_AMC in the room) registered
+- 2026-12-13 `126ff1f5` key_why: read the key as an S5_AMC being forms it
+- 2026-12-13 `15057c98` Camera being: newborn eye and head as humans are born with them, one continuing life, and the fixes the founder's tests found
+- 2026-12-13 `5f023c0d` Third review taken in; cross read: a miss and a new feeder together move it far, more with every stage of growth (one file past the crossing); 'latch' withdrawn; T0-7F registered
+- 2026-12-13 `669a620f` T0-7E reduced to one arm for its key gate; T0-7F started
+- 2026-12-14 `f154ba1f` Camera being: long-term memory layer, foresight by recall, split worth logging, save-on-request
+- 2026-12-14 `cab93248` Export: the small lab's reunion benches the ledger cites
+- 2026-12-14 `842079f8` Sim arm being (practice, MuJoCo): SO-101-like arm, mirror, an arm that moves on its own; own viewer on 8792
+- 2026-12-14 `f383bdc2` Transfer test registered: does a body learned on the simple arm carry to the official SO-101?
+- 2026-12-14 `f01fccb6` Arm being with the canon eye used for real: parvo (fovea) foretellers, newborn saccades, fovea-based self measure
+- 2026-12-14 `7e827a92` Transfer test amended before any run: canon-eye mirror test first, then transfer that being to SO-101
+- 2026-12-14 `40c93c31` Mirror measure: the small mirror arm counts at a tenth of the fovea (observer rule, before any mirror sample); run restarted
+- 2026-12-14 `f837c84c` Arm being gets a head it turns itself (pan/tilt neck carrying the eye) in both scenes; VOR with learned gain, eye-head pull, hand regard; 24 landing points
+- 2026-12-14 `51832c0d` Bigger mirror (1.5x) in both scenes; plan: two eyes that learn depth binocularly and keep it with one eye
+- 2026-12-14 `f799101c` Arm being: log act-specificity at the fovea as a second, exploratory reading; stopped bigger-mirror run's registered result kept on record
+- 2026-12-14 `8508c965` T0-7F at +1,000: stopped at even (not met); evidence given twice tips it; T0-7E keys part, nothing follows
+- 2026-12-14 `39944158` Pair given three times: holds both low and even; T0-7G registered (several changes a life, any pair); --untoldmany inert
+- 2026-12-14 `5df155a4` Mirror test result: own arm picked out (1.51, bar 1.25) but mirror arm not (0.83, bar 1.15) with 153 looks; transfer A/B next
+- 2026-12-14 `7ab7e4de` Transfer to SO-101: PARTIAL - own-act foresight carried (early miss 36% lower), own-arm separation not faster; mirror self in neither
+- 2026-12-14 `9d769316` Note: anticipatory-gaze measure cannot pass with a reflex-only eye; choice left to founder
+- 2026-12-14 `5f89b64b` T0-7G not met, closed (road of lives for rung 7 closed): revising bought with holding; rung 7 after eight tries ends at even
+- 2026-12-14 `17a63a34` NOW.md: 12-16
