@@ -3539,3 +3539,5 @@
 - 2026-12-13 `3cd4211e` Independent re-read: rungs 4-5 stand on three seeds for what FED it (not for what harmed it); growing on closed for rung 6 (b flat on three seeds)
 - 2026-12-13 `2578a540` T0-7A registered (lives in which what feeds changes); --untoldturn inert
 - 2026-12-13 `7141de70` NOW.md: 12-14 (rungs 4-5 stand for what fed it; rung 6 own-life read; rung 7 at zero; T0-7A running)
+- 2026-12-13 `1e004cad` T0-7A at +1,000: rung 7 not met (leaving ~0) but foretelling for the old kind now falls with misses; T0-7B (diet) registered
+- 2026-12-13 `b9413acf` NOW.md: T0-7A verdict, foretelling fork, T0-7B running

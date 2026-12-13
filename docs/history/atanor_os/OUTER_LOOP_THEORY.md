@@ -9428,3 +9428,35 @@ From the woven-order beings: seed 28422 at 5,000 -> 6,000; seed 28423 at 4,500 -
 - read beside (no bar): own-life b; pressing before a harmed thing after harm only (the reviewer's arm, to be added to the probes).
 - stop rule: leaving under +.15 at +1,000 = the lives alone do not give it; then the question goes to the being (what a miss writes).
 My guess: leaving +.3 to +.5 at +1,000 (it is paid 4 feeding touches against 0); a dips, since "stay with what fed" is now sometimes wrong.
+
+### 12-14 (night) - T0-7A at +1,000: rung 7 NOT MET, closed by its stop rule as "lives in the round alone"; but the foretelling has begun to move
+
+| seed, update | leaving (changed − control), two files | from the 5th touch on NEW / OLD | D4 | rung 5 | Carry / Turns | own a / b (not nearest) |
+|---|---|---|---|---|---|---|
+| 28422, 5,500 | −.00 / +.00 | .33 / .56 ; .26 / .65 | .55 | +.62 ; +.68 | 4.86 / 4.55 | .67 / .45 |
+| 28422, 6,000 | +.02 / +.06 | .29 / .61 ; .31 / .59 | .53 | +.70 ; +.61 | 4.38 / 4.17 | .67 / .47 |
+| 28423, 5,000 | −.04 / −.00 | .25 / .64 ; .33 / .53 | .47 | +.52 ; +.59 | 4.83 / 4.33 | .63 / .44 |
+| 28423, 5,500 | −.03 / −.02 | .26 / .63 ; .22 / .70 | .53 | - | 4.29 / 4.06 | .63 / .37 |
+Stop rule (leaving under +.15 at +1,000): CLOSED - a quarter of the lives changing, within the round, does not give rung 7 in 1,000
+updates. Kept: rungs 4-5 and the old lives (D4 and rung 5 a little lower on 28423: .47-.53, +.52-.59). b did not move (my hope that the
+same lives would lift it: not so). My guess (+.3 to +.5) was wrong again.
+**The fork (rung7_fore.py, seed 28422): what it FORETELLS for a `do` on OLD at its 1st / 2nd / 3rd / 4th+ touch after the change**
+| being | 1st | 2nd | 3rd | 4th+ | really felt | for NEW after its 1st / 2nd / 3rd feeding touch there |
+|---|---|---|---|---|---|---|
+| before these lives (5,000) | +1.02 | +1.01 | +1.03 | +1.07 | −.05 to −.09 | +.17 / +.41 / +.30 (felt +2.6, +1.9, +1.2) |
+| after 1,000 updates with them (6,000) | +.94 | +.61 | +.49 | +.51 | same | +.21 / +.59 / +.44 |
+- Before: a miss writes NOTHING. Four misses in a row and it foretells the same +1.0. What it holds is written by the first feeding
+  touches of a life and then stays: a latch, not a tally. A second kind that feeds it later is hardly taken up either (+.4 against +2
+  for the first kind after one touch).
+- After 1,000 updates of lives that change: the foretelling for OLD now falls with the misses (to half), and rises a little faster for
+  NEW. The state has begun to learn to rewrite; the acts have not followed yet.
+So it is neither "knows and does not act" nor "cannot": it is learning it, slowly, from one life in four.
+
+**T0-7B, registered (my own call past the stop rule: the foretelling moved, and rung 4 came the same way - a diet first, the round after):**
+the same lives as a DIET - lives with nothing told only, half of them changing (`--jobs untold --untoldturn .5`), 1,000 updates, from the
+6,000 file of seed 28422 and the 5,500 file of 28423. The old lives will fall on a diet (as in T0-4H); bringing them back is the next step
+(woven round with changing lives), as T0-4J was for rung 4.
+- rung 7 bars as registered (leaving +.50; NEW .50 / OLD .25);
+- if leaving is under +.15 even on the diet: the plain cell does not rewrite what it holds from these lives -> the question goes to the
+  being; first candidate is the memory that writes under a key (T0-4C, lab wiring S5_AM=3: a new value under the same key replaces the old),
+  which was left out for rung 4 because the plain cell did not need it.
