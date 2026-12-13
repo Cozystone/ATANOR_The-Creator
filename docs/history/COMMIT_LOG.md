@@ -3629,3 +3629,8 @@
 - 2026-12-14 `2b136ed8` Evidence for the two priced parts looked up; T0-7H registered (growth with the fast share on lives that change)
 - 2026-12-14 `8faa8a73` T0-7H not met for rung 7, closed; with the fast share rung 5 +.75 to +.82 and old lives the best so far; rung 7 after nine tries
 - 2026-12-14 `ba47c7f6` Correction: the ledger headings dated 12-15 to 12-17 are all 2026-12-14 (my miscount)
+- 2026-12-14 `346098e4` Infant evidence on seeking (not at birth); rung 8 read registered (rungs 4-5 in the two held conditions)
+- 2026-12-14 `71c7f5ff` Rung 8 read not readable as registered (the led probes' leader fails off a 30-degree turn); own-life read carries to the between condition, not beyond
+- 2026-12-14 `cd7b7d7a` Expectation may pull the eye (EXPECT=1): intended act's foreseen change draws a newborn saccade; anticipatory-gaze test registered before running
+- 2026-12-14 `ddf1efd6` Rung 8 read: rungs 4-5 hold in both held conditions (3 of 3, 2 of 3) - met as registered for what rungs 4-5 are; not booked
+- 2026-12-14 `e54f8519` NOW.md: rung 8 read, T0-7H, the two priced parts

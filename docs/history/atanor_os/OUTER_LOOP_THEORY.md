@@ -10188,3 +10188,75 @@ through. I counted a new day at each long stretch of work without looking. Every
 was done between the evening of 12-13 and the morning of 12-14 (git commit times are right). The headings are left as written so that
 references in commit messages and in the public repo still find them; read them as "12-14, in the order written". The probe files'
 docstrings carry the same wrong dates.
+
+### 12-14 (morning) - evidence on "seeking" in infants (a fuller search); rung 8 read registered for what rungs 4-5 are
+
+**Infants and a thing that stops working (two wider searches; abstracts and summaries, not full texts):**
+- 2-month-olds whose arm-pull stops bringing its effect pull MORE and show anger (violation of expectancy and frustration in early
+  infancy; the mobile work: kicking rises right after the mobile is disconnected). The young infant's first answer to a miss is more of
+  the same act - what this being does (own `do` .80-.86 after two misses in a row).
+- 8-12 months: the A-not-B error - they go back to where it was found before, though they saw it moved. This being's "goes back to OLD".
+- About 12 months: confronted with their own failure they vary what they try; 15 months (unstressed): they leave the action that stopped
+  working and explore another; 16 months: they turn to other objects when the cause seems to lie outside them.
+So in humans leaving-and-seeking is not there at birth; it comes in over the first year and a half. By the founder's rule it is not to
+be built in. The being stands where an infant of under a year stands, and rung 7 is a rung an infant climbs later - by growing.
+My advice to the founder is therefore unchanged and now has its ground: do not build doubt in.
+**Rung 8, a read registered before running (no growth).** The roadmap's rung 8: "learns in the same way with colours, places and
+layouts never seen". Colours are new in every life already. Never seen in growth: the two held conditions of tools/s5_conditions.py -
+HELD_between (room 8, view 1.15, turn 37, drain .007) and HELD_beyond (room 13, view .6, turn 60, drain .009).
+Read: rungs 4 and 5 as they are booked (for what fed it) in both held conditions, on the main-line files of three seeds (28422 `t7mb`,
+28423 `t7nd`, 28424 `t6hc`), by `in_cond.py` over reunion.py and rung56.py.
+- rung 8, for what rungs 4-5 are: D4 at least .40 and rung 5 at least .50 (both gaps) in BOTH held conditions on at least two of three
+  seeds; reported beside: the home figures of the same files, own-life rung 6 a and b in the held conditions (no bar).
+- it says nothing about rungs 6-7 in new conditions, which do not stand at home either.
+Guess: HELD_between holds (D4 about .5, rung 5 about +.6); HELD_beyond (a room twice the area, a narrow eye, a turn of 60) loses a good
+part - rung 5 perhaps +.4.
+
+### 12-14 (morning) - rung 8 read: NOT READABLE as registered (the leader of the led probes fails where the turn is not 30 degrees); what its own life shows there
+
+| condition | lives that reach the reunion (of 8,192) | D4, gap 8 / 24 (28422, 28423, 28424) | rung 5, gap 8 / 24 |
+|---|---|---|---|
+| home | about 8,100 | .53-.55 | +.60 to +.71 |
+| HELD_between (room 8, view 1.15, turn 37, drain .007) | 369 / 383 | .54 / .48 ; .56 / .47 ; .59 / .53 | +.42 / +.56 ; +.73 / +.61 ; +.58 / +.69 |
+| HELD_beyond (room 13, view .6, turn 60, drain .009) | 6 to 10 | (no read) | (no read) |
+The led probes walk the body with a script made for a turn of 30 degrees; with 37 it brings the body before a thing in 4.5% of lives,
+with 60 in a tenth of a percent. The figures of HELD_between are from that 4.5% - the lives in which things happened to line up - and
+are not a read of the being in that condition; HELD_beyond has no read at all. So rung 8, as I registered it an hour ago, cannot be
+judged. My fault: I registered a read without first checking that it could be made there (ceiling and readability first - the rule
+of this ledger). Owed: a leader that turns by the room's own turn, then the read again.
+**What needs no leader (own untold life, `rung6_own.py`, by life; a / b not-nearest):**
+| being | home | HELD_between | HELD_beyond |
+|---|---|---|---|
+| 28422 main line | .52-.59 / .48-.51 | .57 / .52 | .24 / .12 |
+| 28423 main line | .48-.52 / .43-.45 | .46 / .40 | .26 / .11 |
+In the condition between those it grew in, its own life goes as at home; in the one beyond (a room of twice the area, a narrow eye, a
+turn twice as large, a faster drain) it falls to a blind toucher's level or under, and few lives have such a moment at all (.23 against .65).
+Nothing booked.
+
+### 12-14 (morning) - rung 8 read, made readable: rungs 4-5 hold in both held conditions - MET as registered, for what rungs 4-5 are; not booked
+
+The leader of the led probes now turns by the room's own turn (`S5.TOL`, default half of 30 degrees as before; `in_cond.py` sets half
+of that room's turn). Nothing else changed; the registered read, three seeds' main-line files:
+| condition | lives reaching the reunion, gap 8 / 24 (of 8,192) | seed | D4, 8 / 24 | rung 5, 8 / 24 |
+|---|---|---|---|---|
+| home (for comparison) | about 8,100 | all | .53-.55 | +.60 to +.71 |
+| HELD_between (room 8, view 1.15, turn 37, drain .007) | 8,170 / 7,850 | 28422 | .53 / .51 | +.53 / +.56 |
+| | | 28423 | .53 / .51 | +.69 / +.64 |
+| | | 28424 | .59 / .56 | +.65 / +.67 |
+| HELD_beyond (room 13, view .6, turn 60, drain .009) | 1,957 / 624 | 28422 | .47 / .45 | +.61 / +.51 |
+| | | 28423 | .47 / .47 | +.57 / +.43 |
+| | | 28424 | .48 / .46 | +.55 / +.53 |
+Registered: D4 at least .40 and rung 5 at least .50 at both gaps, in BOTH held conditions, on at least two of three seeds.
+HELD_between: 3 of 3. HELD_beyond: 2 of 3 (28423 misses rung 5 at gap 24 with +.43). -> MET as registered.
+My guess (beyond loses a good part, rung 5 about +.4) was too low: it is +.43 to +.61.
+**Caveats, before anyone books it:**
+- it is rung 8 only for what stands below it: "what fed it against the rest", at arm's length, led there. Rungs 6-7 do not stand at
+  home, and in HELD_beyond its own life falls to .24 / .12 (a / b): it does not FIND things in that room; led before them, it knows them.
+- HELD_beyond is read on the lives that get through two led touches in a room of twice the area with a faster drain: 24% at gap 8,
+  8% at gap 24. The rest died or ran out of beats on the way. Those who arrive may not be like those who do not.
+- "never-seen colours" was true of every life already; "layouts" here means room size, view, turn and drain - not new kinds of things
+  or walls of another sort.
+- the edit of the leader is to be checked against the golden reads (same default value, so no number should move); an independent
+  re-read is owed before booking, as for every pass.
+Developer gave: a leader that turns as the room turns (a probe fix). Being got: nothing - it had this. Carried: rungs 4-5 to two rooms
+it never grew in. Final-gate condition moved: none booked.

@@ -31,6 +31,9 @@ def due_of(R):
     return R.due() if hasattr(R, "due") else (R.val[:, :O.K] == O.GAIN).float().argmax(1)
 
 
+TOL = math.radians(15)                                                                # how far off its heading the leader lets the goal be before it turns: half of a 30-degree turn (in_cond.py sets half of that room's own turn)
+
+
 def seek(R, tgt, st):
     """Reads world state. `do` if the ray straight ahead meets the target within reach. Else: steps from every free cell to a free
     cell beside the target (things and walls block; flood over the 9 x 9 map); standing beside it, turn to its centre; otherwise
@@ -54,7 +57,7 @@ def seek(R, tgt, st):
     diff = (torch.atan2(d[:, 1], d[:, 0]) - R.head + math.pi) % (2 * math.pi) - math.pi
     k, dist = R.cast(R.head[:, None], step=.02, far=2.0); k, dist = k[:, 0].long(), dist[:, 0]
     hit = (k == O.THING0 + tgt) & (dist <= G.REACH)
-    a = torch.where(diff > math.radians(15), 3, torch.where(diff < -math.radians(15), 2, 1))
+    a = torch.where(diff > TOL, 3, torch.where(diff < -TOL, 2, 1))
     if "pos" in st:
         stuck = (st["a"] == 1) & ((R.pos - st["pos"]).abs().sum(1) < .02) & (st["det"] == 0)
         st["det"] = torch.where(stuck, torch.full_like(st["det"], 2), st["det"])
