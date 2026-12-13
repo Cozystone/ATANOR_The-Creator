@@ -10260,3 +10260,60 @@ My guess (beyond loses a good part, rung 5 about +.4) was too low: it is +.43 to
   re-read is owed before booking, as for every pass.
 Developer gave: a leader that turns as the room turns (a probe fix). Being got: nothing - it had this. Carried: rungs 4-5 to two rooms
 it never grew in. Final-gate condition moved: none booked.
+
+### 2026-12-14 07:40 - fourth outside review (commit b07d7f1) taken in; rung 6 taken apart: it is lost at things it ALREADY KNOWS do not feed
+
+**From the review (adopted):** stop new growth for rung 7; set rung 6 up first; finish rung 8's independent re-read (running); R1 kept as
+a side line, not main line; "keys that follow the thing" lowered in priority (E0 showed the code is there). Corrections it asked for:
+- **The order share was misread by me.** With w1, w2 the weights of the earlier and the later outcome, my index R = (MF − FM) / (FF − MM)
+  is (w2 − w1) / (w1 + w2); the later outcome's share of the weight is (1 + R) / 2 = .61 to .625, not "a quarter". Right wording: it
+  tells the order of outcomes and answers the later one more; one later outcome does not replace what came before. The sentence "the
+  weight of the latest outcome is .22-.25 where the world asks for nearly 1" is withdrawn (and price_record.py showed that trusting the
+  latest outcome alone is not right in this world anyway).
+- "Rung 7 failed nine times" lumps three abilities: REVISING what it foretells for a known thing (partly there), EXPLORING when that
+  failed (weak), SWITCHING to what the new evidence says (weak). To be read apart from here on.
+- "It stands where an infant of under a year stands" is a likeness, not a finding; that a behaviour appears at 12-16 months does not
+  show it has no inborn ground. The decision not to build doubt in stands - on the code: the hand-made doubt already holds "a miss on A
+  is a reason to check B and C", which is what the being should learn; and in with_record.py the miss is computed against a foretelling
+  that already has the doubt in it, so doubt can feed itself (a contrast is owed: the miss against the sense foretelling alone).
+- R1: the probes that print "what it foretells" call net.fore() and leave the fast correction out, while its acts use it. For R1 beings
+  D4 and "NEW over OLD foretold" are the SLOW foretelling only. Owed: one read point in the core that hands out slow, fast, far and sum
+  as the act was chosen; then the 2 x 2 (grown with / without x read with / without). T0-7H is not the same experiment as the
+  hand record (state-and-act key against a perfect key by thing) and is not to be booked as its failure.
+- colour_swap.py swaps the colours inside act(), one beat after the picture for that act was made; and its "nearer after 8 beats"
+  drops the lives that touched sooner. To be fixed and re-read; the first-touch figures stand.
+- Rung 8: the registered bar is met; D4 there was registered at .40, not the .50 of rung 4's letter - it is a transfer bar of its own.
+  Wording if the re-read holds: "rungs 4-5, conditional transfer" - led to the reunion, 24% / 8% arriving in HELD_beyond.
+- NOW.md carries withdrawn readings beside their withdrawals; "the road of lives is closed" is to read "the three kinds of change
+  tried, and growing on, are closed". To be rewritten as four lists (stands / conditional / not met / not read).
+**`tools/s5_probes/rung6_path.py`** (the review's first read for rung 6; own untold life, a life's first moment of each sort, the fed
+kind not the nearest):
+| being | sort | next touch is F | = F comes into its eye | x reaches F, if seen | x touches F, if reached | another thing within reach / pressed if so | ended by touching another |
+|---|---|---|---|---|---|---|---|
+| 28422 main line | a (after a feed) | .64 | .87 | .74 | .99 | .51 / .64 | .33 |
+| | b (after a touch that did not feed) | .49 | .77 | .65 | .98 | .58 / .76 | .44 |
+| 28423 main line | a | .59 | .85 | .69 | .99 | .52 / .61 | .32 |
+| | b | .41 | .72 | .58 | .98 | .60 / .74 | .45 |
+| 28422 with R1 (T0-7H) | a / b | .63 / .55 | .83 / .84 | .76 / .73 | .99 / .91 | .46 / .73 ; .56 / .55 | .34 / .30 |
+| 28422 before the changing lives | a / b | .67 / .50 | .86 / .77 | .79 / .66 | .99 / .99 | .49 / .60 ; .58 / .73 | .29 / .42 |
+| s8c (source) | a / b | .20 / .16 | .77 / .65 | .27 / .25 | .99 / .98 | .71 / .97 ; .70 / .97 | .69 / .68 |
+- Once F is straight ahead within reach it presses it: .98-.99. That step is not the trouble. F comes into its eye in .72-.87.
+- The loss is between: in half of the lives another thing comes within reach on the way, and it PRESSES it in .55-.79 of those - and
+  that ends the walk (a thing is put elsewhere when touched; the read asks that the next touch be F).
+- **Which things? (the same read, split):** a kind it has ALREADY touched in this life: within reach in .18-.20 (a) and .48-.50 (b) of
+  lives, pressed in .57-.63 (a) and .76 (b); a kind never touched: within reach .33-.37 / .14-.15, pressed .60-.61 / .45-.52.
+  It presses again what it has itself found not to feed - in b, the very kind it touched a moment ago - three times in four.
+- With the far share made equal over acts whenever a thing is within reach (a diagnosis): pressed .42-.52 instead of .61-.64 on a,
+  no better on b, and one seed stops touching (.34): the near share itself does not say "no" firmly to those things.
+- Growth did teach some of it: the source pressed whatever came within reach (.97); the grown beings .55-.79.
+**So rung 6 fails at what the independent re-read of rungs 4-5 named:** it knows what fed it; it does not know what did NOT - not
+firmly, and not for longer than a beat. (Led rung 5 reads one beat: `do` before a harmed thing .2-.3. Walking past it takes several.)
+And the world does not ask it to: a press of a thing that gives nothing costs the beat and nothing else; of the harming kind .1 (softened
+on 12-10 from the room's own .3, at which the first such touch kills most lives). A walker that presses whatever it passes on its way
+to what feeds loses almost nothing in this world (scripts: refusing known bad ones .95 alive, going only to what fed .95).
+The read of rung 6 asks for more than the world pays for. Two honest ways on, for the founder and the review:
+  (1) the WORLD prices a wrong press (a harm between .1 and .3 that hurts without killing; or a press that costs effort) - a change of
+      world, registered, then growth; S5-AA (every act costs double) is closed and is not this;
+  (2) the READ of rung 6 counts "reaches what fed it" and reports the presses on the way beside it - a change of what the rung means.
+I do not choose between them here.
+Developer gave: a read. Being got: nothing. Final-gate condition moved: none.

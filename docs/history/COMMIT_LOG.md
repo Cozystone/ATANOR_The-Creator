@@ -3634,3 +3634,4 @@
 - 2026-12-14 `cd7b7d7a` Expectation may pull the eye (EXPECT=1): intended act's foreseen change draws a newborn saccade; anticipatory-gaze test registered before running
 - 2026-12-14 `ddf1efd6` Rung 8 read: rungs 4-5 hold in both held conditions (3 of 3, 2 of 3) - met as registered for what rungs 4-5 are; not booked
 - 2026-12-14 `e54f8519` NOW.md: rung 8 read, T0-7H, the two priced parts
+- 2026-12-14 `5d73dc92` Fourth review taken in (order share corrected to .61-.625); rung 6 taken apart: lost at things it already knows do not feed (pressed again .57-.76), which the world does not price
