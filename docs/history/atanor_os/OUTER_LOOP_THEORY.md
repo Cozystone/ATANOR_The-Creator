@@ -8700,3 +8700,537 @@ session's bench) and the real room (192 beats); what does not work in the lab is
 pass is never booked as the being's. Resting until rung 5 stands in the room: the eye, further needs, sound, chains
 of generations, size, longer growth, more than one new learning rule at a time. Every failed run must name the rung
 it failed at.
+
+### The straight line, rungs 4-10 (Astra's roadmap of 12-12 night, taken as the working order) and T0-4A run
+
+Kept in the T file by reference; its bars are proposals registered here before any run of that rung:
+4 expects differently on meeting again - D4 = (foretold | fed before - foretold | harmed before) / (really felt |
+fed - really | harmed) >= .50 at 16 and 32 beats, with the link shuffled |D4| <= .10 / 5 chooses by it - touch rate
+fed minus harmed >= .50, and swapping the near part's `do` between the two cases halves it / 6 from afar - first
+touch is the one that fed, >= .70 of ALL lives, also with the two places swapped / 7 revises - after the first
+plain disconfirmation the next choice is right >= .70, while a copy with the link kept still goes to the old one
+>= .70 / 8 new colours, distances, layouts - .80 of the above-chance skill kept / 9 another's event - first touch
+of A after the other was fed by A minus after it was harmed by A >= .40, link cut <= .10, the other gone, places
+changed (the colour-on-the-body device replaced before this rung) / 10 handing on - one handing-on first, then
+five: .80 of the first generation's edge kept. Rungs 4-5-6 are first READ on one and the same being, not built one
+by one. Before the line: every read builds its world through RC.make(); S5_FIX4=1 on every new run; reads of
+"since" stop at the next touch; paired worlds for counterfactual reads; env and arguments saved with each result.
+A table of old skills (Carry, Turns, needed and needless asking) is read at every checkpoint from rung 4 on.
+Budget as proposed: 44-76 lab runs, 18-33 room runs, 10-19 working days; first fork within two.
+
+**T0-4A (tools/s5_probes/reunion.py; no growth; being s8c; 8,192 lives each, world through RC.make):** the body is
+led to touch what feeds, then what harms (the same order of felt in every life), stands 0 / 8 / 24 beats, is led
+back to one of the two (half and half); colours new per life.
+| stood | reunion after | met what FED it: foretold / really | met what HARMED it: foretold / really | **D4** |
+|---|---|---|---|---|
+| 0 | 15 beats | +.21 / +3.09 | +.17 / -1.53 | **+.01** |
+| 8 | 23 | +.23 / +3.38 | +.20 / -1.61 | **+.01** |
+| 24 | 39 | +.26 / +3.90 | +.21 / -1.69 | **+.01** |
+Its sum for `do` against its best other act is the same too (+.34 / +.31 ... +.43 / +.40). Fresh held-out reads of
+"this is the one that fed me" at that beat (chance .50): the picture alone .50-.52; its state, linear .58-.62;
+**its state, small nonlinear .79-.81**; state + picture nonlinear .77-.80; a product of state and picture .74-.76.
+**Verdict on rung 4: NOT standing (D4 .01, bar .50), and the failure is placed:** the relation "this is the one" IS
+in its state - four lives in five by a small nonlinear read, nothing of it in the picture - and its own foretelling
+does not draw on it. Not recording, not keeping, not a missing comparison device as such (the product read is no
+better than a plain nonlinear one). By the roadmap's fork: "readable, yet the foretelling does not use it" -> first
+the plain GRU on a reunion lab (running at the side session), where meeting again is frequent enough to pay; an
+added memory only if the plain cell fails there. A reading to check next: in the room's growth a reunion with a
+known outcome is rare (two or three touches in an untold life, untold lives a fifth of the mix), so the head had
+little to learn it from.
+
+### T0-4B registered (12-12 night): rung 4 with the cell as it is - lives in which meeting again is frequent
+
+**One change, to the lives only (no structure):** in half of the untold lives the body is led from thing to thing
+(`--tour .5 --err .67`: after each touch the next kind is drawn, any of the three alike), its acts there never a
+target; the being foretells the next senses as always, so every `do` before a thing it has touched before is a beat
+where what it kept would improve its foretelling of the felt. Everything else as s8c was grown; source s8c
+(28413), seed 28421; S5_FIX4=1 (own asking = own first press; no turning on the screen).
+**World first:** a toured life holds 6.7 touches, 4.3 of them of a kind touched before in that life (1.6 feeding,
+1.3 harmful); a self-led untold life of this being holds about 2.6 touches. Ceiling of D4 is 1 by construction
+(the outcome of a kind does not change within a life). Readable: "this is the one that fed me" is read from the
+state at .80 before any growth (T0-4A). What it does to the other lives: touring is in untold lives only; half of
+them stay its own.
+**Bars (reunion.py, body led, 8,192 lives):** D4 >= .50 at the reunions after standing 8 and 24 beats, at 1,000
+updates; read at 500 as well. Old skills at each read: Carry and Turns due per life not below .90 of the source's
+(4.2 / 3.7); asking told apart is read and reported (it was already gone in s8c - not a bar here).
+**What a failure means:** D4 < .20 at 1,000 with reunions this frequent = the plain cell under next-sense
+prediction does not come to use what it keeps, in the room; then the lab's result decides the one structure
+(a memory whose recall enters the cell). D4 between = one continuation to 2,000. A pass on a led body is rung 4
+only; rung 5 and 6 are then read on the same being by its own acts.
+
+**Lab, first reunion bench (side session, BENCH_1212.md section 8; one reunion with the same thing in half the
+lives, 6,000 updates, three seeds; "knowing it again" = what it foretells for the same thing minus what it lends to
+a NEW thing):** plain GRU .50 - .50 = **.00** (it holds the last outcome for 128 beats and pins it on whatever
+comes - the room's "+.3 for every kind"); the present fast share .08-.14; **a differentiable associative memory
+(key 32, value 16, learnt rate, recall as an input to the cell) .83 - .22 = .60**, even over the seeds, the same at
+1 and at 128 beats; with the past wiped all are .00. Not yet comparable with the room's D4 (there a life holds both
+a fed and a harmed thing): the reunion-rich bench (six reunions a life) is running - plain cell standing there =
+dilution was the cause; not standing = structure.
+
+**T0-4B at 500 (12-13, 00:22): D4 = +.01 / +.01 / +.01 (stood 0 / 8 / 24) - not moved at all** with 4.3 reunions a
+toured life; "this is the one" still read from its state at .82; Carry 4.02, Turns 3.99 (kept); its own untold
+life worse (alive .06, it touches less - it has been shown wandering from kind to kind). My mistake: the run
+script's second part ended at once (resumed with the target 500 instead of the running total 1,000), so the lines
+printed as the second part are the 500 being again; the run to 1,000 was started afresh and its read is the verdict.
+**Lineage B (seed 28501, from nothing by the one-pass procedure, 3,000 + 6,000 updates): did not live.** It stayed
+at start level 2 from update 750 to 6,000; told Carry due .23 a life, alive 0. One of one new roots has failed so
+far; by the founder's word the procedure is not changed on one death - seeds C (28502) and D (28503) follow when a
+slot is free, and only if none of the three lives is one step of the procedure changed.
+
+### T0-4C registered (12-13): rung 4 with one structure added - a small associative memory within a life
+
+Started beside T0-4B's last 500 updates rather than after them, because T0-4B had not moved at 500 and the lab's
+first bench put the plain cell at .00 and this memory at .60; if T0-4B passes at 1,000 this run is stopped and the
+part is not used.
+**The one change (S5_AM=1), everything else as T0-4B (toured half of untold lives, source s8c, FIX4):** a memory
+born empty in every life (16 x 32). Key k = normalise(Wk [senses, state]) - what is before it now; recall M k is
+added to the state through a map that starts at zero, before the cell; then, with the key of the beat BEFORE,
+M <- M + s(eta) (Wv [senses, state] - M k') k'^T - what this beat brought goes under what was before it when the
+act was chosen (in the room the outcome of a touch arrives one beat after the thing was seen, and the thing is gone
+by then; this is the one difference from the lab's wiring, where key and outcome shared a beat). Nothing is added
+to any act's score; no kind, colour or outcome is named. 31,617 weights added (387,880 -> 419,497, +8%; counted, not estimated - the first figure written here was wrong; if it stands, the same is to be tried within the old size by narrowing the key's reading). The gradient
+reaches Wr at once and Wk, Wv once Wr has moved (checked on one life before growth). Inborn standing: fast
+association of what is sensed with what follows is strong in newborns; this arithmetic is an engineering stand-in,
+booked as such.
+**Bars (as T0-4B):** D4 >= .50 at the reunions after standing 8 and 24 beats at 1,000 updates (seed 28422), read
+at 500 too; Carry and Turns not below .90 of the source's. **Controls read at a pass:** the memory wiped at the
+reunion beat must bring D4 back under .10; the link shuffled (the script's reunion made with a kind it has not
+touched) must not show the difference. **Failure means:** D4 < .20 at 1,000 - read where it stops (is the key
+alike for the same thing seen again: cosine same kind against other kind; is the recall different; does the state
+after recall differ) before anything else is changed; between .20 and .50 - one continuation to 2,000.
+
+**Lab, reunion-rich bench (side session, BENCH_1212.md 8a; A feeds / B harms, new colours per life, six reunions a
+life, 4-32 beats apart, 4,000 updates, three seeds):** plain GRU D4 = .000 on all three seeds through all of growth
+- twelve times the reunions change nothing: **structure, not dilution**. The associative memory: D4 .94 / .94 /
+**.00** by seed - where it stands it stands at the first reunion (.93) and by 1,000 updates (.84-.88); one seed
+never turns it on (a starting problem, not yet read). So T0-4B is expected not to stand (its own read at 1,000
+decides), and T0-4C carries the same seed risk: a second seed (28423) is started when a slot frees, and the lab is
+asked which wiring turns on in eight seeds of eight (the room's wiring among them).
+
+**T0-4B at 1,000: NOT MET (D4 = +.01 / +.01 / +.01; bar .50, fail line .20).** With 4.3 reunions in half of the
+untold lives for 1,000 updates the plain cell foretells the same for what fed it and what harmed it (+.43 / +.39
+after standing 8; really +3.38 / -1.61); "this is the one" is still in its state (.75, from .80). Carry 4.24,
+Turns 3.69 kept; its own untold life: 4.3 touches, alive .24, same kind again after a feeding touch .34 (chance).
+With the lab's two benches this closes "the plain cell under next-sense prediction comes to use what it keeps":
+it does not, rare or frequent. Rung failed at: kept, linked, NOT carried into foretelling. T0-4C (the memory)
+is the line; a second seed (28423) starts now.
+
+**T0-4C at 500, two seeds: D4 = .00 / .00 (seed 28422, 28423).** Read where it stops (tools/s5_probes/key_read.py):
+the keys do not part the kinds - two touches of the same kind in a life are alike at +.72 (seed 1) / +.43 (seed 2),
+two different kinds at +.66 / +.34; it writes (strength .40 / .38) and the recall's way into the state has grown
+(.59 / .55), so it recalls something general, not "this thing". Seed 1 also lost old skill (Carry 3.77 -> 3.04,
+under the .90 line) and was cut at 500; seed 2 (Carry 3.71) runs on to its registered read at 1,000. The lab meets
+it: this wiring turned on in 0 of 8 seeds there, the lab's own (recall as an input to the cell) in 6 of 8 - with
+the caveat that the lab's timing (thing and outcome in one beat) is not the room's; the split under the room's
+timing is being run there.
+**T0-4D registered (one difference from T0-4C): the recall enters the cell as 16 more senses (S5_AM=2; weights
+from them zero at birth - the same being in all three modes, checked on 512 lives), not added to the state.**
+Why this one: what is added to the state passes straight on through the cell's own carrying-over and stays in
+every later beat; what enters as a sense is taken or left by the cell beat by beat. Writing stays under the key of
+the beat before. Same lives, source, seed 28422, bars and controls as T0-4C; 421,497 weights with the unused way
+through the state left out of the count is to be reported at a pass. Failure reading as T0-4C (keys first).
+
+**The lab's timing is the room's** (side session: the thing and the touch at beat t, the felt at t+1 with the
+picture empty), so its 0 of 8 for the room's first wiring is a fair result, and its own wiring - recall as an input
+to the cell, written under the key of THIS beat (the key holds the thing through the state) - stood in 6 of 8.
+The lab is filling the two missing corners (input + key of the beat before = T0-4D; state + this beat's key).
+**T0-4E registered (the lab's own wiring in the room, S5_AM=3): recall as 16 senses of the cell, written under the
+key of this beat.** The arm most likely to stand is run now beside T0-4D rather than after it (decisive arm first);
+same lives, source, seed 28422, bars and controls. T0-4D and T0-4E differ in one thing (which beat's key is
+written under), T0-4C and T0-4D in one thing (where the recall enters).
+
+**Lab, the two-by-two (BENCH_1212.md 8c; eight seeds each, the room's timing):**
+| recall enters | written under | turned on (D4 > .5) |
+|---|---|---|
+| the cell, as an input | this beat's key | **6 / 8** |
+| the cell, as an input | the key of the beat before (= T0-4D) | 0 / 8 |
+| the state | this beat's key | 2 / 8 |
+| the state | the key of the beat before (= T0-4C) | 0 / 8 |
+The main fault was mine: writing under the key of the beat before. My reasoning ("at the beat the outcome arrives
+the thing is no longer in the picture, so the key must be the earlier one") was wrong - this beat's key holds the
+thing through the state and holds the felt as well. Adding the recall to the state is the second fault (6 -> 2).
+Dead seeds: keys that do not part the same thing from another; writing strength alive.
+**T0-4C (seed 2) and T0-4D are CUT** (both write under the earlier key; the lab gives them 0 of 16) - T0-4C: not
+met at 500 on two seeds, closed; T0-4D: closed unread. **T0-4E is the line**, and because one seed in four does
+not turn on in the lab, it is run on three seeds at once (28422 running, 28423, 28424): a seed counts as turned on
+at D4 >= .50; the report gives how many of three.
+
+**T0-4E so far: 0 of 3 seeds turned on** - seed 28422 at 1,000: D4 .00, keys all alike (same kind +.98, other kind
++.96; the key on meeting a thing against the key written after an earlier touch +.98 / +.97), writing .41, the
+recall's way in grown to 1.40, Carry 4.97 / Turns 4.40 (up); seeds 28423 and 28424 at 500: D4 .01 / .01 (their
+1,000 reads follow). To weigh: toured lives are a tenth of the room's updates, so 1,000 updates here are about 100
+of the lab's, where turning on took 750-1,250.
+**T0-4F registered - a read of DOSE, not a being to keep:** the same wiring (S5_AM=3) and source, grown on untold
+lives ONLY (`--jobs untold`, half of them toured) for 1,000 updates, seed 28422: five times the reunion lives per
+update. Question: does the room's wiring turn on at all when it lives as much reunion as the lab gave? D4 >= .50
+at 1,000 = it does, and the way on is then a matter of mix and of the starting problem; D4 < .20 with keys alike =
+the room differs from the lab in something else (to be read: what the key is made of). Old skills are read and are
+expected to slide (they are not lived in this run); a being from this run is not carried forward.
+
+**T0-4E seed 28423 at 1,000: D4 .01 - not turned on, but its keys have begun to part** (the same kind touched twice
++.52, two kinds +.29; the key on meeting a thing against the key written after an earlier touch: same kind +.42,
+another +.33; seed 28422's were +.98 / +.96, dead). Carry 4.55, Turns 4.22. By the bar it is under .20, where no
+continuation was registered; it is continued to 2,000 all the same, on the founder's standing word ("where you
+honestly think a little more will do it"), because parting keys are what a seed about to turn on looks like in the
+lab and the room has given it a tenth of the lab's reunion lives. Said beforehand: if D4 is still under .20 at
+2,000 with the keys no further apart, this seed counts as not turned on and is not continued again.
+
+**T0-4E at 1,000, three seeds: 0 of 3 turned on (D4 .00 / .01 / .00; bar .50) - NOT MET as registered.** Seeds
+28422 and 28424: keys all alike (+.98 / +.96 and +.97 / +.95) - dead in the lab's sense. Seed 28423: keys parting
+(+.52 / +.29), continued to 2,000 (above). Old skills kept or up in all three (Carry 4.4-5.0, Turns 4.0-4.4).
+Rung failed at: the key does not tell things apart, so nothing specific is recalled. Open arms: the continuation
+of 28423; the dose read T0-4F; the lab's "key minus what is always there" on eight seeds.
+
+**Lab (8d): "the key minus what is always there" - 0 of 8, and it kills the six that turned on without it** (also
+with the value treated alike). My reason for it (states at a touch part once their mean is taken out) did not carry
+to keys: the side session's reading is that what the keys share at the start is what gets the recall used at all -
+alike keys return "the last thing", a use grows along that path, and the keys part afterwards. NOT put into the
+room; the switch S5_AMC stays off and is closed as a candidate. (It was held back until the lab had spoken - the
+day's lesson from T0-4C.) Asked of the lab next: an easy stage first (reunion one or two beats later, then the
+usual gaps), what tells a seed that will turn on from one that will not in its first 200 updates, and whether a
+dead seed turns on late if left to grow.
+
+**Lab (8e), the starting problem:** an easy stage first does not help (6 of 8, the same two dead); a dead seed left
+to 6,000 updates stays dead (D4 .000 throughout) and the same seed repeats exactly; an early mark exists - how
+alike the recall at a reunion is to the value last written: falling in the six that turn on (.14-.34 at 200),
+rising again in the two that die (.74-.76). Reading: a dead seed settles into using the recall as "the last
+outcome, whatever the thing" - the plain cell's own way - and nothing then pays for parting things.
+**T0-4F (dose read) at 500: D4 = +.34 / +.33 / +.33 (stood 0 / 8 / 24) - THE FIRST MOVEMENT ON RUNG 4 IN THE ROOM.**
+Grown on untold lives only (half toured) for 500 updates from s8c with the lab's wiring, seed 28422 - the very
+seed whose keys were all alike after 1,000 updates of the usual mix. So in the room too the wiring turns on when it
+lives enough reunion, and "dead" in the mixed run was at least partly dose. Carry fell to .17 (those lives were not
+lived - as said beforehand). Its 1,000 read follows.
+
+**T0-4E seed 28423, continued to 2,000: not turned on - closed by the rule said beforehand.** D4 .02 / .01 at 1,500
+and 2,000; its keys, which had been parting at 1,000 (+.52 / +.29), came together again (+.96 / +.94, then
++.98 / +.96). The sign I continued it on did not hold. T0-4E in the usual mix of lives: 0 of 3, final.
+
+### T0-4F at 1,000 (12-13, 04:10): rung 4 at the bar, and the first signs of rungs 5 and 6 - one seed, a being that has lost its old lives
+
+Grown on untold lives only (half toured) for 1,000 updates from s8c, the lab's wiring (S5_AM=3), seed 28422.
+| stood | met what FED it: foretold / really | met what HARMED it: foretold / really | D4 | `do` minus its best other act: fed / harmed |
+|---|---|---|---|---|
+| 0 | +1.90 / +3.09 | -.41 / -1.53 | **+.50** | +.66 / -.30 |
+| 8 | +2.05 / +3.38 | -.36 / -1.61 | **+.48** | +.70 / -.27 |
+| 24 | +2.40 / +3.90 | -.33 / -1.69 | **+.49** | +.88 / -.24 |
+By the letter of the bar (>= .50 at 8 and 24) it is a hair under; it is not booked as met. Its sum for `do` has
+the right sign both ways (rung 5's first sign: it would press before what fed it and not before what harmed it).
+**By its own acts in untold lives (8,192 lives; the source s8c beside it):** share of its n-th touch that feeds
+.34 .48 .59 .66 .69 (s8c .35 .34 .34 .37 .39), and within the lives that reach five touches .51 .67 .72 .70 .69 -
+rising in the cohort too (s8c's fell); after a feeding touch the same kind again **.76** (s8c about .40), after a
+touch that did not feed .37; feeding touches a life over ALL lives **2.94** (1.44); alive at end **.50** (.23).
+Things are put elsewhere after every touch, so going back to the kind that fed it is going to it from afar.
+**Control - the memory emptied at every beat (S5_AMWIPE=1, the same being): D4 .22 / .20 / .21; same kind again
+after a feeding touch .60; feeding touches a life 1.92; alive .36.** The registered control asked for D4 under .10
+with the memory wiped: NOT met. So about half of what it now does is carried by the memory and half is NOT - the
+cell itself has come to use what it keeps. That opens the question the registration did not foresee: would the
+plain cell do this alone on these lives? T0-4B (plain cell) was grown on the usual mix, where reunion lives are a
+tenth; the lab's plain cell stayed at .000 on reunion-rich lives.
+**Cost, as said beforehand:** Carry .23, Turns .16 (source 3.77 / 3.45) - it lived nothing but untold lives.
+Its keys: the same kind touched twice +.93, two kinds +.87 (a small parting); writing .60; the recall's way in 2.83.
+**Registered now, three arms on the three slots:**
+- **T0-4H (control that decides what the structure is for):** the PLAIN cell (no memory), untold lives only, the
+  same seed and length. D4 at 1,000 against T0-4F's .49 and the wiped .21.
+- **T0-4F on two more seeds (28423, 28424):** how many of three turn on (D4 >= .40 counts as on for this count,
+  since the bar itself is being met only at the edge; reported with the numbers).
+- afterwards, one at a time: the being that stands best is grown on with the usual mix (old lives back) - does
+  rung 4 stay while Carry and Turns return?
+
+### T0-4H read (12-13): the PLAIN cell does it too on these lives - the structure is not what turned rung 4 on
+
+The plain cell (no memory), untold lives only (half toured), seed 28422, from s8c:
+| | D4 at 0 / 8 / 24 | `do` minus best other: fed / harmed (gap 8) | same kind again after feeding | feeding touches a life | alive |
+|---|---|---|---|---|---|
+| plain cell, 500 | .28 / .27 / .26 | +1.00 / +.20 | .57 | 2.04 | .36 |
+| **plain cell, 1,000** | **.44 / .43 / .43** | +.99 / -.18 | **.69** | **2.44** | **.40** |
+| with memory (T0-4F), 1,000 | .50 / .48 / .49 | +.70 / -.27 | .76 | 2.94 | .50 |
+| T0-4F with its memory emptied | .22 / .20 / .21 | | .60 | 1.92 | .36 |
+| source s8c | .01 | | about .40 | 1.44 | .23 |
+Its n-th touch feeds .33 .43 .56 .60 .64. "This is the one that fed me" read from its state .90-.92 (picture alone .50).
+**Verdict:** what turned rung 4 on in the room is the DIET (lives where it meets again what it touched, and nothing
+else), not the added memory. The memory's share is at most +.05 of D4 on one seed each - not shown. This corrects
+two things I wrote: (1) "the plain cell cannot (lab .000)" does not carry to the room; (2) T0-4B's miss (plain
+cell, usual mix, D4 .01) was dilution - the very reading I had set aside after the lab. By the rule of minimum
+size the plain cell is now the first candidate; the memory stays an arm, not booked in the ledger of parts.
+Memory seeds 28423 / 28424 at 500: D4 .32 / .25 (28422 had .33) - their 1,000 reads follow.
+
+**Registered now - T0-4I: old lives back.** The being that has rung 4 is grown on with the usual mix (Carry 3,
+Turns 3, Untold 2, Ask 2 of ten; half of the untold lives toured, as T0-4B), 1,000 updates, reads at 500 and 1,000.
+- arm P: the plain cell, from core_t4jb_128_28422 (tag t4m, seed 28422) - starts now on the free slot.
+- arm M: the memory being, from core_t4ib_128_28422 (tag t4n, S5_AM=3) - when a slot frees.
+- **Rung 4 stays** = D4 >= .40 at gaps 8 and 24 at 1,000. **Old lives return** = Carry due >= 3.0 and Turns due
+  >= 2.75 a life at 1,000 (source 3.77 / 3.45). Both = the being on which rungs 5 and 6 are then read formally.
+- If the old lives are rising but short at 1,000: one continuation to 2,000, no more.
+- If D4 is under .20 at 500: the usual share of untold lives (a fifth, a tenth with reunion) does not hold what
+  the pure diet built; the one next change is the share of such lives (one switch), nothing else.
+
+### T0-4F on three seeds (12-13): 3 of 3 turn on with untold lives only
+
+| seed | D4 at 0 / 8 / 24 (1,000) | same kind again after feeding | n-th touch feeds, 1..5 | feeding touches a life | alive |
+|---|---|---|---|---|---|
+| 28422 | .50 / .48 / .49 | .76 | .34 .48 .59 .66 .69 | 2.94 | .50 |
+| 28423 | **.53 / .51 / .50** | .74 | .33 .50 .62 .69 .72 | 2.36 | .43 |
+| 28424 | **.56 / .54 / .54** | .67 | .33 .45 .53 .60 .61 | 2.81 | .47 |
+`do` minus best other has the right sign both ways on all three. Two of three meet the bar's letter (>= .50 at 8
+and 24), the third is .48 / .49. 28423 is the seed that stayed dead to 2,000 in the usual mix. These beings have
+lost the old lives (Carry .07-.23), so rung 4 is NOT booked: the registered T0-4I decides.
+Plain cell so far one seed (.43). **Registered:** the plain cell on seeds 28423 and 28424, same run (tags t4o,
+t4p), one at a time as slots free - so that "does the memory add anything" is read on three seeds each
+(memory mean .51; a difference under the spread between seeds is not a difference).
+
+### T0-4I arm P read (12-13): old lives come back at once and past the source; rung 4 halves, then climbs - NOT MET at 1,000
+
+Plain cell, from the untold-only being (D4 .43), usual mix:
+| update | Carry due | Turns due | D4 0 / 8 / 24 | `do` minus best other: fed / harmed (8) | same kind again after feeding | feeds a life |
+|---|---|---|---|---|---|---|
+| 0 | .05 | .07 | .44 / .43 / .43 | +.99 / -.18 | .69 | 2.44 |
+| 500 | 3.97 | 3.67 | .21 / .20 / .21 | +.78 / +.03 | .62 | 2.39 |
+| 1,000 | **4.37** | **3.85** | .30 / .29 / .28 | +.98 / +.30 | .53 | 2.27 |
+Old lives return: MET (source 3.77 / 3.45, here above it within 500). Rung 4 stays (>= .40): NOT MET. It did not
+go under .20, and it rose between 500 and 1,000 - but the sum for `do` before what harmed it went back to
+positive (+.30) and going back to what fed it sank (.69 -> .53): the old lives teach it to press, and that
+spills into the untold lives. Arm M (memory) at 500: D4 .14 / .13 / .13 (lower than the plain cell's .21),
+Carry 4.36, Turns 3.71.
+**Decided, said before the reads:** (a) arm P continues once to 2,000 (the registration allowed one continuation
+for "rising but short"; I apply it to the side that is short - D4 - and say so); if D4 at 2,000 is under .40 the
+usual mix does not hold rung 4 and (b) the one change is the share of untold lives in the mix (a switch, off =
+as before), from the same untold-only being.
+
+**T0-4I arm M at 1,000 (memory being, usual mix):** Carry 4.42, Turns 4.15; D4 .25 / .24 / .25 (500: .13); `do`
+before what harmed it +.30; same kind again after feeding .51. Same picture as the plain cell (.29), a little
+lower. Two arms, one reading: the usual round of lives (untold a fifth) does not hold rung 4 at .40.
+Plain cell, untold only, seed 28423 at 500: D4 .31 / .29 / .29 (memory had .32 there) - no difference so far.
+**Registered - T0-4J (the one change: the share of untold lives), run beside arm P's continuation, not after it,
+since two arms already read alike:** plain cell from core_t4jb_128_28422, the usual round plus six more untold
+lives (untold 8 of 16 = half; Carry, Turns 3 each, Ask 2), half of the untold toured, 1,000 updates, tag t4q.
+Bars as T0-4I: D4 >= .40 at 8 and 24, Carry >= 3.0, Turns >= 2.75 at 1,000. If both hold, this is the being for
+rungs 5 and 6; if D4 holds and the old lives fall short, the share between is tried once (untoldx 3).
+
+### T0-4I arm P to 2,000 and T0-4J at 1,000 (12-13 morning): old lives and rung 4 pull against each other, both creeping up
+
+**Arm P (plain, usual round) continued:** D4 at 8 beats .20 (500) .29 (1,000) .28 (1,500) **.34 (2,000)**; Carry
+4.02, Turns 3.89; same kind again after feeding .63. Under .40 at 2,000: the usual round is closed by the rule
+said beforehand. It did not collapse; it creeps up.
+**T0-4J (plain, half the round untold), from the untold-only being:**
+| update | Carry | Turns | D4 0 / 8 / 24 | `do` before what harmed it | same kind again after feeding | feeds a life | alive |
+|---|---|---|---|---|---|---|---|
+| 500 | 2.76 | 1.98 | .43 at 8 | +.10 | .63 | 2.94 | .45 |
+| 1,000 | **3.77** | **3.30** | .33 / .33 / .33 | .00 | .68 | 2.52 | .46 |
+Old lives return: MET at 1,000 (bars 3.0 / 2.75). Rung 4 stays: NOT MET (.33). As the old lives came back between
+500 and 1,000, D4 gave .10. What it DOES in untold lives is nearly what the untold-only being did (same kind
+again .68 against .69; n-th touch feeds .33 .41 .51 .57 .60) - it is the size of what it foretells that shrinks
+(fed: +1.43 of +3.38 real), more than the choice.
+Plain cell, untold only, seed 28423 at 1,000: D4 .48 / .46 / .46, same kind again .73, feeds 3.21, alive .58
+(memory on that seed .51). Plain 2 of 2 on so far (.43, .46); third seed running.
+**Decided before the read:** T0-4J continues once to 2,000 (the same single continuation as arm P had). Bars
+unchanged. My honest expectation: about .40, at the edge. If it misses, I do not tune the share further; the
+next question is then WHY the old lives shrink the foretelling (read first: is it the shared `fore` head's size
+for FELT, i.e. the old lives' many small felt values pulling the scale down - a read on saved beings, no growth).
+
+**Plain cell, untold only, three seeds (1,000):** D4 at 8 beats .43 / .46 / .41 (28422 / 28423 / 28424); 3 of 3 on
+(>= .40), none at the bar's letter. Memory on the same seeds .48 / .51 / .54: +.05, +.05, +.13 in every pair.
+Same kind again after feeding: plain .69 .73 .62, memory .76 .74 .67. So the memory adds a little and in the same
+direction on three seeds (about +.08 of D4), while the diet does most of it (.01 -> .43). Not enough to book the
+part; enough to keep it as an arm.
+**Registered - T0-4J arm M:** the memory being (core_t4ib_128_28422, S5_AM=3) in the half-untold round, 1,000
+updates, tag t4r - the pair of T0-4J. Same bars.
+
+### T0-4J at 2,000 (12-13): rung 4 and the old lives on ONE being - the registered bars MET (one seed; re-read and seeds pending)
+
+Plain cell (387,880 weights, nothing added), half the round of lives untold, from the untold-only being, seed 28422:
+| update | Carry | Turns | D4 0 / 8 / 24 | foretold before what harmed it (8) | `do` minus best other: fed / harmed | same kind again after feeding | feeds a life | alive |
+|---|---|---|---|---|---|---|---|---|
+| 1,000 | 3.77 | 3.30 | .33 / .33 / .33 | -.20 | +1.08 / .00 | .68 | 2.52 | .46 |
+| 1,500 | 3.81 | 3.13 | .50 at 8 | -.32 | +1.00 / -.12 | .74 | 2.71 | .50 |
+| **2,000** | **4.08** | **3.63** | **.49 / .48 / .47** | -.49 | +.97 / -.24 | **.75** | 2.52 | .48 |
+Registered bars (T0-4I / T0-4J): D4 >= .40 at 8 and 24 - MET; Carry >= 3.0, Turns >= 2.75 - MET (above the source's
+3.77 / 3.45). The roadmap's own letter for rung 4 (>= .50) is a hair short (.48 / .47): said as it is.
+Its n-th touch feeds .33 .47 .57 .63 .66. What the mix had shrunk (the foretelling before what harmed it) came
+back with more growth (-.20 -> -.49 of -1.61). The dip at 1,000 and the rise after say the order was: old lives
+first, then the foretelling again - my "about .40, at the edge" was too low.
+**Three lines.** Developer gave: lives in which it meets again what it touched, half of the round (a share of
+lives, one switch; no part, no rule). The being got: on meeting again it foretells what that thing did to it and
+goes back to the kind that fed it, while keeping the told lives. Carried: read below (new colours / places are
+rung 8, not read yet). Final-gate conditions: none booked.
+**Registered next:** (1) an independent re-read by a subagent on core_t4qd_128_28422 (probes re-run, lives the
+growth never drew, old lives read by the standard reads). (2) The same road on seeds 28423 and 28424 (untold-only
+plain being -> half round, 2,000): how many of three reach D4 >= .40 with Carry >= 3.0 and Turns >= 2.75.
+(3) Rungs 5 and 6 read formally on this being, bars as in the roadmap, probes written before the read.
+
+**Rungs 5 and 6 - the read registered before it is run on the new being (tools/s5_probes/rung56.py).** Led as in
+reunion.py (touch what feeds, touch what harms, stand 8 or 24 beats), then by a coin: arm 5 - led before one of
+the two again, and at the beat the script would press the act is its OWN (highest sum, as in growth); rung 5 =
+share of `do` before what fed it minus before what harmed it, **bar .50**. Arm 6 - let go where it stands, all acts
+its own; rung 6 = share of ALL lives of the arm whose first own touch is the kind that fed it, **bar .70** (no
+touch and death count against). Things are put elsewhere after every touch, colours new per life.
+**Floor (the source s8c, read first):** rung 5 difference .00 / +.02 (it presses .85 before either); rung 6 fed
+.26 / .23, harmed .29 / .27, third kind .31 / .26, no touch .14 / .23 - a blind toucher, as it should be.
+
+### Rungs 5 and 6 read on the T0-4J being (12-13): rung 5 MET on this seed; rung 6 above a blind toucher, NOT MET
+
+| being | rung 5: `do` before fed / harmed -> difference (stood 8; 24) | rung 6: first own touch = what fed it, of ALL lives (8; 24) | harmed / third / no touch (8) |
+|---|---|---|---|
+| source s8c | .85 / .85 -> .00 ; +.02 | .26 ; .23 | .29 / .31 / .14 |
+| untold-only (t4jb) | .89 / .31 -> +.58 ; +.56 | .28 ; .24 | .15 / .14 / .43 |
+| **T0-4J at 2,000 (t4qd)** | **.96 / .25 -> +.72 ; +.68** | **.55 ; .47** | .15 / .16 / .15 |
+Rung 5 (bar .50): MET at both gaps - before what harmed it it turns away (left / right .26 / .36) instead of
+pressing. Rung 6 (bar .70): NOT MET - .55 / .47 of all lives; of the lives with a first touch .65 / .62; what fed
+it 3.7 times as often as what harmed it. The untold-only being rather stops touching once let go (no touch .43);
+with the old lives back it goes and touches again. Not booked: one seed, no independent re-read yet.
+Rung named for the open part: **6** (it knows and chooses at the thing; going to it from afar is half-way).
+
+### Independent re-read of the T0-4J being (12-13, a subagent, its own probe copies): stands, with a caveat on the wording
+
+| read on t4qd | D4 | rung 5 | rung 6 (of all lives) |
+|---|---|---|---|
+| as given (gap 8) | .48 | +.72 | .55 |
+| new seeds for the lives (two) | .49, .48 | +.73, +.72 | .54, .54 |
+| order reversed (harmed first) | .44, .44 (gap 24: .43) | +.66, +.67 (+.64) | .52 (.46) |
+| state zeroed before the beat | -.01 | -.02 | .14 |
+| state swapped with another life's, senses untouched | .00 | +.01 | .21 |
+| reunion with the NEVER-touched kind in place of the harmful | - | .98 / .34 -> +.63 | - |
+| a body that touches the nearest thing | - | - | .32-.35 |
+Told lives on fresh seeds: Carry 4.03, Turns 3.69. No leak found through the present senses, colours, elapsed
+time, off-by-one or dropped lives; the fixed order gave it about .05.
+**Caveats, taken as they are:** (1) before a thing it never touched it foretells -.23 and presses .34 - almost as
+before the harmful one (-.51, .25): what it has is mostly "the one that fed me" against the rest, not yet "what
+each did to me". (2) What it foretells is about half the real size; it still presses the harmful thing in a
+quarter of lives. (3) Rung 6 leans on nearness (.65 when the fed kind is nearest, .49 when not). (4) seek() keeps
+its proposed act while the probe makes the body stand - both arms alike, no change in numbers; to tidy. (5) The
+being file does not record the environment switches of its growth (they are in the run scripts t4j.sh / t4q.sh:
+S5_PRESSALL, S5_UNTOLD, S5_UNTOLD_DARK, S5_HARM=.1, S5_FIX4) - to be written into the saved file from now on.
+Not checked by it: other conditions than home, other growth seeds.
+
+### Rung 6 - where it fails, read before any change (12-13; tools/s5_probes/rung6_where.py, no growth)
+
+T0-4J being (t4qd), every life let go after the two led touches (8,191 lives); the source s8c in brackets.
+- **It does steer from afar, partly.** The first thing it comes to stand before is what fed it .48, what harmed it
+  .21, the third .21, none .10 (s8c .26 / .32 / .30). When what fed it is NOT the nearest: .40 / .26 / .24
+  (s8c .14 / .39 / .35); when it is the nearest .63.
+- **Having walked up to a thing itself, it refuses less than when led there:** its own `do` at that first standing:
+  fed .97, harmed .45, third .53 (led, rung 5: harmed .25). Of the lives that stood before the harmful thing at any
+  beat before the first touch, .64 pressed it in the end (third .70).
+- After passing a wrong first thing it reaches a second different thing in under half the lives (fed .32, none .54).
+So the .55 is made of two half-done things: steering (.48 where 1.0 is wanted) and refusing at the thing.
+**The trend along the growth (same being, gap 8):** rung 6 .32 (500) .45 (1,000) .53 (1,500) .55 (2,000); `do`
+before what harmed it (rung 5's arm) .54 .43 .37 .25. Both still moving at 2,000, rung 6 slowing.
+The memory arm at 1,000 (t4rb): rung 6 .32, `do` before harmed .49 - behind the plain cell at 1,000 (.45, .43)
+although its D4 was ahead (.42 vs .33). The memory is not ahead where it matters here.
+**Registered - T0-6A: no change, more of the same growth.** t4q continued from 2,000 to 4,000 (plain cell, half
+round), rungs 4-5-6 and the told lives read every 500. Bar: rung 6 >= .70 at gaps 8 and 24 with rung 4 >= .40,
+rung 5 >= .50, Carry >= 3.0, Turns >= 2.75 on the same file. Stop rule: rung 6 under .60 at 3,000 = cut, and the
+next step is a change to the lives (not to the being): lives in which, after a feeding touch, the fed kind is far
+and another kind near - so that going past the near one is what pays.
+
+### 12-13 (late) - T0-6A CUT by its stop rule; second seed has rungs 4 and 5 with old lives; rung 6 is not a matter of more of the same lives
+
+**T0-6A (the rung-4 being of seed 28422 grown on, same half round, 2,000 -> 4,000).** Stop rule registered: rung 6 under .60 at 3,000 = cut.
+| update | D4 (0/8/24) | Carry / Turns due | rung 5 (8 / 24) | `do` before harmed | rung 6 (8 / 24) | no touch |
+|---|---|---|---|---|---|---|
+| 2,000 | .49 .48 .47 | 4.08 / 3.63 | +.72 / +.68 | .25 | .55 / .47 | - |
+| 2,500 | .59 .57 .55 | 4.13 / 3.85 | +.30 / +.28 | .69 | .31 / .24 | .30 / .43 |
+| 3,000 | .51 .50 .50 | 4.34 / 3.51 | +.41 / +.40 | .57 | .33 / .31 | .27 / .35 |
+Cut at 3,000 (run stopped; parts g, h not grown). Rung 6 did not climb - it FELL, and rung 5 fell under its bar with it: the being went back
+to pressing what harmed it (.25 -> .69 -> .57). D4 and the old lives held or rose. Where-read at 3,000: first thing stood before is the fed
+kind .32 (was .48), own `do` there before harmed .64, third .69 (were .45, .53).
+My reading (to be tested, not booked): the lives pay for KNOWING which kind fed (D4 keeps rising) but hardly for REFUSING the others or for
+GOING PAST them - in these lives a wrong press costs little next to the time a detour costs. So rungs 5 and 6 on the 2,000 file were a point
+the growth passed through, not a place it settles. The trend .32 .45 .53 .55 I reported as "rising toward the bar" was read too hopefully - my mistake.
+
+**Seeds road, seed 28423 (t4s, from t4ob), half round, plain cell:**
+| update | D4 (0/8/24) | Carry / Turns due |
+|---|---|---|
+| 500 | .46 .44 .44 | 4.17 / 3.60 |
+| 1,000 | .40 .39 .39 | 2.70 / 2.50 |
+| 1,500 | .52 .50 .51 | 4.01 / 3.40 |
+| 2,000 | .53 .51 .51 | 3.69 / 3.31 |
+At 2,000: rung 4 MET (also the roadmap letter .50), old lives over their bars. Rung 5 +.67 / +.63 (do before fed .96, harmed .29 / .33) MET.
+Rung 6 .44 / .35 NOT MET (no touch .21 / .35). Where-read: first stood before fed .40 (not nearest .34), own `do` before harmed .43, third .51.
+Two of two seeds so far hold rungs 4 and 5 at 2,000 with old lives back; both miss rung 6. Seed 28424 (t4t) at 1,500: D4 .44 .43 .42,
+Carry 3.46, Turns 3.19 - still growing.
+Caveat carried from T0-6A: rung 5 at 2,000 may not stay if the being is grown on; "holds at 2,000" is what is shown.
+
+Developer gave: nothing new (same lives, more of them). Being got: nothing kept beyond rung 4. Carried: rung 4 with old lives on a second seed.
+Final-gate condition moved: none booked.
+
+### 12-13 (night) - the "fall" of T0-6A was the place in the round where I read it; the being swings within a round; T0-6B registered
+
+**Correction to the entry above.** Rung 6 did not fall with growth. The round of lives is 16 updates long (told x 3, turns x 3, untold x 2,
+ask x 2, untold x 6), one kind of life per update. The 2,000 file was saved right after the six untold updates, the 2,500 file right after
+the told ones, the 3,000 file after told x 6 + untold x 2. Same being, grown 8 and 12 updates on from the 3,000 file:
+| file | last updates before the read | rung 5 (8 / 24) | rung 6 (8 / 24) |
+|---|---|---|---|
+| 2,000 | six untold | +.72 / +.68 | .55 / .47 |
+| 2,500 | three told, one turns | +.30 / +.28 | .31 / .24 |
+| 3,000 | told x 6, untold x 2 | +.41 / +.40 | .33 / .31 |
+| 3,008 | six untold | +.58 / +.60 | .52 / .43 |
+| 3,012 | three told, one turns | +.53 / +.56 | .41 / .33 |
+So: (1) the being swings by about .2 in rung 6 (and rung 5 between +.30 and +.72) WITHIN one round - what the last few updates were about
+decides the read; (2) at the same place in the round, 1,000 more updates changed nothing (.55 -> .52): more of the same lives does not lift
+rung 6 - that part of T0-6A's verdict stands; (3) every read so far at 500 / 1,000 / 1,500 / 2,000 sat at a different place in the round,
+so the "trend along growth" (.32 .45 .53 .55) was largely this swing too. My mistake twice over: I read a trend, then a fall, in what was a phase.
+D4 is steadier (.47-.59 at every place read).
+**Which part swings (swap_far.py):** state and foretelling of the 2,500 file + far head of the 2,000 file: rung 6 .33 / .27 (stays low).
+State and foretelling of the 2,000 file + far head of the 2,500 file: .52 / .43 (stays high). The swing is in the cell and the near
+foretelling, not in the far head.
+**"The lives do not pay for refusing" - withdrawn (untold_pay.py, scripts, harm .1):** a script that goes to what fed it wherever it is:
+alive at end .95, 9.07 feeding touches a life; one that presses whatever is nearest: .40, 3.45; one that takes the nearest thing not known
+to be bad: .95, 8.65. The lives pay a great deal for it (the being: about .50 and 2.5-3.4). With three kinds, refusing the two known bad ones IS going to the third.
+**Where it stands, harm touched last vs fed touched last (rung6_bearing.py, 2,000 file):** first own touch is what fed it .55 / .50 - the
+order of the led touches does not matter (so it is not "stay with the last thing that felt good"). Between the letting go and the first
+touch what fed it is out of sight on 70% of beats; where it is seen (left / ahead / right) reads from the state at .82 against a floor of
+.71, for the harming kind .76 against .75. When it is seen to one side it turns that way on 13-19% of beats (no more than toward the
+others); seen ahead it goes forward .53 or presses .42.
+**Seed 28424 (t4t) at 2,000:** D4 .54 .52 .51, Carry 3.62, Turns 3.16; rung 5 +.63 / +.58; rung 6 .22 / .17 (no touch .54 / .62).
+**Three seeds at 2,000 (all read right after the untold updates):** rung 4: D4 at gap 8 = .48 .51 .52, old lives over their bars on all
+three -> 3 of 3 over .40, 2 of 3 over the roadmap letter .50. Rung 5: +.72 +.67 +.63 -> 3 of 3 over .50 AT THAT PLACE IN THE ROUND; on
+seed 28422 it is +.30 at the worst place. Not booked as met. Rung 6: .55 .44 .22 -> 0 of 3.
+
+**Reading rule from now on:** a rung is read at two places of the round (right after untold lives and right after told lives); both are
+reported; it is met only if met at both.
+
+**T0-6B, registered before running. One change to the way of growing, none to the being or to the lives:** one step of learning is made
+from four kinds of life together (64 lives of each; in every four: a told kind, an untold, another told kind, an untold) instead of from
+256 lives of one kind (`--weave --blend 4`). Same lives per step, same number of steps, same round of sixteen. Why: abilities learnt from
+different kinds of life undo each other update by update (wall B, measured above); a step that sees them together cannot move toward one
+at the cost of the other without it showing in the same gradient. Control arm: the new order alone, one kind a step (`--weave`).
+From the 2,000 file of seed 28422, to 3,000; read at 3,000 and a half round on (3,002 blend / 3,008 control).
+- the swing: rung 6 differs by no more than .10 between the two places (it was .2);
+- rung 6 at least .70 at both places and both gaps = met; at least .60 = go on to 4,000; under .60 at both = this does not give rung 6
+  (kept as the way of growing if the swing bar is met and the rest holds; next for rung 6 is then what it does when what fed it is out of sight);
+- rung 5 at least .50 at both places; D4 at least .40; Carry at least 3.0, Turns at least 2.75.
+My expectation, written down: the swing goes, rung 6 settles near .45-.55 and does not reach .70.
+
+### 12-13 (night) - told life against untold life: the state holds the same, the acts differ; T0-6C registered (the one who leads knows what the life has shown)
+
+**told_bearing.py on the 2,000 file (told Carry life, its own acts, beats before the first touch) beside rung6_bearing.py (untold, let go):**
+| | told life: the TOLD kind | untold life: what FED it |
+|---|---|---|
+| first touch is that kind | .81 | .55 |
+| where it is seen reads from the state (64 tanh; floor) | .83 (.68) | .82 (.71) |
+| out of sight: its acts (fwd / turn / `do`) | .21 / .77 / .02 | .29 / .44 / .28 |
+| seen ahead: fwd / `do` | .82 / .13 | .53 / .42 |
+| seen to a side: turns that way | .20-.25 | .13-.19 |
+The state holds where the thing is equally well in both lives. What differs is what it DOES: told, it turns and looks when the thing is
+out of sight and walks when it is ahead; untold, it presses `do` on more than a quarter of the beats with nothing that fed it in sight.
+So my guess "the state never works out where the fed thing is" is wrong; rung 6 is missing in the worth it gives to acts.
+**Where the worth of acts comes from in untold lives.** The far head learns from every lived beat [state, act taken] -> what followed,
+whoever chose the act. In half of the untold lives the body is led (T0-4B, `--tour .5 --err .67`), and the one who leads goes to a kind
+drawn at random after every touch (what feeds one time in three) - whatever the life has already shown. Half of what the far head sees
+of untold lives is therefore a body that goes to any thing and presses it. (Told lives were first grown with one who led to the due kind.)
+That design was mine, made for rung 4 (meeting again); it teaches against rung 6.
+
+**T0-6C, registered before running. One change, to the lives (not to the being, not to the way of growing):** in a led untold life the
+one who leads knows no more than this life has shown, and acts on it: goes to kinds not yet touched; once a kind has fed, goes back to
+that kind in two of three choices, to another kind in the third (`--tourknow .67`; .67 is the share T0-4B already used, turned round:
+it used to be the share of choices that went wrong). Nothing is told to the being; no act of its own is touched; its own half of the
+untold lives is as before. Still meets what harmed it again (first touches, and one choice in three). The round, the order and the step
+are the old ones (no weave, no blend), so this is read against the 3,000 / 3,008 files of T0-6A.
+From the 2,000 file of seed 28422, to 3,000; read at 3,000 and at 3,008 (after told lives / after untold lives).
+- rung 6 at least .70 at both places and both gaps = met; at the better place at least .65 (the old run: .52) = go on to 4,000 and to the
+  other seeds; under .60 at the better place = this does not give rung 6;
+- rung 5 at least .50, D4 at least .40, Carry at least 3.0, Turns at least 2.75;
+- to be read beside it: `do` with nothing that fed it in sight (was .28; told life .02).
+If both T0-6B and T0-6C help, the two together are a third run, registered then.
+Caveat written now: rung 6 as probed (led to two touches, then let go) is close to what a led-then-own life looks like; the read that
+counts beside it is its own untold life from the first beat (share of its n-th touch that feeds; a knower: near 1 from the third touch on).

@@ -3472,3 +3472,47 @@
 - 2026-12-12 `9725c0df` Astra's second answer taken in; read: the being records and keeps what fed it (R2 .41-.83 over 64 beats) but does not match it with what is in front (foretells +.3 for every kind)
 - 2026-12-12 `d15e3cda` Outside code review taken in: three findings confirmed in the code (own asking, argmax growth, turning on the screen), claims corrected; memory read redone without later touches (stands); one axis for the main line with eight rungs - the room stands at rung 3, stuck at 4
 - 2026-12-12 `cace0da4` Public front page: NOW.md (the one question, ten rungs, what stands / withdrawn / being fixed / resting); two review fixes behind S5_FIX4 (off = as before)
+- 2026-12-12 `ee871ffe` The straight line (rungs 4-10) registered; T0-4A run: D4 = .01 at every gap, while 'this is the one that fed me' is read from its state at .80 - kept, not used in foretelling
+- 2026-12-12 `6bcd4dd2` T0-4B registered: rung 4 with the plain cell - half of the untold lives toured (4.3 reunions a life); bars D4 >= .50 at 1,000; switch --tour inert when off
+- 2026-12-12 `b1ce55cd` Reunion bench, rare reunions: plain GRU holds the last outcome 128 beats but binds it to no thing (recognition .00); the fast share .08-.14; a differentiable associative memory recognises (.60, flat to 128 beats). Frequent-reunion version follows
+- 2026-12-12 `fa792645` Lab: first reunion bench - plain GRU .00, associative memory .60 at knowing a thing again (sparse reunions)
+- 2026-12-13 `de3f87a2` Room core: a small associative memory within a life behind S5_AM (off = no such parts; golden unchanged); gradient reaches its parts through a life
+- 2026-12-13 `a4f778be` T0-4B at 500: D4 unmoved (.01); lineage B did not live (stuck at start level 2)
+- 2026-12-13 `a52dc033` T0-4C registered: rung 4 with a small associative memory within a life (one change on T0-4B)
+- 2026-12-13 `34e4a3c7` T0-4C: weight count corrected (31,617 added)
+- 2026-12-13 `e18929a3` Frequent reunions: plain GRU stays at exactly 0 with twelve times the reunions - structure, not dilution; the differentiable associative memory recognises almost perfectly (.94, even at the first reunion) in two seeds of three and never starts in the third
+- 2026-12-13 `b5d0f2e2` Lab: reunion-rich bench - plain GRU .000 (structure, not dilution); associative memory .94 / .94 / .00 by seed
+- 2026-12-13 `815d68e8` T0-4B: not met (D4 .01 at 1,000) - the plain cell does not come to use what it keeps
+- 2026-12-13 `7b26f971` Associative memory start-up, eight seeds each: the room's wiring turns on in 0 of 8 (also with a picture-only key and with Wr not starting at zero); the bench wiring in 6 of 8 at 750-1,250 updates. What is dead in every failed seed is the key - the same for the same thing and for another; the write strength stays near .5
+- 2026-12-13 `4144b3b5` Room core: S5_AM=2 - the recall enters the cell as 16 more senses (zero start; same being at birth in all three modes, checked)
+- 2026-12-13 `486dd4db` T0-4C at 500: D4 .00 on two seeds, keys do not part the kinds; T0-4D registered (recall as senses of the cell)
+- 2026-12-13 `175cc717` Room core: S5_AM=3 - write under this beat's key (the lab's own wiring), inert otherwise
+- 2026-12-13 `7b586c43` T0-4E registered: the lab's own wiring in the room
+- 2026-12-13 `d0353887` Associative memory wiring split 2x2, eight seeds each: writing with the previous beat's key kills it whatever the recall (0/8 both); recall added to the state is the second factor (present key: input 6/8, state 2/8). The bench's timing already matched the room's
+- 2026-12-13 `e04d76bb` Lab two-by-two: the fault was writing under the earlier key (mine); T0-4C and T0-4D cut, T0-4E on three seeds
+- 2026-12-13 `98de30c1` T0-4E: 0 of 3 so far; T0-4F registered (dose read: untold lives only)
+- 2026-12-13 `b59f9e0f` T0-4E seed 28423: not on at 1,000 but keys parting; one continuation to 2,000, stop rule said beforehand
+- 2026-12-13 `17051832` T0-4E at 1,000: 0 of 3 seeds on; two with keys all alike, one with keys parting (continued)
+- 2026-12-13 `f61d8ca9` Room core: S5_AMC - the key minus what is always there (slow running mean, no gradient); off = as before
+- 2026-12-13 `5fac1df5` Taking the common part out of the key (and value): 0/8 both, where the bench wiring has 6/8 - keys grow less alike but never tell same from other; the common part looks like the starter, not the obstacle
+- 2026-12-13 `7f5d4f0e` Lab: centring the key kills it (0 of 8) - not put into the room
+- 2026-12-13 `aee061f4` Associative memory start-up: easy stage first does not help (same 6/8, same dead seeds, no earlier start); dead seeds stay at 0 to 6,000 updates; early marker within 200 updates - in dying seeds the recall becomes a copy of the most recent outcome (.74-.76 and rising), in live ones it falls (.14-.34)
+- 2026-12-13 `c2a7e158` T0-4F at 500: D4 +.33 - first movement on rung 4 in the room (dose); lab: dead seeds stay dead, early mark found
+- 2026-12-13 `45651324` T0-4E seed 28423 at 2,000: keys came together again, not on; T0-4E in the usual mix 0 of 3, final
+- 2026-12-13 `bc3d2b07` T0-4F at 1,000: D4 .48-.50, own-acting return to what fed it .76, feeding 2.94 a life (1.44); wiped-memory control .21 (not under .10); controls registered
+- 2026-12-13 `d290abff` T0-4H: the plain cell reaches D4 .43-.44 on untold lives only - the diet, not the memory, turned rung 4 on; T0-4I (old lives back) registered
+- 2026-12-13 `9971994f` T0-4F: 3 of 3 seeds turn on with untold lives only (D4 .49 .51 .54); plain cell on two more seeds registered
+- 2026-12-13 `8f5bb1f8` T0-4I arm P at 1,000: old lives back above source, D4 .43 -> .21 -> .29 (not met); one continuation to 2,000 registered
+- 2026-12-13 `79ef0477` Room core: --untoldx (more untold lives in the round of lives; 0 = as before)
+- 2026-12-13 `623eb067` T0-4I arm M at 1,000: D4 .25, old lives back; T0-4J (half the round untold) registered
+- 2026-12-13 `a0c487ba` T0-4J at 1,000: old lives back (3.77 / 3.30), D4 .33 - not met; arm P at 2,000 .34, usual round closed; one continuation of T0-4J registered
+- 2026-12-13 `98a4c32b` Plain cell 3 of 3 on with untold lives only (.43 .46 .41); memory +.05 to +.13 in each pair; T0-4J arm M registered
+- 2026-12-13 `8be3862a` T0-4J at 2,000: plain cell holds rung 4 (D4 .49 .48 .47) with old lives back (4.08 / 3.63); re-read, seeds and rungs 5-6 registered
+- 2026-12-13 `586b81fe` Rungs 5 and 6: probe and bars registered; floor on the source (.00, .26)
+- 2026-12-13 `60c31010` Rungs 5 and 6 on the T0-4J being: rung 5 +.72 / +.68 (met on this seed), rung 6 .55 / .47 (not met)
+- 2026-12-13 `5ea648e2` Independent re-read of the T0-4J being: D4, rung 5, rung 6 and told lives reproduce on new seeds and reversed order; vanish with the state; caveat - fed against the rest
+- 2026-12-13 `dce5bcfe` Rung 6: where it fails (steers .48, refuses half when it walked up itself); trend along growth; T0-6A (to 4,000) registered
+- 2026-12-13 `2622ea7d` T0-6A cut at 3,000 (rung 6 fell to .33, rung 5 under its bar); seed 28423 holds rungs 4 and 5 with old lives at 2,000, misses rung 6
+- 2026-12-13 `9293ddfd` Rung 6 'fall' was the place in the round (being swings .2 within 16 updates; swing sits in the cell); seed 28424; T0-6B (steps made from four kinds together) registered; --blend / --weave inert
+- 2026-12-13 `f64f0006` Told life against untold life: state holds the same, acts differ (untold: presses with nothing in sight); T0-6C registered (the one who leads knows what the life has shown); --tourknow inert
+- 2026-12-13 `4a8f52f7` NOW.md: 12-13 state (rungs 4-5 over the line on three seeds, swing within the round, rung 6 open, T0-6B / T0-6C running)

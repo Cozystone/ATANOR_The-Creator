@@ -47,7 +47,7 @@ FARSTEPS = 0                                                                    
 BOOT = False                                                                         # S5-F: the far head learns the feeling beyond the next beat IF FROM THERE IT DOES WHAT IT FORETELLS IS BEST (leans on its own foretelling one beat on), not the feeling that happened to follow
 LAM = 0.                                                                             # S5-K: share of the far target that is what really followed (lived felt, beat by beat) rather than its own best foretelling one beat on; 0 = S5-F, 1 = the lived sum
 ASIS = 0.; ACTOR = None; ASKSHARE = 0.; OLDMASK = False; ASKNOW = None                                                                            # diagnostic only (2026-12-11): weight of the outside stream (picture, own last act) in the foretelling loss
-SAMPLE = False                                                                       # S5-E: while growing, its choices are as sharp as its far foretelling is good (no carrier needed)
+PART = None; TOURKNOW = 0.; SAMPLE = False                                                                       # S5-E: while growing, its choices are as sharp as its far foretelling is good (no carrier needed)
 LEVELS = [(.9, 0), (1.6, 0), (1.6, 30), (2.6, 60), (4.0, 180)]                       # S5-E near starts: distance from the due thing's centre (cells), heading off by up to +- degrees; past the last level the start is free
 MIX = 0.                                                                             # S5-D: in carried lives each beat is its own with this chance (the carrier takes up again from wherever that leaves it); while growing its own choices are as sharp as its far foretelling is good
 SPLIT = False                                                                        # S5-C: in carried lives the carrier moves the body but the being itself decides at the beat of touching
@@ -76,6 +76,17 @@ class RoomCore(nn.Module):
         s.register_buffer("fs", torch.tensor(0.))                                           # R1 (12-12): 1 = within a life, what it foretells as the felt of each act is corrected at once by how wrong it just was (a fast share, zero at birth, no gradient; kept with the being)
         s.register_buffer("s6", torch.tensor(0.))                                           # S6-A: 0 = off. 1 / 2 / 3: its body sends two unnamed numbers and no felt - (a wandering number, store) / (store, a wandering number) / control: two wandering numbers, no store; it chooses by how long it foretells its own stream goes on (kept with the being)
         s.register_buffer("fo", torch.tensor(0.))                                           # S5-AD: 1 = its far head judges each act by the next senses it foretells for it, not by the act's name (kept with the being)
+
+    def memory(s):
+        """T0-4C: give it the parts of the memory. The recall's way into the state starts at zero: the same being until it learns to use it."""
+        dev = s.fo.device; s.wk = nn.Linear(NX + s.hid, 32).to(dev); s.wv = nn.Linear(NX + s.hid, 16).to(dev); s.wr = nn.Linear(16, s.hid, bias=False).to(dev); nn.init.zeros_(s.wr.weight); s.aeta = nn.Parameter(torch.zeros((), device=dev))
+        if AMC:
+            s.register_buffer("km", torch.zeros(32, device=dev))
+        if AM >= 2 and s.cell.weight_ih.shape[1] == NX:                                      # T0-4D: the recall enters the cell as 16 more senses (weights from them start at zero: the same being until it learns to use them); the way through the state (wr) is then not used
+            c = nn.GRUCell(NX + 16, s.hid).to(dev)
+            with torch.no_grad():
+                c.weight_ih.zero_(); c.weight_ih[:, :NX] = s.cell.weight_ih; c.weight_hh.copy_(s.cell.weight_hh); c.bias_ih.copy_(s.cell.bias_ih); c.bias_hh.copy_(s.cell.bias_hh)
+            s.cell = c
 
     def outfar(s, names=False, out=True):
         """S5-AD: give it the far head that reads [state, foretold picture / felt / store of the act]. The act's own echo among the senses is left out, so acts it foretells the same outcome for are worth the same."""
@@ -142,11 +153,26 @@ def fit(sd):
     return sd
 
 
+def widen(net, sd):
+    """T0-4D: a saved being whose cell does not yet read the recall is given those 16 inputs with nothing attached."""
+    w = sd["cell.weight_ih"]
+    if net.cell.weight_ih.shape[1] > w.shape[1]:
+        sd = dict(sd); sd["cell.weight_ih"] = torch.cat([w, torch.zeros(w.shape[0], net.cell.weight_ih.shape[1] - w.shape[1], device=w.device, dtype=w.dtype)], 1)
+    return sd
+
+
 def being(core, hid=128):
     """Load a saved being as it is (with the far head it was grown with), ready to be read."""
     p = Path(core); sd = fit(torch.load(p if p.exists() else OUT / core, map_location=DEV)); net = RoomCore(hid).to(DEV)
     if any(k.startswith("far2.") for k in sd):
         net.outfar(sd["far2.0.weight"].shape[1] - hid in (ACTS, ACTS + STORE + 1), sd["far2.0.weight"].shape[1] - hid >= STORE + 1)
+    if AM or "wk.weight" in sd:
+        net.memory()
+        if "km" in sd and not hasattr(net, "km"):
+            net.register_buffer("km", torch.zeros(32, device=DEV))
+        if sd["cell.weight_ih"].shape[1] > NX and net.cell.weight_ih.shape[1] == NX:        # a being saved with the recall among its cell's senses, read without the switch
+            net.cell = nn.GRUCell(sd["cell.weight_ih"].shape[1], hid).to(DEV)
+        sd = widen(net, sd)
     net.load_state_dict(sd, strict=False); net.eval()
     if __import__("os").environ.get("S5_FAST") == "1":
         net.fs.fill_(1.)                                                                 # read a being as it would live WITH the fast share (a read; nothing is saved)
@@ -257,6 +283,9 @@ def body6(net, R, t):
     return (W6[:, 0], R.store) if k == 1 else (R.store, W6[:, 0]) if k == 2 else (W6[:, 0], W6[:, 1])
 
 
+AM = int(__import__("os").environ.get("S5_AM", "0"))       # T0-4C (12-12 night): a small associative memory within a life (key 32, value 16, born empty every life): what is before it now is the key, what it recalls enters its state before the cell, what the next beat brings is written under the key of the beat before; the gradient passes through the life's own writes. Off = the being as it was (no such parts are made)
+AMC = __import__("os").environ.get("S5_AMC") == "1"     # T0-4G: the key is formed from what is before it MINUS what is always there (a slow running mean of the key's own drive, no gradient - growing dull to the unchanging, as senses do); off = as before
+AMWIPE = __import__("os").environ.get("S5_AMWIPE") == "1"
 FIX4 = __import__("os").environ.get("S5_FIX4") == "1"   # 12-12 night, from the outside code review: on the screen beats a turn does not turn the body further (it used to, in bodies with an extra turn), and `own asking` counts only its own first press. Off = as before
 
 
@@ -267,13 +296,31 @@ def roll(net, R, grad=False, act=None, beat=None, beats=None):
     Returns the world as the life left it."""
     n = R.n; h = None if net is None else torch.zeros(n, net.hid, device=DEV); felt = torch.zeros(n, device=DEV); last = torch.zeros(n, ACTS, device=DEV); x = lg = None
     fast = torch.zeros(n, ACTS, net.hid, device=DEV) if net is not None and net.fs > 0 else None; ar_ = torch.arange(n, device=DEV)   # R1: born empty every life
+    mem = torch.zeros(n, 16, 32, device=DEV) if net is not None and hasattr(net, "wk") else None; kp = None                          # T0-4C: born empty every life
     with torch.set_grad_enabled(grad):
         for t in range(L if beats is None else beats):
             if t == SHOW:
                 untell(R)
             if net is not None:                                                             # net None: a body with no being in it (the floor of a condition); `act` must then give the acts
                 bf, bs = (felt, R.store) if net.s6 == 0 else body6(net, R, t)
-                x = net.sense(R.picture(), bf, bs, last) if S2 is None else net.sense(R.picture(), bf, bs, last, getattr(R, "store2", None)); h = net.cell(x, h); lg = net.logits(h, x, fast)
+                x = net.sense(R.picture(), bf, bs, last) if S2 is None else net.sense(R.picture(), bf, bs, last, getattr(R, "store2", None))
+                if mem is None:
+                    h = net.cell(x, h)
+                else:
+                    if AMWIPE:
+                        mem = torch.zeros_like(mem)                                                   # control read: the memory emptied at every beat (nothing written is ever recalled)
+                    z = net.wk(torch.cat([x, h], 1))
+                    if hasattr(net, "km"):
+                        if grad:
+                            with torch.no_grad():
+                                net.km += .01 * ((z * R.alive[:, None]).sum(0) / R.alive.sum().clamp(min=1) - net.km)   # slow: the mean over lives and beats of what drives the key
+                        z = z - net.km
+                    k = F.normalize(z, dim=1); h = net.cell(torch.cat([x, (mem * k[:, None]).sum(-1)], 1), h) if net.cell.weight_ih.shape[1] > NX else net.cell(x, h + net.wr((mem * k[:, None]).sum(-1)))            # what is before it now calls up what was written under something like it; that enters its state
+                    kp = k if AM == 3 else kp                                                 # S5_AM=3 (the lab's own wiring): it writes under the key of THIS beat (the thing is gone from the picture by then; the key has it through the state)
+                    if kp is not None:
+                        mem = mem + torch.sigmoid(net.aeta) * (net.wv(torch.cat([x, h], 1)) - (mem * kp[:, None]).sum(-1))[:, :, None] * kp[:, None, :]   # what this beat brought (the felt of the last act is among its senses) goes under the key of the beat before
+                    kp = k
+                lg = net.logits(h, x, fast)
             a = lg.argmax(1) if act is None else act(t, lg, x, h)
             al = R.alive.clone(); d = S5.due_of(R); r, kind, died = R.step(a)
             if TURN_EXTRA:
@@ -296,6 +343,7 @@ def live(net, R, g, learn=False, opt=None, carried=None, og=None):
     xs, hs, rs, als = [], [], [], []; st = dict(g=og); z = lambda: torch.zeros(n, device=DEV)
     due_t, wrong_t = z(), z(); G1 = torch.zeros(10, dtype=torch.float64, device=DEV)         # do beats: n, miss, zero-miss; turn beats: n, miss, copy-miss
     S = dict(need=torch.ones(n, dtype=torch.bool, device=DEV), tgt=torch.zeros(n, dtype=torch.long, device=DEV), hA=None, fa=None, tb=None)
+    S["know"] = torch.zeros(n, O.K, dtype=torch.long, device=DEV)                                       # T0-6C: what each kind has given in this life so far (0 not touched, 1 fed, 2 did not)
 
     def act(t, lg, x, h):
         a = lg.argmax(1) if net.phb > 0 else torch.multinomial(torch.softmax(lg, 1), 1, generator=g)[:, 0]   # core_c0 line 179
@@ -315,7 +363,12 @@ def live(net, R, g, learn=False, opt=None, carried=None, og=None):
         if carried is not None and carried.any():
             if ERR:
                 d0 = S5.due_of(R); oth = (d0 + 1 + torch.randint(0, O.K - 1, (n,), generator=og, device=DEV)) % O.K
-                S["tgt"] = torch.where(S["need"], torch.where(torch.rand(n, generator=og, device=DEV) < ERR, oth, d0), S["tgt"]); S["need"] = torch.zeros_like(S["need"])
+                if TOURKNOW and type(R).__name__ == "Untold":                                            # T0-6C: in a life where nothing is told, the one who leads its body knows no more than this life has shown: goes to kinds not yet touched, and once one has fed, back to that one (in this share of its choices; else to another kind)
+                    kn = S["know"]; has = (kn == 1).any(1); wise = torch.where(has, (kn == 1).float().argmax(1), ((kn == 0).float() + 1e-3 * torch.rand(n, O.K, generator=og, device=DEV)).argmax(1))
+                    oth2 = (wise + 1 + torch.randint(0, O.K - 1, (n,), generator=og, device=DEV)) % O.K
+                    S["tgt"] = torch.where(S["need"], torch.where(torch.rand(n, generator=og, device=DEV) < TOURKNOW, wise, oth2), S["tgt"]); S["need"] = torch.zeros_like(S["need"])
+                else:
+                    S["tgt"] = torch.where(S["need"], torch.where(torch.rand(n, generator=og, device=DEV) < ERR, oth, d0), S["tgt"]); S["need"] = torch.zeros_like(S["need"])
             oa = S5.seek(R, S["tgt"], st) if ERR else S5.p_oracle(R, st); oa = torch.zeros_like(oa) if t < SHOW else oa          # the carrier stands still on the screen beats (its turning there would tell where the due thing is before the room is seen)
             if SPLIT:
                 dec = carried & (oa == 4); S["need"] = S["need"] | (dec & (a != 4) & (torch.rand(n, generator=og, device=DEV) < .5)); oa = torch.where(dec, a, oa)   # its own choice stands at the decisive beat; declined, the carrier may go elsewhere
@@ -327,6 +380,9 @@ def live(net, R, g, learn=False, opt=None, carried=None, og=None):
     def beat(b):
         nonlocal due_t, wrong_t, G1
         S["need"] = S["need"] | (b.kind >= 0)
+        if TOURKNOW:
+            t_ = (b.kind >= 0) & (b.kind < O.K) & b.al; k_ = b.kind.clamp(0, O.K - 1); ar_ = torch.arange(n, device=DEV)
+            S["know"][ar_[t_], k_[t_]] = torch.where(k_ == b.d, 1, 2)[t_]
         tch = (b.kind >= 0) & b.al; due_t += tch & (b.kind == b.d); wrong_t += tch & (b.kind != b.d)
         xs.append(b.x); hs.append(torch.cat([b.h, b.last], 1)); rs.append(b.felt if net is None or net.s6 == 0 else (1 - FADE) * (b.al & ~b.died).float())       # core_c0 line 182
         als.append(b.al)
@@ -386,7 +442,14 @@ def live(net, R, g, learn=False, opt=None, carried=None, og=None):
             loss = loss + lf; out["far"] = float(lf.detach())
         if PROBE is not None:
             PROBE(net, R, H, X, torch.stack(als))
-        opt.zero_grad(); loss.backward(); nn.utils.clip_grad_norm_(net.parameters(), 1.); opt.step()   # core_c0 line 209
+        if PART is None:
+            opt.zero_grad(); loss.backward(); nn.utils.clip_grad_norm_(net.parameters(), 1.); opt.step()   # core_c0 line 209
+        else:                                                                               # T0-6B: this life is one of PART[1] kinds that make one step together
+            if PART[0] == 0:
+                opt.zero_grad()
+            (loss / PART[1]).backward()
+            if PART[0] == PART[1] - 1:
+                nn.utils.clip_grad_norm_(net.parameters(), 1.); opt.step()
         if BOOT and FARSTEPS and net.phb > 0:                                                # the lives just lived, gone over again by the far head only (state untouched; the target is what it foretold before these passes)
             Hd = H.detach(); alv = torch.stack(als).float()
             with torch.no_grad():
@@ -395,8 +458,12 @@ def live(net, R, g, learn=False, opt=None, carried=None, og=None):
                     tgt2 = lam_target(vmax, rs, alv)
             if net.s6 > 0:
                 tgt2 = tgt2 + rs
+            sv_ = [None if p_.grad is None else p_.grad.clone() for p_ in net.opt_far.param_groups[0]["params"]] if PART is not None else None   # the far head's own passes must not wipe what the step in the making has gathered
             for _ in range(FARSTEPS):
                 lf2 = (((net.judge(Hd, X, learn=True) - tgt2) ** 2) * alv).sum() / alv.sum().clamp(min=1); net.opt_far.zero_grad(); lf2.backward(); net.opt_far.step()
+            if sv_ is not None:
+                for p_, g_ in zip(net.opt_far.param_groups[0]["params"], sv_):
+                    p_.grad = g_
     return out
 
 
@@ -430,16 +497,18 @@ if __name__ == "__main__":
     ap.add_argument("--src", default=""); ap.add_argument("--tag", default=""); ap.add_argument("--log", type=int, default=250); ap.add_argument("--read_n", type=int, default=1024)
     ap.add_argument("--streams", action="store_true"); ap.add_argument("--asis", type=float, default=0.); ap.add_argument("--only", default=""); ap.add_argument("--jobs", default=""); ap.add_argument("--lev", type=int, default=0); ap.add_argument("--slowacts", action="store_true"); ap.add_argument("--askshare", type=float, default=0.); ap.add_argument("--asktold", type=float, default=0.); ap.add_argument("--slow", type=float, default=0.); ap.add_argument("--err", type=float, default=0.); ap.add_argument("--split", action="store_true"); ap.add_argument("--mix", type=float, default=0.); ap.add_argument("--sample", action="store_true"); ap.add_argument("--boot", action="store_true"); ap.add_argument("--lam", type=float, default=0.); ap.add_argument("--skip", action="store_true"); ap.add_argument("--farsteps", type=int, default=0); ap.add_argument("--vary", action="store_true"); ap.add_argument("--harm", type=float, default=0.); ap.add_argument("--wrongtold", type=float, default=0.); ap.add_argument("--near", action="store_true")
     ap.add_argument("--oldmask", action="store_true"); ap.add_argument("--askfade", action="store_true"); ap.add_argument("--farout", action="store_true"); ap.add_argument("--farboth", action="store_true"); ap.add_argument("--farname", action="store_true"); ap.add_argument("--farsum", action="store_true"); ap.add_argument("--s6", type=int, default=0); ap.add_argument("--levmix", action="store_true"); ap.add_argument("--levmixonly", default=""); ap.add_argument("--betas", type=float, default=0.); ap.add_argument("--fast", action="store_true"); ap.add_argument("--farwarm", type=int, default=0); ap.add_argument("--resume", action="store_true")                                        # go on from --src as if never stopped: its level, both learners' states, slow copy, update count and the draws
-    ap.add_argument("--read_carried", action="store_true")                                  # diagnostic: also read lives the oracle moves (labelled apart)
-    a = ap.parse_args(); STREAMS = a.streams; ERR = a.err; SPLIT = a.split; MIX = a.mix; SAMPLE = a.sample; BOOT = a.boot; LAM = a.lam; ASIS = a.asis; ASKSHARE = a.askshare; OLDMASK = a.oldmask; FARSTEPS = a.farsteps; assert not 90000 <= a.seed <= 99999 and a.seed not in (27933, 27934)
+    ap.add_argument("--tour", type=float, default=0.); ap.add_argument("--untoldx", type=int, default=0); ap.add_argument("--blend", type=int, default=1); ap.add_argument("--tourknow", type=float, default=0.); ap.add_argument("--weave", action="store_true"); ap.add_argument("--touronly", default="Untold"); ap.add_argument("--read_carried", action="store_true")                                  # diagnostic: also read lives the oracle moves (labelled apart)
+    a = ap.parse_args(); TOURKNOW = a.tourknow; STREAMS = a.streams; ERR = a.err; SPLIT = a.split; MIX = a.mix; SAMPLE = a.sample; BOOT = a.boot; LAM = a.lam; ASIS = a.asis; ASKSHARE = a.askshare; OLDMASK = a.oldmask; FARSTEPS = a.farsteps; assert not 90000 <= a.seed <= 99999 and a.seed not in (27933, 27934)
     carried = (.5 if a.phase == "a" else 0.) if a.carried is None else a.carried; tag = a.tag or a.phase
     torch.set_num_threads(2); torch.manual_seed(a.seed); g = torch.Generator(device=DEV).manual_seed(a.seed); og = torch.Generator(device=DEV).manual_seed(a.seed + 100000)
     net = RoomCore(a.hid).to(DEV); OUT.mkdir(parents=True, exist_ok=True)
+    if AM:
+        net.memory()
     if a.src:                                                                               # grow on (its far head, if it had none grown, starts as it is)
         p = Path(a.src); sd_ = fit(torch.load(p if p.exists() else OUT / a.src, map_location=DEV))
         if any(k.startswith("far2.") for k in sd_):
             net.outfar(sd_["far2.0.weight"].shape[1] - a.hid in (ACTS, ACTS + STORE + 1), sd_["far2.0.weight"].shape[1] - a.hid >= STORE + 1)
-        net.load_state_dict(sd_, strict=False)
+        net.load_state_dict(widen(net, sd_), strict=False)
     if a.farsum and net.fo == 0:
         net.outfar(); nn.init.zeros_(net.far2[2].weight); nn.init.zeros_(net.far2[2].bias); net.fo.fill_(2.)   # the same being until the correction learns anything
     if a.farout and net.fo == 0:
@@ -461,6 +530,14 @@ if __name__ == "__main__":
     slow = None
     assert not a.jobs or (set(a.jobs.split(",")) <= set(MODES)), f"--jobs: unknown job in {a.jobs!r}"
     ML = [m for m in MODES if m in a.jobs.split(",")] if a.jobs else MODES                  # S5-R: growth on some of the jobs only, in their usual proportion
+    ML = ML + ["untold"] * a.untoldx                                                       # T0-4J: this many more untold lives in the round of lives (0 = the usual round)
+    if a.weave:                                                                             # T0-6B: the same round of lives in another order - never two lives in a row with nothing told, the told kinds in turn between them
+        oth = [m for m in ML if m != "untold"]; kinds = sorted(set(oth), key=oth.index); q_ = {k: oth.count(k) for k in kinds}; rr = []
+        while len(rr) < len(oth):
+            for k in kinds:
+                if q_[k]:
+                    rr.append(k); q_[k] -= 1
+        un = [m for m in ML if m == "untold"]; ML = [x_ for pr in zip(rr, un) for x_ in pr] + rr[len(un):] + un[len(rr):]
     if a.slow:                                                                              # S5-Q: a slow copy of the being - each weight the running mean of what growth made of it (read beside the fast one; it does not act)
         import copy
         slow = copy.deepcopy(net)
@@ -489,8 +566,10 @@ if __name__ == "__main__":
                   open(OUT / f"core_{tag}_{a.hid}_{a.seed}.json", "w"), indent=1)
 
     log = open(OUT / f"{tag}_{a.hid}_{a.seed}.jsonl", "w"); t0 = time.time(); acc = {}; cnt = 0
-    for u in range(u0, a.updates + 1):
-        if (u % a.log == 0 or u == a.updates) and not (a.resume and u == u0):
+    B_ = a.blend; n_ = a.n // B_                                                             # T0-6B: with --blend k one step of learning is made from k kinds of life together, n / k lives of each (1 = as it was: one kind a step)
+    for uu in range(u0 * B_, a.updates * B_ + 1):
+        u, j_ = divmod(uu, B_)
+        if j_ == 0 and (u % a.log == 0 or u == a.updates) and not (a.resume and u == u0):
             tr = {k: (float(f"{v / max(cnt, 1):.4e}") if k not in ("car_n", "own_n") else v) for k, v in acc.items()}
             for k in ("car", "own"):                                                        # what the lives since the last line were like: carried lives / its own
                 if acc.get(k + "_n"):
@@ -504,20 +583,20 @@ if __name__ == "__main__":
                 row["oracle_moved_diagnostic"] = read(net, a.read_n, carried=1.)
             log.write(json.dumps(row) + "\n"); log.flush(); print(json.dumps(row), flush=True); acc = {}; cnt = 0
             keep(u)
-        if u == a.updates:
+        if j_ == 0 and u == a.updates:
             break
         if a.vary:
             set_cond({k: v[int(torch.randint(0, len(v), (1,), generator=g, device=DEV))] for k, v in VARY.items()})
-        R = make(a.only or ML[u % len(ML)], a.n, g); car = torch.rand(a.n, generator=g, device=DEV) < carried
+        R = make(a.only or ML[uu % len(ML)], n_, g); car = torch.rand(n_, generator=g, device=DEV) < (a.tour if a.tour and type(R).__name__ == a.touronly else carried)   # T0-4B (12-12 night): in this share of the lives of one kind the body is led from thing to thing (with --err, to any kind), so that meeting again what it has touched is frequent; its acts there are never a target
         if a.vary:
             place_free(R, g)
         soften(R, a.harm)
         if a.asktold and hasattr(R, "told"):                                                # S5-Y: in this share of the Ask lives it HAS been told (the banner shows without asking); asking there costs and buys nothing
-            R.told = torch.rand(a.n, generator=g, device=DEV) < a.asktold
+            R.told = torch.rand(n_, generator=g, device=DEV) < a.asktold
         if a.wrongtold:
-            R.wrong = torch.rand(a.n, generator=g, device=DEV) < a.wrongtold
+            R.wrong = torch.rand(n_, generator=g, device=DEV) < a.wrongtold
         if a.near and a.levmix and (not a.levmixonly or type(R).__name__ == a.levmixonly):   # --levmixonly Untold: only that kind of life gets starts at every distance (S8c: beside what is due, an Ask life needs no asking)                                                             # S6-A4: no ladder and no rule - every batch holds lives started at every distance (each life draws its own: beside what feeds ... free)
-            pick = torch.randint(0, len(LEVELS) + 1, (a.n,), generator=g, device=DEV)
+            pick = torch.randint(0, len(LEVELS) + 1, (n_,), generator=g, device=DEV)
             for l_ in range(len(LEVELS)):
                 p0, h0 = R.pos.clone(), R.head.clone(); near(R, g, l_); m_ = pick == l_
                 R.pos = torch.where(m_[:, None], R.pos, p0); R.head = torch.where(m_, R.head, h0)
@@ -527,6 +606,7 @@ if __name__ == "__main__":
             net.fo.fill_(1.); print(json.dumps(dict(update=u, far_head="now acts by the outcome-reading head")), flush=True)
         if a.askfade:
             ASKNOW = a.askshare * (1. - askown)                                             # the help it is given fades as it does the thing itself (as the near starts move on with its own doing)
+        globals()["PART"] = (j_, B_) if B_ > 1 else None
         o = live(net, R, g, learn=True, opt=opt, carried=car, og=og); cnt += 1
         if "own_ask" in o:
             askown = .9 * askown + .1 * o["own_ask"]
