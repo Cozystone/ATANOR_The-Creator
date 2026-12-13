@@ -9,7 +9,7 @@ change (1st = no evidence about it yet, 2nd = after one, 3rd = after two):
   A (stopped feeding): ideal +1, 0, 0        B (now feeds): ideal 0, +1, +1        unchanged lives, same meetings: A +1, B 0
   rewrite_A = foretold at A's 1st minus at A's 2nd meeting since the change (ideal 1)   - what ONE miss takes off
   takeup_B  = foretold at B's 2nd minus at B's 1st (ideal 1)                              - what ONE feeding touch of the other gives
-  python tools/bench/reunion_switch.py <gru|assoc|room> <seed> [updates]
+  python tools/bench/reunion_switch.py <gru|assoc|room|rec|rec1> <seed> [updates]      rec / rec1: the key is not learnt (see class Rec)
 """
 import json, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -45,6 +45,36 @@ def life(n, g, lo=None, hi=None):
     return x, order, meets, sw
 
 
+class Rec(nn.Module):
+    """One GRU cell + a record whose KEY IS NOT LEARNT: what is before it minus the mean of what has been before it in this life
+    (unit length). Recall M k enters the cell as senses. What is written (16 numbers, from senses and state) is learnt; it is written
+    under the key of the beat BEFORE (the thing is gone from the picture when its outcome is felt). rec: write strength learnt;
+    rec1: the write replaces what was under that key (strength 1)."""
+    def __init__(self, kind):
+        super().__init__()
+        self.kind = kind; self.V = 16; H = Ru.H
+        self.cell = nn.GRUCell(NPIC + 2 + self.V, H); self.wv = nn.Linear(NPIC + 2 + H, self.V)
+        self.eta = nn.Parameter(torch.tensor(0.0)); self.pic = nn.Linear(H, NPIC); self.felt = nn.Linear(H, 1)
+
+    def run(self, x, wipe_at=None, train=False, **kw):
+        T, n = x.shape[0], x.shape[1]; H = Ru.H
+        h = torch.zeros(n, H); M = torch.zeros(n, self.V, NPIC); kprev = torch.zeros(n, NPIC); mu = torch.zeros(n, NPIC); cnt = torch.zeros(n, 1)
+        pp, pf = [], []
+        for t in range(T):
+            if wipe_at is not None and t == wipe_at:
+                h, M, mu, cnt = torch.zeros_like(h), torch.zeros_like(M), torch.zeros_like(mu), torch.zeros_like(cnt)
+            xt = x[t]; p = xt[:, :NPIC]; seen = (p.abs().sum(1, keepdim=True) > 0).float()
+            mu = (mu * cnt + p * seen) / (cnt + seen).clamp(min=1); cnt = cnt + seen
+            k = nn.functional.normalize(p - mu, dim=1) * seen
+            r = torch.einsum("nvk,nk->nv", M, k)
+            h = self.cell(torch.cat([xt, r], 1), h)
+            v = self.wv(torch.cat([xt, h], 1)); eta = 1.0 if self.kind == "rec1" else torch.sigmoid(self.eta)
+            M = M + eta * torch.einsum("nv,nk->nvk", v - torch.einsum("nvk,nk->nv", M, kprev), kprev)
+            kprev = k
+            pp.append(self.pic(h)); pf.append(self.felt(h).squeeze(1))
+        return torch.stack(pp), torch.stack(pf)
+
+
 @torch.no_grad()
 def read(net, seed):
     n = 4096; g = torch.Generator().manual_seed(seed)
@@ -73,7 +103,7 @@ def read(net, seed):
 def main(kind, seed, updates):
     torch.manual_seed(seed)
     torch.set_num_threads(int(os.environ.get("BENCH_THREADS", "4")))
-    net = Ru.Net(kind)
+    net = Rec(kind) if kind.startswith("rec") else Ru.Net(kind)
     opt = torch.optim.Adam(net.parameters(), lr=1e-3)
     g = torch.Generator().manual_seed(seed * 1000 + 7)
     t0, curve = time.time(), []

@@ -3621,3 +3621,8 @@
 - 2026-12-14 `17a63a34` NOW.md: 12-16
 - 2026-12-14 `6a1e8da0` Order read: it holds mostly how much, about a quarter when (order / amount .22-.25); lives with several changes did not raise it
 - 2026-12-14 `ae1ea9c6` Harm-only read; E0: the same thing is found again from another side with no outcomes (.89 picture, .95 state) - a key that follows the thing is already there
+- 2026-12-14 `a729662b` Price of a record by thing: a plain last-outcome record is worse than its own foretelling; with the store in it, +.15 to +.21
+- 2026-12-14 `3b95b679` Price read: second seed filled in
+- 2026-12-14 `385e9d93` Lab: record with an unlearnt picture key 0 of 6 - void by construction (things move in the lab's picture)
+- 2026-12-14 `b5a7f8dd` Price of a record of its own miss by thing: it leaves what stopped feeding (-.14 to -.26), harmless when nothing changed - and feeds less: leaving without seeking
+- 2026-12-14 `480ead58` Price of record + doubt after a miss: next touch NEW over OLD (.31 / .27), alive in changed lives .40 -> .58, small cost when nothing changed (hand-added, perfect key)

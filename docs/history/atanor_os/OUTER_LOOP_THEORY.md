@@ -10028,3 +10028,105 @@ drive without the switch +.99 / +.98, mean away +.62 / −.39. 753 of 4,096 live
 So E1 (learning a key that follows the thing) is not what is missing: the thing-following code is already there to be used. What is
 open is E2 and after: a record that USES it - written by thing, holding the later outcome - and a being that draws on that record when
 it chooses. T0-7E showed that keys which part are not by themselves enough to make the cell draw on the record.
+
+### 12-16 (midday) - price first: what would a record by thing be worth? (`tools/s5_probes/price_record.py`; nothing built, nothing grown)
+
+Own untold lives, own acts (the lives of rung7.py). At every own press that touches a thing: what it foretold for it, what it felt, and
+what a plain record would have said - computed by hand from the same senses.
+| | changed lives after the change: mean squared miss / "fed or not" right | unchanged lives, same stretch | before the moment |
+|---|---|---|---|
+| its own foretelling (28422 / 28423) | 1.70 / .57 ; 1.99 / .56 | 0.58 / .85 ; 1.06 / .78 | 3.16 / .71 ; 3.36 / .72 |
+| record, key from the picture (latest like press) | 3.39 / .61 ; 3.78 / .61 | 2.87 / .56 ; 3.53 / .55 | 6.91 / .69 ; 6.81 / .69 |
+| record that KNOWS the kind (latest press of that kind) | 2.71 / .69 ; 3.17 / .66 | 1.33 / .74 ; 1.76 / .75 | 4.50 / .82 ; 4.68 / .81 |
+- A plain "what it felt the last time" record is WORSE than what the being already foretells - even one that knows the kind without
+  error: in unchanged lives it gets "fed or not" right in .74 where the being is at .85. Two reasons, both the world's: a press of what
+  feeds at a full store feels like nothing (so the latest outcome of a feeding kind is often a nothing), and how much a feed is felt
+  depends on the store. In this world the LATEST outcome is a poor witness; weighing several is the better policy - which is what the
+  being does (order share .22-.25).
+- My hand-made key (picture minus the mean press picture, like = cosine over 0) found the same kind in only .66-.68: not the .92 of E0,
+  which took each life's own mean away. A key by thing needs a mean of its own life, or the state.
+**The same with the store taken into account** - only outcomes felt while hungry (store sensed under .9) are written and read, by kind:
+| | changed lives after the change: "fed or not" right, own / record | unchanged lives | before the moment |
+|---|---|---|---|
+| 28422 | .56 / .71 | .83 / .80 | .79 / 1.00 |
+| 28423 | .55 / .68 | .76 / .83 | .79 / 1.00 |
+- Told apart from a full store's miss, the latest outcome of that kind IS worth having: +.15 in changed lives, nothing lost in
+  unchanged ones, and early in a life (before its second feed) it is right every time where the being is at .79.
+So the price: a record of "what this kind gave me the last time I was hungry" is worth about +.15 to +.21 in knowing whether a press
+will feed - and a record without the store in it is worth less than nothing. Rung 7's missing weight of the latest outcome is, in this
+world, not a flaw of the being alone: the world makes a single miss a poor witness unless the store is read with it.
+For the outside review, with the design question of E2: the record's value must be "what it gave AND how full I was", keyed by the
+thing with the life's own mean taken away.
+
+### 12-16 (afternoon) - lab: a record whose key is NOT learnt (picture minus the life's mean picture) - 0 of 6, and void as a test
+
+`tools/bench/reunion_switch.py`, models `rec` (write strength learnt) and `rec1` (a write replaces), three seeds each, 3,000 updates with
+the start-up stage: none started (every read .50 for both things, changed lives or not). The learnt key had started on 1 of 3.
+This says nothing about the idea, and the fault is in my test: in this lab a thing is shown "at a new place and size" at every
+meeting, so its PICTURE is not like itself from one meeting to the next - a key made of the picture cannot find it again, by
+construction. E0's .89-.95 was read in the room with the thing straight ahead at arm's length (the same place in the eye every time),
+which is where a press happens. The lab asks for a key that does not care where in the picture the thing is; that has to be learnt
+(the lab's own learnt key does it, when it starts) or built into an eye. Third time the small lab has misled or been mis-set by me
+(the plain cell and rung 4; the missing start-up stage; now this). No room run is drawn from it.
+**Where rung 7 stands for the outside review (nothing running):** eight tries not met; the reads say (1) the thing is known again at
+arm's length without any outcome; (2) a record is worth having only with the store in it (+.13 to +.21 in knowing whether a press will
+feed); (3) the cell does not draw on a record it is given (T0-7E); (4) what it holds weighs outcomes, a quarter by order. The open
+design question is (3).
+
+### 12-16 (afternoon) - price of a record of its own MISS by thing, wired to what it foretells for a press (`tools/s5_probes/with_record.py`)
+
+A hand-added part, read only, perfect key (the world names the thing): per thing one number c, zero at birth; before a thing within
+reach what it foretells for `do` is its own foretelling plus c; after a press c takes the whole miss (felt minus what it had foretold).
+The miss is against its own foretelling, which knows its store - so a press at a full store writes nothing: the store is in it unnamed.
+| being | lives | as it is: next touch after the first miss on OLD: OLD / NEW / none | feeding after / alive at end | WITH the record: OLD / NEW / none | feeding after / alive at end |
+|---|---|---|---|---|---|
+| 28422 main line | changed | .67 / .14 / .07 | 1.24 / .42 | .41 / .16 / .34 | 0.88 / .31 |
+| | unchanged | .75 / .12 / .02 | 3.34 / .94 | .81 / .10 / .04 | 3.33 / .95 |
+| 28423 main line | changed | .69 / .12 / .09 | 0.96 / .39 | .46 / .14 / .32 | 0.66 / .29 |
+| | unchanged | .72 / .12 / .06 | 2.54 / .88 | .77 / .10 / .08 | 2.45 / .87 |
+| 28422 after the diet (looser hand) | changed | .70 / .16 / .03 | 1.48 / .50 | .51 / .16 / .24 | 0.96 / .34 |
+| 28423 after T0-7G (looser hand) | changed | .63 / .17 / .03 | 1.74 / .61 | .49 / .21 / .19 | 1.22 / .46 |
+- LEAVING: with the record it goes back to what stopped feeding in .41-.51 of lives instead of .63-.70 - the largest effect on leaving
+  of anything tried (−.14 to −.26), from one small part and no growth - and in unchanged lives it does no harm (feeding 3.33 against
+  3.34; it holds to what feeds a little MORE, .81 against .75, and touches what harms half as often).
+- And it feeds LESS in changed lives (−.3 to −.5 feeding touches, alive at end −.10 to −.16), on every being, loose-handed or not.
+  It leaves and goes nowhere: "no further touch" .03-.09 -> .19-.34. Being right about each thing takes away the wrong presses - and
+  the wrong presses were how it ever came upon the new feeder.
+So rung 7 has two halves and they are now separately priced:
+  (1) LEAVING what stopped feeding - a record of its own miss by thing does it (and the plain cell does a third of it after lives that change);
+  (2) SEEKING something else when what it knew has failed - nothing it has does this; the script that does it ("the kind not touched for
+      longest") is worth 4.3 feeding touches against 0.7-1.7. With (1) alone it starves more surely.
+(2) is the review's fork (c) and the side session's finding on the phone being (a drive that goes silent once it knows): something
+inborn that makes it TRY - most of all when what it knows has just failed. Not designed here; for the outside review.
+
+### 12-16 (afternoon) - the second half priced too: the record plus DOUBT after a miss (`with_record.py`, third arm; a read, hand-added, perfect key)
+
+Doubt, as added by hand: when a press gives LESS than it had foretold, the size of that miss becomes what each OTHER thing is worth
+one press for (added to what it foretells for `do` before that thing); pressing a thing clears its own. No number of ours: the size
+is its own miss. Zero at birth, no growth.
+| being | lives | arm | next touch after the first miss on OLD: OLD / NEW / HARM / none | feeding touches after | alive at end |
+|---|---|---|---|---|---|
+| 28422 main line | changed | as it is | .67 / .14 / .11 / .07 | 1.24 | .42 |
+| | | record | .41 / .16 / .09 / .34 | 0.88 | .31 |
+| | | record + doubt | .26 / .30 / .23 / .22 | 1.27 | .55 |
+| | unchanged | as it is | .75 / .12 / .11 / .02 | 3.34 | .94 |
+| | | record + doubt | .60 / .19 / .13 / .07 | 2.84 | .93 |
+| 28423 main line | changed | as it is | .69 / .12 / .10 / .09 | 0.96 | .39 |
+| | | record | .46 / .14 / .08 / .32 | 0.66 | .29 |
+| | | record + doubt | .27 / .32 / .24 / .17 | 1.38 | .61 |
+| | unchanged | as it is | .72 / .12 / .10 / .06 | 2.54 | .88 |
+| | | record + doubt | .61 / .18 / .13 / .08 | 2.40 | .89 |
+All lives together, alive at the end: 28422 .43 -> .48, 28423 .34 -> .42.
+- With both parts, after one miss on what had fed it the next touch is the NEW kind more often than the old one (.30-.32 against
+  .26-.27; as it is .12-.14 against .67-.69), and in lives where the world changed .55-.61 are alive at the end against .39-.42.
+  In the terms of the first rung 7 read (goes to OLD again, unchanged minus changed): +.34 on both seeds (as it is +.03 to +.08; bar +.50).
+- The cost: in unchanged lives it holds to what feeds less (.60 against .72-.75) and feeds a little less (−.14 to −.50 touches): doubt is
+  raised there too, by misses that were not a change. Alive at the end is the same (.93 / .89).
+- Half of what doubt sends it to is the harming kind (.23-.24): it tries what it has not checked, good or bad.
+**What this is and is not.** A price, by hand, with the thing named by the world: no rung is met by it and nothing here is the being's.
+It says what the two missing halves of rung 7 are worth and that they can be had WITHOUT growth, as parts that are empty at birth:
+  (1) a record, by thing, of how wrong its own foretelling of a press was (leaving);
+  (2) doubt - a miss on what it trusted makes what it has not checked since worth a try (seeking).
+Both are of the kind R1 was (within-life, no gradient), now keyed by thing; E0 says a key by thing is at hand at arm's length (.92-.95).
+Whether these are inborn in the sense of the ledger of hand parts (an infant's surprise-driven exploration; violation of expectation)
+is for the founder and the outside review; evidence to be looked up before anything is built in.
