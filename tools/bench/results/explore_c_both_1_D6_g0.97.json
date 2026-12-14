@@ -1,0 +1,26 @@
+{
+ "arm": "both",
+ "seed": 1,
+ "D": 6,
+ "easy": 1500,
+ "q": 0.0,
+ "updates": 10000,
+ "read": {
+  "alive_changed": 0.4964223802089691,
+  "alive_same": 0.14447934925556183,
+  "feeds": 3.97998046875,
+  "harms": 0.9217529296875,
+  "stays": 0.7576662302017212,
+  "on_new_later": 0.764893114566803,
+  "harm_later": 0.13699577748775482
+ },
+ "wiped": {
+  "alive_changed": 0.0,
+  "alive_same": 0.0,
+  "feeds": 0.0,
+  "harms": 0.0,
+  "stays": 0.0,
+  "on_new_later": 0.0,
+  "harm_later": 0.0
+ }
+}

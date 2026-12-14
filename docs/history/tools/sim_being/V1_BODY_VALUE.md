@@ -87,3 +87,28 @@ At sampled states, compare Q(s, ·) with the oracle's peeked W over the drive's 
 - If Q knows but choice still misses → the weighing in choice is the problem.
 
 The sealed seeds wait for that.
+
+## Diagnosis (dev seed 31, 12-14; VALUE=use, VALUE_DIAG=1, 1,500 steps)
+
+Every 10th moment, Q's ranking of the drive's top 8 acts was compared with their real next-moment wholeness (each act tried on a
+copy of the body).
+
+| third of life | rank correlation Q vs real W | real W spread among the 8 | what Q's pick lost vs the best |
+|---|---|---|---|
+| first | 0.023 | 0.00061 | 0.00039 |
+| last | 0.014 | 0.00109 | 0.00033 |
+
+**Q does not know which act helps.** Its ranking is at chance, and its pick loses about half the available spread every moment.
+
+Choosing the best of the 8 is worth a lot: the oracle ends life at 0.966 against 0.871. But each moment's act-specific difference is
+small (about 0.001). The TD target is dominated by the passive drift of fatigue, so a TD value on 100·ΔW cannot pick that difference
+out.
+
+**Structural fix (dev, registered here before trying it).** A body prophet in place of TD:
+- a foreteller of its own inner body, as its eye has foretellers of the picture;
+- (body state, act) → next body state (fatigue, lean), learnt by plain one-step prediction on its own lived moments;
+- choice adds VALUE_W · nz(wholeness of the predicted next body), so wholeness judges what the prophet foresees.
+
+This is the main line's "prophet + judge" (Plan B: choose by imagination; not Dreamer). The oracle shows a perfect one-step prophet is
+enough to reach the ceiling. The dev check is rank r > 0.3 and W above off. Then the sealed seeds 32–34, with the bars as registered
+and "use" read as "prophet".

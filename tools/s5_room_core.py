@@ -239,13 +239,18 @@ def untell(R):
     R.val[ar[m], fk[m]] = 0.; R.val[ar[m], nk[m]] = O.GAIN
 
 
-def near(R, g, lev):
+def astra_targets(n, seed, index):
+    local = torch.Generator(device=DEV).manual_seed((seed << 32) + index + 2**31)
+    return torch.randint(O.K, (n,), device=DEV, generator=local)
+
+
+def near(R, g, lev, target=None):
     """S5-E: the life starts within reach of what feeds it (level 0), then a little further and turned away, level by level.
     Only where the body stands and faces at the start is set; nothing else in the world changes."""
     if lev >= len(LEVELS):
         return
     import math
-    D, jit = LEVELS[lev]; n = R.n; ar = torch.arange(n, device=DEV); c = R.where[ar, S5.due_of(R)].float() + .5; done = torch.zeros(n, dtype=torch.bool, device=DEV)
+    D, jit = LEVELS[lev]; n = R.n; ar = torch.arange(n, device=DEV); c = R.where[ar, S5.due_of(R) if target is None else target].float() + .5; done = torch.zeros(n, dtype=torch.bool, device=DEV)
     for _ in range(8):
         phi = 2 * math.pi * torch.rand(n, generator=g, device=DEV); p = c - D * torch.stack([torch.cos(phi), torch.sin(phi)], 1)
         ok = (R.map[ar, p[:, 0].long().clamp(0, O.S - 1), p[:, 1].long().clamp(0, O.S - 1)] == O.G.FLOOR) & ~done
@@ -339,6 +344,24 @@ def roll(net, R, grad=False, act=None, beat=None, beats=None):
     return R
 
 
+def astra_side(side, age):
+    """Cap the physical span in the first four fifths; then original size."""
+    return min(side, 5 + age // 200) if 0 <= age < 800 else side
+
+
+def astra_masks(n, seed, index):
+    """Local stream, reproducible across --resume. No drawer sees world state."""
+    gen = torch.Generator(device=DEV).manual_seed((seed << 32) + index)
+    p = torch.rand(n, generator=gen, device=DEV)
+    return torch.rand(L, n, generator=gen, device=DEV) < p
+
+
+def astra_schedule(R, b):
+    """Use the original delay once, after the first positive contact."""
+    first = b.al & (b.kind >= 0) & (b.kind < O.K) & (b.r > .001) & (R.turn == 10**6)
+    R.turn = torch.where(first & (R.astra_delay < 10**6), b.t + R.astra_delay, R.turn)
+
+
 def live(net, R, g, learn=False, opt=None, carried=None, og=None):
     """One life of the batch (ported from core_c0.run, lines 158-210). carried: [n] bool, lives whose body the oracle moves."""
     n = R.n
@@ -351,7 +374,9 @@ def live(net, R, g, learn=False, opt=None, carried=None, og=None):
         a = lg.argmax(1) if net.phb > 0 else torch.multinomial(torch.softmax(lg, 1), 1, generator=g)[:, 0]   # core_c0 line 179
         if (MIX or SAMPLE) and learn and net.phb > 0:                                                # growing: it chooses by the same sum, only as sharply as it has been foretelling it (over the far head's own rms miss - core_c0's precision, no fixed number)
             a = torch.multinomial(torch.softmax(lg / net.msq2.sqrt().clamp(min=1e-3), 1), 1, generator=g)[:, 0]
-            if ASIS: a = torch.where(torch.arange(n, device=DEV) < ASIS * n, lg.argmax(1), a)        # S5-N: this share of the lives it grows on are led as it leads them when not growing
+            if hasattr(R, "astra_mix"):
+                a = torch.where(R.astra_mix[t], a, lg.argmax(1))
+            elif ASIS: a = torch.where(torch.arange(n, device=DEV) < ASIS * n, lg.argmax(1), a)        # S5-N: this share of the lives it grows on are led as it leads them when not growing
         if ACTOR is not None and learn:                                                              # S5-U: while growing, its lives are led by its slow self (the running mean of its weights); the fast weights learn from those lives
             with torch.no_grad():
                 S["hA"] = ACTOR.cell(x.detach(), torch.zeros_like(h) if t == 0 else S["hA"]); a = ACTOR.logits(S["hA"], x.detach()).argmax(1)
@@ -381,6 +406,8 @@ def live(net, R, g, learn=False, opt=None, carried=None, og=None):
 
     def beat(b):
         nonlocal due_t, wrong_t, G1
+        if learn and hasattr(R, "astra_delay"):
+            astra_schedule(R, b)
         S["need"] = S["need"] | (b.kind >= 0)
         if TOURKNOW:
             t_ = (b.kind >= 0) & (b.kind < O.K) & b.al; k_ = b.kind.clamp(0, O.K - 1); ar_ = torch.arange(n, device=DEV)
@@ -500,7 +527,20 @@ if __name__ == "__main__":
     ap.add_argument("--streams", action="store_true"); ap.add_argument("--asis", type=float, default=0.); ap.add_argument("--only", default=""); ap.add_argument("--jobs", default=""); ap.add_argument("--lev", type=int, default=0); ap.add_argument("--slowacts", action="store_true"); ap.add_argument("--askshare", type=float, default=0.); ap.add_argument("--asktold", type=float, default=0.); ap.add_argument("--slow", type=float, default=0.); ap.add_argument("--err", type=float, default=0.); ap.add_argument("--split", action="store_true"); ap.add_argument("--mix", type=float, default=0.); ap.add_argument("--sample", action="store_true"); ap.add_argument("--boot", action="store_true"); ap.add_argument("--lam", type=float, default=0.); ap.add_argument("--skip", action="store_true"); ap.add_argument("--farsteps", type=int, default=0); ap.add_argument("--vary", action="store_true"); ap.add_argument("--harm", type=float, default=0.); ap.add_argument("--wrongtold", type=float, default=0.); ap.add_argument("--near", action="store_true")
     ap.add_argument("--oldmask", action="store_true"); ap.add_argument("--askfade", action="store_true"); ap.add_argument("--farout", action="store_true"); ap.add_argument("--farboth", action="store_true"); ap.add_argument("--farname", action="store_true"); ap.add_argument("--farsum", action="store_true"); ap.add_argument("--s6", type=int, default=0); ap.add_argument("--levmix", action="store_true"); ap.add_argument("--levmixonly", default=""); ap.add_argument("--betas", type=float, default=0.); ap.add_argument("--fast", action="store_true"); ap.add_argument("--farwarm", type=int, default=0); ap.add_argument("--resume", action="store_true")                                        # go on from --src as if never stopped: its level, both learners' states, slow copy, update count and the draws
     ap.add_argument("--tour", type=float, default=0.); ap.add_argument("--untoldx", type=int, default=0); ap.add_argument("--blend", type=int, default=1); ap.add_argument("--untoldturn", type=float, default=0.); ap.add_argument("--untoldnear", type=float, default=0.); ap.add_argument("--untoldmany", type=int, default=0); ap.add_argument("--tourknow", type=float, default=0.); ap.add_argument("--weave", action="store_true"); ap.add_argument("--touronly", default="Untold"); ap.add_argument("--read_carried", action="store_true")                                  # diagnostic: also read lives the oracle moves (labelled apart)
+    ap.add_argument("--astra-blind-start", action="store_true", help="Untold levmix only: draw a uniform start anchor independent of food")
+    ap.add_argument("--astra-mix", action="store_true", help="Untold growth only: vary sampling probability by life instead of --asis (requires --sample)")
+    ap.add_argument("--astra-delay", action="store_true", help="Untold growth only: start --untoldturn clock at first feeding")
+    ap.add_argument("--astra-stage-from", type=int, default=None, metavar="BASE", help="Untold only: cap room size for 800 updates after BASE, then release")
     a = ap.parse_args(); TOURKNOW = a.tourknow; STREAMS = a.streams; ERR = a.err; SPLIT = a.split; MIX = a.mix; SAMPLE = a.sample; BOOT = a.boot; LAM = a.lam; ASIS = a.asis; ASKSHARE = a.askshare; OLDMASK = a.oldmask; FARSTEPS = a.farsteps; assert not 90000 <= a.seed <= 99999 and a.seed not in (27933, 27934)
+    if a.astra_mix and (not a.sample or a.phase != "b" or a.slowacts):
+        ap.error("--astra-mix needs phase b --sample without --slowacts")
+    if a.astra_delay and (not a.untoldturn or a.untoldmany):
+        ap.error("--astra-delay needs --untoldturn and no --untoldmany")
+    compatible_near = a.near and a.levmix and a.levmixonly == "Untold" and a.lev >= len(LEVELS)
+    if a.astra_blind_start and not compatible_near:
+        ap.error("--astra-blind-start needs --near --levmix --levmixonly Untold --lev 5")
+    if a.astra_stage_from is not None and (not a.vary or a.untoldnear or (a.near and not compatible_near)):
+        ap.error("--astra-stage-from needs --vary, no --untoldnear and free or Untold-only mixed starts")
     carried = (.5 if a.phase == "a" else 0.) if a.carried is None else a.carried; tag = a.tag or a.phase
     torch.set_num_threads(2); torch.manual_seed(a.seed); g = torch.Generator(device=DEV).manual_seed(a.seed); og = torch.Generator(device=DEV).manual_seed(a.seed + 100000)
     net = RoomCore(a.hid).to(DEV); OUT.mkdir(parents=True, exist_ok=True)
@@ -589,6 +629,8 @@ if __name__ == "__main__":
             break
         if a.vary:
             set_cond({k: v[int(torch.randint(0, len(v), (1,), generator=g, device=DEV))] for k, v in VARY.items()})
+        if a.astra_stage_from is not None and (a.only or ML[uu % len(ML)]) == "untold":
+            O.S = astra_side(O.S, u - a.astra_stage_from)  # --vary restores settings before every batch
         if a.untoldnear and (a.only or ML[uu % len(ML)]) == "untold" and float(torch.rand(1, generator=g, device=DEV)) < a.untoldnear:   # T0-6F (12-14): this share of the lives with nothing told is lived in a room of 5 (a floor of 3 x 3): every thing at hand, a miss and the next thing one turn apart (the lab's start-up lesson)
             set_cond(dict(S=5, fov=O.FY and FY0 / O.FY, turn=30 + __import__("math").degrees(TURN_EXTRA), drain=O.DRAIN))
         R = make(a.only or ML[uu % len(ML)], n_, g); car = torch.rand(n_, generator=g, device=DEV) < (a.tour if a.tour and type(R).__name__ == a.touronly else carried)   # T0-4B (12-12 night): in this share of the lives of one kind the body is led from thing to thing (with --err, to any kind), so that meeting again what it has touched is frequent; its acts there are never a target
@@ -597,6 +639,11 @@ if __name__ == "__main__":
         soften(R, a.harm)
         if a.untoldturn and type(R).__name__ == "Untold":                                 # T0-7A: in this share of the lives with nothing told, what feeds changes once, at a beat drawn per life (the room's own window for a change, og3_room: 64-128)
             R.turn = torch.where(torch.rand(n_, generator=g, device=DEV) < a.untoldturn, torch.randint(64, 128, (n_,), generator=g, device=DEV), torch.full((n_,), 10 ** 6, device=DEV))
+            if a.astra_delay:
+                R.astra_delay = R.turn
+                R.turn = torch.full_like(R.turn, 10**6)
+        if a.astra_mix and type(R).__name__ == "Untold":
+            R.astra_mix = astra_masks(n_, a.seed, uu)
         if a.untoldmany and type(R).__name__ == "Untold":                                 # T0-7G: every life with nothing told has 0 to this many changes of what feeds (the number by a coin), each at a beat drawn in 40-159
             R.turns = torch.where(torch.arange(a.untoldmany, device=DEV)[None] < torch.randint(0, a.untoldmany + 1, (n_, 1), generator=g, device=DEV), torch.randint(40, 160, (n_, a.untoldmany), generator=g, device=DEV), torch.full((n_, a.untoldmany), 10 ** 6, device=DEV))
         if a.asktold and hasattr(R, "told"):                                                # S5-Y: in this share of the Ask lives it HAS been told (the banner shows without asking); asking there costs and buys nothing
@@ -604,9 +651,10 @@ if __name__ == "__main__":
         if a.wrongtold:
             R.wrong = torch.rand(n_, generator=g, device=DEV) < a.wrongtold
         if a.near and a.levmix and (not a.levmixonly or type(R).__name__ == a.levmixonly):   # --levmixonly Untold: only that kind of life gets starts at every distance (S8c: beside what is due, an Ask life needs no asking)                                                             # S6-A4: no ladder and no rule - every batch holds lives started at every distance (each life draws its own: beside what feeds ... free)
+            anchor = astra_targets(n_, a.seed, uu) if a.astra_blind_start else None
             pick = torch.randint(0, len(LEVELS) + 1, (n_,), generator=g, device=DEV)
             for l_ in range(len(LEVELS)):
-                p0, h0 = R.pos.clone(), R.head.clone(); near(R, g, l_); m_ = pick == l_
+                p0, h0 = R.pos.clone(), R.head.clone(); near(R, g, l_, anchor); m_ = pick == l_
                 R.pos = torch.where(m_[:, None], R.pos, p0); R.head = torch.where(m_, R.head, h0)
         elif a.near:
             near(R, g, lev)
@@ -616,6 +664,9 @@ if __name__ == "__main__":
             ASKNOW = a.askshare * (1. - askown)                                             # the help it is given fades as it does the thing itself (as the near starts move on with its own doing)
         globals()["PART"] = (j_, B_) if B_ > 1 else None
         o = live(net, R, g, learn=True, opt=opt, carried=car, og=og); cnt += 1
+        if hasattr(R, "astra_delay"):
+            acc["astra_assigned"] = acc.get("astra_assigned", 0.) + float((R.astra_delay < 10**6).float().mean())
+            acc["astra_scheduled_in_life"] = acc.get("astra_scheduled_in_life", 0.) + float((R.turn < L).float().mean())
         if "own_ask" in o:
             askown = .9 * askown + .1 * o["own_ask"]
             if u % 50 < 10: print(json.dumps(dict(update=u, own_ask=round(askown, 3), help=round(a.askshare * (1. - askown), 3) if a.askfade else a.askshare)), flush=True)

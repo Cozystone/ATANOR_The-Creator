@@ -52,3 +52,31 @@ large. If it learns "right leg → the mobile turns", right-leg acts gain. In th
 
 **Runs:** SIDE=1 (the founder's viewers are untouched), 3 at a time, 3 threads each. Contingent first, then yoked with each seed's
 trace. Traces are kept in the scratchpad.
+
+## Verdict (12-14, seeds 41-43): NOT MET
+
+Rates are right- or left-leg acts per minute; ratio = last 60 s of acquisition ÷ baseline.
+
+| seed | contingent right, base → late | R_ratio | L_ratio | yoked R_ratio | mobile turn (both arms) |
+|---|---|---|---|---|---|
+| 41 | 16.3 → 16.3 | 1.00 | 2.29 | 0.61 | 24 rad |
+| 42 | 20.2 → 16.3 | 0.81 | 1.27 | 0.93 | 21 rad |
+| 43 | 15.4 → 16.3 | 1.06 | 1.29 | 1.78 | 28 rad |
+
+| bar | needed | result |
+|---|---|---|
+| 1. learning | mean R_ratio ≥ 1.5 | 0.96 — not met |
+| 2. contingent vs yoked | mean difference ≥ 0.5 | −0.15 — not met |
+| 3. the tied leg | mean R_ratio − L_ratio ≥ 0.3 | −0.66 — not met |
+
+Foot-travel ratios show the same: no rise of the tied leg.
+
+**Reading.** It did not find, within 3 minutes, that its right foot turns the mobile. Its right-leg acts stayed at chance.
+
+**Not tested, only candidates for why (for a later, separately registered try; nothing here was changed after the read):**
+1. Too little to learn from. About 12 of its 171 acts move the right leg, so it made about 50 right-leg acts while tied. Seated, a leg
+   act moves the foot little, so the mobile turned only 21–28 rad over 3 minutes. Infants get 9–15-minute sessions over two days.
+2. Its eye may not have been on the mobile when it moved. Its own-effect drive weighs the predicted change where the fovea is and in
+   the whole frame. Where its gaze was during acquisition was not logged.
+3. Its drive takes an act's expected change, but it has no reason to repeat an act because of a change. Infants are thought to kick
+   more because the moving mobile is rewarding, which is a value. That points back to V1: value does not yet move its choice.

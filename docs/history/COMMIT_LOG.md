@@ -3717,3 +3717,29 @@
 - 2026-12-14 `4a02ff31` No walker: free G1 with a standing mode it switches itself (marionette strings lift it upright, help fades); starts lying
 - 2026-12-14 `093edef6` Sole pressure: four patches under each foot (innate sense), scaled for body weight
 - 2026-12-14 `952cdbeb` Export the explore labs and their results
+- 2026-12-14 `747d2360` Handoff prompt for the outside reviewer, overnight 12-14
+- 2026-12-14 `d560c82b` Growing up in stages: lie, sit, crawl, stand, walk in one life; support acts; pain and sole senses; saves at each stage; root at the pelvis
+- 2026-12-14 `50deea05` Handoff prompt rewritten: the outside reviewer leads development overnight
+- 2026-12-14 `e0f7a28f` V2 verdict NOT MET: no rise of the tied leg (R ratio .96, vs yoked -.15, vs left -.66); candidates for why recorded, nothing changed
+- 2026-12-14 `dba193af` H1 registered: the hands stage - seated, world fixed, four toys on a rimmed tray within reach; touch, grasp, lift logged
+- 2026-12-14 `4dd7d58b` T0-Explore C6 at the room's horizon .97: not met, worse - the horizon is not the missing part
+- 2026-12-14 `863b79c4` First growing life: lie capped (no roll), sit/crawl/stand reached, walk with 330 s on its own rhythm; gait shuffly late
+- 2026-12-14 `342b7858` Carry: rhythm and support acts saved and joined by name (a grown being failed to load into the hands body)
+- 2026-12-14 `e5c2d8a7` H1 read: no touch, grasp or lift in 3,000 steps; hands seldom in view; back to V1
+- 2026-12-14 `d7addddb` V1 diagnosis hook: every 10th moment, Q's ranking of the drive's top 8 acts vs their real next wholeness
+- 2026-12-14 `79d95420` V1 diagnosis: Q ranks acts at chance (r .02); act effects ~.001 per moment drown in drift; next = a body prophet judged by wholeness
+- 2026-12-14 `6ccf83fd` V1 dev: body prophet (VALUE=prophet) - foresees next fatigue and lean per act; choice weighed by the wholeness it foresees
+- 2026-12-14 `98338615` Carry touch and inner senses by name (soles/pain broke positional matching: the growing life had started with 72/288 senses); prophet name clash fixed
+- 2026-12-14 `e4ebeff2` Close the physical-body branch (founder 12-14 "본선으로"): what it built, what it found, the value-choice lesson for the main line
+- 2026-12-14 `36bb148b` Home-cam being: one mind, two bodies (home cam; phone eye + Osmo gimbal neck over BLE), switching every 20 min; per-body reflex; phone app v0.6 = body shell (frames, senses, acts; old being kept, not run)
+- 2026-12-14 `c1373083` Two-body being: wakes only in a body whose eye still sends pictures (the phone went silent and it lived 10 min in a frozen view)
+- 2026-12-14 `289e4d80` Octopus being (founder 12-14: every being watches/controls many devices at once, attention its own): one eye moves across all bodies' views, one mind weighs every body's turns vs staying; same life file
+- 2026-12-14 `ba1a6abd` Phone body app v0.7: camera size read once (asking every frame could crash it), reused frame buffers, errors caught and written to crash.txt (/crash)
+- 2026-12-14 `1ae78f44` Octopus: viewer names whichever body is turning (the reporter died on the first neck turn)
+- 2026-12-14 `60120b95` keep_awake_cam also holds for the octopus being
+- 2026-12-14 `af346504` Astra's room port: three off-by-default growth switches (stage, mix, delay), rung7_all counts, run tool, registration (docs/astra/ROOM.md); golden SAME
+- 2026-12-14 `53c114cc` Octopus being can run on the CPU (DEV=cpu, CPU_THREADS) to leave the GPU to the main line
+- 2026-12-14 `959a8f10` Astra's overnight work taken in; room port applied, preflight passed; correction: sources' rung 5 seeds were swapped in my T0-6E/6F tables
+- 2026-12-14 `9ffd5bc4` Octopus: a third body, the PC webcam (eye only, no neck)
+- 2026-12-14 `e47dd432` Astra's follow-ups: stage arms compatible with Untold-only mixed near starts, --astra-blind-start (off by default), fork reads (alt/new/self) and rung 8 runner; CPU start and fork checks pass
+- 2026-12-15 `3fe918b1` Status page brought to 12-15: lab breakthroughs on rungs 6, 7, 9 (rung 10 partial), room port under test; export the room-port tools

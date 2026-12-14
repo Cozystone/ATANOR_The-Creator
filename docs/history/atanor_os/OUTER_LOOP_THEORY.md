@@ -10784,3 +10784,36 @@ shorter-sighted than the room. **Registered: C6 with the room's .97 (`EXP_GAMMA=
 bars.** This aligns the lab with the room; it is not a lever for the room. If it passes, the lab's long walk needed the room's horizon
 and the room's shortfall lies elsewhere (its eye and 2D walk, or the density of its lives); if it fails, a far share that fades at .97
 still does not carry a twelve-step walk, which bears directly on the room.
+
+### 2026-12-14 21:40 - T0-Explore C6 at the room's horizon (.97): NOT MET, worse. The horizon is not the missing part.
+
+| seed | alive, changed (bar .58) | alive, unchanged | new feeder later (bar .80) | harm later | feeds a life |
+|---|---|---|---|---|---|
+| 1 / 2 / 3 | .50 / .45 / .48 | .14 / .34 / .32 | .76 / .62 / .57 | .14 / .02 / .00 | 4.0 / 4.0 / 4.8 |
+| C6 at .9 (for comparison) | .34 / .55 / .32 | .33 / .33 / .33 | .92 / .78 / .87 | .01-.03 | 7.8-11.8 |
+Unchanged lives still die (.14-.34); it now feeds about four times a life where it fed eight to twelve. Seed 1 is invalid
+(stays .76). A longer horizon made the far share's target noisier without carrying the walk: the shortfall at six steps is not
+short-sightedness. Left open for tomorrow (and handed to the outside reviewer, `ASTRA_HANDOFF_1214.md`): the credit for a twelve-step
+walk - the room's far share bootstraps (`--boot --farsteps 8`), this lab's learns from Monte-Carlo sums; a perfect-target upper bound
+first, then one structural change.
+
+### 2026-12-14 23:10 - Astra's overnight work taken in; room port applied (golden SAME); preflight passed; a correction of mine
+
+The outside reviewer worked overnight on the public repo (bundle and patch outside this repo, under the founder's ATANOR DEMO folder;
+its own ledger and reports there: `docs/astra/HANDOFF.md`, `C6_REPORT.md`, `SOCIAL.md`). Its lab results as reported (not re-read here
+yet): C6 met on three seeds with the network unchanged - three growth changes together (distance grown 1 -> 6 steps, a share of
+sampled acts that differs by life, the change clock started at the first feed), each read with all helps off; unchanged lives 1.000,
+changed .645-.649, new feeder .905-.930, harm .016-.035; parted one by one (no single change and no pair is enough on all seeds).
+Rung 9 lab (learning from another body's touch and its store change) met on six seeds with shuffled and still controls failing;
+rung 10 lab: passing on to the next being works, cumulative culture beyond solitary learning of the same amount NOT met.
+**Port:** `docs/astra/ROOM.md` (registration), `tools/bench/astra_room.py` (runner), three off-by-default switches in the core
+(`--astra-stage-from`, `--astra-mix`, `--astra-delay`), counts in `rung7_all.py` under `ASTRA_COUNTS=1`. Applied with CRLF kept;
+golden SAME (57/57, 57/57, 60/60, 95/95). One clash: the main-line beings grew with `--near`, which the runner refuses for the stage
+arms - the first batch (control / mix / delay / mix_delay) has no stage, so it does not bite yet.
+**Preflight** (`tools/results/s5/astra_source_284xx.txt`): the reviser script's OLD re-touch difference +1.00 (bar .50); denominators
+full; sources read as on record - except my own record:
+**Correction:** in the T0-6E and T0-6F tables I gave the sources' rung 5 at gap 8 as +.70 (28422) and +.59 (28423). Read today with
+the same probe and settings: 28422 +.58 (gap 24 +.59), 28423 +.71 (gap 24 +.64) - I had swapped the two seeds. The verdicts of
+T0-6E / T0-6F do not change (they rested on rungs 6-7), but "rung 5 fell under its bar on 28423" in T0-6E compared against the wrong start.
+**Runs now (registered by the reviser; one helper per arm, +1,008, reads at +500 / +508 / +1,000 / +1,008):** mix_delay on both
+seeds and control on 28422 first; control on 28423 next (three GPU runs at once).
