@@ -10359,3 +10359,118 @@ the eye's rays stop at 12 cells. To be fixed.
 **Booked wording (rung 8):** "Rungs 4-5, conditional transfer: in a condition between those it grew in, they hold on three seeds
 (led to the reunion). In a condition beyond them, rung 4 holds on the lives that survive to be read and rung 5 is at its bar."
 Not booked as rung 8 standing; no final-gate condition moved.
+
+### 2026-12-14 08:50 - the two ways I put to the founder for rung 6 are BOTH moot (world first, scripts); what rung 6 lacks is the walk itself
+
+I had written: either the world prices a wrong press (stronger harm), or the read counts "reaches what fed it". Checked before anyone decides:
+**(1) Stronger harm does not price it** (`untold_pay.py`; `far` = goes to what fed it and refuses the rest, `far+` = goes to what fed it
+and presses whatever comes within reach on the way - the being's manner):
+| harm per touch | far: alive at end / feeds a life | far+: alive at end / feeds a life |
+|---|---|---|
+| .1 (as now) | .95 / 9.07 | .91 / 8.79 |
+| .2 | .77 / 7.55 | .73 / 7.30 |
+| .3 (the room's own) | .57 / 5.66 | .55 / 5.61 |
+Pressing everything on the way costs .02-.04 of the lives at ANY harm; a stronger harm only kills both (the knower too dies of its first,
+unavoidable harming touch: never fed .13 -> .33 -> .48). It would make the world deadlier and teach nothing about pressing on the way. Withdrawn.
+**(2) A kinder read does not pass it either** (`rung6_reach.py`: after a feeding touch with F not the nearest and 50 beats left, how
+long until it touches F AGAIN, other touches allowed):
+| | touches F again within 20 beats / 40 / ever | its very next touch is F | other touches on the way | beats when it did |
+|---|---|---|---|---|
+| script far | .65 / 1.00 / 1.00 | 1.00 | 0 | 18 |
+| script far+ (presses on the way) | .64 / .99 / 1.00 | .82 | .21 | 18.5 |
+| script near (no memory) | .17 / .49 / .74 | .04 | 3.1 | 36 |
+| source s8c | .12 / .26 / .50 | .20 | 1.5 | 42 |
+| 28422 main line | .43 / .70 / .90 | .65 | .52 | 28 |
+| 28423 main line | .36 / .56 / .79 | .57 | .54 | 31 |
+| 28424 (3,500) | .39 / .63 / .84 | .60 | .55 | 29 |
+- A walker that goes to what fed it and presses whatever it passes still has F as its very next touch in .82 of lives: the registered
+  bar (.70) does NOT ask for more than such a walker gives. My sentence "the read of rung 6 asks for more than the world pays for" was
+  wrong, and so was putting it to the founder as a choice of two.
+- By the kinder count the being is back at F within 40 beats in .56-.70 of lives where both scripts are at 1.00 and a memoryless one
+  at .49; it takes 28-31 beats where they take 18, and touches other things two and a half times as often as far+ does.
+So rung 6 is short in the walk: it gets to what fed it, late and not always - it is seen (.72-.87), headed for on under half of the
+beats it is in its eye (.43-.46), reached in .58-.74 of those - and it presses more on the way than its passing by would explain.
+For comparison its walk to a thing NAMED on the screen (told lives) brings a first touch of that thing in .81.
+Next for rung 6, as the review laid out: what makes its going slow and unsure - not what it holds, not what it presses at the end.
+
+### 2026-12-14 09:10 - its walk to a NAMED thing passes what rung 6 asks; its walk back to what FED it does not: the shortfall is in the goal, not in the walking
+
+**`tools/s5_probes/walk_told.py`** (told life, free start, own acts; the told thing 3.7 cells away) beside `rung6_reach.py` (untold):
+| | reaches it within 20 beats / 40 / ever | its very first (next) touch is that kind | other touches on the way | beats when it did |
+|---|---|---|---|---|
+| script, to the told thing | .71 / .99 / 1.00 | 1.00 | 0 | 15.6 |
+| 28422, to the thing NAMED on the screen | .63 / .84 / .90 | .87 | .06 | 17.2 |
+| 28423, to the thing NAMED | .61 / .80 / .87 | .83 | .11 | 17.2 |
+| 28422, back to what FED it | .43 / .70 / .90 | .65 | .52 | 28 |
+| 28423, back to what FED it | .36 / .56 / .79 | .57 | .54 | 31 |
+Told what feeds, it walks nearly as the script does (17 beats against 15.6), touches almost nothing else on the way (.06-.11) and
+its first touch is the told kind in .83-.87 - over the .70 that rung 6 asks. Having FOUND what feeds by a touch, the same body takes
+28-31 beats, touches other things five times as often, and its next touch is that kind in .57-.65.
+So it can walk, it can pass by, it can hold a goal over the walk - when the goal came from the screen. What came from a feeding touch
+is held (rungs 4-5: it knows that thing at arm's length) but does not take the place of a goal as fully. (12-13's `told_bearing.py`
+had shown the two are read equally well from the state; the acts differ.) This is the one thing rung 6 lacks, said most narrowly.
+**T0-6C read again on its own life** (it was cut on the led probe, which does not measure rung 6): the leader-who-knows being at +500
+against beings of the same count - next touch F .56 (unwoven control .53, woven .64); back within 40 beats .59 (.64 / .65); by life
+a .48 / b .46 (woven .53 / .48). No gain on the fair read either: its closing stands.
+Developer gave: two reads. Being got: nothing. Final-gate condition moved: none.
+
+### 2026-12-14 09:20 - T0-6E registered before running: the leader who knows, given a fair run and a fair read
+
+Why again what was closed: T0-6C was cut after 500 updates on a probe that does not measure rung 6, and without the woven order; read
+fairly today it shows no gain at +500 - but its walk to a NAMED thing was itself grown over thousands of updates with a leader who went
+to the due thing. What rung 6 lacks is that "what fed me" does not act as a goal the way "what I was told" does; the one place in its
+growth where a goal of that sort is shown being gone to is a led life - and in led untold lives the leader goes anywhere (T0-4B).
+This is the founder's "a line that failed, but a little more might do it": one more run, long enough, read on its own life.
+**One change, to the lives:** in a led untold life the one who leads goes to kinds not yet touched and, once one has fed, back to it in
+two of three choices (`--tourknow .67`). Everything else as the main line (woven round, half of the untold lives changing once, plain
+cell). From the main-line files (28422 `t7mb`, 28423 `t7nd`), +2,000, read every 500 at the file and 8 updates on.
+- rung 6 as registered (own life, by life): a and b at least .70 at both places; beside it `rung6_reach.py` (back within 40 beats;
+  scripts 1.00) and `rung6_path.py`;
+- kept: rung 5 .50, D4 .40, Carry 3.0, Turns 2.75;
+- the led probe of rung 6 is NOT read (T0-6C: a being grown with this leader stands still when the leading stops; that is no measure);
+- stop rule: at +1,000, a (by life, mean of the two places) not at least .05 over its start (28422 .555, 28423 .50) AND "back within
+  40 beats" not at least .05 over its start (.70 / .56): closed for good.
+Guess: no change at +500 (as before); a small rise by +1,000 on one seed (+.03 to +.06); not a pass.
+
+### 2026-12-14 13:40 - T0-6E read: NOT MET. The leader who knows lifts the walk after a feed a little (as guessed) and nothing after a miss; rung 5 sags on one seed. Closed.
+
+Two seeds, +2,000 each, read every 500 at the file and 8 updates on (two figures a cell). Bar: a and b (own life, by life) at least .70.
+| 28422 | start | +500 | +1,000 | +1,500 | +2,000 |
+|---|---|---|---|---|---|
+| a, by life | .555 | .62 / .60 | .56 / .63 | .59 / .57 | .59 / .59 |
+| b, by life | .46-.53 | .53 / .51 | .52 / .52 | .49 / .48 | .49 / .50 |
+| back at F within 40 beats | .70 | .70 / .71 | .72 / .72 | .68 / .71 | .71 / .75 |
+| its very next touch is F (first moment) | .65 | .72 / .67 | .65 / .73 | .70 / .68 | .69 / .67 |
+| path a: seen x reached if seen | .87 x .74 | .89 x .80 | .85 x .77 | .89 x .77 | .89 x .77 |
+| rung 5, gap 8 (file / 8 on) | +.70 | +.67 / +.59 | +.70 / +.70 | +.68 / +.64 | +.69 / +.71 |
+| D4 gap 8 ; Carry / Turns | .53 ; 4.3 / 4.1 | .52 ; 4.3 / 4.2 | .55 ; 4.3 / 4.0 | .50 ; 4.2 / 3.9 | .53 ; 4.4 / 4.1 |
+| 28423 | start | +500 | +1,000 | +1,500 | +2,000 |
+|---|---|---|---|---|---|
+| a, by life | .50 | .52 / .50 | .55 / .49 | .53 / .58 | .57 / .56 |
+| b, by life | .43-.47 | .47 / .43 | .46 / .41 | .43 / .48 | .51 / .48 |
+| back at F within 40 beats | .56 | .68 / .63 | .66 / .63 | .63 / .69 | .70 / .65 |
+| its very next touch is F (first moment) | .57 | .59 / .59 | .65 / .60 | .66 / .68 | .69 / .66 |
+| path a: seen x reached if seen | .85 x .69 | .83 x .71 | .88 x .76 | .89 x .73 | .87 x .79 |
+| rung 5, gap 8 (file / 8 on) | +.59 | +.62 / +.55 | +.64 / +.53 | **+.49 / +.48** | see below |
+| D4 gap 8 ; Carry / Turns | .52 ; 4.6 / 4.4 | .56 ; 4.4 / 3.7 | .54 ; 5.0 / 4.7 | .56 ; 4.7 / 4.4 | - ; 4.5 / 4.5 |
+28423 at +2,000: rung 5 gap 24 +.59 at the file, +.46 (gap 8) / +.34 (gap 24) 8 updates on.
+- **Rung 6: not met.** a ends at .59 and .565 (bar .70; +.035 and +.065 over the start), b unchanged (.48-.51, bar .70).
+- What moved, the same on both seeds: after a FEED the fed thing is reached more often once seen (.69-.74 -> .77-.80) and its next
+  touch is that thing more often (.65 -> .69, .57 -> .68); 28423 is back at it within 40 beats more often (.56 -> .67).
+  After a touch that did NOT feed nothing moved (next touch F .41-.50; another thing within reach pressed in .68-.81).
+- The gain came by +500 to +1,000 and then stayed flat for 1,000 more updates: more of the same will not carry it to .70.
+- **Cost:** on 28423 rung 5 fell under its bar at +1,500 (+.49 / +.48) and at gap 24 (+.34 to +.38 8 updates on); the kept bar is broken.
+  On 28422 rungs 4-5 and the old lives held.
+- Stop rule: 28422 met neither threshold at +1,000 (a .595 against .605 asked; within 40 beats .72 against .75) - it should have been
+  stopped there. The script had no stop in it and ran on while nobody read; 1,000 updates on one GPU wasted. Mine. (28423 met its
+  second threshold, .645 against .61, and rightly ran on.)
+- My guess stood: no pass, a small rise (+.03 to +.06).
+**Reading.** Showing it lives in which the one who leads goes back to what fed it makes the walk after a feed somewhat surer - the
+same thing its told-life walk grew from - and stops a fifth of the way to the bar. It does nothing for the harder half: after pressing
+something that did not feed, it still presses what is within reach (.68-.81), also kinds it already knows do not feed.
+T0-6E closed; the main-line files stay t7mb / t7nd / t6hc (the T0-6E files are kept as a side branch, not adopted: rung 5 on 28423).
+Developer gave: a leader who knows, 2,000 updates on two seeds. Being got: a surer walk after a feed (+.04 to +.10 on first-moment
+reads), nothing after a miss. Carried: rungs 4-5 and old lives on one seed; rung 5 not on the other. Final-gate condition moved: none.
+**What is left of rung 6, said once:** "what fed me" works as a goal half as well as "what I was told", and "what did not feed me" does
+not work as a reason to pass by at all (rungs 4-5 already showed it knows only "fed against the rest"; this is the same hole seen in
+the walk). Rung 6's second half (b) and rung 7 are waiting on the same thing: a miss that changes what it does next.

@@ -3639,3 +3639,7 @@
 - 2026-12-14 `5ea9eda2` NOW.md rewritten as four lists (stands / conditional / not met / not read); withdrawn readings left to the ledger
 - 2026-12-14 `835f5cb8` Blur check: predicted change smeared (corr .30, peak 41 px from hand vs 21.5 for real change); not a shared blur - the foreteller does not localise its act's effect
 - 2026-12-14 `0f196a79` Independent re-read of the rung 8 read: stands between; beyond - rung 4 on surviving lives, rung 5 at the bar; rungs 4-5 need a hungry body
+- 2026-12-14 `64e7fdee` Rung 6: stronger harm does not price pressing on the way; a kinder read does not pass it either - what is short is the walk (back within 40 beats .56-.70, scripts 1.00)
+- 2026-12-14 `4487323e` Rung 6 narrowed: its walk to a named thing passes the bar (.83-.87, 17 beats), its walk back to what fed it does not (.57-.65, 28-31 beats); T0-6C re-read fairly, closing stands
+- 2026-12-14 `a581567a` T0-6E registered: the leader who knows, woven, 2,000 updates, read on its own life
+- 2026-12-14 `76980392` T0-6E read: not met - the leader who knows lifts the walk after a feed a little (a .59 / .565), nothing after a miss; rung 5 sags on one seed; closed
