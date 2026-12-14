@@ -3657,3 +3657,63 @@
 - 2026-12-14 `36fc4c61` Official Unitree Go2 (MuJoCo Menagerie, BSD-3) as the four-legged body with the being's head eye; probe amended before any run
 - 2026-12-14 `86235960` Viewer follows the body: self/other labels for any body, Korean joint names per body, dog's height/fallen share/travel
 - 2026-12-14 `010b68a0` T0-Explore A at 10,000 not met, closed (stage is what starts it); T0-6F registered: half the untold lives in a room of five
+- 2026-12-14 `b763a514` Seated Unitree G1 with hands (official Menagerie model) as the upper-body line: 31 joints, neck with canon eye, table, close mirror, other G1; probe registered
+- 2026-12-14 `f0a228c8` Wide foreteller check NOT MET: both 250k-weight foretellers fall to chance (likely predict no change); the small one stays best
+- 2026-12-14 `2e5e6519` G1 seated: waist limited to a person's trunk range (founder option 2); probe restarted
+- 2026-12-14 `a18d55ef` G1 probe: carried being foresees better early (miss -55%) but separates own body far worse (0.25 vs fresh 1.12); no hand regard yet
+- 2026-12-14 `546f3881` Native MuJoCo window to watch the sim life (VIEW3D=1 or VIEW3D_ON file), observer only
+- 2026-12-14 `0e09ee8f` Go2 world: the other dog can walk (patrolling open-loop trot, NPC_WALK=1); mirror glass made non-colliding; run C registered
+- 2026-12-14 `bdccca90` Dog pose logged and shown: upright / on its side / on its back (trunk up axis)
+- 2026-12-14 `9bf665de` Go2: born lying on its belly; ring of 12 mirrors (the panel in front of the eye reflects - MuJoCo draws one mirror only); pose labels; run D registered
+- 2026-12-14 `460c9cae` T0-6F read: not met, closed by its stop rule - a room of five does not teach passing by, not even in the room of five
+- 2026-12-14 `d2ede609` T0-6F table: 28422 branch 11 at +1,000
+- 2026-12-14 `e4fdf269` Go2 companion dog: wanders, turns, lies down and gets up, keeps clear of the being and inside the ring (NPC_WALK=2); D stopped, D2 registered
+- 2026-12-14 `68f328ff` Go2 in stages: stage 1 alone with a ball and mirror ring (stand-ups, ball pushes logged), 3 seeds registered; swallowed-line bug fixed
+- 2026-12-14 `d1be94f8` Mother's hands (hold, lead, help up after falls, free spells; all fading, last 30% alone) and the stage-2 ghost; stage 1M registered
+- 2026-12-14 `f59dcf70` T0-Explore B registered: the explore lab with a walk between the two things
+- 2026-12-14 `00a59bd9` Go2 stages: lives shortened to 4,000 steps, alone and mother lives of a seed run side by side
+- 2026-12-14 `180f4a4d` Mother made strong enough to hold it upright and roll it over (her first version could not); pairs restarted
+- 2026-12-14 `25721008` Go2 being gets whole-limb acts (8 synergies) and a righting reflex (own motors, 25/25 righted); ceiling checked; 3 alone lives registered
+- 2026-12-14 `ae008f00` Wheeled G1 upper body (cannot fall; wheels as two acts with their own sense; whole-arm acts) in the mirror ring; Go2 lives stopped and recorded; 3 lives registered
+- 2026-12-14 `aa1072ed` Design: the founder on a TV in the G1's world - imitating (contingent) vs yoked person, Meltzoff-style like-me test; feasibility checked
+- 2026-12-14 `1069d432` Wheeled G1: every mirror in view reflects (painted reflections, checked against MuJoCo's own), wheel levers spring back; old life recorded
+- 2026-12-14 `a521abd3` T0-Explore B met on three seeds at both distances (far share carries the switch across steps; near alone does not); B2 registered: no passing misses
+- 2026-12-14 `16092d1b` Robot models sorted into tools/sim_being/robots/<model>/ with an index of sources and licenses; official Unitree Dex5-1 hand fetched (BSD-3, not committed)
+- 2026-12-14 `be76c50f` Five-finger Dex5-1 hands with 94 touch patches each and a fading palmar grasp reflex on the wheeled G1; the being carries over by body-part names; continuing vs fresh registered
+- 2026-12-14 `31a27062` Five-finger body: a person's arm ranges, joint ends that stiffen, limbs that relax to rest when unheld (physics only, no wants)
+- 2026-12-14 `bd28115f` Wheeled G1 seed-0 life: foresight MET (0.57x), own-body gaze high but not rising, mirror-self gaze 15%->25%; carried on
+- 2026-12-14 `085ac5f4` Five-finger G1: legs wiggle around the seat, finger joints damped (MuJoCo was resetting the body), body meets its cart, exact fast first layer (0.25 -> 3.1 steps/s)
+- 2026-12-14 `18cbbe9f` T0-Explore B2 met (no passing misses: 1.00); T0-Explore C registered: three things, one harming
+- 2026-12-14 `14f7bb77` Independent re-read of T0-Explore B: stands with caveats (counts ~4 misses, learned clock, dead-press bug fixed, after-one-miss read trivial, near-arm claim withdrawn)
+- 2026-12-14 `dd132278` Main-line organs in the sim being: memory across lives (bounded glimpse memory saved and restored) and consolidation (OG-anchor 0.5 / follow 0.25 every 250 updates); touch carried when the hands are the same
+- 2026-12-14 `e3522585` Life 3 of the same being registered: memory across lives + consolidation ported from the main line
+- 2026-12-14 `fb7d9a59` One life with the two main-line organs replaces continuing/fresh/life-3; stopped continuing life recorded
+- 2026-12-14 `e93402dd` Limbs are held 4 s then let go slack under gravity (as a person), plus a keep-holding act per arm; the one life restarted
+- 2026-12-14 `5dab9e13` A physical infant as far as we can: muscle fatigue (holding is the command staying), a person's DOF (legs 6, neck 3), heavy head on a weak neck, face touch, inner ear, fists at rest, soft skin, newborn reflexes as biases (grasp, ATNR, Moro, withdrawal, general movements)
+- 2026-12-14 `e153b8a1` Viewer picture every 3 steps (was 25); native window drawn every 80 ms of sim
+- 2026-12-14 `d87d6e40` Observer map drawn only from acts it has tried (blank carried-over acts drew just the picture's border)
+- 2026-12-14 `5e73bd0a` T0-Explore C first run read with the dead-press bug: not judged; rerun with the fix
+- 2026-12-14 `61b3ae75` General movements made fluent and smooth (the rough version made the arms tremble); the one life restarts
+- 2026-12-14 `ef1615ae` Mirror room of four walls (MIRROR_WALLS=4), walls painted when any part is in view; the one life restarts there
+- 2026-12-14 `dfd30136` Infant-body life: hand regard MET (own-body gaze 2%->12%), mirror-self gaze 16%->25%, foresight not lower (started low); saved with memory
+- 2026-12-14 `bd3017f9` T0-Explore C met on three seeds (three things, one harming; holds outside the growth window; store-only script fails); C6 registered: six steps
+- 2026-12-14 `d7a47edf` Gait trainer: the infant-body G1 stands in a harnessed walker on passive casters (walking reachable: 1.76 m), plus the founder's key-driven avatar in the MuJoCo window
+- 2026-12-14 `6484afc3` Gait trainer straps to the G1's shoulder loops (rope tendons): it no longer sinks when its legs give way; tray in front of the chest
+- 2026-12-14 `5f86f442` Walker tray removed: it hid its legs and the floor from its eye
+- 2026-12-14 `aad9784e` Walking: a spinal stepping rhythm it can switch on and shape (8 acts), and a parent who leads it by the hands (felt), calls it, and lets it be; walker travel logged
+- 2026-12-14 `0b9cb447` Founder's avatar off by default (AVATAR=1 to bring it back); walking life restarts with the parent only
+- 2026-12-14 `05ae83f6` Parent is a green G1 posed as a parent (lead by the hands, call, rest); founder's avatar off unless AVATAR=1
+- 2026-12-14 `7a9bffee` MIRROR_WALLS=0: an open floor with no mirrors for walking
+- 2026-12-14 `d8f5b247` Brighter room: stronger lights, light sky instead of black
+- 2026-12-14 `12f947d8` Walker casters with rolling resistance, gripping soles, MuJoCo window follows the walker
+- 2026-12-14 `bacc2ba7` Gait probe: own rhythm = real steps, parent's leading was towing - parent now waits for its steps; gait logged; SIDE runs leave viewers alone; value organ (V1, off by default)
+- 2026-12-14 `611ea05e` Register V1: wholeness from the body (fatigue, lean) and value in choice - arms, price (off .871 vs oracle .966), bars, sealed seeds
+- 2026-12-14 `ccebb9bd` Rhythm shaped by real people's gait (LAFAN1 on G1, local only); the parent walks its legs through its own rhythm acts during lead spells, fading with age
+- 2026-12-14 `434914ed` Rehabilitation: assist-as-needed guiding, fading weight support and trunk hold, balance logged; 120 m open floor
+- 2026-12-14 `bfb79f9e` Parent's G1 body off by default; help stays as a bodiless assist-as-needed device
+- 2026-12-14 `738099d1` T0-Explore C6 not met: at six steps it does not keep fed at all (.33 unchanged); C6 with the room's horizon .97 registered
+- 2026-12-14 `5a36aeef` V2 registered: the mobile paradigm (Rovee-Collier) - seated infant, ribbon to the right ankle, contingent vs yoked, bars before the read
+- 2026-12-14 `a6c44909` V1 dev read: value changes choice but not wholeness (use .865, off .875, shuffle .855); next = does Q rank acts like the real next W
+- 2026-12-14 `4a02ff31` No walker: free G1 with a standing mode it switches itself (marionette strings lift it upright, help fades); starts lying
+- 2026-12-14 `093edef6` Sole pressure: four patches under each foot (innate sense), scaled for body weight
+- 2026-12-14 `952cdbeb` Export the explore labs and their results

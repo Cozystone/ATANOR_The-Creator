@@ -10618,3 +10618,169 @@ One change. From t7mb (28422, update 2000) and t7nd (28423, update 7500), weave 
 Stop rule at +1,000: b (by life, mean of the two places) not at least .05 over its start (28422 .52, 28423 .43) AND first touch NEW in
 branch 11 not at least .05 over its start (.38 / .35): closed. If one moves: +1,000 more on that seed only.
 Guess: in the room of five it learns to pass by after a miss; at home b moves +.03 to +.08 on one seed; a little; rung 7 even still.
+
+### 2026-12-14 14:20 (clock) - T0-6F read: NOT MET, closed by its stop rule. The room of five did not teach it to pass by - not even in the room of five.
+
+| at home, by life | 28422 start | +500 | +1,000 | 28423 start | +500 | +1,000 |
+|---|---|---|---|---|---|---|
+| a | .57 | .58 / .52 | .58 / .50 | .48 | .45 / .50 | .45 / .49 |
+| b | .52 | .48 / .50 | .50 / .43 | .43 | .41 / .42 | .39 / .44 |
+| next touch F (rung6_reach) | .65 | .70 / .60 | .67 / .64 | .57 | .55 / .61 | .53 / .59 |
+| branch 11, first touch OLD / NEW | .42 / .38 | .46 / .32 ; .42 / .36 | .37 / .41 ; .37 / .37 | .45 / .35 | .43 / .36 ; .44 / .38 | .41 / .37 ; .41 / .37 |
+| rung 5 gap 8 ; D4 ; Carry / Turns | +.70 ; .53 ; 4.7 / 4.3 | +.76 / +.70 ; .54 ; 4.0 / 3.8 | +.69 / +.69 ; .54 ; 4.6 / 4.1 | +.59 ; .52 ; 4.3 / 4.2 | +.67 / +.72 ; .57 ; 4.4 / 4.1 | +.66 / +.68 ; .57 ; 4.8 / 4.1 |
+- Stop rule: b not .05 over its start on either seed (it fell on 28423), first touch NEW not .05 over (.32-.38 against .38 / .35). Closed.
+- **Read in the room of five itself** (where half its untold lives were lived): next touch F .56 / .56 (the file it grew from: .62);
+  b .42-.45; another thing pressed in .53-.55 of next touches. It did not learn to pass by even where everything was at hand.
+- So the lab's start-up lesson does not carry: in the lab a miss and the other thing are both in front of it at the very next beat;
+  in a room of five they are still one or two turns apart, and that is enough for nothing to start. Rungs 4-5 and old lives held.
+Developer gave: half the untold lives in a room of five, 1,000 updates, two seeds. Being got: nothing on rungs 6-7. Carried: rungs 4-5
+(+.66 to +.76), old lives. Final-gate condition moved: none. My guess (b +.03 to +.08 on one seed) was too kind: nothing moved.
+
+### 2026-12-14 14:50 - T0-Explore B registered before running (a small lab, NOT the being): Explore A with a walk between the two things
+
+`tools/bench/explore_b.py`. The question left by T0-6F: in Explore A a miss turns into trying the other when the other is right there;
+in the room nothing starts once they are steps apart. Here only the steps are put back: a corridor, A at one end and B at the other
+(which end drawn per life), body in the middle, D steps to each; acts wait / step left / step right / press; it sees both colours with
+their sides and where it stands. World, learner and reads as Explore A; life 48 + 4D beats.
+**World first** (scripts, 8,192 lives) - now leaving on a single miss COSTS (the walk), so passing told from lasting is paid for:
+| D | script | alive, changed lives | alive, unchanged | stays | on new later |
+|---|---|---|---|---|---|
+| 1 | any / stay / leave after 1 / after 2 / after 3 | .10 / .02 / .73 / .94 / .97 | .09 / .98 / .74 / .96 / .98 | .49 / 1.00 / .85 / .95 / .98 | .48 / .01 / .83 / .93 / .98 |
+| 2 | any / stay / leave after 1 / after 2 / after 3 | .01 / .02 / .37 / .81 / .87 | .01 / .88 / .39 / .86 / .96 | .47 / 1.00 / .86 / .95 / .98 | .40 / .02 / .83 / .94 / .98 |
+(D 3 is too harsh: the best script keeps .73 of changed lives; not used.)
+**Arms:** both, D 1, seeds 1-3; both, D 2, seeds 1-3 with the start-up stage (D 1 for the first 1,500 updates); near, D 2, seed 1.
+10,000 updates; read on 8,192 never-seen lives at the arm's D.
+**Bars:** valid if `stays` at least .80. D 1: alive in changed lives at least .85, on the new feeder later at least .80, after one
+miss back at the feeder at least .70. D 2: alive in changed lives at least .70, the other two as for D 1. Wiped state must miss.
+Guess: D 1 passes on 2-3 seeds (the near share can still reach a press from one step away); D 2 does not start or stays under (alive
+in changed lives .3-.6): the far share does not carry "the other one" over two steps. If D 2 passes, the room's shortfall is not the
+distance as such and T0-6F's failure needs another explanation; if D 2 fails and D 1 passes, the bridge across steps is the missing part.
+
+### 2026-12-14 16:30 - T0-Explore B read: MET on all three seeds at both distances. The far share carries "try the other one" across two steps; the near share alone does not. My guess was wrong.
+
+| arm, seed | alive, changed lives (bar D1 .85 / D2 .70) | alive, unchanged | stays (valid .80) | on the new feeder later (bar .80) | after one miss back (bar .70) | wiped: alive changed |
+|---|---|---|---|---|---|---|
+| both D1, 1 / 2 / 3 | .98 / .98 / .98 | .99 | .99 / .98 / .96 | .98 / .97 / .97 | 1.00 | .18 / .22 / .00 |
+| both D2, 1 / 2 / 3 | .91 / .92 / .91 | .96-.97 | .99 / .97 / .96 | .90 / .86 / .93 | 1.00 | .03 / .00 / .00 |
+| near only D2, 1 | .33 | .31 | .96 | .80 | 1.00 | .04 |
+| scripts D2: leave after 1 / 2 / 3 misses | .37 / .81 / .87 | .39 / .86 / .96 | .86 / .95 / .98 | .83 / .94 / .98 | .00 / 1.00 / 1.00 | |
+- Met as registered, three of three, both distances; flat from 5,000 on (not read on a rising curve). Above the best script at D2
+  (alive .91 against .87). Wiped state fails everywhere (.00-.22).
+- Near share alone at D2: .33 - the far share is what carries the act across the steps. I guessed the opposite.
+- Lab, not the being; independent re-read owed before it is used as more than a pointer.
+**What this does to the room's story:** the two shares as built CAN turn a miss into going to the other thing across steps, and CAN
+tell one passing miss from a lasting change. So the room's shortfall (rungs 6b and 7) is not "the shares cannot", and not "steps".
+What differs between this lab and the room's untold lives (one at a time to be tested, cheapest first):
+1. passing misses: here the feeder misses one press in five all life long; in the room a feeder never misses - the only misses there
+   are lasting ones, a handful per growth, and a miss on something that fed is rare in its whole growth;
+2. density: here 20-30 outcomes a life; in the room a few;
+3. two things; the room has three kinds, one harming;
+4. a corridor; the room's walk is 2D with turns and an eye.
+**Registered now, the first of them (T0-Explore B2):** the same lab with no passing misses (`EXP_Q=0`), D2, three seeds, 10,000
+updates, same bars minus "after one miss back" (there is no passing miss to read). Guess: it still meets them (lasting changes are
+in half the lives, as here). If it does not, the room needs misses that pass - a feeder that sometimes gives nothing - which is a
+world change, put to the founder before building.
+
+### 2026-12-14 17:40 - T0-Explore B2 read: MET, better without passing misses (1.00 nearly everywhere). Passing misses are not what the room lacks.
+
+D2, no passing misses, three seeds, 10,000 updates: alive in changed lives 1.00 / 1.00 / 1.00, stays 1.00, on the new feeder later
+.99-1.00; wiped state .00. (After-one-miss is .00 by construction: there is no passing miss to read.) My guess (still meets) stood.
+So difference 1 of four is ruled out. Next, difference 3: the room has three kinds and one harms.
+
+### 2026-12-14 17:45 - T0-Explore C registered before running: the walk lab with three things, one harming (the room's untold set)
+
+`tools/bench/explore_c.py`: a star of three arms, D steps each, a thing at each end; kinds feed / nothing / harm (harm takes .1 of the
+store); the lasting change swaps feed and nothing (as `s8_untold` turn), in half of the lives at beat 8-32; no passing misses (as the
+room). Acts: wait, go along arm 0 / 1 / 2, press. Learner, life length rule and reads as before; `harm_later` = share of presses on the
+harming thing from 8 beats after the change. World first, D2, scripts (8,192 lives):
+| script | alive, changed | alive, unchanged | stays | on new later | harm later |
+|---|---|---|---|---|---|
+| any | .00 | .00 | .30 | .18 | .46 |
+| stay | .00 | .67 | 1.00 | .00 | .00 |
+| leave after 1 / 2 / 3 misses (to an arm not known to harm) | .65 / .65 / .63 | .67 / .67 / .66 | 1.00 | .99 / .97 / .96 | .00-.02 |
+(The world is harsh: a third of the lives die finding the feeder at all, script or not.)
+**Bars** (both, D2, three seeds, start-up stage 1,500 updates at D1, 10,000 updates): valid if stays at least .80; alive in changed
+lives at least .55 (85% of the best script); on the new feeder later at least .80; harm later at most .10; wiped state must miss.
+Guess: met on 2-3 seeds. If not met: the room's three-kind set (the second "other", the harm) is where rung 7 is lost, and the next
+diagnosis is in this lab, not the room.
+
+### 2026-12-14 18:10 - independent re-read of T0-Explore B: stands, with real caveats; two of my reads were weaker than I wrote
+
+A reviewer who had not seen my reasoning (scripts and nets in the session scratchpad `reread4/`; nothing tracked changed).
+**Stands:** no leak (colours carry nothing, the change beat and the feeder are not in the input, a missed press and a press on the
+non-feeder feel the same, misses are drawn independently of acts). Reproduced on a new seed (11): alive in changed lives .92,
+unchanged .96, stays .98, new feeder later .91; on another reading seed .920 / .962. It is above every counting script tried,
+including leave after 4 misses (.84) and press-threshold and lock-on variants (at most about .87).
+**What it actually does:** it counts misses in a row and leaves after about four - chance of leaving after 1 / 2 / 3 / 4 / 5+ misses
+in a row: 0 / 0 / .09 / .38 / .47 in unchanged lives, 0 / 0 / .09 / .56 / .78 in changed lives.
+**Caveats (all accepted):**
+1. Bug: presses of dead bodies were logged and counted (`thing` not masked by `alive`). Conservative for the `both` arm (seed 11:
+   new feeder later .909 with the bug, .997 without; 6.4% of presses were dead), badly wrong for weak arms (near arm: 80% of logged
+   presses dead) and for the script table. Fixed in explore_b.py and explore_c.py (Explore C, running now, was started before the fix:
+   its reads carry the bug, conservative for a working learner).
+2. `after_one_miss_back` 1.00 is trivial: any policy that never leaves on one miss gets 1.00 (stay script 1.00). It does not show
+   that it uses the miss. Withdrawn as evidence; replaced by the leave-after-k table.
+3. A learned clock: changes in growth fall in beats 8-32. With the change moved to 33-44 it leaves after 4 misses only 2% of the time
+   (against .56) and new feeder later falls to .76 (switch-3 script .99). Its edge over the scripts comes partly from a prior on WHEN
+   changes come. (The room's changing lives also have a window, 64-128: the same prior is open to the room's being.)
+4. My sentence ".33 for near alone shows the far share carries the switch" is not supported: near alone does not keep itself fed at
+   all two steps away (alive unchanged .31, seed 11 collapses to .00). It shows the far share is needed for walking to food at all.
+5. The wiped control shows only that the net cannot act without state (it presses almost never), not that the state carries the miss.
+6. The D2 bars were low: a script that never counts misses and flips its choice once when its store first drops under .35 meets all
+   four on the corrected read (alive in changed lives .75, new feeder later .80). The learner's figures, well above it, carry the result.
+**Booked wording (lab, not the being):** "In a two-thing corridor two steps long, the two shares learn to leave a feeder after about four
+misses in a row and go to the other thing, above any counting script tried; part of that comes from a learned prior on when changes
+happen." Not a rung; a pointer for the room.
+Fixes taken: dead presses masked; for Explore C and after, reads add the leave-after-k table, an out-of-window change, and the
+store-only script beside the bars.
+
+### 2026-12-14 18:40 - T0-Explore C, first run: read with the dead-press bug, so NOT judged; rerun with the fix (no other change)
+
+Three seeds, D2, 10,000 updates, read BEFORE the dead-press fix: alive in changed lives .64 / .64 / .66 (bar .55; the best script .65;
+unchanged lives .66-.67 - a change costs it nothing more), but new feeder later .58 / .49 / .61 (bar .80) and harm later .18 / .15 / .26
+(bar .10). A third of its lives die in this world, so dead bodies' presses may be a large part of those two denominators - exactly the
+reads the bug spoils. The nets were not saved. Rerun as registered with the fix and with the nets saved (`explore_c_*.pt`), then the
+re-read's additions (leave after k misses, a change outside the window, a store-only script) on the saved nets. Bars unchanged.
+
+### 2026-12-14 19:20 - T0-Explore C read (fixed read): MET on three seeds. Three things, one harming, two steps: it leaves the stopped feeder, goes to the new one, keeps off the harm - also when the change comes outside the window it grew with.
+
+| seed | alive, changed (bar .55) | alive, unchanged | stays (valid .80) | new feeder later (bar .80) | harm later (bar at most .10) | wiped: alive changed |
+|---|---|---|---|---|---|---|
+| 1 / 2 / 3 | .64 / .64 / .66 | .66 / .67 / .66 | 1.00 / .99 / 1.00 | .94 / .96 / .98 | .03 / .02 / .02 | .00 / .09 / .12 |
+| scripts: leave after 2 misses / store-only (counts no miss) | .65 / .19 | .67 / .67 | 1.00 | .97 / .39 | .01 / .02 | |
+Reads added after the re-read of Explore B (`tools/bench/explore_c_read.py`, reading seed 4242):
+- change OUTSIDE the growth window: beats 33-44 - new feeder later .84 / .83 / .93, harm .04-.07, alive changed .66-.67; beats 2-7 -
+  .99, alive .60-.63. Unlike Explore B, this does not hang on a clock (in this world there are no passing misses, so one miss is
+  enough evidence and it leaves after one or two: leave-after-1 .47-.79, after-2 .85-1.00).
+- the store-only script that passed Explore B's bars fails here (alive changed .19, new feeder later .39): the bars part using the
+  miss from not using it.
+- The first run's figures (.49-.61 / .15-.26) were the dead-press bug, as suspected.
+At the level of the best script (alive .64-.66 against .65) - which in this world is the ceiling: a third of lives die finding the
+feeder at all. Lab, not the being. Differences ruled out so far between the lab and the room's untold lives: passing misses, two vs
+three kinds with a harm. Left: distance and density of outcomes, and the room's 2D walk with an eye.
+
+### 2026-12-14 19:30 - T0-Explore C6 registered before running: the same at six steps (a walk as long as the room's), drain .01
+
+World first (scripts, 8,192 lives): any .04 / stay .17 / leave after 1 / 2 / 3 misses .67 / .68 / .60 alive in changed lives
+(unchanged .03 / 1.00 / 1.00 / 1.00 / .66); new feeder later .31 / .15 / .90 / .86 / .83; outcomes a life 8.7-11.5 (D2: 15).
+Arm both, three seeds, start-up stage 1,500 updates at D1 then D6, 10,000 updates, the fixed read.
+Bars: valid if stays at least .80; alive in changed lives at least .58 (85% of the best script); new feeder later at least .80;
+harm later at most .10; plus the out-of-window read reported beside it.
+Guess: met on 1-2 seeds; if the six-step walk is where it fails, that is the room's gap made small enough to work on in the lab.
+
+### 2026-12-14 20:10 - T0-Explore C6 read: NOT MET - and what fails at six steps is not the switch but keeping fed at all
+
+| seed | alive, changed (bar .58) | alive, UNCHANGED | new feeder later | harm later | feeds a life |
+|---|---|---|---|---|---|
+| 1 / 2 / 3 | .34 / .55 / .32 | .33 / .33 / .33 | .92 / .78 / .87 | .03 / .01 / .03 | 7.8 / 11.8 / 8.9 |
+| scripts: stay / leave after 1 | .17 / .67 | 1.00 / 1.00 | | | |
+- Unchanged lives die as often as changed ones (.33): a script that never leaves what fed it keeps 1.00 of them. So at six steps the
+  learner does not keep itself fed even when nothing changes; among the lives that live, it does go to the new feeder (.78-.92).
+- .33 looks like "lives where the first thing it walks to feeds": it does not take the twelve steps to a second thing after a first
+  that gave nothing. That is the room's rung 6 picture (it does not cross to what fed it) made small.
+**Why (a theory, one number to check):** this lab's far share fades by .9 a beat; twelve steps on, .9^12 = .28 of a feed is left,
+under what a step's drain and a press's cost add up to. The room's far share fades by .97 (.97^12 = .69). So the lab was
+shorter-sighted than the room. **Registered: C6 with the room's .97 (`EXP_GAMMA=.97`), nothing else changed, three seeds, same
+bars.** This aligns the lab with the room; it is not a lever for the room. If it passes, the lab's long walk needed the room's horizon
+and the room's shortfall lies elsewhere (its eye and 2D walk, or the density of its lives); if it fails, a far share that fades at .97
+still does not carry a twelve-step walk, which bears directly on the room.

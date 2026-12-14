@@ -85,3 +85,17 @@ The ceiling is the real change's own peak.
 
 If MET, the anticipatory-gaze test is re-run with the wide foreteller inside the being. The weights can't be carried over, so it
 needs a new 12,000-step practice, then X and C at 6,000 steps each, with the same bars as above.
+
+## Wide foreteller, offline check RESULT (12-14; same 4,000 training and 600 held-out transitions; 4,000 updates each)
+| foreteller | weights | corr | mass in the top-5% real cells | peak to the next hand |
+|---|---|---|---|---|
+| old (narrow, small) | 11k | **0.300** | **0.375** | **41.7 px** |
+| bignarrow (control) | 253k | 0.013 | 0.306 | 128.7 px |
+| wide | 269k | 0.080 | 0.316 | 100.8 px |
+| ceiling / uniform | - | 1 | 0.306 (uniform) | 26.1 px (real change's own peak) |
+
+**VERDICT: NOT MET.** Wide is far worse than old.
+
+**Reading (not a bar):** both large foretellers sit at chance on mass and far off on peak, whether they see wide or narrow. So their size, not their view, is what failed. The likely cause is that they settled on "nothing changes": with a residual output, the near-zero change explains most of the picture. That would leave |pred − now| a flat, tiny noise. Their predicted-change size was not logged, so this is not yet checked.
+
+What this shows: under this training (4,000 updates, lr 2e-3, the being's own setting), a bigger foreteller does not even learn what the small one learns. A wider view can't be judged until a large foreteller learns at all. The next check is to log each foreteller's predicted-change size and loss.

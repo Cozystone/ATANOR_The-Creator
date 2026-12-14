@@ -30,3 +30,49 @@ It is not a gate.
 ## Expectations written now, to compare against
 - A's early miss may be lower than B's, as on SO-101, or higher: an arm's "my act moves this part of the picture" is wrong for legs that move the whole view.
 - The eye sits on the moving body and sees little of its own body except in the mirror, so self_direct samples may be few.
+
+## Amendment (12-14, before C runs; founder: "옆 개체가 걷는 모습을 보여 주는 거 어때? npc처럼")
+- **C (fresh, the other dog WALKS):** a new being, 4,000 steps, SEED 0. The other Go2 now trots (scene_go2.Walker).
+  - It is an open-loop diagonal trot at 1.5 steps/s.
+  - It patrols ±0.3 m along its facing line, pausing 2 s at each end.
+  - Checked before running: upright 100% of 90 s, and it stays in that stretch.
+- **Compare with B,** where the other only shifts its joints around its standing pose. The same reads apply, plus the eye's time on the other dog.
+- **Not expected yet:** imitation. There's no link from seeing a gait to the being's own legs. This only measures what watching a walker changes.
+- **Also fixed before C:** the mirror glass no longer collides. A MuJoCo plane collides as an infinite wall; the frame box stays solid.
+
+## Run D: everything together (registered 12-14, before running; founder: "다 갖췄으니 다시 시작해 보자", then "원형으로 둘러싸인 거울 속에 넣어 주는 거 어때?")
+B and C were stopped before their ends, and are void.
+
+**Setup:** a fresh being in the Go2, 8,000 steps, SEED 0. It differs from B in four ways:
+- **Born lying on its belly, legs folded** (GO2_START=prone; scene_go2.PRONE). Its joint targets start there too, so its first acts do not snap it up.
+- **A ring of 12 inward mirrors**, radius 1.5 m (GO2_RING=1).
+  - MuJoCo draws a reflection in one mirror plane only. Checked: with 12 reflective panels, only the first reflects.
+  - So the panel nearest the centre of the eye's view is made the reflective one before each eye picture (scene_go2.aim_mirror).
+  - Edge panels show plain glass.
+- **The other Go2 walks** inside the ring (NPC_WALK=1, patrolling trot).
+- **Pose logged:** standing / lying on its belly / on its side / on its back.
+
+**Read:**
+- Share of time in each pose, and how far it travels.
+- Fovea samples on the mirror self, and mirror-self/other and self/other own-effect.
+- Eye time on the walking dog.
+
+**No bars:** this is a probe for what the being does with a body it is born into lying down.
+
+## Run D2: a livelier companion dog (12-14; founder: "npc가 좀 유연하게 본 실험체 피하고 다양한 동작 하게 하는 게 어때")
+D was stopped at step 1,450 because the being rolled into the patrolling walker. Kept on record:
+- Pose: standing 19%, belly 48%, side 10%, back 22%.
+- Eye time on the mirror self: 5.8%.
+
+D2 is the same as D, but the other dog is scene_go2.Companion (NPC_WALK=2):
+- Every 3–7 s it picks a behaviour: walk (curving), back, turn in place, stand still, shift its weight, or lie down and get up again.
+- It keeps 0.7 m from the being and stays inside the ring.
+- Its gait is steered open-loop: forward 0.17 m/s, turning about 28°/s.
+
+Checked for 2 minutes beside a randomly flailing being, before running:
+- closest approach 0.75 m;
+- 1.16 m at most from the centre;
+- upright 100% of the time;
+- all behaviours seen.
+
+The reads are the same as D's, plus how often the being's eye rests on the companion while it walks or lies down.
