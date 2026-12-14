@@ -10451,9 +10451,9 @@ Two seeds, +2,000 each, read every 500 at the file and 8 updates on (two figures
 | back at F within 40 beats | .56 | .68 / .63 | .66 / .63 | .63 / .69 | .70 / .65 |
 | its very next touch is F (first moment) | .57 | .59 / .59 | .65 / .60 | .66 / .68 | .69 / .66 |
 | path a: seen x reached if seen | .85 x .69 | .83 x .71 | .88 x .76 | .89 x .73 | .87 x .79 |
-| rung 5, gap 8 (file / 8 on) | +.59 | +.62 / +.55 | +.64 / +.53 | **+.49 / +.48** | see below |
-| D4 gap 8 ; Carry / Turns | .52 ; 4.6 / 4.4 | .56 ; 4.4 / 3.7 | .54 ; 5.0 / 4.7 | .56 ; 4.7 / 4.4 | - ; 4.5 / 4.5 |
-28423 at +2,000: rung 5 gap 24 +.59 at the file, +.46 (gap 8) / +.34 (gap 24) 8 updates on.
+| rung 5, gap 8 (file / 8 on) | +.59 | +.62 / +.55 | +.64 / +.53 | **+.49 / +.48** | +.67 / **+.46** |
+| D4 gap 8 ; Carry / Turns | .52 ; 4.6 / 4.4 | .56 ; 4.4 / 3.7 | .54 ; 5.0 / 4.7 | .56 ; 4.7 / 4.4 | .55 ; 4.5 / 4.5 |
+28423 at +2,000, gap 24: +.59 at the file, +.34 8 updates on - it swings between the two places.
 - **Rung 6: not met.** a ends at .59 and .565 (bar .70; +.035 and +.065 over the start), b unchanged (.48-.51, bar .70).
 - What moved, the same on both seeds: after a FEED the fed thing is reached more often once seen (.69-.74 -> .77-.80) and its next
   touch is that thing more often (.65 -> .69, .57 -> .68); 28423 is back at it within 40 beats more often (.56 -> .67).
@@ -10474,3 +10474,41 @@ reads), nothing after a miss. Carried: rungs 4-5 and old lives on one seed; rung
 **What is left of rung 6, said once:** "what fed me" works as a goal half as well as "what I was told", and "what did not feed me" does
 not work as a reason to pass by at all (rungs 4-5 already showed it knows only "fed against the rest"; this is the same hole seen in
 the walk). Rung 6's second half (b) and rung 7 are waiting on the same thing: a miss that changes what it does next.
+
+### 2026-12-14 16:20 - the fast share (R1) read on rung 6's own-life reads: three cells of the 2x2, no way to .70
+
+`rung6_own.py` and `rung6_reach.py`, read with `S5_FAST` 0 and 1; plain beings t7mb / t7nd, beings grown with R1 t7rb / t7sb.
+The fourth cell does not exist as run: an R1-grown file carries its switch and reads the same under both settings (figures identical
+to the last digit) - "grown with, read without" needs a switch in the probe that overrides the file. Owed.
+| | a by life | b by life | lives with an a-moment | next touch F | back within 40 beats |
+|---|---|---|---|---|---|
+| 28422 plain, read plain | .57 | .52 | .67 | .65 | .70 |
+| 28422 plain, read with R1 | .52 | .54 | .47 | .58 | .66 |
+| 28422 grown with R1 | .54 | .56 | .49 | .63 | .66 |
+| 28423 plain, read plain | .48 | .43 | .61 | .57 | .56 |
+| 28423 plain, read with R1 | .45 | .46 | .48 | .52 | .54 |
+| 28423 grown with R1 | .48 | .50 | .49 | .58 | .58 |
+- After a miss (b) the fast share helps a little, most when grown with it (+.04 and +.07); after a feed (a) it does not, and switched
+  on at reading in a being not grown with it, it costs (−.03 to −.05).
+- With the fast share, a fifth fewer lives have an a-moment at all (.61-.67 -> .47-.49): it meets what feeds it less, or later. The
+  same was seen in changing lives (feeding down).
+- b at .50-.56 against .70: R1 as it is does not make a miss change the next act enough. Stays a side line.
+Developer gave: a read. Being got: nothing. Final-gate condition moved: none.
+
+### 2026-12-14 17:00 - the fourth cell of the R1 2x2: what growing with the fast share gave sits in the SLOW weights
+
+`S5_FAST=off` added to the core (a read: switches the fast share off in a being grown with it; inert otherwise; golden SAME).
+| grown with R1, read WITHOUT it | a by life | b by life | lives with an a-moment | next touch F | back within 40 | rung 5, gap 8 / 24 |
+|---|---|---|---|---|---|---|
+| 28422 (t7rb) | .57 | .52 | .61 | .68 | .68 | +.78 / +.70 |
+| 28423 (t7sb) | .53 | .48 | .61 | .63 | .61 | +.75 / +.60 |
+| for comparison: plain main line | .57 / .48 | .52 / .43 | .67 / .61 | .65 / .57 | .70 / .56 | +.70 / +.59 (gap 8) |
+| the same files read WITH it | .54 / .48 | .56 / .50 | .49 / .49 | .63 / .58 | .66 / .58 | +.75 to +.82 |
+- With the fast share switched off at reading, the beings grown with it keep their rung 5 (+.75 to +.78) and are level with or above
+  the plain main line on every rung 6 read (28423: a +.05, b +.05, next touch F +.06). So the gain is in what the slow cell learnt
+  while it lived with the fast share - not in the fast share's work at the moment of reading.
+- Switched on at reading it gives b +.02 to +.04 and takes feeding moments away (.61 -> .49) and a little of a.
+- Astra's question (is the high rung 5 of the R1 beings real or an artefact of the print?) is answered for the act: it is in the acts,
+  with and without the fast share. The foretold-felt print for R1 beings is still owed.
+Not adopted as main line on this read alone (rung 7 reads and old lives with the share off are not read). A candidate: grow with the
+fast share, live without it. Developer gave: a switch and a read. Being got: nothing. Final-gate condition moved: none.

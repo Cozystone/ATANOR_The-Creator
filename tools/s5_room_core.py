@@ -176,6 +176,8 @@ def being(core, hid=128):
     net.load_state_dict(sd, strict=False); net.eval()
     if __import__("os").environ.get("S5_FAST") == "1":
         net.fs.fill_(1.)                                                                 # read a being as it would live WITH the fast share (a read; nothing is saved)
+    if __import__("os").environ.get("S5_FAST") == "off":
+        net.fs.fill_(0.)                                                                 # read a being grown with the fast share as it would live WITHOUT it (a read; nothing is saved)
     return net
 
 

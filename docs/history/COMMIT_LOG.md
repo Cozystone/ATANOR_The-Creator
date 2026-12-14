@@ -3643,3 +3643,7 @@
 - 2026-12-14 `4487323e` Rung 6 narrowed: its walk to a named thing passes the bar (.83-.87, 17 beats), its walk back to what fed it does not (.57-.65, 28-31 beats); T0-6C re-read fairly, closing stands
 - 2026-12-14 `a581567a` T0-6E registered: the leader who knows, woven, 2,000 updates, read on its own life
 - 2026-12-14 `76980392` T0-6E read: not met - the leader who knows lifts the walk after a feed a little (a .59 / .565), nothing after a miss; rung 5 sags on one seed; closed
+- 2026-12-14 `233df392` T0-6E table: the last column of 28423 filled in
+- 2026-12-14 `dce09a8f` Camera being: an exact-zero newness reading no longer counts as noise; a collapsed saved floor is re-learned
+- 2026-12-14 `a076de4a` R1 on rung 6's own-life reads: b +.04 to +.07, a not, fewer feeding moments; fourth cell of the 2x2 owed
+- 2026-12-14 `f2d47827` R1 2x2 fourth cell: grown with the fast share and read without it keeps rung 5 (+.75 to +.78) and is level or above on rung 6 reads - the gain sits in the slow weights
