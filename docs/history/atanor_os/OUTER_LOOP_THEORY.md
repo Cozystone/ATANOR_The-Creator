@@ -10512,3 +10512,109 @@ Developer gave: a read. Being got: nothing. Final-gate condition moved: none.
   with and without the fast share. The foretold-felt print for R1 beings is still owed.
 Not adopted as main line on this read alone (rung 7 reads and old lives with the share off are not read). A candidate: grow with the
 fast share, live without it. Developer gave: a switch and a read. Being got: nothing. Final-gate condition moved: none.
+
+### 2026-12-14 18:10 - the candidate "grown with the fast share, living without it" on rung 7 and the old lives: level with the main line, no more
+
+`rung7_cross.py` (branch 11: OLD missed, NEW fed; let go) and `s5_conditions` (n 1,024), three arms.
+| | first touch OLD / NEW after 11 | foretold before OLD after 11 (00) | Carry / Turns at home | wrong touches a life | conditions held |
+|---|---|---|---|---|---|
+| plain main line t7mb / t7nd | .42 / .38 ; .45 / .35 | +.10 (+1.23) ; −.02 (+.94) | 4.68 / 4.31 ; 4.30 / 4.15 | .37-.47 | 26 of 26 |
+| R1-grown, read WITHOUT (t7rb / t7sb) | .44 / .37 ; .43 / .37 | +.08 (+1.22) ; +.09 (+1.12) | 4.46 / 4.15 ; 4.77 / 4.39 | .52-.71 | 26 of 26 |
+| R1-grown, read WITH | .41 / .38 ; .44 / .34 | +.09 ; +.07 | 4.31 / 3.95 ; 4.65 / 4.19 | .48-.59 | 26 of 26 |
+- Rung 7: the same "even" in every arm (bar: NEW at least .50, OLD at most .25). Growing with the fast share does not move it, on or off.
+- Old lives: level (one seed a little down, one a little up); it presses wrong things somewhat more often (.52-.71 against .37-.47).
+- With the share off its lives are a little better than with it on (Carry +.12 to +.15, Turns +.20; HELD_beyond .94-.97 against .66-.74).
+Together with the 17:00 read: the candidate is level with the main line on rungs 6-7 and the old lives and higher on rung 5 (+.75 to
++.78 against +.70 / +.59). That is a sturdier rung 5 on two seeds, not a step on the ladder. Not made main line: no third seed, no
+independent re-read, and it does not bear on what rungs 6b and 7 wait for. Kept as a noted candidate.
+Developer gave: reads. Being got: nothing. Final-gate condition moved: none.
+
+### 2026-12-14 19:00 - T0-Explore A registered before running (a small lab, NOT the being): with the walk taken away, does a miss change what it does next?
+
+`tools/bench/explore_a.py`. Two things before it every beat (colours new each life, sides shuffled each beat), acts wait / press left /
+press right, a store that drains, a press that costs, the being's two shares (near: felt of each act one beat on; far: faded sum of
+what it then lived, state detached), one GRU cell of 64, nothing told, no reward but its own felt. Every press of the feeder misses
+with chance .2 (passing); in half of the lives the feeder changes for good at beat 8-32 (lasting); a full store makes a feed felt less.
+**World first** (scripts, 8,192 lives). First version of the world (no cost for a press) did not pay: pressing anything fed 9.3 a life
+against 9.9 for the best script, all alive. A press now costs .02 of the store:
+| script | alive, changed lives | alive, unchanged | stays with the feeder | on the NEW feeder later | after ONE miss, next press the feeder again |
+|---|---|---|---|---|---|
+| any | .73 | .74 | .50 | .50 | .49 |
+| stay (never leaves what first fed) | .12 | 1.00 | 1.00 | .00 | 1.00 |
+| leaves after 1 miss | 1.00 | 1.00 | .84 | .83 | .00 |
+| leaves after 2 / 3 / 4 misses in a row | 1.00 | 1.00 | .94 / .98 / .99 | .93 / .97 / .99 | 1.00 |
+("tries the new one within 8 beats" is 1.00 for every script but stay - it does not part them and is not a bar.)
+**Bars, arm `both`, three seeds, 3,000 updates, read on 8,192 never-seen lives by its best act:**
+- valid only if `stays` is at least .80 (else the lab did not start: void, not a miss);
+- a miss changes its next acts: alive in changed lives at least .90, on the new feeder later at least .80, stays at least .84;
+- the finer ability, booked apart: after ONE miss its next press is the feeder again at least .70 (passing told from lasting).
+- controls that must miss: state wiped every beat at reading (alive in changed lives under .80); arm `near` is read beside it, no bar.
+Guess: `both` meets the three coarse bars on three seeds; the finer one lands near .5 (it will leave after one miss or not, by seed);
+`near` alone gets most of it too (in this lab the near share has everything it needs: no walk between a miss and the next press).
+What each outcome would mean for the being: met here -> the room's rung 7 is lost between the miss and the next touch (the walk, the
+other thing not being before it), not in what a miss does to choice; missed here -> the two shares as they are do not turn a miss into
+trying the other, and a room cannot be expected to.
+
+### 2026-12-14 19:30 - T0-Explore A, first run: VOID (the lab did not start), not a miss. One change registered: a start-up stage.
+
+Three seeds, both arms, 3,000 updates: `stays` .50-.52 (valid from .80) - it presses, and presses either thing alike (alive .57-.72,
+the "any" script's .73); the wiped-state control reads the same as the learner. By the rule registered before the run this is void.
+It learnt that pressing feeds and not WHICH thing: with the sides shuffled every beat from the first update on, nothing ties a colour
+to an outcome early. The same lesson as the reunion bench on 12-13 (reunions 1-2 beats apart first, or nothing starts) - I left the
+start-up stage out again; this time the pre-check caught it instead of me reading a void run as a result.
+**One change:** `EXP_EASY=1500`: for the first 1,500 updates the sides are fixed within a life, over the next 1,500 they are shuffled
+more and more, then every beat; 5,000 updates in all. Read as before, sides shuffled every beat. Bars and guess unchanged.
+If `stays` is still under .80: void again, and the lab as built is put down (the two-share learner at 64 cannot bind a colour to an
+outcome across a shuffle here - that would itself be worth one line, but it is not the question asked).
+
+### 2026-12-14 20:30 - T0-Explore A with the start-up stage, 5,000 updates: the lab starts; as registered NOT MET (1 of 3), read while still learning
+
+| arm, seed | alive in changed lives (bar .90) | stays (valid .80, bar .84) | on the new feeder later (bar .80) | after ONE miss back at the feeder (bar .70) | state wiped: alive changed / stays |
+|---|---|---|---|---|---|
+| both 1 | .99 | **.76** | .70 | .86 | .73 / .50 |
+| both 2 | .99 | .82 | .78 | .85 | .67 / .49 |
+| both 3 | .99 | .87 | .86 | .95 | .69 / .52 |
+| near 1 / 2 / 3 | .99 / .99 / .98 | .84 / .85 / .79 | .78 / .86 / .74 | .95 / .90 / .92 | .73 / .50 |
+- By the registered bars: seed 3 met; seed 2 missed two bars by .02; seed 1 is under the validity line (.76). Not met.
+- But at 1,500 and at 3,000 updates EVERY run was still at .50 (the "any" script), and all of what is in the table was learnt between
+  3,000 and 5,000: the read was taken on a rising curve. I also cannot say the start-up stage did it: the first run stopped at 3,000,
+  where these runs had nothing either. Two things changed at once (stage, length) - my mistake in the design of the rerun.
+- What does show, on all six runs: in changed lives it lives (.98-.99; stay script .12, any .73, wiped .67-.74), and after ONE miss it
+  goes back to the feeder (.85-.95) - it does not leave on a single miss and does leave when the misses last. My guess (.5) was wrong.
+- The near share alone does as much as both: in this lab nothing needs the far share.
+**Registered now, one run more (the founder's "a little more might do it" - the curve was rising):** 10,000 updates, arm both, seeds
+1-3 with the start-up stage; beside them seed 1 WITHOUT the stage (to part the two changes) and near seed 1. Same bars, read at
+10,000. If two of the three coarse bars are still missed on any seed: not met, closed as "it turns a miss into trying the other and
+tells passing from lasting, at 80% of a counting script's steadiness".
+
+### 2026-12-14 21:30 - T0-Explore A at 10,000 updates: NOT MET as registered, closed; what it says: the shares turn a miss into trying the other, and the start-up stage is what lets it start
+
+| arm, seed | alive, changed lives | stays (bar .84) | on the new feeder later (bar .80) | after ONE miss back (bar .70) | wiped: stays |
+|---|---|---|---|---|---|
+| both 1 / 2 / 3 (with stage) | .99 / .99 / .99 | .78 / .79 / .88 | .79 / .80 / .86 | .96 / .95 / .98 | .49-.51 |
+| near 1 (with stage) | 1.00 | .86 | .88 | .97 | .54 |
+| both 1, NO start-up stage | .75 | .50 | .51 | .50 | .48 |
+- As registered: seed 3 met; seeds 1 and 2 miss `stays` (.78, .79) and seed 1 also misses "new feeder later" by .01. Not met; closed.
+- Between 5,000 and 10,000 it barely moved (seed 1 .76 -> .78; seed 2 .82 -> .79): flat, not short of time.
+- **The control parts the two changes:** without the start-up stage nothing starts even at 10,000 (.50 everywhere). The stage is what did it.
+- In every run that started: it lives in changed lives (.99), leaves a feeder that has stopped and stays on the new one (.79-.88 of
+  presses), and after one passing miss goes back to the feeder (.95-.98). The miss changes its next act, and a single miss is told
+  from a lasting change. Short of the bar: it presses the wrong thing about one press in five where a counting script does one in twenty.
+**For the being (my reading, not a result):** the room's untold lives give no start-up stage - things are far apart, a miss and the
+next thing are many beats apart from the first update on. The lab says that with the two shares as they are, that is the case in
+which nothing starts.
+
+### 2026-12-14 21:40 - T0-6F registered before running: half of the lives with nothing told in a room of five (the lab's start-up lesson in the room)
+
+`--untoldnear .5` (new, inert when 0; golden SAME): half of the untold lives are lived in a room of 5 (a floor of 3 x 3), view, turn
+and drain as drawn for that batch. Everything is at hand: a miss and the next thing are a turn or two apart.
+World first, a room of five (8,192 lives, `rung6_reach.py`): readable, and it parts the scripts - next touch F: far 1.00, far+ .65,
+near (no memory) .04; back within 20 beats .98 / .99 / .35. The main-line being 28422 there: next touch F .62, back within 20 .73.
+One change. From t7mb (28422, update 2000) and t7nd (28423, update 7500), weave and changing lives as the main line, +1,000, read at
++500 and +1,000 at the file and 8 updates on, in the HOME room (the room of five is not read for the verdict):
+- rung 6 (own life, by life): a and b at least .70; beside it next touch F, back within 40 (rung6_reach), the path read;
+- rung 7 cross read (branch 11, let go): first touch NEW at least .50, OLD at most .25;
+- kept: rung 5 .50, D4 .40, Carry 3.0, Turns 2.75.
+Stop rule at +1,000: b (by life, mean of the two places) not at least .05 over its start (28422 .52, 28423 .43) AND first touch NEW in
+branch 11 not at least .05 over its start (.38 / .35): closed. If one moves: +1,000 more on that seed only.
+Guess: in the room of five it learns to pass by after a miss; at home b moves +.03 to +.08 on one seed; a little; rung 7 even still.

@@ -3647,3 +3647,13 @@
 - 2026-12-14 `dce09a8f` Camera being: an exact-zero newness reading no longer counts as noise; a collapsed saved floor is re-learned
 - 2026-12-14 `a076de4a` R1 on rung 6's own-life reads: b +.04 to +.07, a not, fewer feeding moments; fourth cell of the 2x2 owed
 - 2026-12-14 `f2d47827` R1 2x2 fourth cell: grown with the fast share and read without it keeps rung 5 (+.75 to +.78) and is level or above on rung 6 reads - the gain sits in the slow weights
+- 2026-12-14 `09e2f24a` Candidate grown with the fast share, living without it: level with the main line on rung 7 and old lives, higher on rung 5; not adopted
+- 2026-12-14 `d405eed3` T0-Explore A registered: small lab, does a miss change the next act, passing told from lasting
+- 2026-12-14 `678d28cc` T0-Explore A first run void (stays .50, pre-check); start-up stage registered
+- 2026-12-14 `3c38d88c` T0-Explore A at 5,000: lab starts, 1 of 3 as registered, read on a rising curve; 10,000 registered with a no-stage control
+- 2026-12-14 `57569655` Wide magno foreteller offline check registered (old vs same-size narrow control vs wide), before running
+- 2026-12-14 `5a8b5603` Sim viewer: show head acts and the right 'stay' count for the 17-act being
+- 2026-12-14 `2db03f9c` Quadruped probe: hand-built four-legged body with its own head eye; being loads into any joint count (unnamed-channel remap); probe registered
+- 2026-12-14 `36fc4c61` Official Unitree Go2 (MuJoCo Menagerie, BSD-3) as the four-legged body with the being's head eye; probe amended before any run
+- 2026-12-14 `86235960` Viewer follows the body: self/other labels for any body, Korean joint names per body, dog's height/fallen share/travel
+- 2026-12-14 `010b68a0` T0-Explore A at 10,000 not met, closed (stage is what starts it); T0-6F registered: half the untold lives in a room of five

@@ -63,3 +63,25 @@ Diagnostic, done after the verdict to explain it and not a bar: a 1,500-step run
 - **The smear is not a shared blur.** Subtracting the predicted stay (B) does not help, unlike the camera being's fix. The foreteller does not know well WHERE one act changes the picture.
 - **Even the real change's peak sits 21.5 px from the jaw point**, because change appears both where the arm leaves and where it arrives, along the whole arm. So a ceiling below perfect exists for any change-led eye at this grid.
 - **Likely reason, not tested:** the magno foreteller is 3 conv layers of 3×3 on 40×64 (receptive field about 7 cells), with the act broadcast to every cell. Each cell must guess from a small patch whether the moving arm will pass through it.
+
+## Wide foreteller, offline check (registered 12-14, before running; founder "예언기 시야 넓히기"; tools/sim_being/fore_wide_check.py)
+Three magno foretellers are trained on the SAME recorded transitions: the simple scene, random arm acts and stay, and the other
+arm on its own schedule. Each gets 4,000 training transitions and 4,000 updates of batch 32 on the same batches, and all are
+read on 600 held-out transitions.
+- **old:** the current MagnoFore, 11k weights, receptive field about 7 cells.
+- **bignarrow (control):** 253k weights with the same narrow view (4 layers of 3x3). It separates "more weights" from "sees farther".
+- **wide:** an encoder down to 5x8 and back with skips, 269k weights. Each bottom cell covers the frame.
+
+The measures are the blur check's three: corr, mass in the top-5% real-change cells, and peak-to-next-hand distance.
+The ceiling is the real change's own peak.
+
+**Bars:**
+- **WIDE MET:** all three hold.
+  - wide's peak is at or under 30 px.
+  - wide's corr is at least 0.45.
+  - wide beats BOTH old and bignarrow on peak and on corr.
+- **PARTIAL:** wide beats both on both measures but misses an absolute bar.
+- **NOT MET:** otherwise.
+
+If MET, the anticipatory-gaze test is re-run with the wide foreteller inside the being. The weights can't be carried over, so it
+needs a new 12,000-step practice, then X and C at 6,000 steps each, with the same bars as above.
