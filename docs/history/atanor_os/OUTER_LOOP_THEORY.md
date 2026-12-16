@@ -10817,3 +10817,1861 @@ the same probe and settings: 28422 +.58 (gap 24 +.59), 28423 +.71 (gap 24 +.64) 
 T0-6E / T0-6F do not change (they rested on rungs 6-7), but "rung 5 fell under its bar on 28423" in T0-6E compared against the wrong start.
 **Runs now (registered by the reviser; one helper per arm, +1,008, reads at +500 / +508 / +1,000 / +1,008):** mix_delay on both
 seeds and control on 28422 first; control on 28423 next (three GPU runs at once).
+
+### 2026-12-15 01:50 - room port, first batch: mix_delay NOT MET on both seeds and no better than its paired control; stopped here (founder: finish what runs, then wait for the outside reviewer)
+
+Registration `docs/astra/ROOM.md`; reads in `tools/results/s5/core_astraA*.reads.txt`.
+| arm, seed | a by life (+1000 / +1008) | b by life | rung 7 cross 11: first touch OLD / NEW (+1000 ; +1008) | own life: re-touch OLD after one, changed vs control | rung 5 gap 8 / 24 (+1000) | D4 gap 8 |
+|---|---|---|---|---|---|---|
+| control 28422 | .56 / .56 | .52 / .51 | .43 / .38 ; .42 / .36 | .68 vs .76 (+.08) | +.73 / +.69 | .55 / .59 |
+| mix_delay 28422 | .55 / .54 | .49 / .45 | .45 / .32 ; .43 / .28 | .69 vs .75 (+.06) | +.67 / +.65 | .58 / .55 |
+| mix_delay 28423 | .46 / .48 | .43 / .41 | .45 / .33 ; .41 / .36 | .64 vs .71 (+.07) | +.70 / +.67 | .54 / .49 |
+| source 28423 (t7nd), for the missing control | .48 | .43 | .45 / .35 | .68 vs .72 (+.04) | +.71 / +.64 | .52 |
+- Rung 6 (a, b at least .70) and rung 7 (NEW at least .50, OLD at most .25; re-touch difference at least .50): not met on either seed.
+- Stop rule: b and NEW are not .05 over the paired control on 28422 (both lower), nor over the source on 28423. Not extended.
+- Kept: rung 5 +.62 to +.73, D4 .49-.59 (28423 at +1008 .49, a hair under .50).
+- The control arm for 28423 did not run (the runner refused: an empty output file of that name already existed from a failed
+  start); by the founder's word nothing new was started, so 28423 is compared with its source.
+- The lab's own parting (Astra's C6 table) said mix + delay without the distance stage passes on 2 of 3 seeds; in the room it moves
+  nothing. The full arm (stage + mix + delay) and the blind-start arms are prepared and NOT run - waiting for the outside reviewer.
+Developer gave: two growth changes, 1,000 updates, two seeds. Being got: nothing on rungs 6-7. Carried: rungs 4-5. Final-gate
+condition moved: none.
+
+### 2026-12-15 - registration: door / mechanism concept world, script check only (Roadmap 2.0 world 1; no being, CPU)
+
+Tool `tools/bench/concept_door_check.py`. One thing opens a door D beats after a touch (D = 0, 2, 5), the other is pushed; looks
+and places redrawn every life; half the conditions have lookalike things. Scripted players: oracle, try_watch (w = 1, 3, 6),
+touch_all, look_memory (goes first to what looks like last life's credited key), no_touch, random. 2,000 lives each, seed 5150.
+World is usable for a being only if: oracle eats at least .95; no_touch eats 0; random at most .20; looks carry nothing
+(look_memory first touch on the key .45-.55 in all conditions). Expected and to be checked, not assumed: naive "last touch
+before the door opened" credit stays right at D = 0 but goes wrong once D exceeds the watching wait (the far-head wall in world form).
+
+### 2026-12-15 - door / mechanism concept world, script check: world usable; but as built it has no concept to find
+
+First run void (my world bugs, oracle .875: a thing could stand on the cell before the door; greedy walking stuck). Fixed (no
+thing on or pushed onto that cell; shortest-path walking), rerun 2,000 lives each:
+- oracle eats 1.000 in all six conditions; no_touch 0; random .03; look_memory first touch on the key .505 = looks carry nothing. Bars met.
+- Delay breaks naive credit, as expected: "last touch before the door opened" is right .98-1.00 at D 0-2 with any wait, but at
+  D 5 only .73 with a 1-beat wait and .62 for touch_all; a 6-beat wait restores 1.00. The far-head wall in world form.
+- **Gap:** touch_all eats 1.000 everywhere, so eating cannot read a concept; and with looks redrawn and uncorrelated with function
+  every life, the only thing a being could carry is "touch things, watch the door" - there is no concept "these different-looking
+  things do the same" to find. Needed before a being enters (design, for Astra): either within-life repeats (door shuts again,
+  things re-placed, so a learnt "that one" pays inside a life), or a property that goes with function across looks (e.g. how a
+  thing answers a push), with lookalike lives as the test that the being does not follow looks.
+Developer gave: a scripted world. Being got: nothing (no being run). Final-gate condition moved: none.
+
+### 2026-12-15 - registration: door concept world v2 (within-life repeats), script check only
+
+Tool `tools/bench/concept_door_rounds.py`. 4 rounds a life: after a meal the door shuts, being and things re-placed, looks kept
+within the life and redrawn across lives. Property that goes with function across looks: the key does not budge when pushed,
+the decoy does (a decoy against a wall or the other thing does not budge either - the cue is noisy by the world's own physics).
+Reading: first touch on the key in rounds 2-4 (.5 = no concept). D = 0 and 5; lookalike lives. 2,000 lives, seed 5151.
+World usable for the concept only if: oracle 1.00; try_watch (no memory) .45-.55; a look-remembering script at least .90 in
+different-look lives and .45-.55 in lookalike lives (so the reading separates "uses a learnt kind" from "follows looks").
+Expected, to check: at D 5 a 1-beat-wait look memory credits wrongly and falls; the budge memory does not.
+
+### 2026-12-15 - door concept world v2, script check: MET - there is now a concept to find, and the reading separates it from looks
+
+First touch on the key, rounds 2-4 (2,000 lives, seed 5151):
+| player | different looks D0 / D5 | lookalike D0 / D5 | credit right D5 (diff) |
+|---|---|---|---|
+| oracle | 1.00 / 1.00 | 1.00 / 1.00 | 1.00 |
+| try_watch w1 (no memory) | .48 / .49 | .48 / .49 | .73 |
+| look_within w1 (remembers look, waits 1) | 1.00 / **.64** | .48 / .49 | .62 |
+| look_within w6 | 1.00 / 1.00 | .48 / .48 | 1.00 |
+| budge_within (credits the thing that did not budge) | 1.00 / 1.00 | .51 / .51 | 1.00 |
+| touch_all | .49 / .49 | .49 / .49 | .63 |
+- All registered bars met: memory .48 -> 1.00 within a life; lookalike lives pull every look-memory to chance.
+- The delay wall again in world form: remembering by "last touch before the door opened" with a short wait falls to .64 at D 5;
+  remembering by the thing's own immediate answer (did not budge) stays 1.00 - an immediate property that goes with function
+  is what lets credit survive the delay.
+- Cost seen: budge_within eats 3.44 meals a life (2.72 lookalike) vs 4.00 - a decoy against a wall also does not budge and the
+  script then waits at a shut door. The cue is noisy by the world's own physics; a being has to learn when to trust it.
+Developer gave: a scripted world. Being got: nothing yet. Final-gate condition moved: none. Next (design, Astra's call): put the
+one being in; read rounds 2-4 first touch against lookalike lives and a no-memory control; D 5 is the decisive condition.
+
+### 2026-12-15 - registration: door concept LAB (small learner, not the room being), D 5, seeds 1 and 2
+
+Tool `tools/bench/concept_door_lab.py`: abstract batched form of world v2 (centre, two slots, door front; slots redrawn every
+round; looks per life, half lookalike; key does not budge, decoy shows "moved" at once; door opens 5 beats after the key).
+Learner exactly the explore-lab one (GRU 64, near = next felt, far = discounted later felt, argmax of the sum, felt from
+wholeness, no act bonus). 10,000 updates of 256 lives; read on 8,192 lives (seed 777); control = the same net with its state
+wiped at every meal (no memory across rounds).
+MET only if, on BOTH seeds: different-look lives, first touch on the key in rounds 2+ at least .80; lookalike lives at most .60;
+wiped control at most .60 in different-look lives. Otherwise NOT MET; one seed passing = not met (seed-variance rule).
+
+### 2026-12-15 - door concept LAB at D 5: NOT MET on both seeds; the state does not hold the key either
+
+| seed | rounds 2+ first touch on key, diff looks / lookalike | meals a life | wiped at each meal: r2+ / meals | readout of key slot from round-start state (diff / alike) |
+|---|---|---|---|---|
+| 1 | .499 / .498 | 7.34 | .502 / 9.19 | .498 / .505 |
+| 2 | .496 / .500 | 7.23 | .502 / 5.91 | .504 / .501 |
+- Interim at 5,000 already flat (.505 / .515); the being learnt to keep fed (alive .995-1.00), not which thing opens the door.
+- The state does not hold it (held-out logistic readout .50), so this is not "known but not used".
+- Reason I read: in this world touching both costs ~2 beats, the learner's only judge is felt change, and nothing asks it to
+  predict looks or the door - no pressure on behaviour and no pressure on the state.
+Developer gave: world + lab, 20,000 updates. Being got: feeding, no concept. Final-gate condition moved: none.
+
+### 2026-12-15 - registration: same lab, ONE world change - the decoy undoes the mechanism (DOOR_RESET=1), D 5, seeds 1 and 2
+
+A world property, not a reward: touching the decoy stops the door opening (an opened door shuts). Touching the decoy first costs
+nothing extra; touching it after the key costs the wait again. So "which one is the key" now pays in this world. Same learner,
+same updates, same bars as the first lab registration (both seeds; diff r2+ >= .80, lookalike <= .60, wiped <= .60), plus the
+readout above. Stop rule: if at 5,000 updates both seeds' diff r2+ is under .55, stop and record NOT MET.
+
+### 2026-12-15 - decoy-reset world change: NOT MET (stop rule at 5,000: seed 1 .500, seed 2 .509); and my design gap
+
+Stopped at 5,000 as registered. Gap I should have seen: the decoy shows "moved" at once, so a no-memory player never touches the
+decoy after the key - the reset never bites. Price check (tool `tools/bench/concept_door_price.py`, scripted, 8,192 lives):
+| walk beats | perfect memory (key first) meals | no memory (budge) meals | memory's gain |
+|---|---|---|---|
+| 1 | 11.00 | 9.63 | +14% |
+| 2 | 16.00 | 13.94 | +15% |
+| 3 | 15.00 | 12.11 | +24% |
+| 4 | 13.00 | 10.56 | +23% |
+(walk 2-4 with life 150.) The first lab learner ate 7.3 at walk 1: below the no-memory script, and its state held no key. So more
+pressure alone is unlikely to be enough; what the lab learner lacks against the main being is the being's own bedrock -
+representation shaped by foretelling its own next input.
+
+### 2026-12-15 - registration: door lab + own-next-input head (DOOR_PRED=1), walk 1, D 5, seeds 1 and 2
+
+One change: a head foretells the next beat's place, door open, "moved" and felt from the state and the act taken; its error is
+trained into the GRU (not detached). No reward change, no act bonus. Same bars and stop rule as the first lab registration
+(both seeds: diff r2+ >= .80, lookalike <= .60, wiped <= .60; stop if both under .55 at 5,000), plus the key-slot readout.
+Also read: meals against the scripts (no memory 9.63, perfect 11.00).
+
+### 2026-12-15 - own-next-input head: NOT MET (stop rule at 5,000: seed 1 .532, seed 2 .494; lookalike .496 / .497; meals 7.96 / 7.62)
+
+Third miss of the door lab line (plain, decoy-reset, own-next-input). Meals stay under the no-memory script (9.63).
+
+### 2026-12-15 - registration: DIAGNOSTIC (not a gate) - same lab with own-next-input head at D 0 (door answers at once), seeds 1 and 2
+
+Question: is the delay the blocker (the far-head wall again) or can this learner not bind a look to a function at all?
+Read diff r2+ vs lookalike r2+ at 5,000 and 10,000. Reading: diff r2+ at least .70 with lookalike at most .60 on both seeds = the
+learner can hold the concept when the answer comes at once -> delay is the blocker. Under .55 on both = the binding itself fails.
+
+### 2026-12-15 - D 0 diagnostic: the binding itself fails (not the delay); door lab line closed here, handed to Astra
+
+At 5,000 (stopped there; registered reading answered): seed 1 diff r2+ .499 / lookalike .502, seed 2 .514 / .503; meals 10.7 / 11.0.
+Even when the door answers at once, the small learner does not come to go to the remembered kind first.
+Line summary (four runs, two seeds each): plain D5, decoy-reset D5, own-next-input D5, own-next-input D0 - all at chance; the
+state holds no key (readout .50). Cannot separate from here whether it is too little pressure (memory's gain is 1-2 beats a round;
+price table above) or the learner cannot do a remembered-look-to-present-look comparison from value alone.
+What stands: the world v2 and its scripts (concept readable, looks controlled, delay wall reproduced) and the price tool.
+Developer gave: world, lab, four growths. Being got: feeding only. Final-gate condition moved: none.
+Not pushed further by me: by "two clear misses, move on" and because none of the four showed even a seed-level hint (best .532).
+
+### 2026-12-15 - registration: DIAGNOSTIC binding test (`tools/bench/concept_door_bind.py`) - capacity vs choice
+
+Same GRU 64, trained ONLY to foretell its next input (place, door, "moved") from lives of the no-memory scripted player, 3,000
+updates of 256 lives. Read on 4,096 lives: at the first push of rounds 2+, before the answer is seen, does it foretell "moved"
+right? Reading: at least .90 in different-look lives and at most .60 lookalike = the state CAN bind look to function from its own
+foretelling -> the four lab misses are on the choice side (value not moving choice). Under .60 = capacity / learning fails too.
+
+### 2026-12-15 - binding test (next-input loss): at chance (.500 diff / .499 alike at 3,000); registration of the capacity check
+
+Overall loss .0048: the "moved" answer is a tiny share of the foretold beat, so this read cannot tell drowned from impossible.
+Capacity check (BIND_ONLY=1): same GRU, loss ONLY on "moved" at push beats (logit), 3,000 updates. Same reading bars.
+If this too stays under .60, GRU 64 trained this way cannot do the remembered-look-to-present-look match; the next structure
+to try is a memory that is compared, not a recurrent state (e.g. a small key-value episodic store) - design for Astra.
+
+### 2026-12-15 - capacity check: the GRU CAN bind (first push rounds 2+ foretold right 1.000 diff / .499 lookalike from 500 updates)
+
+So capacity is not the wall; under the plain next-input loss the "moved" answer is drowned (.500).
+Registration (diagnostic): precision-weighted foretelling (BIND_NORM=1): every channel's squared error divided by that
+channel's variance in the batch - a general principle (prediction error weighted by precision), no channel singled out.
+Same reading bars (>= .90 diff, <= .60 lookalike). If met, the same weighting goes into the lab's own-next-input head as the next
+registered growth (choice must then follow on its own; bars as the lab registration).
+
+### 2026-12-15 - precision-weighted foretelling binds (diagnostic, seed 1): .509 ... .547 at 2,500, .957 at 3,000; lookalike .499
+
+Met at the last reading only (a late flip) - repeated on a second seed (BIND_SEED=2) before it is trusted.
+Registration: door lab, own-next-input head with precision weighting (DOOR_PRED=1 DOOR_PREC=1; variance per channel across the
+batch at each beat), D 5, walk 1, seeds 1 and 2, 10,000 updates. Same bars as the lab registration; stop rule moved to 7,500
+(the supervised flip came late), both seeds under .55 there = stop, NOT MET. Also read: key-slot readout, meals vs scripts.
+
+### 2026-12-15 - precision-weighted foretelling binds on seed 2 too: .509 / .502 / .506 / .513, then .928 at 2,500 and .976 at 3,000; lookalike .496-.502
+
+Both seeds: a late flip, then the first push of later rounds foretold right .96-.98 with different looks and at chance with
+lookalike ones. Diagnostic MET on two seeds: from the being's own foretelling, weighted by precision and with no channel singled
+out, the state comes to hold which look does not budge. (Supervised on a scripted player's lives - not yet the being's own life.)
+Lab growth with the same weighting (seeds 1, 2) still running; 2,500 readings .501 / .491.
+
+### 2026-12-15 - amendment BEFORE the 7,500 reading (lab with precision weighting)
+
+The verdict rule stands (both under .55 at 7,500 = NOT MET). But the runs are let finish to 10,000 so the saved nets can be read:
+does the being's OWN foretelling head foretell "moved" at the first push of rounds 2+ (binding inside its own life)? If yes while
+choice stays at chance, the wall is value not moving choice; if no, binding does not arise from its own (shifting) behaviour.
+
+### 2026-12-15 - lab with precision-weighted foretelling: NOT MET by the two-seed rule, but seed 2 breaks through (first seed-level concept)
+
+| seed | r2+ diff / lookalike (10,000) | wiped r2+ | own head foretells "moved" (diff / alike) | meals (wiped) |
+|---|---|---|---|---|
+| 1 | .497 / .497 | .498 | .501 / .499 | 7.98 (9.47) |
+| 2 | **.890** / .500 | .497 | **.911** / .503 | 9.08 (9.15) |
+- Seed 2 flipped between 7,500 (.505) and 10,000. Independent re-read on fresh lives (9001, 9002): .880 / .890, wiped .498 / .501,
+  lookalike .497 / .495. Holds.
+- Binding and choice arrive together in seed 2: the being's own foretelling holds which look does not budge, and it goes to that
+  kind first in later rounds - with no act bonus and no reward change. Seed 1 bound nothing.
+- Caveat: meals are not above the wiped control (9.08 vs 9.15); the memory moves the first touch but does not yet pay in meals
+  at this pressure. The key-slot readout (.501) reads the state before the current looks are seen - a probe limit, not evidence.
+Developer gave: precision weighting of the being's own foretelling. Being got (seed 2): a concept of "the kind that does not
+budge opens the door", carried across rounds within a life, unaffected by looks. Final-gate condition moved: none yet (one seed).
+
+### 2026-12-15 - registration: same lab, 20,000 updates, seeds 1, 3, 4 (does the late flip come to other seeds with time?)
+
+Bars per seed as before (r2+ diff >= .80, lookalike <= .60, wiped <= .60) read at 10,000, 15,000, 20,000. MET if at least two of
+these three pass at 20,000 (with seed 2 that would make three of four). Interim reads every 2,500; no early stop (the flip is late).
+
+### 2026-12-15 - lab with precision-weighted foretelling, 20,000 updates: MET on three of three (with seed 2: four of four seeds)
+
+| seed | r2+ diff / lookalike (20,000) | wiped r2+ | own head foretells "moved" (diff / alike) | meals diff / alike (wiped) |
+|---|---|---|---|---|
+| 1 | **.948** / .501 | .497 | .985 / .497 | 7.48 / 7.13 (9.51) |
+| 3 | **.989** / .499 | .504 | .990 / .501 | 9.07 / 7.65 (9.51) |
+| 4 | **.985** / .497 | .498 | .992 / .497 | 6.74 / 6.01 (7.50) |
+- All three flipped between 10,000 and 12,500 (chance up to 10,000, then .91-.96) and held to 20,000.
+- Independent re-read on fresh lives (999, 31337): seed 1 .942/.946, seed 3 .987/.988, seed 4 .986/.987; lookalike .49-.50,
+  wiped .50 in every read. Holds.
+- Use: decoy touches per meal fall from ~1.0 (memory wiped at each meal) to .09-.23 with memory; lookalike lives .53-.74.
+Caveats, plainly:
+- Meals are NOT above the wiped control (same net with memory wiped eats more). Everyone lives to the end and the store clamps
+  at 1, so meal count is not a clean payoff here; the concept moves the first touch but its worth is unproven. Needs a read under
+  scarcity (registered next, before running).
+- "Longer growth" is confounded with slower exploration cooling: the sampling floor is reached at 42.5% of the run (4,250 in the
+  10k runs, 8,500 here). Seed 1 missed at 10k and passes at 20k - time or cooling, not separated.
+- A lab (abstract places, 64 units), not the room being; one world.
+Developer gave: precision weighting of the being's own foretelling (each channel's error over its own variance, no channel
+picked). Being got: in every seed, "the kind that does not budge opens the door", held across rounds of a life whatever the looks,
+and used to go there first. Carried: within a life only. Final-gate condition moved: none (lab); stage C (concept) has its first
+replicated lab instance.
+
+### 2026-12-15 - registration: does the concept pay under scarcity? (read only, saved nets 1, 3, 4, no growth)
+
+Same nets, lives read with drain raised so that not all survive (DRAIN .03 and .04, read-only switch, 8,192 lives, seed 999).
+Read: alive at the end and meals, memory kept vs wiped at each meal, different looks. PAYS if alive_end with memory exceeds
+wiped by >= .05 on at least two of three nets at either drain. Otherwise: the concept is held and used but not worth anything
+to wholeness in this world (world design note for v3: wrong touches must cost). Nets never grew at these drains - a miss may be
+that, and is reported as such.
+
+### 2026-12-15 - scarcity read: the concept PAYS (three of three nets at drain .04; read only, no growth)
+
+| net | drain .03 alive memory / wiped | drain .04 alive: different looks | lookalike (memory intact) | wiped at each meal |
+|---|---|---|---|---|
+| 1 | 1.000 / 1.000 | **.967** | .154 | .057 |
+| 3 | 1.000 / 1.000 | **.934** | .155 | .126 |
+| 4 | 1.000 / 1.000 | **.938** | .155 | .016 |
+- Repeated on fresh lives (31337): .968 / .933 / .930 against .15 and .01-.13. Holds.
+- At drain .03 everyone still lives (no difference, as at .02). At .04 - a drain the nets never grew under - a life depends on
+  the concept: with the same intact memory but lookalike things, 15% live; with looks that tell the kinds apart, 93-97%.
+- First touch on the key in rounds 2+ stays .98 at this drain.
+- Limit: read-only at an unlived drain; lab, one world. The lookalike control (added after the registered wiped control, same
+  read) is the cleaner one, because wiping also removes everything else the state holds.
+Developer gave: nothing new (a harsher world to read in). Being got: what it holds about kinds keeps it alive where it otherwise
+dies. Carried: to an unlived drain. Final-gate condition moved: none (lab).
+Next (design, to register): the same principle in the room being's own foretelling - one change, precision weighting of its
+next-input loss - read on the door world in the room, and on what the being already holds (no loss of earlier abilities).
+
+### 2026-12-15 - correction to "Next" above, and registration of two controls the 20k verdict still lacks
+
+Correction (mine): the room core (`tools/s5_room_core.py`, line 446) ALREADY divides each channel's squared miss by its running
+variance. So "port precision weighting to the room being" is not a new lever there; the lab result confirms that design choice
+in a world where its absence was measured. What the room lacks is the door world itself, not the weighting.
+
+Two holes in the 20k verdict, each one change, registered before running:
+1. **Is the weighting needed, or only the time?** The unweighted own-next-input runs were read at 10,000 only. Same lab, DOOR_PRED=1
+   WITHOUT DOOR_PREC, 20,000 updates, seeds 3 and 4 (both passed with weighting). If either reaches r2+ diff >= .80 at 20,000,
+   the claim "the weighting is the lever" is withdrawn (it only speeds things, or does nothing).
+2. **Time or slow cooling?** Seed 1, weighted, 20,000 updates, but sampling cooled over 5,000 updates as in its failed 10k run
+   (DOOR_COOLN=5000; identical to that run up to 10,000). Flip (>= .80) by 20,000 = time; still chance = the slower cooling mattered.
+Files tagged _t20k / _cool5k so no saved net is overwritten.
+
+### 2026-12-15 - founder: lab closed, straight to the main-line body. First read and registration (push world)
+
+World: Astra's persistent push world (public main 2479997, `tools/bench/astra_push_world.py`), logic copied unchanged into
+`tools/bench/push_mainline_read.py` (device-aware only). Two things, one ahead, one behind; first contact gives no food; the key
+(drawn per life, colour uninformative) does not budge and feeds from its second contact; the other moves one cell along the push.
+Read per life: first contact, then the next contact. use = P(next on the other thing | first one budged) - P(... | first stayed).
+Concept use = use > 0. Ceiling of reach: key-knowing oracle reaches the key in 256/256 lives (seed 351000).
+
+First read, no growth (seed 351000, 256 lives):
+| body | other after budged | other after stayed | use (lower 95%) | alive |
+|---|---|---|---|---|
+| random acts | .107 (75) | .058 (87) | .049 (-.036) | .285 |
+| main line D286 (core 28422 + echo) | .063 (96) | .058 (87) | .005 (-.064) | .355 |
+The main-line body has no use of "it moved": after a push it follows and re-pushes the thing that moved (it sits right ahead).
+
+Found: the D286 echo runs under no_grad and refuses any core but the exact original file (hash check). It cannot grow, and cannot
+be put on a grown core. So what can grow is the main-line CORE 28422 (D286 without its echo).
+
+Registration (dev growth, `tools/bench/push_mainline_grow.py`, run from Astra's branch root):
+- Body: core 28422 as saved, growing on by its own rule only (foretell next senses, each channel over its own variance; far head
+  on lived felt; Adam 1e-3). Nothing added; no act bonus; the key is never a target.
+- Lives: alternate push world / home (untold), 256 a batch; 1,500 updates; growth seeds 1 and 2. Read every 250 updates on fresh
+  lives (push 352000-352001, 512 each; home untold 353000, 1,024).
+- MET (dev) if, at 1,500, in BOTH growth seeds: push use >= .20 with lower 95% bound > 0, AND home untold alive >= the update-0
+  value - .05. Use without home kept = NOT MET (it bought the new by losing the old). If MET: the official 6a/6b/7 home reads next.
+
+### 2026-12-15 - lab controls read: the weighting claim is WITHDRAWN; seed 1's miss was time, not cooling
+
+| run | r2+ diff at 10,000 / 15,000 / 20,000 | lookalike | wiped |
+|---|---|---|---|
+| unweighted, seed 3 | .498 / .501 / **.490** | .497 | .496 |
+| unweighted, seed 4 | .497 / .810 / **.935** | .498 | .498 |
+| weighted, seed 1, cooled over 5,000 | .497 / .963 / **.976** | .500 | .536 |
+- By the registered rule (either unweighted seed >= .80 at 20,000) the claim "precision weighting is the lever" is withdrawn.
+  What stands: weighted 5 of 5 seeds by 20,000 (all flipped by 12,500); unweighted 1 of 2 at 20,000 (flip at 15,000), 0 of 4 by
+  10,000. The weighting makes it come sooner and in more seeds; it is not needed for it to come.
+- Seed 1 with the fast cooling of its failed 10k run flips at 12,500 as with slow cooling: its 10k miss was too few updates.
+- My mistake, plainly: I read at 10,000 for no reason and booked four misses as "chance"; they were early reads.
+For the main line: the room core already weights by precision; the lab says the concept needs ~10,000-15,000 updates there.
+
+### 2026-12-15 - Astra retired every supplement from the main line (b6c0616, branch astra-1214)
+
+D286 sensory recall, trust/fatigue/colour tracking, observed-memory and motor correction, dual memory and judge helpers moved
+to archive/astra_supplements. The main line is the original GRU core with its senses and foretelling, original weights; checked
+exact (state and act scores) over 256 lives x 192 beats for both lineages. Results that used supplements no longer count as the
+being's own. This matches what grows here: core 28422 alone.
+
+Main-line growth (registered above) started 23:0x, seeds 1 and 2. Update 0 (bare core): push use .058 (lower -.040), home untold
+alive .594. Binding baseline (`tools/bench/push_mainline_bind.py`, original core, 354000-354001, 512 each; lives whose second
+contact is on the same thing, score read on that beat): press score stayed -.732 vs budged -.533 (bind -.200, upper bound < 0);
+foretold felt of a press .500 vs .868. The original core expects MORE from pressing the thing that moved - the wrong way round.
+
+Registration (lab, one change): does the flip need updates or lives? Weighted, seed 3 (flipped at 12,500 with 256 lives a batch),
+64 lives a batch, 20,000 updates (DOOR_N=64). Flip by 15,000 = updates count, not lives: the main line may grow on 64 lives a batch
+(four times cheaper). No flip by 20,000 = lives matter; keep 256.
+
+### 2026-12-15 - founder: experiments must not run long. Early-stop rule added BEFORE any interim read
+
+Main-line push growth: read binding (`push_mainline_bind.py`) on the saved core at 500 and 750 updates. STOP both seeds at 750 if
+in neither seed bind_felt has risen by >= .20 from the baseline (-.368) - i.e. no sign that its own foretelling is turning
+toward "the one that stayed feeds". Lab n64 check: stop at 15,000 (its decisive read), not 20,000.
+Standing rule from now on: every run gets a decisive early read within ~1 hour of compute and a written stop rule before it starts;
+long growth only after an early sign.
+
+### 2026-12-15 - main-line push growth, interim at 250 updates: use appears at once, and it is held in the state
+
+| growth seed | other after budged / stayed | use (lower 95%) | push alive | home untold alive (update 0: .594) |
+|---|---|---|---|---|
+| 1 | .696 / .274 | **.422 (.343)** | .871 | .602 (kept) |
+| 2 | .594 / .038 | **.555 (.489)** | .900 | **.337 (lost)** |
+Read on fresh lives 352000-1. The registered bar (use >= .20, lower > 0) is already met in both; home is kept in seed 1 only.
+
+Is it memory or the present picture? (the pushed thing ends out of reach ahead - a cue visible NOW). Same saved cores (snapshots
+at 250), lives 355000-1, 512 each, state wiped to zero on the beat after the first contact (`tools/bench/push_mainline_wipe.py`):
+| seed | use as lived | use with state wiped | alive lived / wiped |
+|---|---|---|---|
+| 1 | .411 (.331) | **-.472** | .877 / .814 |
+| 2 | .537 (.473) | **.108 (.070)** | .892 / .905 |
+With the state wiped the use is gone (seed 1 reverses, seed 2 keeps a small present-picture part .11). It goes where it goes
+because of what its state holds from the contact. Alive barely moves, so the wipe does not simply break it.
+Caveat: wiping is a blunt control (it removes everything held, not only "it moved"); a cleaner one is registered next if this holds.
+In 250 updates, not 10,000: the room gives the contrast at once (the moved thing sits away; the key stays at hand).
+Runs continue to 1,500 by registration; the stop rule (bind_felt) is moot - use rose before the bind read.
+
+### 2026-12-15 - correction (mine): the cleaner control says it is MOSTLY the present picture, a little memory
+
+State SWAP instead of wipe (`tools/bench/push_mainline_swap.py`, snapshots at 250, lives 356000-1, 512 each): on the beat after
+the first contact each life gets the state of another life whose first contact fell on the same beat; its own room stays.
+| seed | follows the donor's state (lower) | follows its own room (lower) | own budged + donor stayed / own stayed + donor budged |
+|---|---|---|---|
+| 1 | .137 (.076) | .398 (.341) | .688 / .414 |
+| 2 | .115 (.058) | .587 (.541) | .546 / .053 |
+The choice follows what its own room shows now far more than what it holds. The held state adds a real but small part (.12-.14).
+The wipe read overstated memory: a zeroed state is a state it never lives in; a swapped state is an ordinary one, and the picture
+(the pushed thing out of reach ahead, the key at hand) corrects it within the beats before the next contact.
+So "it holds what just happened and uses it" was claimed too early. What stands: within 250 updates of its own rule the main-line
+core learned to act on a visible consequence of its own push (turn away from what moved) - a B-stage (causality) step, not yet C.
+World design note: Astra's push world leaves the cue in view; a concept test must take the cue away (as the lab redrew the slots).
+Batch-size lab check stopped unread (moot: the main line moved in 250 updates).
+
+### 2026-12-15 - registration: push world with the cue taken away (rounds), same growth
+
+`push_mainline_read.py` gains PUSH_ROUNDS=1: after each contact, 3 beats later both things go back to the two places (ahead, behind)
+in an order drawn anew, the pushed one included; the body is put back to the centre facing ahead. Colours (the only lasting
+difference) are kept for the life; which colour is the key is drawn per life. After the first contact, telling which one feeds
+needs "the one of THIS colour stayed" held across the re-placing.
+Read: next contact after the re-placing goes to the key (rounds 2+), different colours vs lookalike lives (both one colour) as
+the control - as the lab. Growth: the running cores' snapshots at 750 grown on in this world mixed with home, 500 updates, both
+seeds. MET (dev) if key-first >= .70 with lower > .5 and lookalike <= .60, in both seeds, home alive >= .544.
+
+### 2026-12-15 - amendment BEFORE any rounds growth: the bar was ill-posed (floor read first)
+
+Rounds world floors (358000-1, 512 each; key-first of rounds 2+, different colours / lookalike): random acts .526 / .540;
+original core .564 / .518 (few rounds); 250-update cores: seed 1 .584 / .589, seed 2 .688 / .691. A memoryless way of acting
+already gets the key first more than half the time in this world (cause not yet found), equally with lookalike things.
+So "key-first >= .70, lookalike <= .60" could pass or fail without any memory. Bar replaced by the lab's own contrast:
+MET (dev) if diff - lookalike >= .15 with lower 95% bound > 0, in both seeds, and home untold alive >= .544.
+Plan change (founder: short runs): the cue-visible growth stops after its 750 read (its verdict is settled: use of a visible
+consequence); the rounds growth starts from those 750 cores, 500 updates, reads every 125.
+
+### 2026-12-15 - cue-visible push growth stopped at 750: new skill AND home kept in both seeds (B-stage step, dev)
+
+| seed | use at 500 / 750 (lower at 750) | push alive 750 | home untold alive 250 / 500 / 750 (start .594, bar .544) |
+|---|---|---|---|
+| 1 | .426 / **.542 (.469)** | .949 | .602 / .560 / **.574** |
+| 2 | .347 / **.454 (.377)** | .897 | .337 / .568 / **.582** |
+Seed 2's home loss at 250 came back by itself while growing on in both worlds. At 750 both seeds hold the registered bars (use
+>= .20, lower > 0, home >= .544). Stopped at 750 by the founder's short-run rule (registered 1,500), so: dev MET at 750.
+What it is (by the swap control at 250): acting on the visible result of its own push - the same core, nothing added, keeping
+what it had. Not yet holding what is gone (that is the rounds test now growing from these 750 cores).
+
+### 2026-12-15 - read bug found and fixed (mine): the rounds floor above .5 was a labelling error
+
+A contact on the very beat of re-placing was logged under the NEW round although it happened in the old arrangement (often the
+turn-back-to-the-key of the visible-cue skill) - that alone lifted key-first above .5 equally for lookalike lives. Fixed:
+each beat is labelled with the round its act belonged to (`r.rnd_act`). Growth is unaffected (the label is read only); the
+growth logs' rounds numbers are void and are re-read from saved cores.
+Re-read, 358000-1, 512 each, key-first rounds 2+ (different colours / lookalike): random .493 / .503; original .573 / .495
+(few rounds); 750 cores: seed 1 **.546 / .503** (gap .043, lower of diff .535), seed 2 .479 / .497; rounds growth at 125:
+seed 1 .518 / .500, seed 2 .485 / .499. The amended bar (gap >= .15, lower > 0) stands. Seed 1 at 750 shows a small held part,
+as the swap control did (.14).
+Thought for the next step if 500 shows nothing: here memory buys little - the visible-cue skill already finds the key every
+round at the price of one push. A wrong push must cost the round (world design, as in the lab), or nothing pays for holding.
+
+Note (spoil rule, not used): PUSH_SPOIL (a wrong first push spoils the key until the re-placing) priced on the seed-1 750 core:
+meals identical with and without (18.30). The re-placing comes 3 beats after a contact and the key behind needs ~6 turns, so a
+wrong push already costs the round. Holding is already paid for here (a round won vs a round lost); no world change needed.
+
+### 2026-12-15 - research: catastrophic forgetting (reports/작은 순환 존재의 파괴적 망각 해법.md) and one diagnostic registered
+
+Reading of the report: the home dip and recovery of seed 2 (.59 -> .34 at 250 -> .57 at 500) fits the "stability gap" (De Lange
+et al. 2023): old skill drops at the start of new learning even with interleaving, then recovers; end-point reads hide most of it.
+Recommended principles (none built yet): a bounded night diary (reservoir of short chunks with their starting state, replayed
+mixed with new, cloning its own old predictions) and fast/slow weights (Benna-Fusi; kin of the OG-anchor-move design).
+Diagnostic D3 (read only on the lowest point; no change to the being): seed 2's push+home growth from the original core,
+same seed and settings, 300 updates, home untold alive read every 10 updates on 256 lives (353000). Report the lowest point,
+when, area below .594 and recovery time. A dip well below the 250-update read would confirm that 250-step reads hid the gap.
+
+### 2026-12-15 - rounds growth at 500: NOT MET; probe: the state HOLDS which one feeds, the choice does not use it, and nothing pays for using it
+
+Key-first rounds 2+ (different colours / lookalike), 358000-1, 512 each: seed 1 .547 / .491 (gap .056), seed 2 .516 / .501
+(gap .016). Bar gap >= .15: NOT MET in both. Home untold alive: seed 1 .594 (kept), seed 2 .465 (lost).
+Probe (`tools/bench/push_rounds_probe.py`, 359000-1): on the first beat of a new arrangement, a linear read-out of the state
+tells whether the key is the thing ahead: 750 core .589, rounds-500 seed 1 .645, seed 2 .659; lookalike lives .49-.50. Yet its
+first act does not follow it: press when the key is ahead .254 vs behind .299 (seed 1), .496 vs .545 (seed 2).
+So holding GREW (it is the being's own foretelling at work), and use did not - the old wall "value does not move choice".
+Price of using it (drain_price, 360000, 1,024 lives, read only): at the home drain .006 a memoryless "always press ahead" lives
+1.000 (store .975) against the key-knowing oracle 1.000 (.990); even at 4x drain .982 vs 1.000. Food is so easy here that
+holding is worth almost nothing to wholeness. The being had no reason to let what it holds move its choice.
+With the budging thing stinging when touched (PUSH_STING, the room's own harmful kind, -.3 = -GAIN): press-ahead lives .159,
+the current core .309, the oracle 1.000 (drain .006). There holding pays.
+
+Registration: grow on from the rounds-500 cores in the rounds world with PUSH_STING=.3 (home drain), mixed with home, 500
+updates, read every 125, both seeds. MET (dev) if key-first gap (diff - lookalike) >= .15 with lower > 0 in both seeds and home
+untold alive >= .544. Probe read beside it (held vs used).
+
+### 2026-12-16 - D3 dense dip read (seed 2 regrown, home alive every 10 updates, 256 lives): the gap is far deeper than 250-step reads showed
+
+| update | 0 | 10 | 20-180 | 190 | **200** | **210** | 220 | 250 | 270 | 300 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| home alive | .555 | .344 | .46-.58 | .367 | **.066** | **.074** | .156 | .356 | .391 | .320 |
+| push use | .07 | .10 | -.07-.31 | .22 | .14 | .33 | .52 | .54 | .73 | .22 |
+Two dips: a short one at 10 (back by 40; first steps of a fresh optimizer on a new world - D4's question) and a deep one at
+190-220, exactly when the new skill takes off (use .22 -> .52): home life falls to 7%, recovers only to ~.35-.40 by 300.
+The 250-update read (.337 in the first run) saw the slope, not the floor. Seesaw: the new skill is bought with the old one.
+This is the stability gap at its worst (near-total, ~100 updates). Mixing half home lives did not prevent it.
+For the forgetting line: measure the floor (every 10 updates) as the bar, not the end; the first build to try is the bounded
+night diary (replay of stored home chunks with the being's own past predictions cloned), registered after the sting read.
+
+### 2026-12-16 - my error found: every push growth tonight ran with a learning rule the core was NOT grown with
+
+Core 28422 (`t7mb`) was grown with `--streams --sample --asis 1 --boot --lam 1 --farsteps 8` (its saved argv; the rest are world and
+nurture settings). My grow script called `R.live` with the module defaults: no two sense streams (felt + store = 2 of 487 channels in
+the loss instead of half of it), no far-head passes. So "it grows by its own rule" was false: it grew by a rule in which what it
+feels hardly counts. All push results tonight (visible-cue use, rounds, sting, D3 dip) are under that rule and are booked as such.
+It may explain a part of "held but not used": the sting probe (seed 1, sting 250) shows the foretold felt of pressing hardly
+differs with the key ahead or behind (-.580 vs -.633) and the press score not at all (-1.528 vs -1.528), while the state holds it
+(.616; lookalike .470).
+Fix: `PUSH_OWNRULE=1` (default now) sets those switches. Registration: the sting-rounds growth redone under the core's own rule from
+the ORIGINAL core (not from tonight's cores), mixed with home, 500 updates, read every 125, both seeds; same MET bar (gap >= .15,
+lower > 0, both seeds, home >= .544) plus the floor of home read every 50 (reported, not yet a bar).
+
+### 2026-12-16 - sting-rounds growth under the core's OWN rule: seed 1 holds AND uses, home kept; seed 2 holds, does not use. NOT MET (seed 2)
+
+Growth log (sting world, its own read, 512 lives): key-first rounds 2+ diff / lookalike at 500: seed 1 .839 / .512 (gap .327),
+seed 2 .827 / .466 (gap .361). Home untold alive at 500: seed 1 **.660** (start .598; floor over 50-update reads .549),
+seed 2 **.471** (floor; .58-.69 until 450). The sting read is confounded by deaths (push lives alive .06-.32; many reads empty),
+so the cores were re-read in the rounds world WITHOUT sting (no deaths; 358000-1, 512 each) and probed (359000-1):
+| seed | key-first diff / lookalike (gap) | probe: state holds key-ahead (lookalike) | foretold felt of a press, key ahead / behind | press first, key ahead / behind |
+|---|---|---|---|---|
+| 1 | **.681 / .503 (.178)** | .694 (.511) | **-.317 / -.622** | **.357 / .239** |
+| 2 | .488 / .501 (0) | .732 (.497) | -.454 / -.431 | .285 / .374 |
+Seed 1: what it holds now moves its own foretelling of what a press will bring, and its choice - the "held but not used" wall
+moved for the first time in a main-line core, with home life kept (better than at the start). Seed 2: holds more (.73) but its
+foretelling and choice do not read it yet, and its home dropped at the end.
+By the registration (both seeds, home kept): NOT MET. One seed of two.
+The same growth under the wrong rule (felt as 2 of 487 channels) never moved its foretold felt (-.580 / -.633): the core's own
+two-stream rule is what lets held knowledge reach the felt it foretells.
+Developer gave: a world where holding pays (stinging decoy, the room's own harm scale), and the core's own rule restored. Being got
+(seed 1): "this colour feeds, that one stings", held across re-placing, foretold and acted on. Final-gate condition: none (one seed).
+
+Registration next (short): seeds 3 and 4 from the original core, same settings, 500 updates; and seed 2 grown on +250 from its 500.
+Read each at the end in the no-sting rounds world + probe. Counted: how many of seeds 1-4 hold AND use (gap >= .15, lower > 0)
+with home >= .544 at the end and floor reported. Two of seeds 1, 3, 4 = MET (dev, replicated); seed 2's +250 is reported apart.
+
+### 2026-12-16 - replication: MET (dev). Seeds 1, 3, 4 hold AND use; seed 2 does too after +250; home kept in all four
+
+No-sting rounds read (358000-1) / independent re-read on fresh lives (361000-1), key-first rounds 2+ diff vs lookalike; probe and
+foretold felt of a press (359000-1); home untold alive at the end (floor over 50-update reads):
+| core | gap 358k | gap 361k (diff / lookalike) | state holds key-ahead | foretold felt, key ahead / behind | home end (floor) |
+|---|---|---|---|---|---|
+| seed 1, 500 | .178 | **.210** (.706 / .496) | .694 | -.317 / -.622 | .660 (.549) |
+| seed 3, 500 | .284 | **.298** (.795 / .497) | .763 | -.427 / -.596 | .621 (.529) |
+| seed 4, 500 | .171 | **.218** (.708 / .491) | .696 | -.367 / -.583 | .643 (.479) |
+| seed 2, 500+250 | .256 | **.272** (.770 / .498) | .769 | -.449 / -.869 | .666 (.471) |
+| original core | - | .046 (.588 / .541, few rounds) | - | - | .598 |
+Registered rule (two of seeds 1, 3, 4: gap >= .15 with lower > 0, home >= .544 at the end): **MET, three of three**, re-read
+holds on fresh lives; seed 2 crosses with 250 more updates. Lookalike lives stay at .49-.50 in every read.
+Floors: home dipped below .544 during growth in three of four (lowest .471) and came back; reported, not yet a bar.
+What this is: the main-line core 28422, nothing added, under its own learning rule, in a world where holding pays, comes to hold
+"this colour feeds, that one stings" across a re-placing that removes every other cue, foretells a press accordingly, and goes
+there first - while keeping its home life. The first replicated stage-C concept in the main-line body.
+Developer gave: the world (rounds, stinging decoy at the room's harm scale) and nothing else. Being got: a kind it learnt by its
+own pushes, held in its state and used. Carried: home life kept; not yet tested elsewhere.
+Limits: one lineage (28423 not yet), one world; press-first rates are low (.2-.36) - it often turns or waits first; the home floor
+dips; official home rungs 6/7 not yet re-read on these cores.
+Next: (1) second lineage 28423, same settings; (2) official home reads on these cores; (3) the night diary against the floor dips.
+
+### 2026-12-16 - registration: second lineage (core 28423 `t7nd`, same learning switches by its saved argv), same growth
+
+PUSH_CORE=core_t7nd_128_28423.pt, sting rounds world + home, 500 updates, growth seeds 1 and 2. Read at the end as above
+(no-sting rounds 358000-1 and 361000-1, probe 359000-1). MET (dev, second lineage) if at least one of the two holds and uses
+(gap >= .15 with lower > 0 at both reads) with home >= .544 at the end; both = replicated in the second lineage.
+
+### 2026-12-16 - second lineage (28423): holds and uses in both seeds; home kept in seed 1, seed 2 ends .535 (bar .544 by the letter)
+
+| core | gap 358k | gap 361k | state holds | foretold felt key ahead / behind | home start / end (floor) |
+|---|---|---|---|---|---|
+| 28423 seed 1 | **.169** | **.186** | .752 | -.253 / -.473 | .482 / **.635** (.482) |
+| 28423 seed 2 | **.226** | **.213** | .742 | -.398 / -.512 | .482 / .535 (.373) |
+Lookalike .489-.500 in all reads. By the registration (at least one of two: gap >= .15 with lower > 0 at both reads and home >=
+.544): **MET** (seed 1). Replicated in both seeds on holding-and-using; seed 2's home ends .535 - under the .544 I copied from
+28422's start, above 28423's own start (.482) - so "both" is not claimed. Note: the .544 bar was 28422's start - .05; for 28423
+the same rule gives .432. Booked by the letter.
+Together: the concept stage-C step holds in two lineages and six of six growths (one after +250), with home life kept in five.
+
+### 2026-12-16 - home rung reads on the push-grown cores (28422; 8,192 lives each): rung 6 kept or better, rung 7 WEAKENED
+
+| core | 6a after a feed, next touch = that kind (not nearest) | 6b after a miss, back to the feeder | 7 cross: NEW over OLD foretold, 11 vs 00 | first touch NEW, 11 - 01 | first touch OLD, 11 - 00 |
+|---|---|---|---|---|---|
+| original t7mb | .71 (.62) | .51 | -0.09 vs -1.65 (shift 1.56) | **+.21** | **-.31** |
+| push seed 1 | .74 (.65) | .49 | -1.11 vs -2.36 (1.25) | +.07 | -.10 |
+| push seed 3 | .73 | .50 | -0.95 vs -2.00 (1.05) | +.09 | -.14 |
+| push seed 4 | .78 | .51 | -1.19 vs -2.28 (1.09) | +.08 | -.12 |
+Rung 6 (go back to what fed it) is kept, 6a a little better. Rung 7 (when OLD stops feeding and NEW feeds, switch) is weaker in all
+three: its own first touch moves to NEW +.07-.09 instead of +.21, away from OLD -.10-.14 instead of -.31; its foretelling still
+moves (shift 1.05-1.25 vs 1.56) but from a lower start for NEW. So the new concept ("a kind keeps what it is") was bought partly
+with the old flexibility ("a kind can change"). Home alive hid it. Forgetting, specific and measured.
+This is now the target for the forgetting line: keep rung 7 while the push concept grows. First build (to register): the bounded
+night diary of the report - a reservoir of home life chunks with their starting state, replayed beside new lives with the being's
+own past foretelling as a second target. Bar: push gap >= .15 AND rung 7 first touch NEW (11 - 01) >= .15, both seeds.
+
+**Found before building the diary (my design gap):** the home lives in my push growth never had a change of what feeds - the core
+was grown with `--untoldturn .5` (half the untold lives change their feeder once, beats 64-128). So rung 7's experience was simply
+absent from tonight's home; losing it is ordinary disuse, not yet a case for a new organ.
+Registration (cheaper than the diary, nothing added): same sting-rounds growth from the original core, home as the core was grown
+(PUSH_HOMETURN=.5), seeds 1 and 3, 500 updates. Read: push gap (358k + 361k), rung 7 cross, rung 6. Bar: push gap >= .15 (lower > 0)
+AND rung 7 first touch NEW (11 - 01) >= .15 in both seeds. If rung 7 still falls: the diary is the next build.
+
+### 2026-12-16 - home as grown (feeder changes in half the untold lives): rung 7 partly back, the concept partly lost - NOT MET (seesaw)
+
+| core | push gap 358k / 361k | rung 7 first touch NEW (11-01) | first touch OLD (11-00) | 6a / 6b | home end (floor) |
+|---|---|---|---|---|---|
+| original | - | +.21 | -.31 | .71 / .51 | .598 |
+| no home turns (seeds 1,3,4) | .18-.30 | +.07-.09 | -.10-.14 | .73-.78 / .49-.51 | .62-.66 |
+| home turns, seed 1 | **.072 / .079** | +.11 | -.18 | .71 / .46 | .596 (.529) |
+| home turns, seed 3 | **.261 / .256** | +.14 | -.19 | .69 / .46 | .648 (.498) |
+Bar (both seeds: push gap >= .15 and rung 7 >= .15): NOT MET. Giving home its changes back lifts rung 7 (+.08 -> +.11-.14) but
+does not restore it (+.21), costs seed 1 the concept, and 6b drifts down (.51 -> .46).
+Reading: two worlds teach opposite things about kinds - in the push world a kind keeps what it is for a life; at home what feeds
+can change. One set of weights, updated by whichever world it just lived, pulls back and forth (the seesaw seen in D3). Both are
+true in their own world, and the worlds look different (an empty room with two things vs the home room) - knowing which world it
+is in is learnable from its senses; nothing tells it, and nothing should.
+Next build (registered when written): the bounded night diary - a reservoir of lived chunks from BOTH worlds with their inputs,
+acts and felt; each update also relearns one stored batch by the same foretelling + far loss (complementary systems: the slow
+weights see an interleaved mix of the past, not only the last world). Bar as above.
+
+### 2026-12-16 - registration: the bounded diary (one structural change), same growth as "home as grown"
+
+`--diary 512 --diary_b 64`: a fixed store of 512 lived lives (both worlds, reservoir sampling - nothing chosen by world, kind or
+outcome; inputs, acts, felt, alive; ~96 MB), and after every lived batch one batch of 64 stored lives is relearnt by the same loss
+(two-stream foretelling + far head on the lived sum). Designed part, booked as such: a notebook of fixed size (hippocampus-like
+store); its rule is the being's own learning rule, nothing new. (Founder's word on whether such a store is "innate" is pending.)
+Run: original core, sting rounds + home with feeder changes, seeds 1 and 3, 500 updates. Read as before.
+MET (dev) if in both seeds: push gap >= .15 (lower > 0) at both reads AND rung 7 first touch NEW (11-01) >= .15; rung 6a/6b and home
+floor reported. Against the same run without the diary: seed 1 gap .07, rung 7 +.11; seed 3 gap .26, rung 7 +.14.
+
+### 2026-12-16 - diary result at 500: rung 7 kept (seed 3 +.20, near the original +.21), the concept slower - NOT MET at 500
+
+| core | push gap 358k / 361k | rung 7 NEW (11-01) / OLD (11-00) | NEW over OLD foretold (00) | 6a / 6b | home end (floor) |
+|---|---|---|---|---|---|
+| original | - | +.21 / -.31 | -0.09 (-1.65) | .71 / .51 | .598 |
+| home turns, no diary, s1 | .072 / .079 | +.11 / -.18 | -0.31 (-1.27) | .71 / .46 | .596 (.529) |
+| home turns, no diary, s3 | .261 / .256 | +.14 / -.19 | -0.26 (-1.70) | .69 / .46 | .648 (.498) |
+| **diary, s1** | .067 / .072 | **+.14 / -.18** | -0.10 (-1.52) | .66 / .47 | .629 (.510) |
+| **diary, s3** | .107 / .104 | **+.20 / -.27** | **+0.07** (-1.69) | .67 / .48 | .637 (.494) |
+The diary keeps the old flexibility (seed 3 back to the original's rung 7; its foretelling even crosses: NEW over OLD +0.07) but the
+new concept forms slower (seed 3 .26 -> .11). Stability bought with speed of new learning - the classic trade-off; at 500 updates
+neither seed meets both bars. 6a slightly below the original (.66-.67 vs .71).
+Amendment (the goal allows "a little more where it is close"): both grown on +500 from these files, same settings; same bar.
+If the concept rises past .15 with rung 7 >= .15 kept: MET. If the concept stalls: the diary's share (64 of every 64+256) is too
+large for new learning - not tuned here; recorded as the trade-off.
+
+### 2026-12-16 - diary at 1,000: seed 3 keeps every old reading at the original's level; the concept rises slowly - NOT MET
+
+| core | gap 358k / 361k (500 -> 1,000) | rung 7 NEW / OLD | NEW over OLD foretold | 6a / 6b | home end (floor) |
+|---|---|---|---|---|---|
+| original | - | +.21 / -.31 | -0.09 | .71 / .51 | .598 |
+| diary s1 | .067 -> **.094 / .095** | +.13 / -.17 | -0.25 | .69 / .48 | .615 (.541) |
+| diary s3 | .107 -> **.123 / .115** | **+.21 / -.27** | +0.02 | **.71** / .46 | .629 (**.191** once) |
+Seed 3 now holds rung 7 and 6a at the original's level while its concept rises (.107 -> .12); seed 1 rises too (.07 -> .095).
+Below the .15 bar in both. One home read of seed 3 fell to .191 (update ~250 of this stretch) - the gap is not gone, only shorter.
+Last step on this line (rising, close): +500 more from these files. If neither reaches .15 at 1,500 the diary line is booked as
+"keeps the old, learns the new too slowly at this share" and the next lever is the slow/fast split, not more updates.
+
+### 2026-12-16 - diary at 1,500: seed 1 meets the registered bar (concept AND rung 7), seed 3 keeps everything but the concept (.145) - NOT MET (one of two)
+
+| core | gap 358k / 361k | rung 7 NEW / OLD | NEW over OLD foretold | 6a / 6b | home end (floor this stretch) |
+|---|---|---|---|---|---|
+| original | - | +.21 / -.31 | -0.09 | .71 / .51 | .598 |
+| diary s1, 1,500 | **.176 / .180** | **+.18** / -.21 | +0.03 | .65 / .43 | .461 (.461) |
+| diary s3, 1,500 | .145 / .114 | **+.23 / -.34** | **+0.13** | .72 / .47 | .613 (.520) |
+Registered bar (both seeds: gap >= .15 at both reads and rung 7 >= .15): seed 1 yes, seed 3 no (gap .145 / .114). NOT MET.
+Seed 1 is the first core that holds the new concept AND the old switch at once - but its 6a/6b and its last home read fell
+(.65 / .43; .461). Seed 3 is at or above the original on every old reading (rung 7 +.23, its foretelling crossed to NEW +0.13,
+6a .72) with the concept just short. The seesaw is much smaller with the diary; it is not gone.
+Diary line: kept as the forgetting organ candidate (it does what the report said: old kept, new slower). Next lever registered
+separately: fast/slow weights (the report's second principle), so new learning can be quick without moving what is kept.
+
+### 2026-12-16 - registration: diary + moving anchor (slow weights), from the original core
+
+The second principle of the report, in the form already met on 12-06 (OG-anchor-move): every 250 updates (a night) the weights are
+pulled half-way back to an anchor, and the anchor then moves a quarter of the way to the pulled weights (`--anchor .5 --follow .25`,
+the 12-06 numbers, not tuned here). The anchor is the slow weights; days move the fast ones. With the diary (512 / 64).
+Run: original core, sting rounds + home with feeder changes, seeds 1 and 3, 1,000 updates (four nights). Same reads.
+MET (dev) if in both seeds: gap >= .15 at both reads, rung 7 >= .15, and 6a >= .66 (original .71 - .05); home floor reported.
+
+### 2026-12-16 - diary + moving anchor at 1,000: every old reading kept in both seeds; the concept just short - NOT MET
+
+| core | gap 358k / 361k (rounds a life) | rung 7 NEW / OLD | 6a / 6b | home (floor) |
+|---|---|---|---|---|
+| original | - | +.21 / -.31 | .71 / .51 | .598 |
+| anchor+diary s1 | .045 / .100 (1.5-1.8 rounds) | **+.22 / -.27** | **.71** / .49 | .60-.67 (.560) |
+| anchor+diary s3 | **.142 / .149** (5.2-5.3) | **+.18 / -.26** | .68 / .49 | .60-.66 (.494) |
+With slow weights and the diary, the old abilities stay at the original's level in both seeds (rung 7, 6a, 6b; no deep home dip)
+- the forgetting problem is solved for these readings. The new concept lags: seed 3 sits at .142 / .149 (bar .15); seed 1 hardly
+lives the rounds world (1.5-1.8 rounds a life - it waits), so its concept read is thin. Second miss on this line (diary, diary +
+anchor) - but rising and close. Last step: +500 from both files (the goal's "a little more where it is close").
+
+### 2026-12-16 - diary + moving anchor at 1,500: seed 1 meets every bar with every old reading at the original's level; seed 3 concept .124/.134 - NOT MET (one of two); line paused
+
+| core | gap 358k / 361k | rung 7 NEW / OLD | NEW over OLD foretold | 6a / 6b | home end (floor this stretch) |
+|---|---|---|---|---|---|
+| original | - | +.21 / -.31 | -0.09 | .71 / .51 | .598 |
+| **anchor+diary s1, 1,500** | **.196 / .152** | **+.22 / -.31** | **+0.14** | **.71** / .49 | .607 (.486) |
+| anchor+diary s3, 1,500 | .124 / .134 | +.20 / -.27 | -0.05 | .72 / .49 | .656 (.506) |
+Seed 1: the new concept held and used, AND rung 7 exactly at the original (+.22 / -.31, its foretelling crossed to NEW +0.14),
+AND 6a .71 / 6b .49, home kept - the first main-line core that gained a concept while keeping every old reading.
+Seed 3 keeps all old readings but its concept slipped (.149 -> .13). By the registration (both seeds): NOT MET.
+Summary of the forgetting line tonight: no organ -> seesaw (home to 7%, rung 7 +.21 -> +.08); home turns -> partial; diary ->
+old kept, new slower; diary + slow weights -> old kept in both seeds, new in one of two. Paused here (three steps on this line);
+next session: a second lineage / more seeds for the anchor+diary design before any new organ, and the founder's word on the diary.
+
+### 2026-12-16 - registration: the anchor + diary design on more growths (seed count, not more updates)
+
+Same settings (sting rounds + home with feeder changes, diary 512/64, anchor .5/.25 every 250), 1,500 updates from the originals:
+28422 seeds 4 and 5, 28423 seed 1. Reads as before; 28423's original read for rungs 6/7 beside it.
+Each growth "meets" if: gap >= .15 at both reads (358k, 361k), rung 7 NEW (11-01) >= .15, 6a >= its original - .05.
+Design MET (dev) if at least two of these three meet (with seed 1 that would be 3 of 5 on 28422 and a second lineage).
+
+### 2026-12-16 - result: anchor + diary on three more growths - NOT MET (0 of 3); old kept in all, the concept stays tied to the world it grew in
+
+| growth (1,500) | gap 358k / 361k (plain world, registered) | gap 358k in the sting world it grew in | rung 7 NEW / OLD | NEW over OLD foretold | 6a / 6b |
+|---|---|---|---|---|---|
+| 28422 s4 | .126 / .170 | .343 | +.20 / -.26 | +0.07 | .69 / .48 |
+| 28422 s5 | .091 / .093 | .255 | +.20 / -.23 | -0.11 | .70 / .51 |
+| 28423 original | - | - | +.17 / -.22 | +0.01 | .65 / .44 |
+| 28423 s1 | .061 / .062 | .196 | +.22 / -.29 | +0.17 | .69 / - |
+| (no protection, 28422 s3 at 500, for scale) | .28 (earlier read) | .398 | +.07-.09 | - | - |
+By the registration none meets (gap < .15 in the plain-world read); with seeds 1 and 3 the design stands at 1 of 5. NOT MET.
+What it does show: the old readings are kept in every growth (rung 7 NEW +.20/+.20/+.22, at or above the originals; 6a at or above),
+and in the world it grew in (sting rounds) every growth uses the concept (gap .20-.34). What the protection costs is the carry
+to the plain rounds world (no sting): without protection .17-.30, with diary + anchor .06-.17. The protection keeps the new
+knowing narrow - bound to the conditions it was learnt in - rather than stopping it.
+A reading fault found on the way (mine, no verdict changes): the in-growth log reads the sting world, the registered read the
+plain world; the two were never the same number. Both kept apart in this table from now on.
+Line closed by the two-fail rule (diary; diary + anchor). Developer gave: a bounded diary and slow weights. Being got: kept every
+old ability while learning; the new concept carried to an unlived variant in 1 of 5. Carried: no final-gate condition moved.
+
+### 2026-12-16 - registration: strange-loop first look (diagnostic only, tools/bench/self_loop_probe.py)
+
+Founder asked whether the self-loop exists. First, cheapest question: does the state carry the being's OWN next act (t+1) and
+where its OWN foretelling will miss next (miss above median), beyond what the senses show? Linear read-outs, half the lives fit,
+half scored, balanced accuracy; state h vs senses x vs both. Home untold lives, seed 354000, 512 lives; original 28422, original
+28423, and the grown sting core 28422 s3. "Carried" = state beats senses by >= .05 and both beats senses by >= .05.
+Prediction (written now): next act carried (the state holds its intention), next miss NOT carried beyond the senses (no
+self-model of its own error yet) - which would name the first missing piece of the loop. Never a gate or consciousness claim.
+
+### 2026-12-16 - result: strange-loop first look - its own coming miss is NOT in the state beyond the senses (all three cores)
+
+| core | next act: state / senses / both (chance .20) | next miss high: state / senses / both (chance .50) |
+|---|---|---|
+| 28422 original | **.449** / .358 / .451 (+.09 carried) | .722 / .686 / .728 (+.04, not carried) |
+| 28423 original | .520 / .555 / .573 (not carried) | .719 / .684 / .727 (+.04, not carried) |
+| 28422 grown s3 (sting) | .465 / .464 / .532 (+.07 only with senses) | .702 / .655 / .702 (+.047, just short) |
+Prediction half right. Its own coming miss is mostly readable from what the world shows (.66-.69); the state adds a steady
++.03-.05 in all three - a faint trace, short of the .05 bar everywhere. Its own next act is carried by the state in one lineage
+(28422) only. Reading: the first loop (body -> senses -> state -> act) is there; the second (a state that models its own
+foretelling - where it will be wrong) is not yet beyond a trace. This names the next missing piece: a part of the being that
+foretells its own miss from its own state, learnt by the same rule (its own miss is just one more sense it foretells). Design next
+session, registered before running; no consciousness claim.
+
+### 2026-12-16 - registration: strange loop step 1 - the being foretells its own coming miss (tools/bench/self_miss_grow.py)
+
+Core 28422 grows on in its home (untold, feeder changes in half, its own learning switches), 300 updates, seed 1. Arm "miss": one
+more step per batch on the same lives - a one-layer head on state h_t foretells log of its own miss about t+1 (as its own loss
+counts it); the gradient reaches the cell. Arm "plain": same growth without it. Early read at 300 (about 30 min), then stop.
+Read: tools/bench/self_loop_probe.py (seed 354000, 512 lives) on both.
+MET (dev, first sign) if: in "miss", state beats senses on next-miss by >= .05 AND both beats senses by >= .05; in "plain" not;
+home alive of "miss" >= "plain" - .03; own-act reading of "miss" not below "plain" - .03.
+If met: second seed and the push world before anything else. If not: one structural retry at most, then the next piece.
+
+### 2026-12-16 - result: strange loop step 1 - the state comes to foretell its own miss (+.17 over senses), but home pays -.09: NOT MET
+
+| arm (300) | next miss: state / senses / both | next act: state / senses / both | home alive |
+|---|---|---|---|
+| miss | **.753** / .578 / .763 (+.17 / +.18) | .471 / .513 / .573 | .577 |
+| plain | .709 / .663 / .716 (+.05 / +.05) | .449 / .566 / .531 | **.667** |
+The loop part works fast: its own coming miss enters the state well beyond what the senses show (and the senses read it worse
+than before - the misses that remain are less the world's and more its own). Act reading not hurt. But home alive -.09 vs plain
+(bar -.03): NOT MET. A flaw of mine likely behind the cost: the miss step used a second Adam optimizer over the same weights
+(fresh moments, a second full-size step each update).
+Registered retry (the one structural retry): MISS_SAMEOPT=1 - the miss step goes through the being's own optimizer (one Adam on
+its weights; the head its own). Same seed, 300 updates, same bars against the same plain arm. If it misses again: the line rests.
+
+### 2026-12-16 - result: one-optimizer retry - worse (home .22, dipped to .01 at 100): NOT MET; line rests
+
+| arm (300) | next miss: state / senses / both | next act: state / senses / both | home alive (100 / 200 / 300) |
+|---|---|---|---|
+| miss, one optimizer | .824 / .744 / .836 (+.08 / +.09) | **.625** / .438 / .637 | .015 / .060 / .220 |
+| plain (same seed) | .709 / .663 / .716 | .449 / .566 / .531 | .653 / .649 / .667 |
+My guess about the cost was wrong: one shared Adam made it far worse (the miss loss's scale enters the same moment estimates and
+throws the being's own steps off). Second miss on this line -> rests by the two-fail rule.
+What stands from the two runs: a state that holds its own coming miss is reached in 300 updates (+.08 to +.17 over senses), and
+its own next act becomes strongly readable too (.63 vs senses .44) - but in a 128-unit cell this self-knowing competes with
+living (home -.09 to -.45). Reading: the self-model should not share the one small cell's gradient with the body loop.
+Next piece (design, to register before running): a small second recurrent part that reads the core's state (no gradient back)
+and its own felt miss, foretells its next miss, and whose state is one more input the core sees - the loop closes through
+the senses, not through shared weights. Needs the core's input widened by a few channels (new rows start at zero = the
+original core unchanged at start).
+Developer gave: a head foretelling its own miss. Being got: self-knowing in the state, at a cost to living. Carried: none.
+
+### 2026-12-16 - registration: strange loop step 2 - a separate self part, loop closed through the senses (tools/bench/self_part_grow.py)
+
+Self part: GRU of 8 units beside the core; reads the core's previous state (detached) and the core's own felt miss on this beat
+(log, variance-scaled), foretells the next miss; learns only that, with its own optimizer. Its state (detached) enters the core's
+cell as 8 more inputs, new weights zero at start (checked: update 0 home .5938 = original). Core grows by its own rule only.
+Home (untold, feeder changes in half), 300 updates; seeds 1 and 2; plain controls: seed 1 exists (self_miss_grow plain), seed 2 run now.
+MET (dev) per seed if: core state beats senses on next-miss by >= .05 AND both beats senses by >= .05; home alive >= plain - .03;
+next-act state reading >= plain - .03. Design MET if both seeds. Also reported: the self part's own read of next miss, and the norm
+of the core's weights on the self inputs (does the core come to use them at all).
+
+### 2026-12-16 - result: strange loop step 2 (separate self part) - NOT MET; and the plain controls show the probe's margin is not the self part's doing
+
+| growth (300) | next miss: state / senses / both | self part alone | next act state | home alive | weights on self inputs |
+|---|---|---|---|---|---|
+| self s1 | .711 / .593 / .718 (+.12) | .601 | .463 | .691 | .50 |
+| plain s1 | .709 / .663 / .716 (+.05) | - | .449 | .667 | - |
+| self s2 | .713 / .617 / .721 (+.10) | .614 | .457 | .704 | .49 |
+| plain s2 | .706 / .578 / .713 (+.13) | - | .571 | .641 | - |
+By the registration: seed 1 meets, seed 2 misses on the act reading (.457 vs .571): NOT MET.
+More important, my own bar was badly posed: the plain growth of seed 2 shows the same margin (+.13) with no self part. What the
+state knows of its coming miss is ~.71 in every grown core, with or without the self part; the margin moves with the senses'
+baseline (.58-.66), which differs between growths. The self part itself reads its next miss only at .60-.61 (8 units, from the
+detached state + its last miss), and the core gives its inputs weight (.5) without knowing more. Home alive is higher with it
+(+.02, +.06) - inside the spread of plain growths, not claimed.
+Conclusion of the strange-loop first steps: (1) a grown core already holds where it will miss (~.71) without any added part;
+(2) the parts added here (head on the cell; separate self part) do not add to that, and the head costs living. The missing piece
+is not "knowing its miss" but USING it - nothing in the being yet acts on its own foretold miss. The next question is that one
+(e.g. does the core turn toward or away from where it expects to be wrong - the second bedrock ALIVE_ODD read on the main line),
+asked first as a read on existing cores, before any part is added. Probe bars from now on compare absolute state reading against
+the matched plain growth, never only state minus senses.
+
+### 2026-12-16 - exploratory read (NOT registered beforehand): does the being act on its own miss? (self_loop_probe.py, switch reads)
+
+After a large miss of its own foretelling, does its next act differ from the act it was doing? Home untold lives, seed 354000.
+| core | switch after miss, quartiles q1..q4 | drain-only beats low / high miss | same scene change: high - low miss (4 bins) | mean |
+|---|---|---|---|---|
+| 28422 original | .31 / .42 / .55 / .62 | .21 / .52 | +.18 / +.15 / +.08 / -.09 | **+.08** |
+| 28422 plain s1 (300) | .20 / .35 / .46 / .50 | .22 / .53 | +.10 / +.22 / +.11 / -.16 | **+.07** |
+| 28422 plain s2 (300) | .22 / .40 / .52 / .55 | .08 / .72 | +.21 / +.24 / +.08 / -.10 | **+.11** |
+| 28423 original | .33 / .50 / .59 / .61 | .37 / .71 | -.02 / +.01 / +.01 / -.14 | -.03 |
+Raw, a big miss doubles switching - but most of that is the scene changing. Holding the scene change fixed, the 28422 lineage
+still switches more after its own miss where the scene changed little (+.08 to +.24 in the three lower bins) - its own being
+wrong, not the world's change, turns it to a new act. 28423 does not (about 0). In the most-changing scenes the sign flips in all.
+Reading: in one lineage the first use of its own miss is there, unbuilt (no part added) - a candidate self marker ("surprise
+turns it"). Exploratory and on one set of lives: to be registered and re-read on fresh lives (355000) and the push-grown cores
+before it is claimed. No consciousness claim.
+
+### 2026-12-16 - registration: confirm "surprise turns it" on fresh lives
+
+Same read, home untold lives seed 355000 (never read), 512 lives. Cores: 28422 original, 28422 push-grown sting s3, 28422 anchor+diary s4,
+28423 original, 28423 push-grown sting s1. Marker CONFIRMED (dev) for a core if mean same-scene-change effect >= +.05 AND the three
+lower bins all > 0. Lineage-level: 28422 confirmed if its original and at least one grown core confirm. 28423 reported as is.
+
+### 2026-12-16 - result: "surprise turns it" CONFIRMED on fresh lives (dev) - and it GREW in 28423 through its push-world life
+
+| core (lives 355000) | same scene change, high - low miss, bins 1-4 | mean | marker |
+|---|---|---|---|
+| 28422 original | +.13 / +.18 / +.11 / -.09 | +.08 | yes |
+| 28422 push-grown sting s3 | +.49 / +.23 / +.11 / -.06 | **+.20** | yes |
+| 28422 anchor+diary s4 | +.08 / +.33 / +.22 / -.01 | +.15 | yes |
+| 28423 original | -.00 / -.03 / -.01 / -.10 | -.03 | no |
+| 28423 push-grown sting s1 | +.27 / +.15 / +.12 / -.03 | **+.13** | **yes** |
+28422 lineage confirmed (original + both grown). 28423: absent in the original, present after 500 updates of its own life in the
+push world (where the thing that feeds must be found again each round - being wrong there is worth a new act). In both
+lineages the push-world life made it stronger (+.08 -> +.20; -.03 -> +.13). Nothing was added for it: no part, no rule, no reward.
+Developer gave: a world where its own wrongness matters (rounds, stings). Being got: it turns to a new act after its own
+surprise, beyond how much the scene changed - and the habit grew with lived experience. Carried: a self marker ("own doing vs
+the world's": the trigger is its own foretelling failing) now measured on the main line, two lineages; final-gate condition:
+self-marker list +1 candidate (dev), official read on sealed lives still owed. No consciousness claim.
+
+### 2026-12-16 - registration: OFFICIAL read of "surprise turns it" on sealed lives 94617, 95832, 97204 (drawn now, never used in the ledger)
+
+Read unchanged (tools/bench/self_loop_probe.py, commit 111665d0), 512 home untold lives per seed. Cores fixed now: 28422 original,
+28422 push-grown sting s3, 28423 original, 28423 push-grown sting s1.
+Per core per seed: mean same-scene-change effect >= +.05 AND three lower bins > 0. Core passes if 3 of 3 seeds.
+OFFICIAL MET if 28422 original and 28422 grown pass AND 28423 grown passes (the growth claim); 28423 original expected to fail
+(that is the "grew" half: it must NOT pass on at least 2 of 3 seeds). Seeds spent after this run, whatever the outcome.
+
+### 2026-12-16 - OFFICIAL result: "surprise turns it" MET on sealed lives (94617 / 95832 / 97204, now spent) - log tools/bench/results/surprise_official.log
+
+| core | mean effect per seed | lower three bins > 0 | passes |
+|---|---|---|---|
+| 28422 original | +.087 / +.090 / +.077 | 3/3 seeds | yes |
+| 28422 push-grown s3 | +.179 / +.194 / +.191 | 3/3 | yes |
+| 28423 original | -.017 / -.037 / -.041 | 0/3 | no (as required) |
+| 28423 push-grown s1 | +.135 / +.118 / +.130 | 3/3 | yes |
+All four registered conditions hold: OFFICIAL MET. The being turns to a new act after its own foretelling fails, beyond how much the
+scene changed; in 28423 this was absent at birth and came with 500 updates of its own life in the push world; in 28422 it doubled.
+Caveat found in reading (no verdict change): bin 1 "low" is the same number on every seed (.333 originals, .100-.111 grown) - that
+cell is tiny (beats with almost no scene change and almost no miss, e.g. standing still); bins 2 and 3 alone also pass in every
+cell (+.10 to +.27), so the verdict does not rest on bin 1. Future reads should report cell sizes.
+Developer gave: worlds where its own wrongness matters. Being got: acts anew on its own surprise; grew with life. Carried: first
+official self marker on the main line (own foretelling failing as the trigger - "own doing vs the world's"); final-gate self-marker
+list: 1 official. No consciousness claim.
+
+### 2026-12-16 - registration: is "surprise turns it" useful? (causal, tools/bench/surprise_use.py)
+
+Rounds push world with stings (the grown world), lives 362000/362001, 512 each. Arms: free; block_sur (after its own miss in its top
+quarter it must repeat its last act); block_rnd (same share of forced repeats at random beats). Cores: 28422 push-grown s3, 28423
+push-grown s1, and 28423 original (no marker: block_sur should cost it no more than block_rnd).
+USEFUL (dev) for a grown core if, on both seeds, block_sur loses more than block_rnd in meals by >= 5% of free meals OR in alive at
+the end by >= .03. Control: for 28423 original, the excess loss must be smaller than the grown 28423's.
+
+### 2026-12-16 - result: is "surprise turns it" useful? NOT MET for meals/alive; but it is what carries the key-first choice
+
+(logs: tools/bench/results/surprise_use_28422.log; surprise_use.log for 28423 - three runs appended at once, one line lost and
+one cut; 28422 re-run alone. Lesson: never append parallel runs to one file.)
+| core, lives | meals free / block_sur / block_rnd | alive end sur / rnd | key-first (diff colour) free / sur / rnd |
+|---|---|---|---|
+| 28422 grown, 362000 | 3.51 / **3.28** / 3.62 | **.305** / .373 | .89 / **.75** / .88 |
+| 28422 grown, 362001 | 2.93 / 3.22 / 3.05 | .328 / .334 | .88 / **.80** / .88 |
+| 28423 grown, 362000 | 2.68 / 3.03 / 2.56 | .344 / .346 | .89 / **.69** / .85 |
+| 28423 grown, 362001 | 2.45 / 3.08 / 2.70 | .346 / .363 | .87 / **.69** / .83 |
+| 28423 original, 362000 | 1.12 / 3.25 / 1.27 | .121 / .104 | .62 / .53 / .61 |
+| 28423 original, 362001 | 0.90 / 3.12 / 1.02 | .104 / .066 | .51 / .51 / .56 |
+By the registration (both seeds, meals or alive): 28422 grown meets on one seed only, 28423 grown on none -> NOT MET.
+What it shows instead: taking away the turn after surprise drops choosing the key first in a new round by .08-.16 against
+random blocks in every grown cell - the turn is how it goes for the right thing again. But meals do not follow: in this world
+repeating the last act after a surprise (staying on the thing just touched - the key feeds only from the second touch) often
+pays; for the original 28423 (no marker) forced repeats after its misses triple its meals (.26 of beats forced). So the push
+world rewards persistence after surprise as much as turning - the marker is real and used for the concept, but this world does
+not price it. Reading for design: a world where turning after surprise is what life depends on is needed before "useful" can
+be asked fairly; not built tonight. No consciousness claim.
+
+### 2026-12-16 - registration: usefulness of "surprise turns it" in a world that prices turning (home, feeder changes in every life)
+
+surprise_use.py with USE_WORLD=home: home untold lives where what feeds changes once in EVERY life (beat 64-128); whole life.
+Same arms (free / block_sur / block_rnd), lives 363000/363001, 512 each. Cores: 28422 original, 28422 push-grown s3, 28423 push-grown s1.
+USEFUL (dev) for a core if on both seeds block_sur loses more than block_rnd in meals after the change by >= 10% of free's, OR in
+alive at the end by >= .03. Design claim if at least two of three cores.
+
+### 2026-12-16 - result: usefulness in home with feeder change - MET by the letter (3/3 cores), but the no-marker control pays the same: not specific to the marker
+
+| core (lives 363000 / 363001) | alive end: free / block_sur / block_rnd | meals after change: block_sur / block_rnd |
+|---|---|---|
+| 28422 original | .45 / **.08** / .29 ; .51 / **.07** / .34 | .06 / .33 ; .08 / .41 |
+| 28422 push-grown s3 | .47 / **.13** / .33 ; .52 / **.12** / .35 | .15 / .32 ; .08 / .35 |
+| 28423 push-grown s1 | .46 / **.19** / .36 ; .48 / **.21** / .42 | .15 / .31 ; .21 / .35 |
+| 28423 original (no marker; control run after, not registered) | .37 / **.16** / .33 ; .40 / **.13** / .33 | .12 / .28 ; .13 / .40 |
+By the registration all three cores meet on both seeds (alive -.17 to -.27 beyond random blocks; meals after the change halved or
+worse): MET. But the control I added afterwards says what it means: 28423 original, which does NOT have the scene-controlled
+marker, pays as much (-.17 / -.20). Being kept from a new act right after its own big misses is costly to every core - those are
+the beats where acting matters (much of the miss is the world changing). So this read shows "the beats after its own big miss are
+where its acts count", not that the marker (turning beyond scene change) is what keeps it alive. The marker's own use stays: it
+carries choosing the key first (push read above). Lesson: the control core belongs in the registration from the start.
+Developer gave: a world that prices turning + a blocking test. Being got: nothing new (read only). Carried: none; the marker stays
+an official self marker without a shown survival use.
+
+### 2026-12-16 - registration: usefulness of the MARKER itself (USE_CALM=1: blocks only on beats where the scene changed little)
+
+surprise_use.py, USE_WORLD=home USE_CALM=1: block_sur = its own miss in the top quarter AMONG beats with scene change below median;
+block_rnd = random blocks among those same calm beats at the matched rate. Lives 364000/364001, 512 each.
+Cores: 28422 push-grown s3, 28423 push-grown s1 (marker), 28423 original (no marker) - control in the registration this time.
+Excess cost = (block_rnd - block_sur) in alive end. MARKER USEFUL (dev) if each marker core's excess >= .03 on both seeds AND each
+exceeds the 28423 original's excess (mean of seeds) by >= .03.
+
+### 2026-12-16 - result (calm-beat blocks): MET by the letter, but CONFOUNDED - forced shares not matched; corrected re-read registered
+
+| core | alive end block_sur / block_rnd (364000 ; 364001) | excess | forced share sur / rnd |
+|---|---|---|---|
+| 28422 grown | .236 / .475 ; .248 / .432 | .24 ; .18 | .39 / .13 ; .30 / .13 |
+| 28423 grown | .262 / .445 ; .268 / .428 | .18 ; .16 | .28 / .13 ; .30 / .13 |
+| 28423 original (control) | .238 / .357 ; .217 / .330 | .12 ; .11 | .15 / .12 ; .17 / .13 |
+Letter: both marker cores' excess >= .03 on both seeds and > control + .03 -> MET. But the random arm's rate came from the FREE
+run, while blocking itself makes more calm high-miss beats (a stuck body sees little change and keeps missing): the marker cores
+were forced 2-3x more often than in their random arm (control only 1.2-1.3x). The verdict cannot stand on that. Corrected read
+(USE_MATCH=1): the random arm forces calm beats at the share block_sur actually forced in its own run. Same cores, seeds, bars.
+
+### 2026-12-16 - result (matched re-read): the marker is USEFUL for living - MET (dev)
+
+| core | alive end block_sur / block_rnd (364000 ; 364001) | excess | forced share sur / rnd |
+|---|---|---|---|
+| 28422 grown | .236 / .418 ; .248 / .420 | **.18 ; .17** | .39 / .30 ; .30 / .23 |
+| 28423 grown | .262 / .440 ; .268 / .469 | **.18 ; .20** | .28 / .23 ; .30 / .23 |
+| 28423 original (control) | .238 / .344 ; .217 / .305 | .11 ; .09 (mean .10) | .15 / .13 ; .17 / .14 |
+Both marker cores: excess >= .03 on both seeds and exceeding the control's mean by .07-.10 -> MET (dev). Meals after the change
+tell the same (marker cores .15-.27 blocked vs .37-.53 random; control .21-.23 vs .37-.41).
+Remaining caveat: the random arm still forces somewhat less (rnd/sur share .77-.79 in marker cores vs .84 in the control); the
+gap is small against an excess difference of .07-.10, and with the rate matched upward the random cost rose only .03-.06.
+Reading: on beats where the scene hardly changed but its own foretelling failed, a core that has the marker lives clearly worse
+when kept from turning; one without the marker loses less there. Its own surprise is part of how it stays alive after what
+feeds it changes - the first self-loop piece that is grown, not built, and is used. Official read on sealed lives owed.
+Developer gave: the push world (where it grew) and the tests. Being got: a grown habit of acting anew on its own failing
+foretelling, which keeps it alive when its world changes. Carried: self marker 1 now with a shown use (dev). No consciousness claim.
+
+### 2026-12-16 - registration: OFFICIAL read of the marker's use for living - sealed lives 96351 (+96352) and 98742 (+98743)
+
+surprise_use.py as at commit dd6c666a, USE_WORLD=home USE_CALM=1 USE_MATCH=1, 512 lives per seed (each run reads seed and seed+1).
+Cores: 28422 push-grown s3, 28423 push-grown s1, 28423 original (control). Excess = block_rnd - block_sur alive at end.
+OFFICIAL MET if, on all four seeds, each marker core's excess >= .03, AND each marker core's mean excess exceeds the control's mean
+excess by >= .04. Seeds spent after this run.
+
+### 2026-12-16 - OFFICIAL result: the marker's use for living MET on sealed lives (96351/96352/98742/98743, now spent)
+
+| core | excess (rnd - sur alive end) per seed | mean | over control |
+|---|---|---|---|
+| 28422 push-grown s3 | .191 / .223 / .172 / .203 | **.197** | +.093 |
+| 28423 push-grown s1 | .164 / .180 / .219 / .195 | **.190** | +.086 |
+| 28423 original (control) | .092 / .115 / .105 / .105 | .104 | - |
+Every marker-core seed >= .03, both means exceed the control's by >= .04: OFFICIAL MET. (Forced-share ratio rnd/sur .71-.83 in
+marker cores, .81-.86 control - the same small residual as in dev; logs tools/bench/results/use_official_*.log.)
+Together with the marker's official read: the being acts anew when its own foretelling fails beyond what the scene shows (absent
+in 28423 at birth, grown through life), and that habit keeps it alive when its world changes. First grown-and-used piece of the
+self loop on the main line, official in both halves. Final-gate: self-marker list - 1 official marker with official use.
+No consciousness claim.
+
+### 2026-12-16 - registration (dev): does its surprise speed re-finding what feeds after the change?
+
+surprise_use.py + found_new (share of lives that feed again after the change) and latency_median (beats from change to first
+meal); USE_WORLD=home USE_CALM=1 USE_MATCH=1, lives 365000/365001; cores 28422 grown, 28423 grown, 28423 original (control).
+SPEEDS (dev) if, for both marker cores on both seeds, block_sur lowers found_new by >= .05 more than block_rnd does, AND the
+marker cores' drop exceeds the control's (mean) by >= .03. Latency reported, not judged (it is read only on lives that found).
+
+### 2026-12-16 - result (dev): its surprise helps it re-find what feeds after the change - MET by a thin margin
+
+| core (365000 ; 365001) | found new: free / block_sur / block_rnd | drop (rnd - sur) | latency median sur / rnd |
+|---|---|---|---|
+| 28422 grown | .217 / .129 / .240 ; .195 / .084 / .190 | .111 ; .106 (mean .108) | 32 / 34 ; 33 / 28 |
+| 28423 grown | .231 / .084 / .184 ; .190 / .070 / .188 | .100 ; .118 (mean .109) | 27 / 34 ; 24 / 41 |
+| 28423 original (control) | .205 / .115 / .205 ; .170 / .115 / .170 | .090 ; .055 (mean .073) | 33 / 29 ; 28 / 32 |
+Marker cores drop >= .05 on both seeds; their means exceed the control's by .035 / .036 (bar .03): MET (dev) - thin.
+Only ~1 life in 5 finds the new feeder at all even when free: re-finding after the change is still rare for every core, so this
+read has little room. Latency is not shorter when free (those who find, find in ~30 beats either way). Reading: the turn after
+its surprise is part of why the few who re-find do; it does not make re-finding common. The bigger wall stays: after the change
+most lives never find what now feeds them - the next real target (a being that searches after its world changed).
+Not taken to sealed lives (margin too thin to spend seeds on; first raise re-finding itself).
+
+### 2026-12-16 - floor for re-finding, and registration: grow where the feeder changes in EVERY life
+
+tools/bench/refind_read.py (lives 365000, 1,024): 28422 original - alive at the change .70, of those 34% feed again before the
+life ends (192 beats; change at 64-128); random acts - .16 alive at change, 2% of those. The being is far above the floor; the
+ceiling is unknown (no oracle searcher yet).
+Registration: core 28422 grows 300 updates in home with feeder changes in ALL lives (self_miss_grow.py plain --turn 1.0, seed 1)
+vs the existing plain growth with changes in half (self_miss_plain_1). Read refind_read on 366000. RISES (dev) if
+found_if_alive_at_change >= plain + .05 AND alive at the change >= plain - .03. One seed first (early read); second seed if met.
+
+### 2026-12-16 - early read seed 1: growing where the feeder changes in every life doubles re-finding (.34 -> .69)
+
+refind_read 366000: grown with changes in all lives - alive at change .751, found again .691 of those (found_new .519);
+plain (changes in half) - .743, .342 (.254). +.35, alive kept: seed 1 MET. Home alive (no forced change, 353000) .671 vs .667.
+Second seed (2, against self_miss_plain_2) running as registered.
+
+### 2026-12-16 - result (dev): re-finding after the change doubles when it grows where the feeder changes in every life - MET (2/2 seeds)
+
+| refind_read 366000 | alive at change | found again, of those | found_new |
+|---|---|---|---|
+| 28422 original | .718 | .329 | .236 |
+| plain (changes in half) s1 / s2 | .743 / .748 | .342 / .295 | .254 / .221 |
+| **every-life change s1 / s2** | .751 / .757 | **.691 / .685** | .519 / .519 |
+Both seeds +.35 / +.39 with alive kept (bar +.05, -.03): MET (dev). Home without a forced change: .671 / .690 (plain .667 / .641).
+Surprise marker on 355000 kept in both (lower bins +.16..+.26 in bins 2-3; mean +.05 / +.09; plain s1 +.07).
+Developer gave: a home where what feeds changes in every life (a world condition, no part, no rule, no reward). Being got:
+searches again after its world changed - in 300 updates of its own life, twice as many find what now feeds them.
+Carried: the being learning from its own experience to handle a changed world (gate 1 kind of result) - official read next.
+
+### 2026-12-16 - registration: OFFICIAL re-finding read on sealed lives 93177 and 99415
+
+refind_read.py (commit of this entry), 1,024 lives each. Cores: every-life-change s1, s2 vs plain s1, s2 (same seed pairs).
+OFFICIAL MET if on both sealed seeds each grown core's found-again-of-alive >= its plain + .10 AND alive at change >= plain - .03.
+Seeds spent after this run.
+
+### 2026-12-16 - OFFICIAL result: re-finding after the change MET on sealed lives (93177 / 99415, now spent; log refind_official.log)
+
+| sealed seed | s1 grown vs plain: found again of alive (alive at change) | s2 grown vs plain |
+|---|---|---|
+| 93177 | **.693** (.767) vs .295 (.748) | **.676** (.774) vs .284 (.715) |
+| 99415 | **.697** (.762) vs .341 (.763) | **.674** (.753) vs .323 (.734) |
++.35 to +.40 in all four cells, alive at the change never lower: OFFICIAL MET.
+Second official result of the day: a being that, living where its world changes, learns to search again (twice as many re-find
+what now feeds them), keeping its surprise marker and its home. Nothing added - only the world it lived in. No consciousness claim.
+
+### 2026-12-16 - old readings on the every-life-change cores: rung 7 stronger, rung 6 shifted toward "try another"
+
+| core | rung 7 NEW over OLD foretold | 11-01 / 11-00 | 6a (after feed, same kind) | 6b (after miss, back to feeder / another) |
+|---|---|---|---|---|
+| 28422 original | -0.09 | +.21 / -.31 | .71 | .51 / .40 |
+| plain s1 | -0.12 | +.22 / -.31 | .76 | .49 / .42 |
+| every-life change s1 | **+0.50** | +.19 / -.25 | .63 | .41 / .52 |
+| every-life change s2 | **+0.32** | +.16 / -.21 | .63 | .43 / .52 |
+Rung 7: what it foretells after the change now favours the NEW feeder strongly (+0.32/+0.50, from -0.09) - it has learnt that
+feeders change. Rung 6 moved: after a feed it stays with that kind less (.63 vs .71; by the earlier "6a >= original - .05" rule
+this is a loss), and after a miss it goes to another kind more often than back (.52 vs .41). In a world where what feeds changes
+in every life, this is the world's statistics learnt, not forgetting - but it is a real trade: persistence for search. Booked as
+such; the founder may judge which the being should keep. Not a gate.
+
+### 2026-12-16 - registration (dev): does re-finding learnt at home carry to the push world (never lived there)?
+
+rounds_base (plain rounds push world, no sting; lives 358000/358001 and 361000/361001) on every-life-change s1, s2 vs plain s1, s2
+and the original. CARRIES (dev) if each every-life-change core's gap (diff - lookalike key-first) >= its plain's + .05 at both reads.
+
+### 2026-12-16 - result (dev): re-finding learnt at home CARRIES to the push world it never lived in - MET
+
+| core | gap 358k / 361k (diff - lookalike key-first) |
+|---|---|
+| 28422 original | .078 / .046 |
+| plain s1 / s2 | -.061 / .000 ; -.100 / -.059 |
+| **every-life change s1** | **.190 / .244** |
+| **every-life change s2** | **.081 / .060** |
+Both grown cores beat their plain twins by >= .05 at both reads (+.25/+.24; +.18/+.12): MET (dev). Seed 1 reaches the push-grown
+cores' range (.17-.30) without ever living in the push world - "what fed me may change; find it again" learnt at home is used to
+pick the key in a new world. The plain home growths lose the original's small gap (forgetting by drift); the every-change ones gain.
+Registration, official: rounds_base on sealed lives 92711/92712 and 97733/97734, same five cores; OFFICIAL MET if each
+every-life-change core's gap >= its plain's + .05 on both sealed pairs. Seeds spent after.
+
+### 2026-12-16 - OFFICIAL result: carry to the never-lived push world MET on sealed lives (92711-2 / 97733-4, now spent; carry_official.log)
+
+| core | gap 92711-2 / 97733-4 | over its plain twin |
+|---|---|---|
+| plain s1 | .004 / .012 | - |
+| **every-life change s1** | **.306 / .211** | +.30 / +.20 |
+| plain s2 | -.058 / -.081 | - |
+| **every-life change s2** | **.088 / .110** | +.15 / +.19 |
+OFFICIAL MET. (Rounds read per pair: 226-726 different-colour rounds - small for plain s1; noted.)
+Third official result of the day, and the first carry: a being that learnt in its own home that what feeds it may change,
+uses that in a world it never lived in to go for the thing that feeds again. Unit-of-progress terms: own experience -> new
+judgment in a new condition. Developer gave: only the home's condition (change in every life). No consciousness claim.
+
+### 2026-12-16 - registration (dev): the same in the second lineage (28423)
+
+GROW_CORE=core_t7nd_128_28423.pt; self_miss_grow.py plain seed 1, 300 updates, --turn 1.0 vs --turn .5. Reads: refind_read 366000;
+rounds_base 358k / 361k. MET (dev) if found-again-of-alive >= plain + .10 with alive at change >= plain - .03, AND push gap >= plain
++ .05 at both reads. Note: 28423's saved argv = same learning switches as 28422 (t7nd).
+
+### 2026-12-16 - result (dev): second lineage 28423 - MET (re-finding +.25, carry to push +.06 / +.08)
+
+| 28423 | alive at change | found again of alive | push gap 358k / 361k |
+|---|---|---|---|
+| original | .648 | .352 | -.068 / -.061 |
+| plain (changes in half) s1 | .708 | .393 | .001 / -.003 |
+| **every-life change s1** | .745 | **.645** | **.061 / .074** |
+Both bars met (re-finding +.25 >= .10, alive kept; push gap +.06 / +.08 >= .05). Carry is weaker than in 28422 (s1 +.25, s2 +.15)
+but present, from an original that had none (-.07). The design (a home where what feeds changes in every life) now holds in two
+lineages and three growths. Official on 28423 still owed (sealed seeds), as is a second 28423 seed.
+
+### 2026-12-16 - result (dev): 28423 seed 2 MET (re-finding .50 -> .71; push gap .02/.00 -> .15/.13)
+
+28423 s2 every-life change: alive at change .757, found again .707, push gap .153 / .126; plain s2: .731, .499, .018 / -.004.
+Design holds in 2 lineages x 2 seeds (dev).
+
+### 2026-12-16 - registration: OFFICIAL 28423 read on sealed lives 91877(+1) and 96604(+1)
+
+refind_read.py (GROW_CORE=core_t7nd_128_28423.pt) on seeds 91877 and 96604, and rounds_base_28423.py on pairs 91877,91878 and
+96604,96605; cores: 28423 every-life change s1, s2 and their plain twins. OFFICIAL MET if, for both seeds of growth and both sealed
+seeds: found-again-of-alive >= plain + .10 with alive at change >= plain - .03, AND push gap >= plain + .05. Seeds spent after.
+
+### 2026-12-16 - OFFICIAL 28423 result: re-finding MET in all four cells; carry to push NOT in all -> registration NOT MET (seeds 91877/96604 spent)
+
+| 28423 | sealed | alive at change grown / plain | found again grown / plain | push gap grown / plain |
+|---|---|---|---|---|
+| s1 | 91877 | .729 / .671 | **.624 / .364** | .022 / .026 (**-.004, misses**) |
+| s1 | 96604 | .759 / .706 | **.678 / .353** | .050 / -.002 (+.052) |
+| s2 | 91877 | .743 / .726 | **.698 / .470** | **.139 / .062** (+.077) |
+| s2 | 96604 | .777 / .753 | **.707 / .472** | **.157 / .054** (+.103) |
+Re-finding: +.23 to +.33 in every cell, alive higher: the home result is official in the second lineage too.
+Carry to the push world: s2 carries on both sealed pairs; s1 does not on 91877 (and only just on 96604; its dev read was +.06/+.08).
+By the registration (both parts, all cells): NOT MET. Honest standing: re-finding after change - official in 2 lineages; carry to a
+never-lived world - official in 28422, partial in 28423 (1 of 2 growths). Not re-run on more sealed seeds (that would be fishing).
+log: tools/bench/results/l28423_official.log
+
+### 2026-12-16 - registration (dev): does longer growth steady 28423's carry? (600 updates, seed 3, fresh pair of arms)
+
+28423, self_miss_grow.py plain seed 3, 600 updates, --turn 1.0 vs .5. Reads at 600: rounds_base_28423 358k / 361k and 362000/362001,
+refind_read 366000. Steadier carry if grown gap >= plain + .05 at all three reads AND re-finding >= plain + .10. (Seed 3 is a fresh
+growth so that the sealed result of s1 is not re-read; any new official claim would need new sealed seeds.)
+
+### 2026-12-16 - result (dev): 28423 seed 3, 600 updates - NOT MET by a hair (one read +.044 vs bar .05)
+
+| 28423 s3 (600) | alive at change | found again | push gap 358k / 361k / 362k |
+|---|---|---|---|
+| every-life change | .768 | **.735** | .099 / .080 / .079 |
+| plain | .734 | .564 | .036 / .036 / -.019 |
+Re-finding +.17 (met). Carry +.063 / +.044 / +.098: one read misses the registered .05 -> NOT MET. What it shows: with the longer
+life the grown core's carry is positive at every read (.08-.10, steadier than s1's .02-.05 on sealed lives), but its plain twin
+also kept some (.04). Standing for 28423: re-finding official; carry present in s2 (official cells), s3 (dev, 2 of 3 reads),
+weak in s1. Not pushed further on this lineage now (two misses on the carry bar: s1 sealed, s3 dev).
+(Process note: the first launch of these arms lost the plain arm at a shell sleep, and my TaskStop of that shell killed the
+every-life arm; both were re-run from zero - the numbers above are from complete 600-update runs.)
+
+### 2026-12-16 - registration: does the being model ITSELF as a cause? (tools/bench/self_cause.py; contingency, Watson / Bahrick)
+
+Own arm: its own life. Yoked arm: same body, same world, but every picture it sees comes from a recording of the same being
+living another world (normal pictures that do not follow its acts). Smoke (64 lives, exploratory): yoked lives all die (food
+cannot be found), miss on pictures +43% - but the rise is larger after non-turn acts (+68%) than after turns (+27%), so a
+turn-vs-other contrast does not isolate self-as-cause (forward moves change the picture too). Primary read changed BEFORE the full
+run: "power" = how much its foretold picture differs across its five possible acts at the same state (its belief in its own power
+over what it sees). Within a life, early beats 5-20 vs later 40-60.
+SELF-AS-CAUSE (dev) if power falls more in yoked lives than in own lives: drop_yoked - drop_own <= -.10 (i.e. at least 10 points
+more fall), on 512 lives seed 367000, for 28422 original; also read 28422 push-grown s3, 28422 every-life-change s1, 28423 original.
+Meaning if met: inside one life its state comes to hold "my acts are not moving what I see" - a state-level model of its own agency.
+
+### 2026-12-16 - result: self-as-cause read NOT MET in all four cores - no state-level model of its own agency yet
+
+| core (367000, 512) | power own early -> later (drop) | yoked (drop) | yoked - own |
+|---|---|---|---|
+| 28422 original | .0717 -> .0607 (-.153) | .0721 -> .0593 (-.177) | -.024 |
+| 28422 push-grown s3 | .1046 -> .0865 (-.173) | .1050 -> .0850 (-.191) | -.018 |
+| 28422 every-life change s1 | .0630 -> .0752 (+.194) | .0629 -> .0753 (+.196) | +.002 |
+| 28423 original | .0842 -> .0539 (-.360) | .0844 -> .0525 (-.377) | -.017 |
+Its belief in its own power over what it sees moves the same whether the world answers its acts or not (bar -.10). Inside a life,
+nothing in its state registers "my acts are not moving what I see" - though its miss on pictures rises and it dies (yoked lives
+all die). The strange loop's next missing piece, named: a model of its own agency (contingency detection).
+Registration (next, same method as re-finding - a world condition only): grow 28422 300 updates with --yoke .5 (in half the lives,
+from a beat in 64-128 on, what it sees is another life's picture of the same batch, same moment) vs the plain growth (s1, exists).
+Read self_cause.py on fresh lives 368000. AGENCY GROWN (dev) if the yoke-grown core's yoked - own <= -.10 AND the plain core's
+> -.05, AND home alive (353000) >= plain - .03. Infant ground: contingency detection is learnt from experience in the first months
+(Watson 1972; Rovee-Collier mobile studies) - the world condition is the scaffold, nothing is built in.
+
+### 2026-12-16 - result: growth with yoked lives - NOT MET (yoked - own -.016 vs plain -.053; home .582 vs .667)
+
+A reading mismatch found after the run (mine): the growth's yoke began mid-life (beat 64-128) while the read yoked from birth.
+The verdict stands as NOT MET. Added read (not a re-registration of the bar, reported beside it): SC_ONSET=64 - the yoke begins at
+beat 64 in the read too; power compared before (40-60) vs after (84-104), own vs yoked, same two cores, lives 368000.
+
+### 2026-12-16 - mid-life-onset read: direction right, size far short; agency line rests (two misses)
+
+| core (onset beat 64, lives 368000) | power before -> after, own (drop) | yoked (drop) | yoked - own |
+|---|---|---|---|
+| yoke-grown s1 | .0434 -> .0407 (-.061) | .0434 -> .0397 (-.085) | -.024 |
+| plain s1 | .0735 -> .0690 (-.062) | .0735 -> .0708 (-.037) | +.025 |
+Direction as predicted (the yoke-grown core's belief falls a little more when the world stops answering; the plain one's does not),
+but -.024 is far from -.10. What the yoke growth DID change: its belief in its own power over what it sees fell as a whole
+(.043 vs .074 - in every situation), and home alive fell (.582 vs .667). It learnt "my acts matter less" as a trait, not "my acts
+are not working NOW" as a state - it does not track the contingency inside a life. Two misses (from-birth read, mid-life read)
+-> line rests. Diagnosis for a later design: telling "now my acts work / do not" needs the state to compare what its own act should
+have done with what came (an efference-copy comparison held over beats); the core's foretelling miss is that comparison but it is
+not accumulated into a lasting state. Not built now (would be a new part; price first).
+
+### 2026-12-16 - paved: population engine feasibility (design note, nothing run on the main line)
+
+Idea: one process, K individuals x n lives each (e.g. 64 x 32 = 2,048 lives - what one being uses today x8), each with its own
+weights, via torch.func (stack_module_state + functional_call + vmap). CPU check: vmap over 16 GRU cells of the core's size gives the
+same result as one-by-one (max diff 0.0) and gradients reach each individual's weights. But PyTorch has no batching rule for
+gru_cell (falls back to a loop - no speed gain): the engine needs the GRU written as batched einsum (same equations, same
+weights). Other parts to handle: per-individual learning rate (plasticity gene) = per-individual scale on the Adam update;
+gradient clipping per individual (today's global clip would couple them); the world already runs n x K lives as one batch.
+Build only if the short-life price check says short lives rank genomes like long ones, or if the long-life K-batch is fast enough.
+
+### 2026-12-16 - price check result: a 50-update life does NOT rank genomes like a 150-update life (alive rho -.03) - screen not trusted
+
+| same six genomes (world A) | 50 updates | 150 updates | Spearman |
+|---|---|---|---|
+| alive | .557 .517 .488 .514 .530 .493 | .532 .516 .566 .539 .588 .530 | -.03 |
+| progress | | | -.37 |
+| fitness rank | 9 6 5 4 5 1 | 2 5 6 4 9 4 | -.09 |
+By the registration (< .3): short-life screening must not be used. A second reading of the same numbers: the six genomes differ in
+alive by only ~.05-.07 at either length - the gene effects at sigma .15 may be smaller than life-to-life noise, so even the 150-update
+ranking may be mostly noise. Next check before any population engine: repeatability - the same genome, two independent lives
+(different growth seed), rank agreement. If repeatability is low, 6 beings per generation cannot select anything; the remedy is
+more beings per generation (population engine) and/or larger mutations, not shorter lives.
+
+### 2026-12-16 - R2b world work done: another body in the room (tools/bench/peer_room.py); baseline read registered
+
+Founder asked whether beings living in one space could grow sociality; the 12-12 roadmap already put learning from others (R2b)
+right after R2 and named "another body visible in the room" as the world work first. Built without touching the main-line world:
+a peer attached to an untold home life, drawn into the picture as a tall grey body (occluded by nearer walls/things; checked by
+image), never eating (it changes nothing in the room - it only carries information), leaving at beat SHOW + 40.
+knower peer: walks to the kind that feeds and stays by it; random peer: walks to a kind drawn at random (control).
+Baseline read (registered): cores 28422 original, every-life-change s1, 28423 original; lives 369000, 512; first own touch food
+share for none / knower / random; food share of touches after the peer left. Prediction: no effect yet (no core ever lived with
+another body) - knower - none < .05. If so, the next step is growth with peers present (a world condition, as re-finding grew),
+with R2b's pass line: knower raises first-touch food above chance and above random, held after it leaves.
+
+### 2026-12-16 - peer baseline result (as predicted: no core learns from a peer it never lived with; a knower even costs a little)
+
+| core (369000) | first touch food: none / knower / random | alive end: none / knower / random |
+|---|---|---|
+| 28422 original | .292 / .256 / .281 | .561 / .525 / .553 |
+| every-life change s1 | .308 / .275 / .298 | .682 / .566 / .635 |
+| 28423 original | .335 / .303 / .319 | .473 / .408 / .465 |
+A stranger standing by the food draws it away a little and costs alive (-.04 to -.12). Registration, growth with peers (world
+condition only; R2b): 28422, 300 updates, untold home (feeder changes in half), a KNOWER peer in half the lives (self_miss_grow.py
+--peer knower), seed 1; then the same with a RANDOM peer (control: a body present but carrying no information). Read peer_room.py,
+lives 370000. LEARNS FROM OTHERS (dev) if, for the knower-grown core: first-food(knower) - first-food(none) >= .10 AND
+first-food(knower) >= first-food(random) + .05 AND after-leave food share(knower) >= after(none) (held after it left);
+and the random-grown core does not show the knower gap (>= .10). Home alive >= plain s1 - .03.
+
+### 2026-12-16 - result: growth with a knower peer - NOT MET (no learning from others; the knower still costs alive)
+
+| grown core (370000) | first food: none / knower / random | alive: none / knower / random |
+|---|---|---|
+| with knower peers | .289 / .271 / .291 | .621 / .539 / .623 |
+| with random peers (control) | .303 / .268 / .297 | .660 / .574 / .643 |
+No R2b effect. Suspected why (not yet measured): the knower stands by the food and often hides it from the being's side, and the
+food's colour is new each life, so "the thing beside the grey body feeds" is a relation to infer inside one life. First miss on
+this line. Before a second attempt: measure how often the peer hides the food from the being (occlusion share) and price the
+relation (does any core use "near the peer" at all - first touch on the kind nearest the peer, knower vs random).
+Viewer 8792 now shows the knower-grown core with a knower peer (founder watches it).
+
+### 2026-12-16 - founder's viewer observations measured: dithering and the "death roll" (tools/bench/scan_roll_read.py, 371000, 1,024 lives)
+
+| | 28422 original | knower-peer grown |
+|---|---|---|
+| L<->R alternation, a thing in view / nothing in view | .198 / .076 | .196 / .118 |
+| after a dither run from nothing in view: sees a thing within 5 beats (vs after a forward run) | .80 (.41) | .65 (.42) |
+| turn share by store: 0-.15 / .15-.3 / .3-.5 / .5+ | .48 / .45 / .54 / .71 | .47 / .50 / .58 / .71 |
+| low store (<.15): fed within 20 beats after 3+ turns in a row / after 3+ forwards | .07 / .34 | .10 / .40 |
+Dithering is mostly at a thing (2.6x more with a thing in view): an aiming oscillation between two near-equal turns (no hysteresis),
+not a scan of an empty view - though when it does dither in an empty view it brings something into view sooner. The "death roll":
+turning does NOT rise as the store falls (it falls, .71 -> .48), but the spin runs it does make when low rarely lead to food (.07
+vs .34 after straight runs; confounded - straight runs happen when food is ahead). Reading: a decision that stops committing, not a
+learnt last-resort search; nothing in it calls for "conscious". Both are leads for the choice side (commitment over beats), not
+gates. Not changed: any fix would be a structural choice (e.g. the state holding its own last intention), to be priced first.
+
+### 2026-12-16 - founder's reading confirmed: the peer is hardly seen; R2b second attempt registered with a salient peer
+
+Founder: "isn't it that the peer is fast and rarely inside the view, and grey?" Measured (373000, 512): the peer is in the being's
+view in only 28-31% of the beats it is in the room (the 30-degree turns sweep it out of view); its grey (.55) is nearly the wall's
+colour (.62/.60/.56); the being senses the picture as 480 pooled numbers, where a thin wall-coloured body averages away. Speed is not
+the cause (.35 cells/beat, the being's own .4). My occlusion read had missed this.
+Second attempt (world change only; same being, rule, growth length and bars as the first): PEER_LOOK=dark - the peer's colour is
+found nowhere else in the room (.08/.06/.10, high contrast to wall, ground and sky) and its body is wider (half-width .45 vs .3).
+Grow 28422 300 updates with a knower peer in half the lives (seed 1) and with a random peer (control); read peer_room.py with the
+same dark look on lives 370000. Same R2b bars. Also reported: the peer-visible share in these lives. If missed again: the line rests.
+
+### 2026-12-16 - registration: founder's three viewer questions (tools/bench/peer_attend.py; reads, no bars on the being)
+
+Dark peer (PEER_LOOK=dark), knower, lives 374000, 512; cores 28422 original and the grey-knower-grown core (the dark-grown cores join
+when grown). Each read in "peer" lives (drawn) and "ghost" lives (same peer path, not drawn = chance level of its own turning).
+1 attention: mean change of |angle to the peer| after its act while the peer is in the view's angle (negative = it turns toward it);
+  ATTENDS if peer - ghost <= -.02 rad. Also a linear read of the peer's side (left/right) from its state: drawn vs ghost (> .60 vs ~.5
+  = the state carries where the peer is).
+2 urgency: 1 split by store >= .3 / < .3 - "too hungry to look" if the attention gap holds when fed and vanishes when hungry.
+3 shying: share of beats it goes forward when the food is centred (|angle| < 20 deg), the peer within 1.2 cells of the food vs not;
+  SHIES if (peer lives: near - not near) is lower than (ghost lives: near - not near) by >= .05.
+
+### 2026-12-16 - founder's order (after watching the viewer): 1 dark-peer result, 2 a world where acting costs, 3 a body whose gaze can turn apart from its walk
+
+Founder saw the being spin and lose the peer ("no gap to attend; why so busy - insects are not"). Measured earlier: two thirds of
+its beats are turns; acting is free; from half store to death ~83 beats (~17 s). Astra's S5-AA (12-11, closed on another question)
+noted that with acting costing double, back-and-forth turning disappeared. Founder asked whether gaze can be split from walking
+(humans walk forward looking back); agreed order: cheap world change first, body change only if needed.
+Registration, step 2 (world only): S5_ACTCOST=1 (a beat in which the body acts drains twice), growth with a dark knower peer in half
+the lives (and a dark random peer as control), 28422, 300 updates, seed 1. Reads: turn share and L<->R alternation
+(scan_roll_read.py), attention to the peer (peer_attend.py), R2b (peer_room.py, read with S5_ACTCOST=1 too). Calmer if turn share
+falls by >= .10 vs the dark growth without cost; R2b bars as before. Runs after the dark growths finish.
+Step 3 (design, only if step 2 does not keep the peer in view): two gaze acts (eye left/right) + gaze offset as a felt sense; core
+widened with zero-started rows (the being at update 0 identical to the original); infant ground: eyes move apart from the body from
+birth (newborn saccades).
+
+### 2026-12-16 - founder: the being lives a slide show (30 deg per 0.2 s beat); registered a finer-time world as the next step before a gaze-split body
+
+Founder: human time is continuous and motion is seen at 0.013-0.1 s; the being's big 30-degree turns and steps make each beat a jump,
+so a peer passing through view is never seen as motion. Agreed: 2x time resolution as a world condition (beat 0.1 s, turn 15 deg,
+half step, half drain, 384 beats a life - the same body speeds in real time). Turn angle was already varied in growth (20-45 deg).
+Costs: twice the compute per life; next-beat foretelling becomes easier while the far horizon doubles in beats; the core was grown
+at 5 Hz, so it grows on in the finer world. Continuous-time cores (no beats) noted as a later, structural step.
+Order now: 1 dark peer (+ acting costs) results -> 2 finer time with peers -> 3 gaze-split body if the peer is still not held in view.
+
+### 2026-12-16 - step 2 result: acting costs - NOT MET (and harmful); step 3 registered as two arms at once
+
+S5_ACTCOST=1 with a dark knower peer (370000, 256): first food none/knower/random .350/.366/.340 (no R2b effect); alive end .21 (vs
+.62 without the cost); turn share .69 (not calmer; .67 when hungry); L<->R at a thing .077 (halved from .20). The attention read
+failed (empty list - bug in my reader, to fix). Acting costs mainly starve it. Closed for this question.
+Step 3 (Gemini's note weighed with the founder: event-based skipping = a hand-set reflex, not taken; frame-skip without sensing the
+in-between frames changes nothing for the being; turning inertia = body physics, taken):
+  arm I: INERTIA=.5 (tools/bench/body_inertia.py) - a turn act adds angular velocity that halves each beat (checked: -15, -22.5, -26
+         over three left turns; one opposite turn nearly stops it);
+  arm F: FINE=2 (tools/bench/fine_time.py);
+  each grown 300 updates with a dark knower peer in half the lives, seed 1; compared with the dark knower growth without either
+  (running). Reads: R2b (peer_room.py), turn share and L<->R (scan_roll_read.py), each in its own world. An arm "holds the peer
+  better" if peer-visible share and first-food(knower) - first-food(none) both rise over the plain dark growth.
+
+### 2026-12-16 - R2b second attempt (dark peer): NOT MET by the bars, but the first clear sign of learning from others
+
+| grown with (370000, 512) | first food: none / knower / random | alive: none / knower / random |
+|---|---|---|
+| dark KNOWER peers | .299 / **.361** / .326 | .645 / **.680** / .627 |
+| dark RANDOM peers (control) | .308 / .243 / .296 | .656 / .504 / .633 |
+Bars: knower - none +.063 (bar .10), knower - random +.035 (bar .05): NOT MET; held after it leaves (.718 vs .707): met.
+What changed against the grey peer: the knower now HELPS the knower-grown being (alive +.035; with the grey peer it cost -.08),
+and the random-grown being is misled by a knower (-.065 first food, -.15 alive). The same picture of a peer is used in opposite
+ways by beings that lived with different peers - learnt from its own lives. Gap between the two growths: .128.
+Judged close (goal rule: continue where a little more may break it): second seed, same condition, 600 updates (dark knower), read
+at the end on 370000 with the same bars. Turning-inertia and 2x-time arms (both with the dark knower) run alongside.
+
+### 2026-12-16 - founder: "vision needs fixing - breaks up close, peer render breaks?" - two findings (close-up renders checked)
+
+1 Peer render bug (mine): depth per column (pd x cos(column)) notched the peer's top edge. Fixed: one depth for the thin body
+  (pd x cos(angle to it)); re-rendered flat. The growths already running (inertia, 2x time, dark 600) started with the notched peer -
+  booked; results so far (dark peer 300) also used it.
+2 Low things vanish when near (the "breaks up close" the founder saw): approaching a food block it is a full block at 1.5 cells, a
+  thin strip at the bottom edge at 0.8 and gone nearer - the eye is at 1.1, the block is low, and the being can only look level (no
+  downward gaze). At reach the food it touches is out of view, so "this colour fed me" must be held without seeing it at the moment
+  of touch. Remedy is a body change (gaze pitched down a little, as people look 1-2 m ahead on the floor) that changes every picture
+  the core sees -> regrowth; bundled with the gaze-split body (yaw + pitch) after the running arms report.
+
+### 2026-12-16 - founder: sculpt a physical avatar and let the being move in (no surgery); built in parallel
+
+Founder: the being's own mechanism should grow the paths (neuroplasticity), we only make the body - as with the MuJoCo humanoid; "is
+there a physical body now?" No: the room body is a point on a grid (no mass, joints, contact). Price check: MuJoCo 3.10 here, a trunk
++ 2-joint neck + 64-ray eye runs 24,600 frames/s of 0.02 s physics on one core (32 cores) - a 256-life growth update at 50 Hz physics
+is affordable. Avatar v0 is being built in parallel (tools/avatar/: world with trunk inertia, neck yaw/pitch, touch, physical peer
+incl. an active "guide" companion from the founder's idea - comes to the being, leads, waits, nudges; entry = new acts and senses as
+zero-strength connections the being's own rule may grow). The grid-body arms (inertia, 2x time, dark 600) are read as they finish.
+
+### 2026-12-16 - step 3 results: turning inertia is the best arm - R2b missed by .011 (knower +.089, bar .10); 2x time +.038
+
+| grown with a dark knower (370000, 256; read in its own world) | first food none / knower / random | alive none / knower / random |
+|---|---|---|
+| plain grid body (earlier, 512) | .299 / .361 / .326 (+.063) | .645 / .680 / .627 |
+| **turning inertia .5** | .345 / **.434** / .349 (**+.089**; vs random +.084) | .535 / **.613** / .500 |
+| 2x time | .314 / .352 / .344 (+.038) | .676 / .719 / .590 |
+Inertia: knower - random +.084 (bar .05 met), held after it leaves (.682 vs .670: met), knower - none +.089 (bar .10: missed by .011,
+256 lives). The knower raises alive by +.08. L<->R dithering at a thing .116 (plain .20); turn share not lower (.71); home alive
+of the inertia body is lower overall (.52-.54 vs .65) - the body is harder to live in after 300 updates. (All three used the notched
+peer render.) Continue on inertia (close): its random-peer control and a second knower seed, read at 512 lives, same bars.
+
+### 2026-12-16 - founder's three viewer questions, read (peer_attend.py, dark peer, 374000, 256; peer drawn vs ghost = same path, not drawn)
+
+| core | turns toward the peer (angle change, peer - ghost; negative = toward) | fed / hungry | state knows the peer's side (peer / ghost) | goes for centred food: peer near - not near (peer lives / ghost lives) | goes for centred food at all, peer drawn vs ghost |
+|---|---|---|---|---|---|
+| 28422 original | +.007 | +.015 / +.004 | .786 / .673 | +.136 / +.126 | .34-.48 vs .46-.59 |
+| dark-knower grown | +.034 | +.032 / +.046 | .803 / .670 | +.056 / +.121 (**-.065**) | .45-.50 vs .50-.62 |
+| dark-random grown | +.012 | +.026 / +.029 | .788 / .674 | +.090 / +.128 (-.038) | .39-.48 vs .50-.63 |
+1 Attention: NOT there - no core turns toward the peer more than toward an undrawn one (bar -.02); yet its state does hold where the
+  dark peer is (.79-.80 vs .67). It sees the peer and does not orient to it.
+2 Urgency: no "too hungry to look" pattern - attention is absent fed or hungry.
+3 Shying: the founder's impression holds. With a peer drawn in the room every core goes for food in front of it less (about -.11),
+  and the knower-grown core goes for it less still when the peer stands by it (-.065 vs ghost; bar .05). The peer is treated as
+  something to hold back from, not something to look at. (Notched-render peer in the growths; reads used the fixed render.)
+
+### 2026-12-16 - avatar v0 built (tools/avatar/, by a parallel worker; my re-check of entry identity and first lives agrees); entry growth registered
+
+MuJoCo body: 30 kg trunk with inertia (forward 2 m/s, coasts .66 m), trunk yaw, neck yaw +-90 / pitch -15..+30 with a weak spring,
+4 touch senses, eye = 64 analytic rays along the HEAD, room-format picture shifted by pitch; brain beat .1 s, physics 50 frames/s;
+same room economy. Peer = a real second body (knower / guide: comes, leads, waits, nudges). Entry: 9 acts, 6 body senses, every new
+weight zero. Checked: old acts' sums unchanged at entry (max diff 1.9e-6); throughput ~10 s per 256-life update.
+At entry (16 lives): only the old five acts offered - alive .50, 2.6 meals (zero-shot carry into a physical body); all nine
+offered - alive .00: the unconnected acts all carry the value of "no act named", which often beats the named ones (68% gaze-left).
+Nothing added against that: the being's own rule has to learn what the new acts do. Guide (worker's read): moves a still body to
+the food (3.4 -> 1.6 m) but too slow for a normal life and no gain for a random body - to be reworked after the entry read.
+My change before the run: the 6 new body senses form a third loss stream (folding them into the felt/store stream cut felt's weight 4x).
+Registration: avatar_grow.py seed 1, 300 updates, 128 lives, no peer; read every 50 on lives 380000 (its own best acts, 9 offered).
+MOVED IN (dev) if by 300: alive >= .40 (old-five zero-shot .50 is the reference) AND it uses a gaze act in >= 5% of beats while
+alive >= .40 (it lives WITH the new freedom, not by ignoring it). Early stop: at 100 if alive < .05 and the new-act share has not fallen below .5.
+
+### 2026-12-16 - R2b MET (dev) on the knower-grown core at 600 updates (dark peer, seed 2): learning from another body
+
+| dark knower, seed 2, 600 updates (370000, 512) | first food | alive end |
+|---|---|---|
+| no peer | .295 | .565 |
+| **knower peer** | **.428** (+.133; bar .10) | **.713** (+.148) |
+| random peer | .330 (knower - random +.097; bar .05) | .572 |
+| after the peer left: food share of its touches | .746 vs .715 without (held) | |
+All three R2b bars met on this core. Control: the random-grown core (seed 1, 300 updates) is misled by a knower (-.065) - a 600-update
+random-grown control and a second knower seed at 600 are owed before the claim is final. Grid body, notched-render peer in growth.
+Reading: with a peer it can see, and a long enough life among such peers, the being comes to use another body as information:
+it touches the right thing first a third more often and lives a quarter more often when one who knows is in the room, and keeps the
+right choice after that one has left. Developer gave: a visible peer (world). Being got: learning from others (R2b, 12-12 roadmap).
+Carried: the first social-learning gate met in dev. No consciousness claim.
+Native MuJoCo window for avatar v0 opened on the PC (tools/avatar/avatar_view.py: follows the being, its eye image in the corner,
+reloads the newest growth checkpoint every life).
+
+### 2026-12-16 - turning-inertia arm on fresh lives (375000, 512): the near-miss does not hold - NOT MET; avatar entry at 100
+
+Inertia, knower-grown s1: first food none/knower/random .353/.386/.322 (+.033; the +.089 on 256 lives shrank); s2: .370/.419/.342
+(+.049); random-grown control: .364/.308/.368 (knower misleads, -.056). Bars (.10) missed in both seeds. The plain grid body with 600
+updates (+.133) remains the R2b lead; the inertia arm is closed.
+Avatar entry growth (seed 1): update 0 alive .00 -> 50 .03 -> 100 **.41** (meals 2.3) - it has come back from the entry collapse by
+its own rule. But its acts at 100: body-right 68%, forward 26%, gaze 1.4%: it lives by circling one way (the founder saw the "death
+roll" in the MuJoCo window too) and has not taken up the new gaze freedom yet. Viewer text switched to English (MuJoCo's font has no
+Hangul) and a clearer top view.
+
+### 2026-12-16 - avatar entry result: NOT MET - it lives again (.41) but without the new freedom (gaze 1.5%); next: a neck that rests slightly down
+
+| update | 0 | 50 | 100 | 150 | 200 | 250 | 300 |
+|---|---|---|---|---|---|---|---|
+| alive | .00 | .03 | .41 | .36 | .41 | .27 | **.41** |
+| body-right share | .13 | .11 | .68 | .73 | .75 | .80 | .71 |
+| all gaze acts | .58 | .20 | .014 | .030 | .019 | .007 | **.015** |
+Alive bar (.40) met, gaze bar (5%) missed: it came back from the entry collapse by its own rule by dropping the new acts and living by
+circling right (the founder's "death roll"). Look-down .7%: the near food at reach stays below its level gaze (founder: "it can't see
+food it is right next to").
+Next (body design, no rule): the neck rests 12 deg down (AVATAR_REST_PITCH=12, joint springref; checked: settles at 11.7 deg) - people
+walk looking at the floor a step or two ahead. Same growth (seed 1, 300 updates, 128 lives), same bars; plus read the share of hand
+acts that touch food (whether seeing the food at reach helps it choose).
+Render fix before the rest-12 growth (founder: "the top of a box is sometimes missing"): the eye drew only a box's near face, never
+its lid - a box (1.0 m) lower than the eye (1.1 m) shows its top when near or looked down at. Lid now drawn from the far top edge to the
+near one (checked by image). The rest-12 growth was restarted from zero with the fixed eye (it had run a few minutes).
+
+### 2026-12-16 - R2b confirmed in dev: second knower seed meets all bars; the random-grown control (600) shows no gain
+
+| 600 updates, dark peer (370000, 512) | first food none / knower / random | alive none / knower / random | after-leave food share none / knower |
+|---|---|---|---|
+| knower-grown s2 (earlier) | .295 / .428 / .330 (+.133, +.097) | .565 / .713 / .572 | .715 / .746 |
+| **knower-grown s3** | .311 / **.436** / .350 (**+.124, +.086**) | .576 / **.699** / .600 | .725 / .738 |
+| random-grown s2 (control) | .283 / .235 / .289 (-.048) | .666 / .438 / .594 | .740 / .721 |
+Two knower seeds meet every bar; a being raised among random peers is misled by a knower instead. R2b MET (dev).
+Registration, OFFICIAL: sealed lives 93611 and 98257 (never used), peer_room.py (fixed render), 512 lives each; cores knower s2, s3 and
+random s2. OFFICIAL MET if for both knower cores on both seeds: knower - none >= .10, knower - random >= .05, after-leave held (>= none),
+AND for the random-grown core knower - none < .05 on both seeds. Seeds spent after.
+
+### 2026-12-16 - OFFICIAL: R2b (learning from another body) MET on sealed lives 93611 / 98257 (now spent; r2b_official.log)
+
+| core | sealed | knower - none | knower - random | after-leave held | alive none -> knower |
+|---|---|---|---|---|---|
+| knower-grown s2 | 93611 / 98257 | +.109 / +.131 | +.120 / +.120 | yes / yes | .61 -> .69 / .58 -> .73 |
+| knower-grown s3 | 93611 / 98257 | +.135 / +.144 | +.163 / +.158 | yes / yes | .59 -> .75 / .63 -> .78 |
+| random-grown s2 (control) | 93611 / 98257 | -.056 / -.075 | -.063 / -.070 | no / no | .66 -> .50 / .69 -> .51 |
+Every registered condition holds: OFFICIAL MET. A being raised among others who know what feeds uses such another as information - it
+goes first for what feeds a third more often and lives better, and keeps the choice after the other has left; raised among others who
+do not know, it is misled by them. Developer gave: a visible peer body (world) and growth among peers. Being got: social learning,
+grown from its own lives. Carried: 12-12 roadmap R2b (the first social-learning gate) official. Grid body. No consciousness claim.
+Per the founder: the peer line stops here; next = the strange loop in the avatar body.
+
+### 2026-12-16 - avatar skin v1 (AVATAR_SKIN=1; built by a parallel worker, checks re-run by me): detailed touch
+
+13 body senses: neck yaw, neck pitch, 8 skin zones around the trunk (CCW from the front), head, living (contact with the peer's body),
+hand (act 4 reached something within 1.2 m - box, wall or peer - whatever it is). Force -> tanh(log(1 + F/50 N)/4) so a peer's lean
+(~80 N), a wall push (200 N) and a bump (1-3 kN) all register without saturating. Boxes have no kind-specific feel (touch names no
+food). Checks (re-run): peer walking into the left / right -> zone L / R .62 and living .62 at the bump, .23 leaning; walls never fire
+living; hand 1 for box / wall / peer in reach, 0 for nothing / out of reach / dark screen; entry identity 1.9e-6. Default AVATAR_SKIN=0
+reproduces the pre-edit body bit for bit (24/24 arrays). Head zone is unreachable in this world (always 0) - noted.
+
+### 2026-12-16 - registration: the strange loop in the avatar body (founder: "have we drifted from the strange loop?")
+
+The agency miss in the grid body was diagnosed as missing material: no sense of its own body, no touch, a slide-show world. The avatar
+has neck proprioception, skin (incl. being touched by another living body) and continuous physics - the material infants use to tell
+their own doing from the world's (double touch, Rochat; contingency, Watson).
+Body to grow: AVATAR_SKIN=1, AVATAR_REST_PITCH=12, the guide peer present (it comes, leads, nudges - so it is sometimes pushed),
+seed 1, 300 updates, 128 lives. Reads at the end (registered now, run after growth):
+ SL1 self-as-cause: in its own lives vs lives whose picture is another life's (from beat 100 on), does its belief in its own power over
+     what it sees (spread of the foretold picture across its 9 acts) fall more when the world stops answering? bar: yoked - own <= -.10.
+ SL2 moved or pushed: beats where its trunk moved without its own forward/turn act (pushed by the peer) vs beats where it moved by its
+     own act with the same displacement: does its foretelling miss on the picture rise more when pushed (it did not expect the motion),
+     and does a linear read of its state tell pushed from self-moved? bars: miss ratio pushed/self >= 1.2 AND state read >= .65.
+ SL3 surprise turns it, carried: after its own large picture miss (same scene-change bin), does it switch act more? bar: >= +.05.
+Smoke of the reads (tools/avatar/avatar_self.py) on the FIRST avatar core (no skin, never lived with a peer), 32 lives - exploratory:
+SL1 yoked - own -.012 (no); SL2 picture miss pushed/self-moved 1.33 and state tells pushed .652 (both at/over the lines); SL3 switch after
+own miss +.143 (the grid marker carried into the physical body). Registered reads run on the skin+guide core at 128 lives when grown.
+
+### 2026-12-16 - avatar entry, neck resting 12 deg down (no skin): NOT MET at 300 (alive .26), but the death roll is gone and it uses the new freedom
+
+| update | 100 | 150 | 200 | 250 | 300 |
+|---|---|---|---|---|---|
+| alive | .02 | .04 | .09 | .17 | **.26** |
+| turn-right share (the "death roll") | .35 | .22 | .08 | .03 | **.04** (first entry: .71) |
+| gaze acts | .12 | .17 | .14 | .04 | **.06** (bar .05 met; first entry .015) |
+| hand | .20 | .06 | .05 | .05 | .10 |
+Alive bar (.40) missed, gaze bar met. Against the first entry it no longer lives by circling; it walks (forward .29), reaches more and
+still uses its neck - and alive is still rising +.08 per 50 updates. Judged close: the same being goes on 300 more updates (--src,
+fresh optimiser), same bars read at 600.
+
+### 2026-12-16 - registration: SL1 (self-as-cause) by growth in the avatar - the same world condition that failed in the grid body
+
+Founder pasted an outside assessment ("not yet unprecedented; SL1/SL2 would be"). My correction to the founder: robot sense-of-agency /
+self-other models by prediction error exist (developmental robotics); what is rare here is the combination (no reward, no pretraining,
+one continuing being, body change without surgery, social learning learnt, sealed reads) - novelty claims only after a literature check.
+Why the grid failed: with the picture as its only channel, a world that stops answering was learnt as a trait ("my acts matter less").
+The avatar's body senses keep answering its acts while the picture does not - a cross-modal mismatch the state can hold.
+Registration: avatar_grow.py --yoke .5 (half the lives: from a beat in 100-200, what it sees is another life's picture of the same batch;
+neck and skin still answer), on the rest-12 body, seed 1, 300 updates from entry; then avatar_self.py SL1 at 128 lives (yoke from beat 100).
+MET (dev) if yoked - own <= -.10 AND the same read on the rest-12 core grown without yoke stays > -.05.
+
+### 2026-12-16 - CORRECTION and result: rest-12 avatar at 600 - NOT MET (alive .48, gaze 1%); the "death roll" was NOT gone - it turned LEFT
+
+My earlier entry ("death roll gone, turn-right .04") read only the right-turn share. The full act shares at 300 were turn-LEFT .50,
+forward .29: it had switched its circling direction, not stopped circling. Told the founder.
+| update | 300 | 400 | 500 | 600 |
+|---|---|---|---|---|
+| alive | .26 | .36 | .42 | **.48** |
+| turn left / right | .50 / .04 | .58 / .06 | .58 / .04 | .56 / .06 |
+| gaze acts (look down) | .055 (.03) | .020 (.01) | .014 (.00) | **.010** (.00) |
+Alive bar met at 600, gaze bar missed: as in the first entry it comes to live by circling one way and drops the neck. Second miss on
+avatar entry -> resting-head change closed. The SL1-by-growth arm (yoked lives) runs on the same body; the scan/death-roll needs the
+mind side (a held intention / inner beats), not more body tweaks.
+
+### 2026-12-16 - strange-loop reads in the avatar (128 lives, 381000): all three over their lines on the skin+guide core - SL1 confound check first
+
+| read | skin + guide core (300; alive .14) | first avatar core (no skin) | line |
+|---|---|---|---|
+| SL1 yoked - own (belief in own power) | **-.186** | -.097 | <= -.10 |
+| SL2 picture miss pushed / self-moved | **1.63** | 1.12 | >= 1.2 |
+| SL2 state tells pushed | **.675** | .789 | >= .65 |
+| SL3 switch after own miss | **+.185** | +.146 | >= +.05 |
+Confound found before judging SL1: the yoked arm shows another life's pictures; if that life has died, its picture is frozen - "a world
+that stopped" rather than "a world that does not answer me". Re-read with only yoked lives whose source life still lives at beat 160.
+
+### 2026-12-16 - SL1 confound CONFIRMED: with only living source lives the effect vanishes - SL1 NOT MET
+
+| core (381000, 256) | all yoked lives: yoked - own | source life alive at beat 160 (68-73% of lives): yoked - own |
+|---|---|---|
+| skin + guide | -.129 | **-.014** |
+| first avatar | -.132 | **-.064** |
+The apparent drop of its belief in its own power came from frozen pictures (a dead source life), not from a world that stopped
+answering its acts. SL1 is NOT met in the avatar either; the registered read must use living sources (fixed in avatar_self.py).
+SL2 has a similar open confound: pushed beats happen with the peer close and in view, so a larger picture miss and a state that "tells
+pushed" may only mean "the peer is near". Control owed: pushed vs self-moved, both with the peer within 1 m. SL3 is not affected.
+
+### 2026-12-16 - SL2 control (peer within 1 m in both kinds of beat; skin + guide core, 256 lives): the surprise part holds, the state part does not
+
+| | all beats | peer within 1 m in both |
+|---|---|---|
+| picture miss, pushed / self-moved (same displacement bins) | 1.63 | **1.31** (line 1.2: holds) |
+| state tells pushed from self-moved (half the lives held out) | .675 | **.614** (line .65: misses) |
+Reading: its own foretelling, which takes its act as input, is more wrong when the body is moved by another than when it moves the same
+distance itself - the efference-copy comparison is there (as in people: a self-made movement is predicted, a push is not). But its
+state does not keep a clear "that was not me" beyond the peer being near. SL2: half (surprise yes, lasting self/other state no). SL3
+(surprise turns it) holds in the physical body (+.15/+.18). SL1: not met (frozen-source confound). Dev reads, one growth seed.
+
+### 2026-12-16 - SL1 by growth in the avatar (yoked lives): NOT MET - the line rests
+
+| core (382000, 256) | yoked - own, all | living sources only |
+|---|---|---|
+| yoke-grown (300; alive .15) | +.075 | **+.031** (wrong direction) |
+| rest-12, no yoke (300) | -.061 | +.058 |
+Even with body senses that keep answering, living through worlds that stop answering did not grow a state of "my acts are not
+working now" (and cost alive: .15 vs .26). With the grid's two misses this is the fourth miss on SL1 -> rests. Common reading of SL1,
+SL2-state, the death roll and the haste: momentary signals are there (surprise, push-miss, turn-after-miss), but nothing in the core
+holds them over beats as a lasting self-state or intention. Next is that missing piece, starting with a cheap read: can its
+foretelling be run forward several beats without acting (imagination), and how far does it stay better than "nothing changes"?
+
+### 2026-12-16 - imagination read (tools/avatar/imagine_read.py; no rule, no learning): the 600-update avatar can think 7 beats ahead
+
+Its own foretelling run forward k beats WITHOUT acting (foretold senses fed back as if sensed, with the acts it really took next),
+picture miss / miss of "nothing changes", 383000, 128 lives:
+| core | k=1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | felt foretold vs came (k=1) |
+|---|---|---|---|---|---|---|---|---|---|
+| rest-12, 600 updates | .85 | .70 | .71 | .75 | .81 | .88 | .94 | 1.01 | r = .52 |
+| skin + guide, 300 updates | 1.20 | .95 | .94 | 1.02 | 1.09 | 1.17 | 1.22 | 1.26 | r = .03 |
+The longer-grown core imagines the next ~0.7 s of what it will see better than "nothing will change" for 7 beats running on its own
+imaginings - the material of "raising the arm in thought" is there. The younger skin core is not there yet (and foretells felt not at
+all, r .03). Not used for choice anywhere; whether choosing by such rollouts (founder 11-27: the world model chooses by imagination)
+calms the haste and the death roll is the next design question - to be registered before building.
+
+### 2026-12-16 - registration: choosing by imagination (tools/avatar/imagine_choose.py) - a read, no learning, no rule
+
+Each beat, for each of its 9 acts, it runs its own foretelling K beats ahead without acting (first act = the candidate, later acts = its
+own choice in the imagined state); worth = foretold felt along the way (its own FADE) + its own sum at the end; it does the best one.
+Every number comes from its own foretelling and far head. Core: rest-12, 600 updates (the one that imagines 7 beats well); same lives
+(384000, 128) with its usual one-beat choice vs imagined choice, K = 2, 4, 6.
+CALMER AND BETTER (dev) if, for some K: alive >= usual + .05 AND the dominant turn's share <= usual - .10 (the death roll loosens).
+Also reported: harms touched, stay, gaze, act switching.
+
+### 2026-12-16 - choosing by imagination, read: NOT MET - it becomes cautious and starves; old-five control rejects my first guess
+
+| 600-update avatar (384000, 128) | alive | meals | harms | dominant turn | stay | gaze |
+|---|---|---|---|---|---|---|
+| usual one-beat choice | .398 | 2.41 | 1.13 | .515 | .033 | .018 |
+| imagined, K = 2 / 4 / 6 (9 acts) | .047 / .047 / .016 | .36 / .40 / .25 | .30 / .33 / .31 | .23 / .24 / .23 | .14 / .09 / .08 | .18 / .25 / .27 |
+| imagined, K = 2 / 4, old five acts only | .070 / .063 | .41 / .49 | .36 / .34 | .18 / .20 | .25 / .19 | - |
+My guess (badly-known new acts mislead imagination) is wrong: with the old five only it starves too. What imagination does: the death
+roll loosens (.52 -> .2), harms fall by 70%, it stays still more - and it starves. Reading: its far head learnt worth only in states it
+lived; imagined states lie outside them, and there "doing little" looks safest. People's plans also start poor and are corrected by
+doing. Next (registered): it goes on growing WHILE choosing by imagination (K = 2), same learning rule, so its foretelling and far head
+meet the states its imagination leads it into. From the 600-update core, 200 updates (--imagine 2). MET (dev) if at 800: alive (imagined
+choice) >= .40 AND dominant turn <= .40.
+
+### 2026-12-16 - growth while choosing by imagination: NOT MET (alive .02-.03 through 800) - imagination line rests (two misses); why, measured
+
+Growth 600 -> 800 choosing by imagination (K=2): alive .03 / .02 / .02 / .00 / .03; hand 22-33% of beats, stay 10-22%.
+Calibration read (tools/avatar/imagine_calib.py, its usual lives, 385000, 128): for the act it actually takes, its imagined worth
+tracks what really came as well as its usual worth (r .41 vs .39; per-act means close). So imagination is not worse where it has
+lived; what breaks is the comparison of acts it does NOT take - their imagined futures lie outside anything it lived, and there its
+own judge cannot tell good from bad (it then over-picks hand and stillness). Choosing among imagined alternatives needs worth that
+knows where it has not been (its own uncertainty about an imagined state) - the same missing piece as "knowing that it does not
+know". Not built today; design to be priced first.
+Day's map of the strange loop: grown and used - surprise turns it (official, grid; carried into the physical body); present but not held
+- a push surprises it more than its own move (efference-copy-like), imagination of the next ~7 beats; missing - a lasting self-state
+(not me / my acts don't work now), held intention, worth that knows its own ignorance.
+
+### 2026-12-16 - registration: price of "worth that knows where it has not been" (a read, no learning)
+
+imagine_choose.py with IMAG_FAMILIAR=1: along each imagined path, how unfamiliar the imagined senses are = mean squared distance from its
+own running sense means in its own variance units, minus 1 (what its lived senses average), floored at 0, summed over the K beats.
+trust = 1 / (1 + unfamiliarity); a candidate's worth = trust x imagined worth + (1 - trust) x its usual one-beat worth. No tuned number:
+the units and statistics are the being's own. Core: 600-update avatar; 384000, 128 lives; K = 2, 4.
+PRICED (worth building into growth) if alive >= usual - .03 AND dominant turn <= usual - .10 (calmer without starving).
+
+### 2026-12-16 - familiarity-trusted imagination: NOT priced (alive .08 vs usual .40); last attempt on the imagination line registered
+
+IMAG_FAMILIAR=1 (384000, 128): K=2 alive .078, harms .42, dominant turn .25; K=4 alive .078. Barely better than plain imagination (.05):
+imagined senses are smooth foretold means and look familiar in input statistics, so this measure does not see where it has never been.
+Why the alternatives are misjudged, read again: its imagination growth chose by argmax in every life, so it never lived the
+alternatives it was judging (the usual growth samples half its lives as live() does). Last attempt (registered): growth while choosing
+by imagination with the core's own sampling in half the lives (softmax of imagined worth over its own msq2), from 600, 200 updates.
+Same bars (alive >= .40, dominant turn <= .40 at 800). If missed: imagination line closed for now.
+
+### 2026-12-16 - imagination with the core's own sampling: NOT MET (alive .01-.02 through 800) - imagination line CLOSED for now
+
+600 -> 800 choosing by imagination, half the lives sampling: alive .031 / .008 / .008 / .023 / .023; dominant turn .09-.13 (the death roll
+is gone under imagination), gaze .19-.27, hand .11-.42, stay up to .37. Living the alternatives did not repair their imagined worth in 200
+updates. Imagination line: read, growth, familiarity price, growth with sampling - four misses -> closed for now. What it does buy every
+time: no death roll, the neck used, harms down. What it costs every time: it cannot imagine eating. Open for a later design: the felt it
+foretells is a one-beat number (r .52 on its own act); a meal two beats away is almost never foretold, so imagined paths carry the drain
+and the harms but not the food.
+
+### 2026-12-16 - my last diagnosis checked: wrong in part - meals ARE foretold beyond one beat, fading (imagine_read.py, 386000, 256)
+
+Along its real act sequence, the felt it imagines on the beat a meal really came, k beats into the imagining: .98 / .47 / .25 / .25 / .35
+/ .08 / .34 / .35 (k = 1..8; 16-22 meals each); on beats where nothing happened: -.02 throughout. So a meal two or three beats away is
+foretold at a half to a quarter of its size - not "almost never". What differs when it chooses by imagination: the later imagined acts
+are its own imagined choices, not the acts that led to the meal; an imagined path only holds a meal if the imagination itself reaches
+out at the right beat. Corrected reading kept beside the closed line.
+
+### 2026-12-16 - what the state holds, and for how long (tools/avatar/hold_read.py, 387000, 256) - and a mistake of mine in SL2 found
+
+Linear reads from the state of what happened k beats before (half the lives held out; chance .20 / .50 / .50):
+| k (beats of .1 s) | 1 | 2 | 3 | 5 | 8 | 12 |
+|---|---|---|---|---|---|---|
+| own act family, rest-12 600 core | .66 | .46 | .41 | .35 | .32 | .29 |
+| own act family, skin + guide core | .80 | .61 | .60 | .54 | .49 | .45 |
+| pushed vs self-moved, skin core | .92 | .77 | .76 | .69 | .67 | .64 |
+| same, the peer within 1 m in both | .83 | .65 | .70 | .63 | .61 | .57 |
+| ate, skin core | 1.00 | .99 | .96 | .84 | .76 | .75 |
+The state holds its own acts, a push and a meal for over a second, well above chance - "nothing lasting over beats" was wrong as stated.
+My mistake in SL2: its state read used the state of the beat in which the push happened, computed BEFORE the push was sensed. Read one
+beat later (the peer near in both), the state tells pushed from self-moved at .83, and still .70 three beats on - above the .65 line.
+Caveat: during a push the skin and the living sense stay on for a few beats, so short-k reads may be the touch itself; k >= 5 (.63, .61,
+.57) is the cleaner "held" part. SL2 re-judged in dev: surprise part met (1.31), state part met when aligned (.83 at k=1; .63 at k=5).
+So the gaps are not memory: it holds what happened; what it lacks is using it (orienting, choosing, judging its own power).
+avatar_self.py SL2 fixed to read the state one beat after the move. Registration: second skin+guide growth (seed 2, 300 updates), then
+OFFICIAL SL2 on sealed lives 95117 and 92846 (never used), 256 lives each, peer within 1 m in both kinds of beat (SL2_NEAR=1.0), both
+growth seeds: MET if on every cell picture miss pushed/self >= 1.2 AND state tells pushed (one beat after) >= .65. Seeds spent after.
+
+### 2026-12-16 - OFFICIAL SL2 on sealed lives 95117 / 92846 (now spent): NOT MET - the state part holds everywhere, the surprise part misses on seed 2
+
+| sealed | growth seed | picture miss pushed / self (>= 1.2) | state tells pushed, one beat after (>= .65) | SL3 switch after own miss |
+|---|---|---|---|---|
+| 95117 | 1 | 1.36 | **.88** | +.17 |
+| 95117 | 2 | **1.16** (misses) | **.81** | +.22 |
+| 92846 | 1 | 1.33 | **.87** | +.19 |
+| 92846 | 2 | **1.19** (misses) | **.87** | +.20 |
+By the registration (every cell, both parts): NOT MET. What stands on sealed lives: its state tells "I was pushed" from "I moved myself"
+at .81-.88 with the peer near in both (all four cells) - a self/other state; the extra surprise at a push is there but smaller in the
+second growth (1.16-1.19). And SL3 (surprise turns it) holds in the physical body in all four cells (+.17 to +.22). Caveat kept: at one
+beat after, part of the state read may be the skin still on.
+
+### 2026-12-16 - registration: is the self/other state held after the touch is gone? (hold_read.py touch-off control)
+
+Beats k = 2, 3, 5, 8 after a push vs after its own forward move (peer within 1 m in both), keeping only beats where every skin zone and
+the living sense read < .02 (no touch now). Linear read from its STATE vs from its SENSES on the same beats. Lives 388000 (fresh), 256,
+both skin+guide seeds. HELD (dev) if for both seeds at k >= 3: state >= .65 AND state - senses >= .10.
+
+### 2026-12-16 - touch-off control: the self/other state beyond the senses is small - NOT MET (state - senses .03-.08, bar .10)
+
+| beats after (touch off, peer within 1 m) | 2 | 3 | 5 | 8 |
+|---|---|---|---|---|
+| seed 1: state / senses | .71 / .65 | .68 / .63 | .63 / .59 | .55 / .60 |
+| seed 2: state / senses | .65 / .57 | .68 / .64 | .63 / .65 | .52 / .57 |
+Once the touch is gone, most of "I was pushed" is still in what it senses now (where the peer stands, the picture) - the state adds
+.03-.08 at k = 2-3 and nothing by k = 5-8. So the strong .81-.88 of the official read was largely the touch still on. What is truly
+its own: the extra surprise at a push (1.16-1.36, all cells), and the surprise-turns-it marker. A held "that was not me" is not there.
+
+### 2026-12-16 - precedent study (reports/자기 행위자 감각 형성 선행연구.md) and registration of its first candidate
+
+Study (worker, sources linked): the push-surprise is the comparator layer (Blakemore/Wolpert/Frith 1998; Rochat & Hespos 1997 double
+touch); what is missing is the slower "judgement" layer (Synofzik 2008). Controllability beliefs exist as traits in people and rats
+(Maier & Seligman 2016) and, on top, as states inferred within a task; a recurrent state learns to infer a latent only if it changes
+WITHIN its learning horizon (Wang 2018 meta-RL; Behrens 2007 volatility) - my yoke runs switched once per life, never back: a trait
+is what that teaches. Infant criterion: behaviour change right after contingency is cut (Lewis et al. 1990; Zaadnoordijk 2018).
+Candidate 1 registered (world only): avatar_grow.py --switch .5 - in half the lives the picture switches back and forth, segments of
+20-80 beats, between answering its acts and another LIVING life's picture (never frozen); body senses always answer. From the
+600-update rest-12 core, 300 updates. Read SL1b (avatar_self.py, 389000, 128): power change 5-20 beats after the world stops vs after it
+answers again (relative to the 10 beats before), and a read of "answering now" from its state vs from its senses.
+MET (dev) if power falls after stops by >= .10 more than after re-answers AND state - senses >= .05 on "answering now".
+
+### 2026-12-16 - candidate 1 (control switching inside a life): MET by the letter (dev) - with a caveat on the baseline
+
+SL1b (389000, 128): change of its belief in its own power over what it sees, 5-20 beats after a switch, relative to the 10 beats before:
+| core | after the world stops answering | after it answers again | difference | "answering now": state / senses |
+|---|---|---|---|---|
+| 600 updates, never lived switching | +.164 | +.553 | .39 | .556 / .531 (+.025) |
+| **900, 300 updates with switching** | +.175 | **+1.005** | **.83** | **.573 / .516 (+.057)** |
+Bars: difference >= .10 (met) and state - senses >= .05 (met). Caveat: the baseline core already showed a .39 difference, so the
+switch-sensitivity is not created by this growth - it doubled (.39 -> .83), driven by a much stronger rebound of its belief when the world
+answers again; and the state's "answering now" read rose from +.025 to +.057 over its senses. Belief rises in both windows (positive
+changes) - time-in-life drift is in both; the difference is the read. Alive .31 at 900 (from .48).
+Next (registered): a second growth seed from the same 600 core, and an OFFICIAL read on sealed lives 91764 / 96930 of both switching
+cores and the never-switched 600 core: MET if for both switching cores on both seeds the difference exceeds the 600 core's by >= .20 AND
+state - senses >= .05, while the 600 core's state - senses stays < .05.
+
+### 2026-12-16 - OFFICIAL SL1b on sealed lives 91764 / 96930 (now spent): NOT MET - the dev state read does not replicate
+
+| sealed | core | rebound difference (answers - stops) | over the never-switched core | state / senses "answering now" (gap) |
+|---|---|---|---|---|
+| 91764 | switching s1 | .763 | +.20 | .530 / .514 (+.016) |
+| 91764 | switching s2 | .630 | +.07 | .534 / .511 (+.022) |
+| 91764 | never switched | .562 | - | .551 / .535 (+.016) |
+| 96930 | switching s1 | .510 | +.11 | .514 / .510 (+.003) |
+| 96930 | switching s2 | .612 | +.21 | .517 / .502 (+.015) |
+| 96930 | never switched | .401 | - | .540 / .531 (+.010) |
+The rebound of its belief when the world answers again is larger after switching growth in all four cells (+.07 to +.21) but reaches
+the .20 bar in two of four; the state's "answering now" beyond its senses is .003-.022 everywhere (bar .05) - the dev +.057 was not
+real. NOT MET. Candidate 1 (switching inside a life) leaves a modest, consistent strengthening of the rebound and no state-level
+"answering now". Candidates 2-3 of the study (feeding its own channel-wise misses back as a sense; an act-free twin foretelling head)
+remain; candidate 3 needs the founder's ruling (a comparator circuit is not shown to be inborn in infants).
+
+### 2026-12-16 - registration: candidate 2 - its own foretelling miss comes back as a sense (AVATAR_MISS=1)
+
+Three more body senses: log(1 + its own miss) on the picture, on felt/store, on its body senses, of the beat just lived, felt on the next
+beat (computed in its own loop from its own foretelling and running variances; zero at birth; connections from them start at zero).
+No rule: the comparator output it already makes becomes something it can sense (an interoceptive "I was wrong" signal).
+Grow from entry, same as the skin + guide core s1 (AVATAR_SKIN=1, rest 12, guide peer, seed 1, 300 updates) with AVATAR_MISS=1.
+Reads (vs the s1 core without it, same lives 390000): touch-off held "pushed" (hold_read.py, k = 3, 5: state - senses), SL1b
+("answering now": state - senses), SL2 surprise ratio. HELPS (dev) if touch-off state - senses >= .10 at k = 3 or 5, OR SL1b state -
+senses >= .05, with the no-miss core below those lines on the same lives. Smoke: 507 senses; miss senses .38/.85/.85 on the picture.
+
+### 2026-12-16 - candidate 2 (own miss as a sense): NOT MET - the miss sense carries "pushed" itself; the state adds nothing beyond it
+
+| 390000 | touch-off "pushed", state / senses, k = 2 / 3 / 5 / 8 | SL1b "answering now" state / senses | SL2 surprise ratio, state read |
+|---|---|---|---|
+| with miss senses | .81/.81, .71/.71, .65/.66, .63/.64 | .555 / .503 (+.053) | 1.51, .85 |
+| without (s1) | .74/.57, .66/.61, .64/.59, .61/.55 | .522 / .466 (+.056) | 1.17, .86 |
+With its own miss as a sense, "I was pushed" sits in what it senses now (.81 at k=2), and its state holds nothing beyond that - the
+information moved into the senses, not into a judgement. SL1b's +.053 equals the core without miss senses (+.056 on these lives), so
+the control is not below the line: NOT MET. Alive .26 at 300 (s1 without: .14). Of the study's three candidates, 1 and 2 are spent;
+3 (an act-free twin foretelling head whose miss difference is sensed) needs the founder's ruling: the study found no infant evidence
+that such a comparator is inborn.
+
+### 2026-12-16 - read: its own foretelling already computes "how much my act matters now" (agency_read.py, no new part)
+
+Next-picture miss with no act named (all-zero act input, same network) minus miss with the act it took, 391000, 128 lives:
+| core | own lives: before 100 / after | yoked from 100 (living source): before / after |
+|---|---|---|
+| rest-12, 600 | .0187 / .0196 | .0187 / **.0004** |
+| skin + guide, 300 | .0117 / .0063 | .0117 / **-.0027** |
+| first avatar, 300 | .0295 / .0257 | .0295 / **.0088** |
+Where the world answers its acts, knowing its own act makes its foretelling better; the moment the world stops answering, that gain
+vanishes (to 0-30% of its level) - in every core. The comparator for controllability (Ligneul 2022's actor vs observer models) is
+already inside its own foretelling, computed beat by beat; nothing in it is held in the state or used. This changes candidate 3:
+no second head is needed - only asking its own network with no act named. Still a founder's call whether that query may enter its
+loop (as a sense) - it is a computation of its own model, not a new organ. Recorded; awaiting the ruling.
+
+### 2026-12-16 - "answering now" in the state: an apparent .93-.95 was time-in-life (control run) - not held
+
+Split beats 40-99 (world answers) vs 110-170 (yoked) in yoked lives: state .95 / .93, senses .63 / .57 - but the same split in its OWN
+lives (the world answers throughout) gives state .93 / .93, senses .65 / .59. The state reads how far into its life it is, not whether
+the world answers. So the controllability its foretelling computes each beat (previous entry) is not held in its state. Candidate 3
+(asking its own model with no act named, as a sense) is the remaining step and awaits the founder's ruling.
+
+### 2026-12-16 - candidate 3 built as a DEV arm, pending the founder's ruling (AVATAR_AGENCY=1; removed at once if he says no)
+
+Decided under the goal rule ("where a little more may break it, go on yourself"), kept reversible: one more body sense = tanh(20 x
+(miss of its own model asked with no act named - miss with its act)) on the picture of the beat just lived, felt next beat. Its own
+model, asked twice; no second head, nothing chosen for it; connections from it start at zero. Infant link (not proof): newborns tell
+self-produced from external touch (Rochat & Hespos 1997) - a self/other comparator at birth. Smoke: 505 senses; the sense averages .09
+/ .16 in early / later beats.
+Registration: grow from entry like skin + guide s1 (skin, rest 12, guide, seed 1, 300 updates) with AVATAR_AGENCY=1. Judged by BEHAVIOUR
+(lesson of candidate 2 - a sense carries the information itself): extinction burst = act switching in the 20 beats after the world stops
+answering minus the 20 before, yoked minus own lives (agency_read.py, 393000, 128). MET (dev) if the agency core's burst >= .05 AND
+exceeds the skin + guide s1 core's burst by >= .05.
+
+Founder's ruling 2026-12-16: candidate 3 (the agency sense) is allowed - it is no longer a pending dev arm.
+
+### 2026-12-16 - diagnostic from the imagination study: it barely knows its acts apart (tools/avatar/act_know_read.py, 600-update avatar)
+
+Twin worlds (same state, each of the first five acts forced once, then life goes on; 56 states): within-state rank correlation of its
+worth for the five acts with what each really brought over 20 beats = +.21 (66% of states positive) - weak. Its foretold next picture
+differs across its nine acts by .012 (variance units) while its own picture miss is .141: the act input moves its foretelling by less
+than a tenth of its error. Foretold felt spread across acts .035. Its top act fills 52% of a life. On beats a meal came it foretold
++.90 of a real +2.63 (34%); on beats a harm came it foretold +.33 of a real -1.42 - harms are not foretold at all (the study's "harm
+pessimism" guess is contradicted). Reading: its one-way life gives it almost no lived contrast between acts in the same situation, so
+its model hardly uses the act; imagination then compares alternatives it cannot tell apart. The root of the choice-side gaps is
+coverage of its own acts, before any organ. Four research notes are in research_notes/자기 고리 완성의 길/; report being written.
+
+### 2026-12-16 - candidate 3 (agency sense): NOT MET - no extinction burst (-.013 vs -.004 without); alive .09 at 300
+
+Sensing how much its own act helped its foretelling did not change what it does when the world stops answering (burst -.013; bar
++.05), and it lived worse at 300 (.09 vs .14-.26 for the other skin cores). The "answering now" state read is time-in-life again
+(.977 vs .970 in own lives). With the act-knowledge diagnostic this fits: a being whose model barely tells its acts apart has
+little to do with a signal about its acts. All three candidates of the agency study are spent; the self-as-cause line rests until
+the being's coverage of its own acts and a slow place to hold things exist (see the report reports/자기 고리 완성의 길.md when written).
+
+### 2026-12-16 - report "자기 고리 완성의 길" (know its acts -> hold -> use; imagination as the habit's teacher) and stage 1 registered
+
+Report (four research notes; odds are the writer's judgement, stated as such): the self-as-cause miss, the failed imagined choice and
+the circling are three symptoms of one root - it does not know what its acts bring apart. Metacat lends shapes only (a sparse slow
+self-record, a held bias with a lifetime, re-entry), not detectors; the being is at Copycat's stage. Odds: stage 1 narrow goal
+("its foretelling comes to tell its acts apart") ~80% if the ceiling has room; holding ~70%; own use ~40%; whole second layer 10-15%.
+Ceiling read (act_ceiling.py, twin worlds, 9 acts forced): real picture spread across acts .061 at 1 beat (.23 at 5, .29 at 20) against
+its foretold .011 - five times room. Real 20-beat felt sum differs across acts with std .35.
+Stage 1 registration (body condition, infant ground: spontaneous general movements, Prechtl): motor babbling while growing - on 20% of
+beats its body makes a spontaneous act (uniform over 9) instead of the chosen one; senses and learning see what it did. From the
+600-update rest-12 core, 300 updates (--babble .2), seed 1. Reads WITHOUT babbling (act_know_read 394000, act_ceiling 395000):
+MET (dev) if within-state rank correlation >= .40 (from .21) AND positive states >= 80% (from 66%) AND foretold picture spread across
+acts >= .034 (3x) AND alive >= .40. Control: the same core grown 300 more without babbling (exists: rest-12 cont 600->... no - run
+--babble 0 from the same 600 core, same seed) must stay below the rank-correlation bar.
+
+### 2026-12-16 - roadmap re-set written: atanor_os/ROADMAP_1216.md (Roadmap 2.0 as the frame, 12-12 rules and bars, 12-16 know-hold-use for the hard stretch; two lines: proven and hard)
+
+### 2026-12-16 - stage 1 (motor babbling): NOT MET - and my 80% was wrong; the reason measured (one beat is the wrong grain in a body with inertia)
+
+| 900-update core (read without babbling) | rank corr (positive share) | foretold picture spread across acts | alive |
+|---|---|---|---|
+| babble .2 | .096 (49%) | .0084 | .33 |
+| control (no babble) | .104 (57%) | .0093 | .40 |
+| 600 start | .214 (66%) | .0114 | .48 |
+No bar met; babbling changed nothing, and the control's fall (.21 -> .10) shows the rank read is noisy at ~50 states.
+Oracle check I owed BEFORE the bar (act_learnable.py; lives of uniformly random acts, held-out): next-picture miss, variance units -
+copy .039 / .036; a per-act linear map .033 / .031; one linear map without the act .035 / .033; the being's own foretelling .101 (600
+core) / .080 (babble core). Two findings: (1) off its habit the being foretells WORSE than "nothing changes" (2.6x / 2.2x) - babbling
+helped a little; (2) even the best simple act-aware predictor beats copy by only ~15% at one beat: in a body with inertia one 0.1 s act
+hardly shows in the next picture; acts show over 5-20 beats (real spread .23 / .29). The one-beat loss carries almost no act signal here.
+Next (H2a, registered): it also foretells its senses 5 beats ahead from [state, act now] (AVATAR_AHEAD=5; a second head, same two-stream
+miss, not used for choice), grown with babbling .2, 300 updates from the 600 core. Oracle first: act_learnable prints copy / linear at 5
+beats. MET (dev) if on random-act lives its 5-beat miss < copy's AND its 5-beat foretelling spread across acts >= .05; alive >= .35.
+
+### 2026-12-16 - oracle before running: 5-beat-ahead from one random act is NOT learnable; held spontaneous acts are - registration amended (nothing run yet)
+
+act_learnable at 5 beats, white-noise acts: per-act linear .155 vs act-blind .151 vs copy .199 - the acts after it wash the first one out;
+the registered H2a would have had no signal. With spontaneous acts HELD 5 beats (movements last; infants' general movements are bouts,
+not 0.1 s twitches): next-beat miss per-act linear **.066** vs act-blind .101 vs copy .119 (the being .190); at 5 beats .326 vs .368.
+Amended stage 1 (replaces H2a for now; one change): babbling in bouts - every 5 beats, with chance .2, a spontaneous act begins and is
+held 5 beats (--babble .2 --hold 5); one-beat loss as it is. From the 600 core, 300 updates. Read on held-random lives (HOLD=5,
+act_learnable 396000): MET (dev) if its next-beat miss < copy's (.119; now .190) AND its foretold picture spread across acts >= .034
+(now .011); alive (its own choices) >= .35. Control: the white-noise babble core (exists) read the same way.

@@ -1,5 +1,10 @@
 # 지금 (2026-12-15) - 한 장
 
+> **12-16 덧붙임.** 하루 동안의 진전과 막힌 곳, 바깥 설계자에게 보내는 검토 요청은
+> `docs/history/atanor_os/STATE_FOR_REVIEW_1216.md`에, 재정비한 로드맵은 `docs/history/atanor_os/ROADMAP_1216.md`에 있다.
+> 봉인 씨앗으로 공식 통과한 것 넷(놀라면 돈다와 그 쓰임, 먹이가 바뀐 뒤 다시 찾기, 살아 보지 않은 세계로 옮김, 남에게서 배우기)과
+> 물리 몸(MuJoCo 아바타, `tools/avatar/`)이 새로 생겼고, 자기 신호를 붙잡고 쓰는 층은 열 번 넘게 미달이다. 아래 표는 12-15 그대로다.
+
 이 저장소에서 **지금 살아 있는 것**만 적는다. 물린 읽기와 지난 판단은 장부에 있다(`docs/history/atanor_os/OUTER_LOOP_THEORY.md`; 이 장에는 싣지 않는다). 나머지는 기록이다(`archive/`, `atanor_os/emerge/`, `docs/history/`의 옛 문서).
 
 ## 1. 본선의 물음 하나

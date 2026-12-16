@@ -1,0 +1,8 @@
+self_miss_plain_1.pt 92711,92712 diff 0.509 alike 0.505 gap 0.004 n 348
+self_miss_plain_1.pt 97733,97734 diff 0.491 alike 0.479 gap 0.012 n 226
+self_miss_plain_turn1.0_1.pt 92711,92712 diff 0.772 alike 0.466 gap 0.306 n 345
+self_miss_plain_turn1.0_1.pt 97733,97734 diff 0.723 alike 0.512 gap 0.211 n 246
+self_miss_plain_2.pt 92711,92712 diff 0.435 alike 0.493 gap -0.058 n 478
+self_miss_plain_2.pt 97733,97734 diff 0.429 alike 0.511 gap -0.081 n 366
+self_miss_plain_turn1.0_2.pt 92711,92712 diff 0.586 alike 0.497 gap 0.088 n 726
+self_miss_plain_turn1.0_2.pt 97733,97734 diff 0.596 alike 0.485 gap 0.110 n 592

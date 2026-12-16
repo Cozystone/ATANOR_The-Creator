@@ -3743,3 +3743,175 @@
 - 2026-12-14 `9ffd5bc4` Octopus: a third body, the PC webcam (eye only, no neck)
 - 2026-12-14 `e47dd432` Astra's follow-ups: stage arms compatible with Untold-only mixed near starts, --astra-blind-start (off by default), fork reads (alt/new/self) and rung 8 runner; CPU start and fork checks pass
 - 2026-12-15 `3fe918b1` Status page brought to 12-15: lab breakthroughs on rungs 6, 7, 9 (rung 10 partial), room port under test; export the room-port tools
+- 2026-12-15 `0a79116e` Room port first batch: mix_delay not met on both seeds, no better than its paired control; stopped, waiting for the outside reviewer
+- 2026-12-15 `fb0c88b8` Handoff back to the outside researcher: D410-D412 since its handover
+- 2026-12-15 `d76909fa` Handoff to the outside researcher rewritten with the founder's decision: thought before language, four pre-language experiments in one being
+- 2026-12-15 `62410e41` Handoff: D412 result added (price passed, on-policy woven growth aborted), fresh samples, held-out script check
+- 2026-12-15 `ae6b9c64` Register door/mechanism concept world script check (Roadmap 2.0 world 1, CPU only)
+- 2026-12-15 `871fdab3` Door concept world script check: usable, delay breaks naive credit, but no carryable concept as built
+- 2026-12-15 `aa7327f1` Register door concept world v2 (within-life repeats) script check
+- 2026-12-15 `dec4b763` Door concept world v2 script check MET: within-life concept readable, looks controlled, delay wall reproduced
+- 2026-12-15 `09df25e8` Register door concept lab (small learner) at D5, two seeds
+- 2026-12-15 `71f79c32` Door concept lab D5 NOT MET (no concept in behaviour or state); register decoy-reset world change
+- 2026-12-15 `18516af0` Door lab: decoy-reset NOT MET (stop rule), price of memory measured, register own-next-input head
+- 2026-12-15 `ae6019c0` Door lab own-next-input head NOT MET; register D0 diagnostic
+- 2026-12-15 `0c52eb10` Door lab D0 diagnostic: binding fails even without delay; line closed, handed to Astra
+- 2026-12-15 `16120fc0` Handoff: concept world 1 prepared, small-lab results for Astra
+- 2026-12-15 `9cd5912f` Register door binding diagnostic (capacity vs choice)
+- 2026-12-15 `e0167b32` Binding test at chance; register capacity-only variant
+- 2026-12-15 `36a20b7a` Capacity check: GRU binds when the answer is not drowned; register precision-weighted foretelling
+- 2026-12-15 `35c31df2` Precision-weighted foretelling binds (seed 1); register repeat and lab growth with it
+- 2026-12-15 `f0cf62dc` Precision-weighted foretelling binds look to function on two seeds (diagnostic)
+- 2026-12-15 `de063b96` Amend before 7,500: let precision lab runs finish for a binding read
+- 2026-12-15 `600ac636` Door lab precision-weighted: seed 2 breaks through (.89, re-read holds), seed 1 not; register 20k runs on seeds 1,3,4
+- 2026-12-15 `7ddd75de` Vision summary for Astra (North Star, ADAM family, raising rules, where we stand)
+- 2026-12-15 `28a15d0d` Door lab precision-weighted at 20k: concept on seeds 1,3,4 (re-read holds); register scarcity read
+- 2026-12-15 `2df44eea` Scarcity read: door concept pays at drain .04 (alive .93-.97 vs lookalike .15, wiped .01-.13)
+- 2026-12-15 `a12e9f27` Correct room-port note; register unweighted 20k and fast-cooling controls for the door lab
+- 2026-12-15 `b05ea23f` Main line in Astra's push world: frozen read (no use), register growth of core 28422 with home kept
+- 2026-12-15 `499f75cb` Lab controls: weighting claim withdrawn (unweighted seed 4 flips at 15k), seed 1 miss was time; main-line binding baseline; register batch-size check
+- 2026-12-15 `11a07f87` Founder: short runs; register early-stop rule for main-line push growth
+- 2026-12-15 `9e99723e` Main-line core in push world: use .42/.56 at 250 updates, gone when state wiped after first contact; home kept in seed 1 only
+- 2026-12-15 `98d0aef2` Swap control: push-world use is mostly the visible consequence, small held part; register push world with the cue taken away
+- 2026-12-15 `7ee124e5` Rounds push world (cue removed) with lookalike control; floors read; bar amended to diff-minus-lookalike before growth
+- 2026-12-15 `a638a0ef` Push growth at 750: use .54/.45 and home kept in both seeds (seed 2's home loss recovered)
+- 2026-12-15 `b87c1472` Fix rounds labelling bug (reset-beat contact); floors back to .50; small held part in seed 1 at 750
+- 2026-12-15 `5570904e` Spoil rule priced: no effect (a wrong push already costs the round); kept off
+- 2026-12-15 `4991a0c6` Forgetting research report; register dense dip read (D3)
+- 2026-12-15 `29debfdc` Rounds 500 not met; probe: held but not used, and unused because nothing pays; register growth with a stinging decoy
+- 2026-12-16 `be70eade` D3: home survival falls to .07 when the push skill takes off (update 200), recovers only to ~.35-.40
+- 2026-12-16 `47d0b1d9` My error: push growths ran without the core's own learning switches (streams, far passes); fix and register redo
+- 2026-12-16 `e59b1da1` Own-rule sting growth: seed 1 holds and uses (gap .18, foretold felt -.32/-.62), home .66; seed 2 holds not uses; register seeds 3,4 and seed 2 +250
+- 2026-12-16 `902d6ca6` MET (dev, replicated): main-line core holds and uses a pushed-kind concept in 4/4 seeds, home kept; re-read holds
+- 2026-12-16 `929ed688` Register second-lineage (28423) push concept growth
+- 2026-12-16 `2ffacbd4` Second lineage 28423: holds and uses in both seeds; MET (seed 1), seed 2 home .535 vs .544 by the letter
+- 2026-12-16 `46c25c85` Home rungs on push-grown cores: rung 6 kept, rung 7 switching weakened (+.21 -> +.08): specific forgetting; diary is next
+- 2026-12-16 `a0063fa7` Home in push growth lacked feeder changes (untoldturn); register growth with home as grown
+- 2026-12-16 `b3558e66` Home-as-grown growth: rung 7 partly back (+.11/.14), concept lost in seed 1 - seesaw; diary next
+- 2026-12-16 `c341111a` Bounded diary (reservoir of lived lives relearnt by the being's own loss); register test against the seesaw
+- 2026-12-16 `2d03cfa4` Diary at 500: rung 7 kept (+.20), concept slower (.11); grow on +500
+- 2026-12-16 `605151ff` Diary at 1,000: seed 3 keeps rung 7/6a at original level, concept .12 rising; last +500
+- 2026-12-16 `0ae0e142` Diary at 1,500: seed 1 concept+rung7 (home end .46), seed 3 all old kept, concept .145; not met; fast/slow next
+- 2026-12-16 `d0b0cbd9` Register diary + moving anchor (slow weights) against the seesaw
+- 2026-12-16 `ffc5f1dc` Anchor pulls weights only
+- 2026-12-16 `25f9b3e9` Diary+anchor at 1,000: old kept in both seeds, concept .142/.149 (bar .15); last +500
+- 2026-12-16 `90db185b` Diary+anchor 1,500: seed 1 gains the concept with every old reading at original level; seed 3 concept .13; not met; paused
+- 2026-12-16 `1940b389` Register anchor+diary on 28422 seeds 4,5 and 28423 seed 1
+- 2026-12-16 `a488ef6c` Anchor+diary on 28422 s4,s5 and 28423 s1: NOT MET 0/3; old kept, concept stays bound to its world
+- 2026-12-16 `22899c41` Register strange-loop first look: own next act and own next miss from the state
+- 2026-12-16 `f5375203` Strange-loop first look: own next miss not in the state beyond senses (+.03-.05 trace); own act carried in 28422 only
+- 2026-12-16 `34fa742b` Register strange loop step 1: own-miss head on the state, 300 updates vs plain
+- 2026-12-16 `8ee9878b` Strange loop step 1: own miss in the state +.17 but home -.09, NOT MET; register one-optimizer retry
+- 2026-12-16 `f31d71bd` One-optimizer retry worse (home .22): strange loop step 1 rests; next = separate self part closing the loop through the senses
+- 2026-12-16 `9e31f424` Register strange loop step 2: separate 8-unit self part feeding the core through its senses
+- 2026-12-16 `4f6e5777` Strange loop step 2: NOT MET; grown cores already hold their coming miss (~.71) with or without a self part; next = is it used
+- 2026-12-16 `333a0a03` Exploratory: 28422 lineage switches act after its own miss beyond scene change (+.07-.11); 28423 not
+- 2026-12-16 `61251d4c` Register confirmation of surprise-turns-it on fresh lives
+- 2026-12-16 `111665d0` Surprise-turns-it confirmed on fresh lives; grew in 28423 through push-world life (-.03 -> +.13)
+- 2026-12-16 `6e72e35b` Register official sealed read of surprise-turns-it (seeds 94617, 95832, 97204)
+- 2026-12-16 `5f7f7710` OFFICIAL MET: surprise-turns-it on sealed lives; absent in 28423 at birth, grown through its push-world life
+- 2026-12-16 `1127178b` Register causal usefulness read of surprise-turns-it
+- 2026-12-16 `7919fd4d` Surprise-turns-it usefulness NOT MET for meals/alive; it carries the key-first choice (-.08 to -.16 when blocked)
+- 2026-12-16 `a62f610c` Register usefulness of surprise-turns-it in home with feeder change every life
+- 2026-12-16 `4866361f` Home usefulness MET by letter but no-marker control pays the same: not specific to the marker
+- 2026-12-16 `8fd4700a` Register marker-specific usefulness read (calm beats only, control core registered)
+- 2026-12-16 `0b4e79ed` Calm-block read met by letter but forced shares unmatched; register matched re-read
+- 2026-12-16 `dd6c666a` Matched re-read: surprise-turns-it is useful for living (excess .17-.20 vs control .10), MET dev
+- 2026-12-16 `186439ec` Register official sealed read of the marker's use for living
+- 2026-12-16 `79572a6a` OFFICIAL MET: surprise-turns-it keeps the being alive when its world changes (excess .19-.20 vs control .10, sealed)
+- 2026-12-16 `fdf2b458` Register: does surprise speed re-finding food after the change
+- 2026-12-16 `a3a3f742` Re-finding after change: surprise helps (thin, .035 over control); re-finding itself rare (~20%)
+- 2026-12-16 `73c72f33` Re-finding floor (34% vs random 2%); register growth with feeder change in every life
+- 2026-12-16 `aec33eb9` self_miss_grow: tag non-default turn share in the file name
+- 2026-12-16 `79913fb1` Every-life feeder change growth: re-finding .34 -> .69 (seed 1)
+- 2026-12-16 `51bab863` Re-finding doubles (2/2 seeds, dev MET); marker kept; register official sealed read
+- 2026-12-16 `e4808d88` OFFICIAL MET: re-finding after the change doubles (.29-.34 -> .67-.70) on sealed lives
+- 2026-12-16 `99eda8f4` Every-life-change cores: rung 7 stronger (+0.32/+0.50), rung 6 shifts from persistence to search
+- 2026-12-16 `7660b30b` Register carry of re-finding to the push world
+- 2026-12-16 `f0f402fc` Re-finding learnt at home carries to the never-lived push world (dev MET); register official
+- 2026-12-16 `b0fa6dbf` OFFICIAL MET: home-learnt re-finding carries to the never-lived push world (sealed)
+- 2026-12-16 `0d181ab3` Register every-life-change growth on 28423
+- 2026-12-16 `cd8671d4` 28423: every-life change growth MET dev (re-finding .39 -> .65, push carry -.07 -> +.07)
+- 2026-12-16 `a60ac876` 28423 s2 MET dev; register official 28423 sealed read
+- 2026-12-16 `422ce9a5` Official 28423: re-finding MET all cells; push carry misses for s1 on one sealed pair -> NOT MET
+- 2026-12-16 `d986b058` Register 600-update 28423 growth for carry steadiness
+- 2026-12-16 `c5bd1264` gitignore note: key path without user name
+- 2026-12-16 `539d211d` 28423 s3 600 updates: re-finding met, carry +.06/+.04/+.10 misses one read; carry line for 28423 rests
+- 2026-12-16 `3995dfb5` Register self-as-cause read: belief in own power over the picture, own vs yoked lives
+- 2026-12-16 `bf6fb911` Self-as-cause NOT MET (no agency model); register growth with yoked lives
+- 2026-12-16 `bbd75074` Yoke growth NOT MET; add mid-life-onset agency read
+- 2026-12-16 `d5b84f86` Agency growth: mid-life read right direction but -.024 (bar -.10); learnt as trait not state; line rests
+- 2026-12-16 `0495d2fe` Price check: short-life vs long-life ranking of the same genomes (registered)
+- 2026-12-16 `e0daa086` Pave: population engine feasibility (vmap ok, gru_cell needs a batched rewrite)
+- 2026-12-16 `7b15b8ee` Price check: short lives do not rank genomes like long lives (rho -.03); repeatability check next
+- 2026-12-16 `06de96b6` R2b world: a peer body in the room (knower / random), baseline read registered
+- 2026-12-16 `ebca4b26` Peer baseline: no learning from a stranger; register growth with knower / random peers (R2b)
+- 2026-12-16 `49b2418e` peer baseline log
+- 2026-12-16 `70b31977` Live viewer (8792): room core with a peer body - its eye, a top-down map, the life's state; pointer peer_view.json
+- 2026-12-16 `c02b95df` Knower-peer growth NOT MET (no learning from others); occlusion suspected
+- 2026-12-16 `922269da` Founder's viewer observations measured: dithering is aiming oscillation; death roll = uncommitted spinning, not search
+- 2026-12-16 `656c72a7` Register repeatability with sigma .5
+- 2026-12-16 `77ce015d` Peer hardly visible (28-31% in view, wall-grey): register R2b retry with a salient dark, wider peer
+- 2026-12-16 `ef3c48fb` Viewer 8792 shows the salient (dark) peer
+- 2026-12-16 `7980a00e` Register reads of attention to the peer, urgency and shying (founder's viewer questions)
+- 2026-12-16 `4e591e98` Register founder's order: dark-peer result, then acting-costs world with peers, then gaze-split body if needed
+- 2026-12-16 `383b0abf` self_miss_grow: tag acting cost in the file name
+- 2026-12-16 `62e11ba8` Register finer-time world (2x) as the next step, from the founder's slide-show observation
+- 2026-12-16 `7ee21ac4` Finer-time world (FINE=2): beat 0.1 s, turn 15 deg, half step, half drain, 384 beats; applied once
+- 2026-12-16 `d412d52b` Acting costs NOT MET (starves it); register step 3: turning inertia arm and 2x time arm
+- 2026-12-16 `e993209f` scan_roll_read: read in the grown world (FINE / INERTIA)
+- 2026-12-16 `7c9ddbfd` R2b dark peer: not met (+.06) but knower-grown uses the knower (+alive) and random-grown is misled; continue with 600 updates
+- 2026-12-16 `04226ebc` peer_attend: drop an unused empty record (the reader's crash)
+- 2026-12-16 `26d279f6` Fix peer render (one depth per thin body); find low things vanish at reach (no downward gaze) - bundle with gaze body
+- 2026-12-16 `72a6d47a` Avatar v0 (MuJoCo body, zero-start entry, guide companion) started in parallel; price check recorded
+- 2026-12-16 `6e550303` Step 3: turning inertia nearly meets R2b (+.089 vs bar .10); 2x time +.038; continue on inertia
+- 2026-12-16 `06e70a14` Founder's viewer questions read: no orienting to the peer, no urgency effect, shying confirmed (-.11 with a peer, -.065 near it)
+- 2026-12-16 `d0a7805c` Avatar v0 (MuJoCo body, zero-start entry, physical peer); entry growth registered
+- 2026-12-16 `bc6d746c` R2b MET (dev): knower-grown core at 600 updates uses another body (+.133 first food, +.148 alive, held); native avatar viewer
+- 2026-12-16 `208a7f89` Avatar viewer: eye image no longer flipped upside down
+- 2026-12-16 `505b00f3` Inertia arm not met on fresh lives; avatar entry alive .00 -> .41 by update 100 but circles right, gaze unused; viewer text English
+- 2026-12-16 `be3c289b` Avatar entry NOT MET (alive .41 but gaze 1.5%, circles right); register neck resting 12 deg down
+- 2026-12-16 `f0ee2606` Avatar eye: draw box lids (top missing before); restart rest-12 growth
+- 2026-12-16 `2bcf5ae2` R2b confirmed in dev (2 knower seeds, random control); register official sealed read
+- 2026-12-16 `20b0aaa6` OFFICIAL MET: R2b learning from another body on sealed lives (knower +.11..+.14, random control misled)
+- 2026-12-16 `d0686578` Avatar skin v1: 8 trunk zones + head + living + hand touch, behind AVATAR_SKIN=1; default body unchanged
+- 2026-12-16 `be4d4380` Register strange-loop reads in the avatar body (self-as-cause, moved-or-pushed, surprise carried)
+- 2026-12-16 `1ad5d2f5` Strange-loop reads for the avatar; smoke on first avatar core: surprise marker carried (+.14), pushed vs self-moved visible, no agency model yet
+- 2026-12-16 `bc6183ae` Avatar rest-12 at 300: alive .26 (rising), death roll gone, gaze 6%; continue 300 more
+- 2026-12-16 `5f32933c` Register SL1 by growth in the avatar (yoked lives; body senses still answer)
+- 2026-12-16 `fbc47d1c` Correction: rest-12 avatar circles LEFT (.56), not 'death roll gone'; at 600 alive .48, gaze 1% - NOT MET
+- 2026-12-16 `18dc84a9` Avatar strange-loop reads over their lines on skin+guide core; SL1 frozen-source confound check added
+- 2026-12-16 `4b287ee4` SL1 confound confirmed (frozen source pictures): with living sources -.014 - NOT MET; SL2 peer-near control owed
+- 2026-12-16 `971cc459` SL2 control: pushed-vs-self surprise holds with peer near (1.31), state read does not (.614)
+- 2026-12-16 `a3bb74ab` SL1 by growth in the avatar NOT MET (+.031); SL1 rests; next: imagination read
+- 2026-12-16 `a34d06a9` Imagination read: 600-update avatar's foretelling run without acting beats 'nothing changes' for 7 beats
+- 2026-12-16 `7c72acc7` Register choosing by imagination (read on the 600-update avatar)
+- 2026-12-16 `5a5cc161` Imagined choice NOT MET (cautious, starves; old-five control); register growth while choosing by imagination
+- 2026-12-16 `c21bcf5a` Imagination growth NOT MET; calibration shows imagined worth fine on chosen acts, broken on untaken alternatives; strange-loop map
+- 2026-12-16 `209ce9a3` Register price read: imagined worth trusted by its own familiarity
+- 2026-12-16 `38817317` Familiarity-trusted imagination not priced; last imagination attempt: growth with the core's own sampling
+- 2026-12-16 `9285705f` Imagination with sampling NOT MET; imagination line closed for now (four misses); it cannot foretell a meal two beats away
+- 2026-12-16 `25642d3c` Check of my diagnosis: meals are foretold 2-8 beats ahead at a half to a quarter of their size - the diagnosis was wrong in part
+- 2026-12-16 `b061dfe2` Hold read: state keeps own acts, pushes, meals over a second; SL2 state read was misaligned by me - aligned it passes (.83, .63 at 5 beats)
+- 2026-12-16 `b7751a8b` SL2 read aligned (state one beat after the move); register seed 2 and official sealed SL2
+- 2026-12-16 `8f220499` Official SL2 NOT MET (surprise ratio 1.16/1.19 on seed 2); state self/other read .81-.88 in all cells; SL3 holds in body
+- 2026-12-16 `34992522` Register touch-off control for the held self/other state
+- 2026-12-16 `e5898ee3` Touch-off control: held self/other state beyond senses only .03-.08 - not met; official .81-.88 was mostly touch
+- 2026-12-16 `5fba4e18` Precedent study on sense of agency; register in-life control switching (candidate 1) with SL1b read
+- 2026-12-16 `d44b7a47` Control switching inside a life: SL1b met by the letter (dev; difference .39 -> .83, state over senses +.057); register seed 2 + official
+- 2026-12-16 `04de486d` Official SL1b NOT MET: rebound stronger after switching (+.07..+.21) but state 'answering now' not over senses; candidates 2-3 remain
+- 2026-12-16 `63201103` Candidate 2: own foretelling miss as a sense (AVATAR_MISS); registered
+- 2026-12-16 `c8da5d12` Candidate 2 NOT MET: own miss as a sense carries 'pushed' itself, state adds nothing; candidate 3 needs founder ruling
+- 2026-12-16 `191ad092` Read: its own foretelling computes controllability (gain of knowing its act vanishes when the world stops answering) - candidate 3 needs no new head
+- 2026-12-16 `c290d325` Answering-now state read was time-in-life (control); controllability computed but not held - candidate 3 awaits ruling
+- 2026-12-16 `5054aca9` Candidate 3 as a dev arm pending ruling: own model asked without its act as a sense; extinction-burst read registered
+- 2026-12-16 `b6579c91` Founder ruling: candidate 3 (agency sense) allowed
+- 2026-12-16 `dbbbf9cf` Diagnostic: its model barely distinguishes its acts (spread .012 vs miss .141; within-state rank corr .21); harms not foretold
+- 2026-12-16 `81a1566d` Candidate 3 NOT MET (no extinction burst); self-as-cause line rests pending act coverage and a slow state
+- 2026-12-16 `91d45f16` Report: the path for the self loop - know its acts first, then hold, then use; honest odds
+- 2026-12-16 `8eb451de` Ceiling read (5x room) and stage 1 registered: motor babbling so its foretelling learns its acts apart
+- 2026-12-16 `3183d4b0` Roadmap re-set 12-16: Roadmap 2.0 frame + 12-12 rules + know-hold-use; proven line and hard line with honest odds
+- 2026-12-16 `9defb10c` Stage 1 NOT MET (my 80% was wrong); oracle: one beat carries almost no act signal in an inertial body; register 5-beat-ahead foretelling
+- 2026-12-16 `92fb2775` Oracle first: amend stage 1 to babbling in held bouts (5 beats); white-noise 5-ahead had no signal
+- 2026-12-16 `622acbdd` State for review 12-16 and export update (avatar tools, official logs; private material filtered)
+- 2026-12-16 `4daf78c4` Export: private filter narrowed to the 12-16 documents; ideal/ left as it was (founder)

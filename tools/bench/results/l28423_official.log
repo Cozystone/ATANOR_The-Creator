@@ -1,0 +1,16 @@
+refind 91877 l28423_self_miss_plain_turn1.0_1 alive 0.729 found 0.624
+push 91877 l28423_self_miss_plain_turn1.0_1.pt gap 0.022 n 691
+refind 91877 l28423_self_miss_plain_1 alive 0.671 found 0.364
+push 91877 l28423_self_miss_plain_1.pt gap 0.026 n 1362
+refind 91877 l28423_self_miss_plain_turn1.0_2 alive 0.743 found 0.698
+push 91877 l28423_self_miss_plain_turn1.0_2.pt gap 0.139 n 1868
+refind 91877 l28423_self_miss_plain_2 alive 0.726 found 0.470
+push 91877 l28423_self_miss_plain_2.pt gap 0.062 n 2480
+refind 96604 l28423_self_miss_plain_turn1.0_1 alive 0.759 found 0.678
+push 96604 l28423_self_miss_plain_turn1.0_1.pt gap 0.050 n 806
+refind 96604 l28423_self_miss_plain_1 alive 0.706 found 0.353
+push 96604 l28423_self_miss_plain_1.pt gap -0.002 n 1370
+refind 96604 l28423_self_miss_plain_turn1.0_2 alive 0.777 found 0.707
+push 96604 l28423_self_miss_plain_turn1.0_2.pt gap 0.157 n 1920
+refind 96604 l28423_self_miss_plain_2 alive 0.753 found 0.472
+push 96604 l28423_self_miss_plain_2.pt gap 0.054 n 2566
