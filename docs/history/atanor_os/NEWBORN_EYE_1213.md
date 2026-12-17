@@ -20,6 +20,14 @@ Sources are the standard developmental literature cited by author; not re-checke
 | habituation | present at birth (and before) | already there (glimpse memory, noise floor) |
 | learning own contingencies | newborns change sucking to get a voice they want (DeCasper & Fifer 1980) | already there (the foretellers learn what its acts do) |
 
+## 12-17: moved into the canon eye (founder: "통합해서 RetinaGPU 개선해 놔. 신생아 눈 층 바뀐 것들까지")
+The eye parts above now live in `atanor_os/emerge/eye_gpu.py` (RetinaGPU, `newborn=True` or ATANOR_NEWBORN=1; off by default, and then
+output and fixation equal the old canon exactly - checked 0.0 difference). Moved: saccade latency / hypometric staircase / no pursuit,
+inhibition of return, +-30 deg field, top-heavy pull, learned VOR (GPU phase correlation, within 0.1 px of cv2), look to the unexplained,
+eye-head pull. Added: OKR (follow a whole-view slide when it sent no turn), never coded before. What to look at (newness) stays the
+being's: it passes scores to choose(). The camera beings (cam_being_flow / octo, stopped) still carry their own copy; switch them over
+when they are woken. The A1 colour attention (ATANOR_ATTEND) is separate and stays off.
+
 ## Not born with it -> not given (must be learned, or matures later)
 | capacity | evidence | in the being |
 |---|---|---|
