@@ -35,14 +35,16 @@ class Discover:
             tr=solve(f[:,:,:-24],y[:,:,:-24])
             err=(y-(f*w[:,:,None]).sum(-1)).square().mean(2)
             test=(y[:,:,-24:]-(f[:,:,-24:]*tr[:,:,None]).sum(-1)).square().mean(2)
-            impact=(acts[:,:,:9]@w[:,:,:9].mT).var(1)
-            rank=impact/(err+test+.001)
+            common=u.sum(1).topk(3).indices
+            signal=w.gather(2,common[:,None].expand(-1,z.size(2),-1))
+            impact=signal.var(2)*(u.sum(1).topk(3).values[:,None,2]/10).clamp_max(1)
+            rank=impact/(err+test+.015)
             pick=rank.argmax(1)
             i=torch.arange(len(z),device=z.device)
             out.append(tuple(t[i,pick] for t in (w,scale,mean,std,err,test,rank))+(pick,u.sum(1)))
         s.w,s.scale,s.mean,s.std,e,t,s.rank,s.feature,s.count=[torch.cat(l) for l in zip(*out)]
         s.tol=.09+2*e.sqrt()
-        s.use=(s.rank>1)&(e<.2)&(t<.4)
+        s.use=(s.rank>2)&(e<.2)&(t<.4)
         s.x=s.x[-4:]
 
     def route(s,x):
@@ -55,7 +57,7 @@ class Discover:
             v=z.diff(dim=1)/s.scale[:,None]
             lag=torch.cat([v[:,:3].flip(1),((z[:,3]-s.mean)/s.std)[:,None]],1)
             obs=v[:,3]-(lag*s.w[:,27:]).sum(1)-s.w[i,9+s.prev]-s.w[i,18+s.old]
-            dist=(obs[:,None]-s.w[:,:9]).abs().masked_fill(s.count<2,1e4)
+            dist=(obs[:,None]-s.w[:,:9]).abs().masked_fill(s.count<1,1e4)
             p=s.a[-1]
             expected=s.perm[i,p]
             best=dist.min(1).values
@@ -63,7 +65,7 @@ class Discover:
             valid=s.use&(best<s.tol)&(s.count[i,p]>=2)
             actual=torch.where(valid&~match[i,expected],(dist-.0001*s.count).argmin(1),expected)
             s.old,s.prev=s.prev,actual
-            s.votes[i,p]=torch.where(valid[:,None],s.votes[i,p]*.55+match.float(),s.votes[i,p])
+            s.votes[i,p]=torch.where(valid[:,None],s.votes[i,p]*.42+match.float(),s.votes[i,p])
             value=s.votes.gather(2,s.perm[:,None].expand(-1,9,-1))
             d=value.diagonal(dim1=1,dim2=2)
             gain=value+value.mT-d[:,:,None]-d[:,None,:]
@@ -71,7 +73,8 @@ class Discover:
             j=k//9;l=k%9
             swap=s.perm.clone()
             swap[i,j]=s.perm[i,l];swap[i,l]=s.perm[i,j]
-            s.perm=torch.where((score>.99)[:,None],swap,s.perm)
+            s.perm=torch.where((score>.78)[:,None],swap,s.perm)
             s.x=s.x[-4:]
         return s.perm.argsort(1)
+
 
