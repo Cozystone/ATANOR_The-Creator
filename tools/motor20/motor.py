@@ -33,7 +33,7 @@ class Learner:
             shift=torch.where(diff.amin(1)<diff[:,4]-1.e-4,shift,torch.zeros_like(shift))
             growth=((area-size)*.1).clamp(-1,1)
             flow=torch.stack([shift,growth],1)
-            impulse=flow-.25*self.lastflow
+            impulse=flow-.45*self.lastflow
             self.lastflow=flow
             event=valid&(y.abs()>.35)
             w=a*(~event)[:,None]
@@ -75,12 +75,11 @@ class Learner:
         effects=self.sums/(self.n[:,:,None]+1)
         if self.mode=='wrong':effects=effects.roll(1,1)
         if self.mode=='noflow':effects=effects*0
-        yaw,growth=effects.unbind(2)
+        self.predicted=effects[:,:,0]+.45*self.lastflow[:,:1]
+        yaw=effects[:,:,0]
         prior=self.pre/self.pre.amax(1,True).clamp_min(1)
         prior=prior.masked_fill(self.use>0,0)
         target=bearing0-.35*self.center[:,None]
-
-
 
         # Estimate signed outcome likelihood for precursor actions, including local
         # negative evidence. The same loss is applied to every motor channel.
@@ -92,11 +91,11 @@ class Learner:
         # Normalize learned shifts against the scale actually observed in this life.
         yaw=yaw.masked_fill(experienced,0)
         scale=yaw.abs().amax(1,True).clamp_min(.035)
-        step=.48*torch.tanh(2.2*yaw/scale)*((yaw/scale).abs()>.36)
+        step=yaw/scale*.45
         prior=prior if self.mode!='nopre' else prior*0
         # An intact past event need not be repeated if outcome already expected.
         goal=target[:,:,None]-step[:,None]
-        hit=kernel(goal)*(.96+.34*prior[:,None])
+        hit=kernel(goal)*(.87+.33*prior[:,None])
         local=kernel(target)
         utility=(hit-local[:,:,None])*evidence[:,:,None]
         # Same event kernel for both signs.
@@ -104,10 +103,9 @@ class Learner:
         score=(utility*relevance[:,:,None]).sum(1)
         score=score.masked_fill(experienced|(self.n<1),0.)
         best=score.amax(1,True)
-        change=(score==best)*(best*8).clamp(0,.92)
+        change=(score==best)*(best*4).clamp(0,.92)
         now=(local*evidence*(strength/12).clamp_max(1)).sum(1)
         # Let the present-outcome action compete with the best predicted change.
-        return lg+change*(~current)[:,None]+experienced*current[:,None]*(now*2)[:,None]
-
+        return lg+change+experienced*current[:,None]*(now*2)[:,None]
 
 
