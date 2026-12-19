@@ -44,10 +44,30 @@ def main():
         pred=np.stack([(cross+(a==k) if form=='add' else cross*(1+(a==k)))@alpha for k in range(5)],1)
         pred-=pred.mean(1,keepdims=True)
         return ((pred-truth)**2).mean((1,2)).reshape(3,64).mean(0)
+    def local(a):
+        def neighborhood(u):
+            frames=u.reshape(-1,3,10,16)
+            pad=np.pad(frames,((0,0),(0,0),(1,1),(1,1)),mode='edge')
+            return np.lib.stride_tricks.sliding_window_view(pad,(3,3),axis=(2,3)).reshape(len(u),480,9)
+        train,test=neighborhood(x),neighborhood(z)
+        def estimate(labels):
+            preds=[]
+            for k in range(5):
+                inp=train[labels==k].reshape(-1,9)
+                target=y[np.arange(len(x)),a][labels==k].reshape(-1)
+                w=np.linalg.solve(inp.T@inp+len(inp)*.01*np.eye(9),inp.T@target)
+                preds.append(test@w)
+            pred=np.stack(preds,1)
+            pred-=pred.mean(1,keepdims=True)
+            return ((pred-truth)**2).mean((1,2)).reshape(3,64).mean(0)
+        return estimate(a),estimate(np.random.default_rng(997).permutation(a))
     result={'blind':(truth**2).mean((1,2)).reshape(3,64).mean(0).tolist()}
     for label,a in [('habit',A[:,:128].astype(int).ravel()),('random',np.random.default_rng(8831).permutation(np.arange(len(x))%5))]:
         print(label,np.bincount(a,minlength=5))
+        good,bad=local(a)
+        result[label+'local']=good.tolist()
+        result[label+'permuted']=bad.tolist()
         for f in ('add','interaction'): result[label+f]=solve(a,f).tolist()
     print({k:np.mean(v) for k,v in result.items()})
-    record('coverage.json',result)
+    record('local.json',result)
 if __name__=='__main__': main()
