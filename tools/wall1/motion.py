@@ -42,23 +42,16 @@ class Motion:
         return a
 
 @torch.no_grad()
-def test():
+def test(cls=Motion,seed=625000,label="online"):
     net=next(models())[2]
     rows=[]
     for T in (60,110,160):
         W.L=T+2
         ys=[]
         for a in range(5):
-            w=World(64,625000+T)
-            def act(t,lg,x,h):
-                if t==T:
-                    if not a: states.append((x,w.alive.clone()))
-                    else: assert torch.equal(states[-1][0],x)
-                    return torch.full((64,),a,device=M.DEV)
-                if t==T+1: ys.append(x[:,:480])
-                return lg.argmax(1)
+            w=World(64,seed+T)
             states=[]
-            agent=Motion(net,64,'read')
+            agent=cls(net,64,'read')
             def step(t,lg,x,h):
                 if a==0 and W.DARK<=t<=T:
                     f=agent.observe(x)
@@ -81,7 +74,7 @@ def test():
         print(T,vals[live].mean(0).tolist(),flush=True)
     record2=np.array(rows)
     print(len(rows),record2.mean(0),flush=True)
-    save('online',rows)
+    save(label,rows)
 if __name__=='__main__':
     if sys.argv[1]=='test': test()
     else:
