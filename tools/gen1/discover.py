@@ -69,3 +69,14 @@ class Discover:
             v=z.diff(dim=1)/s.scale[:,None]
             lag=torch.cat([v[:,:3].flip(1),((z[:,3]-s.mean)/s.std)[:,None]],1)
 
+            obs=v[:,3]-(lag*s.w[:,27:]).sum(1)
+            pred=sum(s.w[s.rows,9*j+s.maps[:,s.a[-1-j]].T] for j in range(3))
+            loss=(pred-obs[:,None]).square().clamp_max(3)
+            s.errors=s.errors*.92+loss
+            cost=s.errors+s.penalty
+            k=cost.argmin(1)
+            change=s.use&(cost[i,k]+.7<cost[i,s.key])
+            s.key=torch.where(change,k,s.key)
+            s.perm=s.maps[s.key]
+            s.x=s.x[-4:]
+        return s.perm.argsort(1)
