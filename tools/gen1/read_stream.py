@@ -8,7 +8,7 @@ def interval(d):
     u=np.random.default_rng(7316).choice(d,(5000,len(d))).mean(1)
     return np.round(np.r_[d.mean(),np.quantile(u,[.025,.975])]*100,3).tolist()
 report={}
-modes=['onset','none','onsetFixed','onsetOther'] if onset else ['self','none','constant','other','slow']
+modes=['onset','none','onsetFixed','onsetOther','onsetBalanced'] if onset else ['self','none','constant','other','slow']
 for mode in modes:
     if not (root/f'stream{9862000 if onset else 9842000}_{mode}.npz').exists():continue
     e=get(mode,'end');h=get(mode,'hist')

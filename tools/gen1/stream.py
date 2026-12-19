@@ -34,6 +34,9 @@ class Interface:
             ref=s.first
             if s.mode=='onsetFixed':ref=s.zero-.01
             if s.mode=='onsetOther':ref=ref.roll(1)
+            if s.mode=='onsetBalanced':
+                i=torch.arange(len(ref),device=ref.device)
+                ref=ref[i^torch.where((i&4)>0,6,4)]
             decide=valid&(s.count>1)
             s.fast=effect
         s.flip=torch.where(decide,s.fast*ref<0,s.flip)
