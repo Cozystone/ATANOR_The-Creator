@@ -8,7 +8,7 @@ class Interface:
         s.count=s.zero.clone();s.ref=s.zero.clone();s.fast=s.zero.clone()
         s.flip=s.zero.bool()
         s.lag=[s.zero,s.zero]
-        s.last=s.zero.long()
+        s.last=s.zero.long();s.older=s.last; s.first=s.zero.clone()
     def command(s,x,a):
         angle=x[:,491]
         sign=(s.last==2).float()-(s.last==3).float()
@@ -16,6 +16,12 @@ class Interface:
         s.lag[:]=[s.lag[1],angle]
         # Low-amplitude samples include the unresponsive dark period.
         valid=effect.abs()>1.e-4
+        onset=s.mode.startswith('onset')
+        if onset:
+            # Estimate impulse only on a new command, with no preceding horizontal neck act.
+            valid=valid&(s.last!=s.older)&(s.older!=5)&(s.older!=6)
+            valid=valid&(effect.abs()>.004)
+            s.first=torch.where(valid&(s.count==0),effect,s.first)
         s.count+=valid
         s.ref+=effect*valid*(s.count<=8)
         rate=.08 if s.mode=='slow' else .32
@@ -24,9 +30,15 @@ class Interface:
         if s.mode=='constant':ref=s.zero-.06
         if s.mode=='other':ref=ref.roll(1)
         decide=(s.count>8)&(s.fast.abs()>.003)
+        if onset:
+            ref=s.first
+            if s.mode=='onsetFixed':ref=s.zero-.01
+            if s.mode=='onsetOther':ref=ref.roll(1)
+            decide=valid&(s.count>1)
+            s.fast=effect
         s.flip=torch.where(decide,s.fast*ref<0,s.flip)
         if s.mode=='none':s.flip.zero_()
-        s.last=swap(a,s.flip)
+        s.older=s.last; s.last=swap(a,s.flip)
         return s.last
 
 @torch.no_grad()
@@ -68,4 +80,4 @@ def test(net,seed,mode):
 if __name__=='__main__':
     verify()
     net=next(models())[2]
-    for mode in ['none','self','constant','other','slow']:test(net,int(sys.argv[1]),mode)
+    for mode in (sys.argv[2:] or ['none','self','constant','other','slow']):test(net,int(sys.argv[1]),mode)
