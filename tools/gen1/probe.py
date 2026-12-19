@@ -28,7 +28,7 @@ class Audit(Learner):
         s.count=torch.where(check,1+s.count*(old*s.val>0),s.count)
         s.last.masked_fill_(check,-100)
         s.raw=s.val.clone()
-        if s.arm=='veto':s.val=s.val/(1+s.debt)
+        if s.arm in ('veto','visible'):s.val=s.val/(1+s.debt)
         if s.arm=='decay':s.val=s.val*torch.exp2(-s.age/32)
         if s.arm=='uncertainty':s.val=s.val*s.count/(s.count+2)
         if s.arm=='weak':s.val=s.val*.25
@@ -43,7 +43,7 @@ class Audit(Learner):
         diff=a!=lg.argmax(1)
         p=x[:,:480].reshape(len(x),3,160).transpose(1,2)[:,48:]
         seen=(((torch.nn.functional.normalize(p,dim=2)@s.keys.transpose(1,2))>.996)&(p.amax(2)>.68)[:,:,None]).any(1)
-        s.debt+=seen*diff[:,None]
+        s.debt+=seen if s.arm=='visible' else seen*diff[:,None]
         s.last.masked_fill_(seen&diff[:,None],s.clock)
         s.clock+=1
         return a,diff
@@ -85,6 +85,6 @@ def run(net,law,arm):
 if __name__=='__main__':
     verify()
     net=next(models())[2]
-    for arm in arms:
+    for arm in (sys.argv[2:] or arms):
         if sys.argv[1]=='color' and arm in ('clear','fresh'):continue
         run(net,sys.argv[1],arm)

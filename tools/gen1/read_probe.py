@@ -20,5 +20,5 @@ for law in ('color','order','place','time'):
         d=ci(stats['veto']-x)
         print(a,*x.sum(0).astype(int),d[0])
         out[law][a]={'total':dict(zip(fields,x.sum(0).tolist())),'veto_minus_arm':dict(zip(fields,d))}
-if sum(map(len,out.values()))==38:
+if sum(map(len,out.values()))==42:
     (dst/'probe.json').write_text(json.dumps(out,indent=2))
