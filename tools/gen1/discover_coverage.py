@@ -16,4 +16,9 @@ def coverage():
     eligible=np.array([(v[w]>=2).all() for v,w in zip(counts,wires)])
     print('변경된 모든 선에 2회 이상 경험한 수 (조건 1~6)',eligible.reshape(-1,8).sum(0)[1:7].tolist())
     print('여기에 감각 채택까지 통과한 수', (eligible&data['use']).reshape(-1,8).sum(0)[1:7].tolist())
+    baseline=read('base')
+    for turn in (False,True):
+        subset=np.array([j%8==5 and bool(set(w)&{2,3})==turn for j,w in enumerate(wires)])
+        print('임의 교환 중 회전 포함',turn,'표본',subset.sum(),'무보정/후보 생존',int(baseline['end'][subset,0].sum()),int(data['end'][subset,0].sum()))
 if __name__=='__main__':coverage()
+
