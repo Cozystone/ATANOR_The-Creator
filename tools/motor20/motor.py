@@ -80,18 +80,22 @@ class Learner:
         prior=prior.masked_fill(self.use>0,0)
         target=bearing0-.35*self.center[:,None]
 
-        # Only propose predecessor actions, not repeats of the outcome itself.
-        # Compare how much each observed displacement changes similarity to an event.
-        pred=target[:,:,None]-3*yaw[:,None]
-        shape=lambda b: torch.exp(-5*b.square())
-        forecast=shape(pred)*(1+.38*prior[:,None])
-        value=val.clamp(-1,1)*(number.float()/2).clamp_max(1)
-        advantage=((forecast-shape(target)[:,:,None])*value[:,:,None]).sum(1)
+
+        # Similarity gradients can point away indefinitely. Seek positive recurrence;
+        # penalize negative evidence only for the action implicated by experience.
+        pos=val.clamp(0,1)*(number.float()/2).clamp_max(1)
+        neg=val.clamp(-1,0)*(number.float()/14).clamp_max(1)
+        shape=lambda b: torch.exp(-6*b.square())
         experienced=self.use>0
         current=experienced[self.i,lg.argmax(1)]
-        advantage=advantage.masked_fill(experienced,0)
-        best=advantage.amax(1,True)
-        change=(advantage==best)*(best*3).clamp(0,.9)
-        immediate=(value*(number/14.).clamp_max(1)*shape(target)).sum(1)
-        # Preserve the controller's timing, allow evidence against its choice.
+        horizon=5 if self.mode!='short' else 3
+        proj=target[:,:,None]-horizon*yaw[:,None]
+        confidence=self.n/(self.n+2)
+        prior=prior if self.mode!='nopre' else prior*0
+        likelihood=shape(proj)*(.75+.55*prior[:,None])*confidence[:,None]
+        expected=(likelihood*pos[:,:,None]).sum(1)
+        expected=expected.masked_fill(experienced,0)
+        best=expected.amax(1,True)
+        change=(expected==best)*(best*2).clamp(0,.95)
+        immediate=(neg*shape(target)).sum(1)
         return lg+change*(~current[:,None])+experienced*immediate.clamp(-1,0)[:,None]
