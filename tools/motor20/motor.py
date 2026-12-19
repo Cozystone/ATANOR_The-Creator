@@ -44,6 +44,14 @@ class Learner:
             self.use+=event[:,None]*a
             dist=(self.keys-c[:,None]).square().sum(2)
             best,k=dist.min(1)
+            if self.mode=='revision':
+                # A falsified sign invalidates the context, not the motor model.
+                conflict=event&(best<=.014)&(self.val[self.i,k]*y<0)
+                self.keys.masked_fill_(conflict[:,None,None],0.)
+                self.val.masked_fill_(conflict[:,None],0.)
+                self.ptr.masked_fill_(conflict,0)
+                # Revert to the original policy until another bodily event supplies evidence.
+                event=event&~conflict
             add=best>.014
             k=torch.where(add,self.ptr,k)
             j=self.i
@@ -107,5 +115,6 @@ class Learner:
         now=(local*evidence*(strength/12).clamp_max(1)).sum(1)
         # Let the present-outcome action compete with the best predicted change.
         return lg+change+experienced*current[:,None]*(now*2)[:,None]
+
 
 
