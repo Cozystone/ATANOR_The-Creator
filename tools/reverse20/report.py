@@ -20,11 +20,11 @@ def analyze():
                any_alarm=int((a[:,9]>0).sum()),found64=int((a[:,4]>0).sum()))
         print(name,list(m.values()))
         result[name]=m
-    for nm in ['base','simple','route','reset','noise','freeplain','freenoise']:
+    for nm in ['base','simple','route','reset','noise','freeplain','freenoise','freereset','sign']:
         if nm+'_fixed' in data and nm+'_flip' in data:
             assert np.array_equal(data[nm+'_flip'][:,:3],data[nm+'_fixed'][:,:3])
     for cond in ['flip','fixed']:
-        for new,old in [('reset','route'),('noise','route'),('noise','reset'),('freenoise','freeplain'),('freenoise','base'),('noise','simple')]:
+        for new,old in [('reset','route'),('noise','route'),('noise','reset'),('freenoise','freeplain'),('freenoise','base'),('noise','simple'),('reset','sign'),('freereset','freeplain'),('freereset','base')]:
             k=new+'_'+cond
             ref=old+'_'+cond
             if k not in data or ref not in data:continue
@@ -42,3 +42,4 @@ def analyze():
             print(k,old,row['survival'],row['faster'],row['found'],row['known_faster'])
     (dst/'paired.txt').write_text(json.dumps(result,indent=2))
 if __name__=='__main__':analyze()
+

@@ -19,6 +19,7 @@ class Adaptive(Route):
         e=y-self.weight[self.i,k]
         variance=.25/self.mass[self.i,k].clamp_min(1.)
         surprise=known&(e.square()>9*(variance+self.noise))
+        if self.mode=='sign':surprise=known&(y*self.weight[self.i,k]<0)
         self.alarms[:,0]+=surprise
         self.alarms[:,1]+=known
         if 'noise' in self.mode:
@@ -46,3 +47,4 @@ class Adaptive(Route):
         from organ import Organ
         delta=Organ.score(self,x,lg)-lg
         return lg+.4*delta.clamp(-1,.3)
+

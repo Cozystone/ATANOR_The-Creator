@@ -1,0 +1,90 @@
+{
+  "freeplain_flip": {
+    "survived": 564,
+    "alive_mid": 1329,
+    "found": 373,
+    "censored": 170.32275390625,
+    "post_meals": 0.3564453125,
+    "post_harms": 0.8427734375,
+    "previously_fed_alive": 1329,
+    "previously_fed_found": 373,
+    "any_alarm": 809,
+    "found64": 189
+  },
+  "reset_flip": {
+    "survived": 956,
+    "alive_mid": 1387,
+    "found": 320,
+    "censored": 176.79443359375,
+    "post_meals": 0.40771484375,
+    "post_harms": 0.87353515625,
+    "previously_fed_alive": 1387,
+    "previously_fed_found": 320,
+    "any_alarm": 748,
+    "found64": 105
+  },
+  "route_fixed": {
+    "survived": 1211,
+    "alive_mid": 1387,
+    "found": 1102,
+    "censored": 110.86767578125,
+    "post_meals": 2.16796875,
+    "post_harms": 0.072265625,
+    "previously_fed_alive": 1387,
+    "previously_fed_found": 1102,
+    "any_alarm": 0,
+    "found64": 870
+  },
+  "route_flip": {
+    "survived": 919,
+    "alive_mid": 1387,
+    "found": 250,
+    "censored": 180.4619140625,
+    "post_meals": 0.306640625,
+    "post_harms": 0.888671875,
+    "previously_fed_alive": 1387,
+    "previously_fed_found": 250,
+    "any_alarm": 0,
+    "found64": 81
+  },
+  "reset_flip-vs-route_flip": {
+    "survival": [
+      0.018066,
+      0.012207,
+      0.024414
+    ],
+    "gained": 40,
+    "lost": 3,
+    "faster": [
+      3.66748,
+      2.852502,
+      4.57572
+    ],
+    "found": [
+      0.03418,
+      0.026855,
+      0.04248
+    ],
+    "common": 1387,
+    "common_faster": [
+      5.415285,
+      4.185292,
+      6.721053
+    ],
+    "known": 1387,
+    "known_faster": [
+      5.415285,
+      4.185292,
+      6.721053
+    ],
+    "known_found": [
+      0.050469,
+      0.039636,
+      0.062004
+    ],
+    "known_success_counts": [
+      320,
+      250
+    ]
+  }
+}
