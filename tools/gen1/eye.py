@@ -11,6 +11,9 @@ def table(angle=1.25):
         mujoco.mj_forward(w.m,d)
     for i,j in enumerate([angle,-angle,np.pi]):
         w.boxn[:,i]=3.5+1.2*np.array([np.cos(j),np.sin(j)])
+    for d in w.d:
+        d.mocap_pos[:3,:2]=w.boxn[0]
+        mujoco.mj_forward(w.m,d)
     w._sync()
     w.col[:]=torch.tensor([[1.,.1,.1],[.1,.1,1.],[.1,1.,.1]],device=M.DEV)
     w.role=torch.stack([2*y,2-2*y,y*0+1],1)
