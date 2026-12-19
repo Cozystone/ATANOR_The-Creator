@@ -79,19 +79,19 @@ class Learner:
         prior=self.pre/self.pre.amax(1,True).clamp_min(1)
         prior=prior.masked_fill(self.use>0,0)
         target=bearing0-.35*self.center[:,None]
-        pred=target[:,:,None]-2.5*yaw[:,None]
-        cost=pred.abs()-.20*prior[:,None]
-        # Signed expected body effect relative to retaining the current view.
+
+        # Only propose predecessor actions, not repeats of the outcome itself.
+        # Compare how much each observed displacement changes similarity to an event.
+        pred=target[:,:,None]-3*yaw[:,None]
+        shape=lambda b: torch.exp(-5*b.square())
+        forecast=shape(pred)*(1+.38*prior[:,None])
         value=val.clamp(-1,1)*(number.float()/2).clamp_max(1)
-        delta=(target.abs()[:,:,None]-cost)*value[:,:,None]
-        advantage=delta.sum(1)
+        advantage=((forecast-shape(target)[:,:,None])*value[:,:,None]).sum(1)
         experienced=self.use>0
         current=experienced[self.i,lg.argmax(1)]
-        immediate=(value*(number/14.).clamp_max(1)).sum(1)
-        advantage=torch.where(experienced,immediate[:,None]*.35,advantage)
-        best,act=advantage.max(1)
-        gain=(best*5).clamp(0,.9)
-        gain=gain*(~(current&(immediate>0)))
-        change=self.zero(9)
-        change.scatter_(1,act[:,None],gain[:,None])
-        return lg+change+experienced*immediate.clamp(-1,0)[:,None]
+        advantage=advantage.masked_fill(experienced,0)
+        best=advantage.amax(1,True)
+        change=(advantage==best)*(best*3).clamp(0,.9)
+        immediate=(value*(number/14.).clamp_max(1)*shape(target)).sum(1)
+        # Preserve the controller's timing, allow evidence against its choice.
+        return lg+change*(~current[:,None])+experienced*immediate.clamp(-1,0)[:,None]
