@@ -22,5 +22,10 @@ for m in 'body open static rest usual'.split():
     with np.load(path) as data:
         a=data['child']
         out[m]=compare(data['keep'],data['reset'])+[round(float((a[:,5:]>0).sum(1).mean()),3),int(a[:,1].sum()),int(a[:,2].sum()),int(a[:,10:12].sum())]
+for m in ['rest','body','open']:
+    path=root/f'div_{m}.npz'
+    if path.exists():
+        data=np.load(path);a=data['child']
+        out['div_'+m]=compare(data['keep'],data['reset'])+[round(float((a[:,5:]>0).sum(1).mean()),3),int(a[:,1].sum()),int(a[:,2].sum()),int(a[:,10:12].sum())]
 for k,v in out.items():print(k,*v)
 if 'usual' in out:(root/'growth.json').write_text(json.dumps(out,indent=2))

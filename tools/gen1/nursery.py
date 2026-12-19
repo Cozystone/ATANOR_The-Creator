@@ -1,4 +1,5 @@
 """Post hoc autonomous nursery. No policy logits or image enters the nursery motor."""
+import sys
 from grow import Life,torch,np,M,Learner,models,verify,dst
 class Nursery:
     def __init__(s,n,mode):
@@ -15,13 +16,17 @@ class Nursery:
         if s.mode=='rest':drive=drive*0
         s.f=.93*s.f+x[:,482:491]
         if s.mode=='static':s.f.zero_()
-        s.u=.65*s.u+.35*torch.tanh((s.c@drive[:,:,None]).squeeze(2)-.14*s.f)
+        current=(s.c@drive[:,:,None]).squeeze(2)
+        effective=current/(1+.14*s.f) if 'div' in sys.argv else current-.14*s.f
+        s.u=.65*s.u+.35*torch.tanh(effective)
         return s.u.argmax(1)
 @torch.no_grad()
 def run():
     verify()
     net=next(models())[2]
-    for mode in ['body','open','static','rest','usual']:
+    modes=['rest','body','open'] if 'div' in sys.argv else ['body','open','static','rest','usual']
+    prefix='div' if 'div' in sys.argv else 'nursery'
+    for mode in modes:
         s=Life(256,9687400,net,'original')
         if mode!='usual':s.motor=Nursery(256,mode)
         child=s.segment(384,True)
@@ -35,6 +40,6 @@ def run():
             del u
         s.w.pool.shutdown()
         print(mode,child[:,1:3].sum(0),child[:,10:12].sum(),(child[:,5:]>0).sum(1).mean(),[v[:,0].sum() for v in arms.values()],flush=True)
-        np.savez_compressed(dst/f'nursery_{mode}.npz',child=child,**arms)
+        np.savez_compressed(dst/f'{prefix}_{mode}.npz',child=child,**arms)
         del s
 if __name__=='__main__':run()
