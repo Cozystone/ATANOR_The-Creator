@@ -11,7 +11,7 @@ def metrics(v,a):
     d=v.max(1).values-v.gather(1,a[:,None]).flatten()
     return torch.stack([(d==0).float(),d/gap],1)
 @torch.no_grad()
-def run():
+def run(start=731200):
     cache.mkdir(exist_ok=True)
     net=next(models())[2]
     total=0
@@ -21,7 +21,7 @@ def run():
         W.L=T+20
         v=[]
         for k in range(5):
-            w=World(n,731200+j)
+            w=World(n,start+j)
             trace=[]
             def act(t,lg,x,h):
                 if not k and t<=T:trace.append(torch.cat([x,lg,h],1))
@@ -46,3 +46,4 @@ def run():
         if total>=1200:break
     (cache/'count').write_text(str(j+1))
 if __name__=='__main__':run()
+

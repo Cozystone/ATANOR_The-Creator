@@ -7,10 +7,7 @@ from forks import *
 def fresh():
     forks.cache=diagnose.cache=cache.with_name(cache.name+'_second')
     if 'collect' in sys.argv:
-        source=Path(forks.__file__).read_text(encoding='utf-8-sig')
-        # Same published sampler, disjoint rooms.
-        exec(compile(source.replace('731200+j','741200+j'),forks.__file__,'exec'),forks.__dict__)
-        forks.run()
+        forks.run(741200)
 
 @torch.no_grad()
 def measure():
@@ -56,3 +53,4 @@ if __name__=='__main__':
     if 'fresh' in sys.argv:fresh()
     measure()
     summary('fresh' if 'fresh' in sys.argv else 'replay')
+
