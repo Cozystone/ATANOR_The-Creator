@@ -19,6 +19,7 @@ def analyze():
                previously_fed_alive=int(known.sum()),previously_fed_found=int((known&success).sum()),
                any_alarm=int((a[:,9]>0).sum()),found64=int((a[:,4]>0).sum()))
         print(name,list(m.values()))
+        m['survived_and_fed']=int((success*a[:,6]).sum())
         result[name]=m
     for nm in ['base','simple','route','reset','noise','freeplain','freenoise','freereset','sign']:
         if nm+'_fixed' in data and nm+'_flip' in data:
@@ -38,8 +39,10 @@ def analyze():
                      faster=ci(saved),found=ci(found),common=int(both.sum()),common_faster=ci(saved[both]),
                      known=int(known.sum()),known_faster=ci(saved[known]),known_found=ci(found[known]),
                      known_success_counts=[int((x[known,7]>0).sum()) for x in (a,b)])
+            row['survived_and_fed']=ci(a[:,6]*(a[:,7]>0)-b[:,6]*(b[:,7]>0))
             result[k+'-vs-'+ref]=row
             print(k,old,row['survival'],row['faster'],row['found'],row['known_faster'])
     (dst/'paired.txt').write_text(json.dumps(result,indent=2))
 if __name__=='__main__':analyze()
+
 
