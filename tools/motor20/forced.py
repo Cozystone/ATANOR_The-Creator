@@ -1,6 +1,6 @@
 """Same histories, five forced actions, then the unchanged policy."""
 import cohort
-from cohort import dst
+
 from motor import *
 from route import Route
 from readout import ci
@@ -66,3 +66,4 @@ def report():
 if __name__=='__main__':
     if 'collect' in sys.argv:audit()
     report()
+
