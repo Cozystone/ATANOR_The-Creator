@@ -92,21 +92,19 @@ class Learner:
         # Normalize learned shifts against the scale actually observed in this life.
         yaw=yaw.masked_fill(experienced,0)
         scale=yaw.abs().amax(1,True).clamp_min(.035)
-        step=torch.tanh(yaw/scale*2.3)*.45*(yaw.abs()>.021)
-        prior=(prior*(1-step.abs()/.45)).clamp_min(0)
+        step=torch.where(yaw.abs()<.018,0.,torch.tanh(yaw/scale*2.)*.44)
         prior=prior if self.mode!='nopre' else prior*0
         # An intact past event need not be repeated if outcome already expected.
         goal=target[:,:,None]-step[:,None]
-        hit=kernel(goal)*(1.+.31*prior[:,None])
+        hit=kernel(goal)*(.94+.47*prior[:,None])
         local=kernel(target)
         utility=(hit-local[:,:,None])*evidence[:,:,None]
-        # Negative outcomes supply local evidence only, not a persistent drive.
-        relevance=torch.where(evidence<0,local*(strength/6).clamp_max(1),1.)
-        utility=torch.where((evidence>0)[:,:,None],hit*evidence[:,:,None],utility)
+        # Same event kernel for both signs.
+        relevance=(strength/4).clamp_max(1)
         score=(utility*relevance[:,:,None]).sum(1)
-        score=score.masked_fill(experienced|(self.n<1)|((step==0)&(prior<.15)),0.)
+        score=score.masked_fill(experienced|(self.n<1),0.)
         best=score.amax(1,True)
-        change=(score==best)*(best*2.5).clamp(0,.92)
+        change=(score==best)*(best*4).clamp(0,.92)
         now=(local*evidence*(strength/12).clamp_max(1)).sum(1)
-        return lg+change*(~current|(now<0))[:,None]+experienced*now.clamp(-1,0)[:,None]
+        return lg+change*(~current)[:,None]+experienced*current[:,None]*now[:,None]
 
