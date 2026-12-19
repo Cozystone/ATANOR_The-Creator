@@ -92,19 +92,21 @@ class Learner:
         # Normalize learned shifts against the scale actually observed in this life.
         yaw=yaw.masked_fill(experienced,0)
         scale=yaw.abs().amax(1,True).clamp_min(.035)
-        step=torch.where(yaw.abs()<.018,0.,torch.tanh(yaw/scale*2.)*.44)
+        step=yaw/scale*.45
         prior=prior if self.mode!='nopre' else prior*0
         # An intact past event need not be repeated if outcome already expected.
         goal=target[:,:,None]-step[:,None]
-        hit=kernel(goal)*(.94+.47*prior[:,None])
+        hit=kernel(goal)*(.87+.33*prior[:,None])
         local=kernel(target)
         utility=(hit-local[:,:,None])*evidence[:,:,None]
         # Same event kernel for both signs.
-        relevance=(strength/4).clamp_max(1)
+        relevance=(strength/4).clamp_max(1)*local.sqrt()
         score=(utility*relevance[:,:,None]).sum(1)
         score=score.masked_fill(experienced|(self.n<1),0.)
         best=score.amax(1,True)
         change=(score==best)*(best*4).clamp(0,.92)
         now=(local*evidence*(strength/12).clamp_max(1)).sum(1)
-        return lg+change*(~current)[:,None]+experienced*current[:,None]*now[:,None]
+        # Let the present-outcome action compete with the best predicted change.
+        return lg+change+experienced*current[:,None]*(now*2)[:,None]
+
 
