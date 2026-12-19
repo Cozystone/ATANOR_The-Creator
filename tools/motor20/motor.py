@@ -81,21 +81,29 @@ class Learner:
         target=bearing0-.35*self.center[:,None]
 
 
-        # Similarity gradients can point away indefinitely. Seek positive recurrence;
-        # penalize negative evidence only for the action implicated by experience.
-        pos=val.clamp(0,1)*(number.float()/2).clamp_max(1)
-        neg=val.clamp(-1,0)*(number.float()/14).clamp_max(1)
-        shape=lambda b: torch.exp(-6*b.square())
+
+        # Estimate signed outcome likelihood for precursor actions, including local
+        # negative evidence. The same loss is applied to every motor channel.
         experienced=self.use>0
         current=experienced[self.i,lg.argmax(1)]
-        horizon=5 if self.mode!='short' else 3
-        proj=target[:,:,None]-horizon*yaw[:,None]
-        confidence=self.n/(self.n+2)
+        strength=number.float()
+        evidence=val.clamp(-1,1)*(strength/2).clamp_max(1)
+        kernel=lambda b:torch.exp(-7*b.square())
+        # Normalize learned shifts against the scale actually observed in this life.
+        yaw=yaw.masked_fill(experienced,0)
+        scale=yaw.abs().amax(1,True).clamp_min(.035)
+        step=yaw/scale*.39
         prior=prior if self.mode!='nopre' else prior*0
-        likelihood=shape(proj)*(.75+.55*prior[:,None])*confidence[:,None]
-        expected=(likelihood*pos[:,:,None]).sum(1)
-        expected=expected.masked_fill(experienced,0)
-        best=expected.amax(1,True)
-        change=(expected==best)*(best*2).clamp(0,.95)
-        immediate=(neg*shape(target)).sum(1)
-        return lg+change*(~current[:,None])+experienced*immediate.clamp(-1,0)[:,None]
+        # An intact past event need not be repeated if outcome already expected.
+        goal=target[:,:,None]-step[:,None]
+        hit=kernel(goal)*(.7+.42*prior[:,None])
+        local=kernel(target)
+        utility=(hit-local[:,:,None])*evidence[:,:,None]
+        # Negative outcomes supply local evidence only, not a persistent drive.
+        relevance=torch.where(evidence<0,local*(strength/6).clamp_max(1),1.)
+        score=(utility*relevance[:,:,None]).sum(1)
+        score=score.masked_fill(experienced|(self.n<1),0.)
+        best=score.amax(1,True)
+        change=(score==best)*(best*4).clamp(0,.92)
+        now=(local*evidence*(strength/12).clamp_max(1)).sum(1)
+        return lg+change*(~current|(now<0))[:,None]+experienced*now.clamp(-1,0)[:,None]
