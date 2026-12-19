@@ -78,6 +78,7 @@ def run(net,law,arm):
         return res
     w.step=step
     M.roll(net,w,act=choose)
+    del w.step  # release closure holding native room allocations before next arm
     w.pool.shutdown()
     r=torch.cat([*rows,torch.stack([w.alive.float(),w.meals,w.harms],1),stats,hits[:,None]],1).cpu().numpy()
     np.savez_compressed(dst/f'probe_{law}_{arm}.npz',r=r,seed=seed)
