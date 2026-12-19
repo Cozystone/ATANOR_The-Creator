@@ -30,7 +30,10 @@ def play(net,seed,mode,n=512):
     g=Learner(n,'learned')
     if mode.startswith('agent'):
         from instrumental import Credit
-        policy=Credit(n,mode)
+        if 'Rate' in mode:
+            from rate import Rate
+            policy=Rate(n,mode)
+        else:policy=Credit(n,mode)
     log=[]
     prev=torch.zeros(n,3,dtype=torch.bool,device=M.DEV)
     def choose(t,lg,x,h):

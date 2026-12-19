@@ -13,7 +13,8 @@ def audit(net,seed,mode):
     w=Room(n,seed)
     w.mask=False
     g=Learner(n,'learned')
-    policy=Credit(n,mode)
+    from rate import Rate
+    policy=Rate(n,mode) if 'Rate' in mode else Credit(n,mode)
     prev=torch.zeros(n,net.hid,device=M.DEV)
     actions=[]
     def choose(t,lg,x,h):
@@ -22,7 +23,7 @@ def audit(net,seed,mode):
         flat[:,:480]=torch.nn.functional.avg_pool2d(neckless(w),4).flatten(1)
         alt=fork(g).score(flat,M.logits9(net,net.cell(flat,prev),flat))
         real=g.score(x,lg)
-        if mode=='agent':
+        if mode.startswith('agent'):
             b=fork(policy).act(flat,alt)
             a=policy.act(x,real)
         else:b,a=alt.argmax(1),real.argmax(1)
@@ -42,4 +43,4 @@ def audit(net,seed,mode):
 if __name__=='__main__':
     verify()
     net=next(models())[2]
-    for m in ['original','agent']:audit(net,9543100,m)
+    for m in (sys.argv[1:] or ['original','agent']):audit(net,9543100,m)
