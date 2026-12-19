@@ -15,8 +15,8 @@ class Discover:
         s.ids=torch.arange(len(x),device=x.device)
         s.id=eye.argmax(1).expand(len(x),-1)
         s.perm=s.id.clone()
-        s.votes=eye.expand(len(x),-1,-1).clone()*.45
-        s.prev=a[:,-1];s.old=a[:,-2]
+
+
         out=[]
         for z,u in zip(x.split(16),eye[a].split(16)):
             v=z.diff(dim=1)
@@ -43,7 +43,7 @@ class Discover:
             i=torch.arange(len(z),device=z.device)
             out.append(tuple(t[i,pick] for t in (w,scale,mean,std,err,test,rank))+(pick,u.sum(1)))
         s.w,s.scale,s.mean,s.std,e,t,s.rank,s.feature,s.count=[torch.cat(l) for l in zip(*out)]
-        s.tol=.09+2*e.sqrt()
+
         s.use=(s.rank>2)&(e<.08)&(t<.15)
         import itertools
         maps=[list(range(9))]
@@ -53,8 +53,13 @@ class Discover:
                 perm=maps[0].copy()
                 for j,k in zip(row,row[1:]+row[:1]):perm[j]=k
                 maps.append(perm)
+        for a,b,c,d in itertools.combinations(range(9),4):
+            for j,k,l in ((b,c,d),(c,b,d),(d,b,c)):
+                perm=maps[0].copy()
+                perm[a],perm[j],perm[k],perm[l]=j,a,l,k
+                maps.append(perm)
         s.maps=torch.tensor(maps,device=x.device)
-        s.penalty=((s.maps!=s.maps[0])[None]*(s.count[:,None]<2)).any(2)*1000.+(s.maps!=s.maps[0]).sum(1)*.65
+        s.penalty=((s.maps!=s.maps[0])[None]*(s.count[:,None]<2)).any(2)*1000.+(s.maps!=s.maps[0]).sum(1)*1.25
         s.errors=torch.zeros_like(s.penalty)
         s.rows=s.ids[:,None];s.key=torch.zeros_like(s.ids)
         s.x=s.x[-4:]
@@ -72,11 +77,12 @@ class Discover:
             obs=v[:,3]-(lag*s.w[:,27:]).sum(1)
             pred=sum(s.w[s.rows,9*j+s.maps[:,s.a[-1-j]].T] for j in range(3))
             loss=(pred-obs[:,None]).square().clamp_max(3)
-            s.errors=s.errors*.92+loss
+            s.errors=s.errors*.96+loss
             cost=s.errors+s.penalty
             k=cost.argmin(1)
-            change=s.use&(cost[i,k]+.7<cost[i,s.key])
+            change=s.use&(cost[i,k]+1.2+s.penalty[s.ids,s.key]<cost[i,s.key])
             s.key=torch.where(change,k,s.key)
             s.perm=s.maps[s.key]
             s.x=s.x[-4:]
         return s.perm.argsort(1)
+
