@@ -7,3 +7,5 @@ No evaluator seed delivered. Use four fresh batches of 512 from a system seed dr
 ## Follow-up registration
 
 The first controller could issue repeated contact attempts at a distance. Test a second controller on fresh 4 × 512 births, new seed after commit, same thresholds and 2 ablations. Positive memories steer only, adverse encounters can also veto. Compare a cheaper last-outcome dictionary without inverse update or five-step tie breaker. Exploratory choice replay on the previous bank, then fresh forks starting 741200 if survival improves. This explicit visuomotor rule is not learned.
+
+Secondary forecast audit on the second fork bank, registered during collection before inspecting its predictions. Evaluate observed five-beat felt sum (actual policy continuation, not repeated action). Compare pooled and per-action means to pooled plus 0.15 times the signed visual contact score of the actual action or the cyclically wrong one. Diagnostic only, no choice feedback. This subset conditions on subsequently being a discriminating state, not the entire population.
