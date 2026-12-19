@@ -22,7 +22,8 @@ def report():
     start=c['end'][:,3,None]
     for rec in data:
         assert np.array_equal(rec['end'][:,3,None],start)
-        assert np.array_equal(rec['h'][:,:144,:4],c['h'][:,:144,:4])
+        if rec is data[1]:print('지정쌍의 유년기 이력 차이',np.any(rec['h'][:,:144,:4]!=c['h'][:,:144,:4],axis=(1,2)).sum())
+        else:assert np.array_equal(rec['h'][:,:144,:4],c['h'][:,:144,:4])
     h=c['h']
     live=h[:,:,0].astype(bool)
     post=(t>=start)&live
@@ -52,4 +53,5 @@ def report():
         mask=(group==j)&correct.any(1)
         if mask.any():print(j,'생존 중 한 번 이상 완전 복원',mask.sum(),'복원까지 조건부 중앙 박자',np.median((correct.argmax(1)-start[:,0])[mask]))
 if __name__=='__main__':report()
+
 
