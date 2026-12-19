@@ -25,6 +25,19 @@
     "found64": 186,
     "survived_and_fed": 352
   },
+  "freenoise_fixed": {
+    "survived": 907,
+    "alive_mid": 1329,
+    "found": 855,
+    "censored": 134.30859375,
+    "post_meals": 0.958984375,
+    "post_harms": 0.22705078125,
+    "previously_fed_alive": 1329,
+    "previously_fed_found": 855,
+    "any_alarm": 121,
+    "found64": 581,
+    "survived_and_fed": 806
+  },
   "freenoise_flip": {
     "survived": 569,
     "alive_mid": 1329,
@@ -64,6 +77,19 @@
     "found64": 189,
     "survived_and_fed": 330
   },
+  "freereset_fixed": {
+    "survived": 910,
+    "alive_mid": 1329,
+    "found": 855,
+    "censored": 134.39306640625,
+    "post_meals": 0.96044921875,
+    "post_harms": 0.22412109375,
+    "previously_fed_alive": 1329,
+    "previously_fed_found": 855,
+    "any_alarm": 140,
+    "found64": 580,
+    "survived_and_fed": 807
+  },
   "freereset_flip": {
     "survived": 573,
     "alive_mid": 1329,
@@ -76,6 +102,19 @@
     "any_alarm": 809,
     "found64": 193,
     "survived_and_fed": 341
+  },
+  "noise_fixed": {
+    "survived": 1211,
+    "alive_mid": 1387,
+    "found": 1102,
+    "censored": 110.748046875,
+    "post_meals": 2.169921875,
+    "post_harms": 0.0732421875,
+    "previously_fed_alive": 1387,
+    "previously_fed_found": 1102,
+    "any_alarm": 80,
+    "found64": 873,
+    "survived_and_fed": 1092
   },
   "noise_flip": {
     "survived": 950,
@@ -141,6 +180,32 @@
     "any_alarm": 0,
     "found64": 81,
     "survived_and_fed": 244
+  },
+  "sign_fixed": {
+    "survived": 1211,
+    "alive_mid": 1387,
+    "found": 1102,
+    "censored": 110.86767578125,
+    "post_meals": 2.16796875,
+    "post_harms": 0.072265625,
+    "previously_fed_alive": 1387,
+    "previously_fed_found": 1102,
+    "any_alarm": 41,
+    "found64": 870,
+    "survived_and_fed": 1092
+  },
+  "sign_flip": {
+    "survived": 961,
+    "alive_mid": 1387,
+    "found": 356,
+    "censored": 175.67822265625,
+    "post_meals": 0.44677734375,
+    "post_harms": 0.86962890625,
+    "previously_fed_alive": 1387,
+    "previously_fed_found": 356,
+    "any_alarm": 1092,
+    "found64": 106,
+    "survived_and_fed": 350
   },
   "simple_flip": {
     "survived": 934,
@@ -425,6 +490,51 @@
       0.038098
     ]
   },
+  "reset_flip-vs-sign_flip": {
+    "survival": [
+      -0.002441,
+      -0.004883,
+      -0.000488
+    ],
+    "gained": 0,
+    "lost": 5,
+    "faster": [
+      -1.116211,
+      -1.56156,
+      -0.734375
+    ],
+    "found": [
+      -0.017578,
+      -0.023438,
+      -0.012207
+    ],
+    "common": 1387,
+    "common_faster": [
+      -1.648161,
+      -2.289131,
+      -1.053353
+    ],
+    "known": 1387,
+    "known_faster": [
+      -1.648161,
+      -2.289131,
+      -1.053353
+    ],
+    "known_found": [
+      -0.025955,
+      -0.034607,
+      -0.018025
+    ],
+    "known_success_counts": [
+      320,
+      356
+    ],
+    "survived_and_fed": [
+      -0.017578,
+      -0.023438,
+      -0.012207
+    ]
+  },
   "freereset_flip-vs-freeplain_flip": {
     "survival": [
       0.004395,
@@ -558,6 +668,321 @@
       0.0,
       0.0,
       0.0
+    ]
+  },
+  "noise_fixed-vs-route_fixed": {
+    "survival": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "gained": 0,
+    "lost": 0,
+    "faster": [
+      0.119629,
+      -0.000977,
+      0.307141
+    ],
+    "found": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "common": 1387,
+    "common_faster": [
+      0.17664,
+      -0.001442,
+      0.4708
+    ],
+    "known": 1387,
+    "known_faster": [
+      0.17664,
+      -0.001442,
+      0.4708
+    ],
+    "known_found": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "known_success_counts": [
+      1102,
+      1102
+    ],
+    "survived_and_fed": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "noise_fixed-vs-reset_fixed": {
+    "survival": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "gained": 0,
+    "lost": 0,
+    "faster": [
+      0.087402,
+      -0.001953,
+      0.254395
+    ],
+    "found": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "common": 1387,
+    "common_faster": [
+      0.129056,
+      -0.002884,
+      0.375631
+    ],
+    "known": 1387,
+    "known_faster": [
+      0.129056,
+      -0.002884,
+      0.375631
+    ],
+    "known_found": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "known_success_counts": [
+      1102,
+      1102
+    ],
+    "survived_and_fed": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "freenoise_fixed-vs-freeplain_fixed": {
+    "survival": [
+      -0.001465,
+      -0.003418,
+      0.0
+    ],
+    "gained": 0,
+    "lost": 3,
+    "faster": [
+      0.084473,
+      -0.038586,
+      0.254895
+    ],
+    "found": [
+      0.0,
+      -0.001465,
+      0.001465
+    ],
+    "common": 1329,
+    "common_faster": [
+      0.130173,
+      -0.059443,
+      0.397291
+    ],
+    "known": 1329,
+    "known_faster": [
+      0.130173,
+      -0.059443,
+      0.397291
+    ],
+    "known_found": [
+      0.0,
+      -0.002257,
+      0.002257
+    ],
+    "known_success_counts": [
+      855,
+      855
+    ],
+    "survived_and_fed": [
+      -0.000488,
+      -0.002441,
+      0.000977
+    ]
+  },
+  "freenoise_fixed-vs-base_fixed": {
+    "survival": [
+      0.015137,
+      -0.005859,
+      0.037122
+    ],
+    "gained": 285,
+    "lost": 254,
+    "faster": [
+      1.535156,
+      -1.967102,
+      4.890308
+    ],
+    "found": [
+      0.010742,
+      -0.011719,
+      0.033691
+    ],
+    "common": 1138,
+    "common_faster": [
+      -0.326889,
+      -5.4875,
+      4.779745
+    ],
+    "known": 1138,
+    "known_faster": [
+      -0.326889,
+      -5.4875,
+      4.779745
+    ],
+    "known_found": [
+      0.000879,
+      -0.032513,
+      0.034271
+    ],
+    "known_success_counts": [
+      740,
+      739
+    ],
+    "survived_and_fed": [
+      0.006348,
+      -0.015637,
+      0.028809
+    ]
+  },
+  "reset_fixed-vs-sign_fixed": {
+    "survival": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "gained": 0,
+    "lost": 0,
+    "faster": [
+      0.032227,
+      0.0,
+      0.09668
+    ],
+    "found": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "common": 1387,
+    "common_faster": [
+      0.047585,
+      0.0,
+      0.142754
+    ],
+    "known": 1387,
+    "known_faster": [
+      0.047585,
+      0.0,
+      0.142754
+    ],
+    "known_found": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "known_success_counts": [
+      1102,
+      1102
+    ],
+    "survived_and_fed": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "freereset_fixed-vs-freeplain_fixed": {
+    "survival": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "gained": 0,
+    "lost": 0,
+    "faster": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "found": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "common": 1329,
+    "common_faster": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "known": 1329,
+    "known_faster": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "known_found": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "known_success_counts": [
+      855,
+      855
+    ],
+    "survived_and_fed": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "freereset_fixed-vs-base_fixed": {
+    "survival": [
+      0.016602,
+      -0.004883,
+      0.038586
+    ],
+    "gained": 287,
+    "lost": 253,
+    "faster": [
+      1.450684,
+      -2.067419,
+      4.824341
+    ],
+    "found": [
+      0.010742,
+      -0.011719,
+      0.033203
+    ],
+    "common": 1138,
+    "common_faster": [
+      -0.366432,
+      -5.544003,
+      4.762786
+    ],
+    "known": 1138,
+    "known_faster": [
+      -0.366432,
+      -5.544003,
+      4.762786
+    ],
+    "known_found": [
+      0.000879,
+      -0.032513,
+      0.034271
+    ],
+    "known_success_counts": [
+      740,
+      739
+    ],
+    "survived_and_fed": [
+      0.006836,
+      -0.015137,
+      0.029297
     ]
   }
 }
