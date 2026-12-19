@@ -1,0 +1,133 @@
+{
+  "base": {
+    "harmed_before_meal_split": 62,
+    "lost": {
+      "n": 171,
+      "no_meal": 49,
+      "reached": 4,
+      "veto": 0,
+      "harm": 88,
+      "1": [
+        60,
+        107
+      ],
+      "16": [
+        60,
+        107
+      ],
+      "64": [
+        72,
+        95
+      ],
+      "160": [
+        108,
+        59
+      ]
+    },
+    "gained": {
+      "n": 274,
+      "no_meal": 44,
+      "reached": 6,
+      "veto": 0,
+      "harm": 176,
+      "1": [
+        20,
+        248
+      ],
+      "16": [
+        21,
+        247
+      ],
+      "64": [
+        26,
+        242
+      ],
+      "160": [
+        99,
+        169
+      ]
+    },
+    "first_divergence_before_first_meal": 62,
+    "first_divergence_unseen": 69,
+    "first_divergence_food_reach": 2
+  },
+  "route": {
+    "harmed_before_meal_split": 136,
+    "lost": {
+      "n": 307,
+      "no_meal": 105,
+      "reached": 6,
+      "veto": 2,
+      "harm": 168,
+      "1": [
+        104,
+        197
+      ],
+      "16": [
+        106,
+        195
+      ],
+      "64": [
+        124,
+        177
+      ],
+      "160": [
+        187,
+        114
+      ]
+    },
+    "gained": {
+      "n": 52,
+      "no_meal": 26,
+      "reached": 2,
+      "veto": 0,
+      "harm": 39,
+      "1": [
+        10,
+        40
+      ],
+      "16": [
+        11,
+        39
+      ],
+      "64": [
+        16,
+        34
+      ],
+      "160": [
+        26,
+        24
+      ]
+    },
+    "first_divergence_before_first_meal": 136,
+    "first_divergence_unseen": 138,
+    "first_divergence_food_reach": 6
+  },
+  "learned_window": [
+    1166,
+    1085,
+    938,
+    934,
+    147,
+    81,
+    4
+  ],
+  "base_window": [
+    1166,
+    1106,
+    857,
+    852,
+    249,
+    60,
+    5
+  ],
+  "route_window": [
+    1166,
+    1109,
+    1053,
+    1050,
+    56,
+    57,
+    3
+  ]
+}

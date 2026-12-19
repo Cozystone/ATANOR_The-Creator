@@ -40,7 +40,7 @@ def main():
         diff=first((l['a']!=ref['a'])&l['active']&ref['active'])
         assert (diff[lost]<384).all()
         idx=diff.clip(max=383)
-        entry=dict(lost=describe(l,lost),gained=describe(ref,gained),
+        entry=dict(harmed_before_meal_split=int((lost&(diff<=l['fed'])&(l['h'][i,idx]>0)).sum()),lost=describe(l,lost),gained=describe(ref,gained),
                    first_divergence_before_first_meal=int((lost&(diff<=l['fed'])).sum()),
                    first_divergence_unseen=int((lost&(l['p'][i,idx]<16)).sum()),
                    first_divergence_food_reach=int((lost&l['reach'][i,idx]).sum()))
@@ -54,7 +54,8 @@ def main():
         reach=(win&d['reach']).any(1)
         seen=(win&d['seen']).any(1)
         ate=(win&d['hit']).any(1)
-        report[name+'_window']=[int(v.sum()) for v in (group,seen,reach,ate,seen&~reach,~seen&~reach,reach&~ate)]
+        report[name+'_window']=[int(v.sum()) for v in (group,seen,reach,ate,seen&~reach,group&~seen&~reach,reach&~ate)]
     print(json.dumps(report,indent=1))
     (D/'attrition.json').write_text(json.dumps(report,indent=2))
 if __name__=='__main__':main()
+
