@@ -1,0 +1,39 @@
+{
+  "candidate_sha256": "7707eee3d4aa2115f4c1af7a5eee2a97e85ccdf70c4d4fa99ec575eade7dd18f",
+  "identity": {
+    "commit": "11d85d84533e77f827f0509e27d77f54b70c6da6",
+    "tree": "9a870cad708f745b596aef45792fcb41aa6ef81d",
+    "entry": "tools/motor20/cohort.py",
+    "mode": "learned",
+    "checkpoint": "avatar_none_rest12_u600.pt",
+    "AVATAR_REST_PITCH": "12",
+    "AVATAR_SKIN": "0",
+    "AVATAR_MISS": "0",
+    "AVATAR_AGENCY": "0",
+    "AVATAR_AHEAD": "0",
+    "settings": "Other parameters are the defaults in this commit. Empty added state per birth.",
+    "sha256": "9831cc81c1aaa4a6377966e86e4ca653c2e901975d01a1f078bc5564e98bc199"
+  },
+  "audit_versions": [
+    "3.13.12",
+    "2.11.0+cu128",
+    "3.10.0",
+    "2.4.6"
+  ],
+  "dev_survivors_of_512": {
+    "base_dev": 226,
+    "compete_dev": 256,
+    "flow_dev": 184,
+    "noflow_dev": 183,
+    "recurrence_dev": 116,
+    "relative_dev": 254,
+    "robust_dev": 249,
+    "route_dev": 313,
+    "scaled_dev": 268,
+    "short_dev": 219,
+    "signed_dev": 247,
+    "similarity_dev": 235,
+    "supported_dev": 243,
+    "wrong_dev": 205
+  }
+}
