@@ -23,13 +23,14 @@ class Learner:
         self.level=self.zero()
 
     def learn(self,x,p,neck,area):
-        line=p[:,:,:,].reshape(len(x),10,16,3)[:,4:9].mean(1)
+        line=p.reshape(len(x),10,16,3)[:,4:9].mean(1)
         a=x[:,482:491]
         y=x[:,480]
         if hasattr(self,'prev'):
             old,head,size,c,valid,ang=self.prev
             diff=(line[:,self.idx]-old[:,None,4:12]).abs().mean((2,3))
             shift=(diff.argmin(1)-4)*.085-(neck-head)
+            shift=torch.where(diff.amin(1)<diff[:,4]-1.e-4,shift,torch.zeros_like(shift))
             growth=((area-size)*.1).clamp(-1,1)
             flow=torch.stack([shift,growth],1)
             impulse=flow-.45*self.lastflow
@@ -67,26 +68,30 @@ class Learner:
         self.prev=line,neck,area,F.normalize(p[self.i,k],dim=1),sal[self.i,k]&(ang.abs()<.42),ang
         match=(F.normalize(p,dim=2)@self.keys.transpose(1,2)>.996)&sal[:,:,None]
         val=self.val if self.mode!='blind' else self.val*0
-        good=(match&(val[:,None]>.35)).any(2)
-        bad=(match&(val[:,None]<-.35)).any(2)
-        count=good.sum(1)
-        b=(bearing-.35*self.center[:,None])
-        angle=(good*b).sum(1)/count.clamp_min(1)
-        avoid=((bad&(b.abs()<.25)).sum(1)>=5)&(count<2)
-        effects=self.sums/(self.n[:,:,None]+2)
+
+        # Predict proximity to an empirically observed outcome-bearing view.
+        number=match.sum(1)
+        bearing0=(bearing[:,:,None]*match).sum(1)/number.clamp_min(1)
+        effects=self.sums/(self.n[:,:,None]+1)
         if self.mode=='wrong':effects=effects.roll(1,1)
         if self.mode=='noflow':effects=effects*0
         yaw,growth=effects.unbind(2)
-        # Optical displacement matching and pre-outcome action support.
-        support=self.pre/self.pre.amax(1,True).clamp_min(1)
-        closing=.55*support+.45*(growth/.09).clamp(-1,1)
-        desired=angle-.45*self.lastflow[:,0]
-        score=(angle[:,None].abs()-(desired[:,None]-yaw).abs())*7+closing*.65
-        effector=self.use>0
-        score=score.masked_fill(effector,-2)
-        chosen=lg.argmax(1)
-        active=(count>=2)&~effector[self.i,chosen]
-        # Choose a motion that breaks a previously harmful sensory configuration.
-        score=torch.where(avoid[:,None],yaw.abs()*7-closing,score)
-        bump=(score-score.amax(1,True)+.85).clamp_min(0)
-        return lg+bump*(active|avoid)[:,None]-.85*avoid[:,None]*effector
+        prior=self.pre/self.pre.amax(1,True).clamp_min(1)
+        prior=prior.masked_fill(self.use>0,0)
+        target=bearing0-.35*self.center[:,None]
+        pred=target[:,:,None]-2.5*yaw[:,None]
+        cost=pred.abs()-.20*prior[:,None]
+        # Signed expected body effect relative to retaining the current view.
+        value=val.clamp(-1,1)*(number.float()/2).clamp_max(1)
+        delta=(target.abs()[:,:,None]-cost)*value[:,:,None]
+        advantage=delta.sum(1)
+        experienced=self.use>0
+        current=experienced[self.i,lg.argmax(1)]
+        immediate=(value*(number/14.).clamp_max(1)).sum(1)
+        advantage=torch.where(experienced,immediate[:,None]*.35,advantage)
+        best,act=advantage.max(1)
+        gain=(best*5).clamp(0,.9)
+        gain=gain*(~(current&(immediate>0)))
+        change=self.zero(9)
+        change.scatter_(1,act[:,None],gain[:,None])
+        return lg+change+experienced*immediate.clamp(-1,0)[:,None]
