@@ -3,7 +3,7 @@ from assay import World,M,torch,np,models,verify,dst,Learner,sys
 def turn(a):return (a==2)|(a==3)
 def swap(a,flag):return torch.where(flag&turn(a),5-a,a)
 @torch.no_grad()
-def run(net,seed,n,mode,ref=None):
+def run(net,seed,n,mode,ref=None,variant=False):
     kid=mode=='child'
     w=World(n,seed+300 if kid else seed)
     if kid:
@@ -12,6 +12,9 @@ def run(net,seed,n,mode,ref=None):
     g=Learner(n,'learned')
     zero=lambda:torch.zeros(n,device=M.DEV)
     actual=(torch.arange(n,device=M.DEV)%2==1)&(not kid)
+    if variant:
+        birth=torch.arange(n,device=M.DEV)%4>=2
+        actual=birth if kid else birth^actual
     flag=actual if mode=='oracle' else zero().bool()
     lag=[zero(),zero()]
     counts=zero()
@@ -32,8 +35,8 @@ def run(net,seed,n,mode,ref=None):
             strength+=valid*sign(last)*impulse
             if len(past)>7:sham+=sign(past[-8])*impulse*(t>w.dark+7)
             counts+=valid
-            if mode in ('match','shift'):
-                flag=torch.where(counts==3,ref*strength<0,flag)
+            if mode in ('match','shift','constant','other','late'):
+                flag=torch.where(counts==(20 if mode=='late' else 3),ref*strength<0,flag)
         cmd=swap(a,flag)
         past.append(cmd)
         history.append(torch.stack([counts,strength,w.meals,w.alive,flag,cmd],1))
@@ -53,12 +56,18 @@ def run(net,seed,n,mode,ref=None):
     traj=torch.stack(history,1).cpu().numpy()
     end=torch.stack([w.alive,w.meals,w.harms,strength,sham],1).cpu().numpy()
     if kid:assert (end[:,1:3]==0).all() and end[:,0].min()==1
-    np.savez_compressed(dst/f'ports{seed}_{mode}.npz',traj=traj,end=end)
+    prefix='var' if variant else 'ports'
+    np.savez_compressed(dst/f'{prefix}{seed}_{mode}.npz',traj=traj,end=end)
     print(seed,mode,end[:,:3].sum(0),end[::2,0].sum(),end[1::2,0].sum(),flush=True)
     return strength,sham
 if __name__=='__main__':
     verify()
     net=next(models())[2]
     seed=int(sys.argv[1])
+    if len(sys.argv)>2:
+        ref,sham=run(net,seed,512,'child',variant=True)
+        for arm,x in [('naive',ref),('match',ref),('constant',-torch.ones_like(ref)),('other',ref.roll(1)),('late',ref)]:
+            run(net,seed,512,arm,x,True)
+        sys.exit()
     ref,sham=run(net,seed,512,'child')
     for mode in ('naive','match','shift','oracle'):run(net,seed,512,mode,sham if mode=='shift' else ref)
