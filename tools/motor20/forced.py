@@ -52,9 +52,9 @@ def audit():
         m=a[:,:5].std(1,ddof=1)>1e-4
         print(j,m.sum(),flush=True)
         if m.sum()>=1100:break
-    np.savetxt(dst/'forced.csv',a,fmt='%.10g',delimiter=',',header='v0,v1,v2,v3,v4,base,route,wrong,learned,zero,forecast,shift')
+    np.savetxt(cohort.dst/'forced.csv',a,fmt='%.10g',delimiter=',',header='v0,v1,v2,v3,v4,base,route,wrong,learned,zero,forecast,shift')
 def report():
-    a=np.loadtxt(dst/'forced.csv',delimiter=',')
+    a=np.loadtxt(cohort.dst/'forced.csv',delimiter=',')
     print('Motion',len(a),a[:,-3:].mean(0),ci(a[:,-3]-a[:,-2]))
     a=a[a[:,:5].std(1,ddof=1)>1e-4]
     v=a[:,:5]
@@ -66,4 +66,5 @@ def report():
 if __name__=='__main__':
     if 'collect' in sys.argv:audit()
     report()
+
 
