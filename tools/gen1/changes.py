@@ -57,9 +57,10 @@ def run(net,seed,mode):
     hist=torch.stack(log,1).cpu().numpy().astype(np.int8)
     print(seed,mode,end[:,0].reshape(-1,8).sum(0),flush=True)
     if samples:np.savez(dst/'devsense.npz',x=torch.stack(samples,1).cpu().numpy(),a=hist[:128,:,1],when=end[:128,3],w=wires[:128].cpu().numpy(),alive=hist[:128,:,0])
-    else:np.savez_compressed(dst/f'discover{seed}_{mode}.npz',end=end,h=hist)
+    else:np.savez_compressed(dst/f'discover{seed}_{mode}.npz',end=end,h=hist,**(dict(feature=ctrl.feature.cpu().numpy(),use=ctrl.use.cpu().numpy()) if mode not in ("base","pair") else {}))
 if __name__=='__main__':
     verify()
     net=next(models())[2]
     for seed in range(int(sys.argv[1]),int(sys.argv[2])):
         for m in sys.argv[3:]:run(net,seed,m)
+
