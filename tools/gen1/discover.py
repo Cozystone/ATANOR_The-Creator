@@ -34,7 +34,7 @@ class Discover:
             w=solve(f,y)
             tr=solve(f[:,:,:-24],y[:,:,:-24])
             err=(y-(f*w[:,:,None]).sum(-1)).square().mean(2)
-            test=(y[:,:,-24:]-(f[:,:,-24]*tr[:,:,None]).sum(-1)).square().mean(2)
+            test=(y[:,:,-24:]-(f[:,:,-24:]*tr[:,:,None]).sum(-1)).square().mean(2)
             impact=(acts[:,:,:9]@w[:,:,:9].mT).var(1)
             rank=impact/(err+test+.001)
             pick=rank.argmax(1)
@@ -61,7 +61,7 @@ class Discover:
             best=dist.min(1).values
             match=dist<=(best+s.tol)[:,None]
             valid=s.use&(best<s.tol)&(s.count[i,p]>=2)
-            actual=torch.where(valid&~match[i,expected],(dist-.01*s.count).argmin(1),expected)
+            actual=torch.where(valid&~match[i,expected],(dist-.0001*s.count).argmin(1),expected)
             s.old,s.prev=s.prev,actual
             s.votes[i,p]=torch.where(valid[:,None],s.votes[i,p]*.55+match.float(),s.votes[i,p])
             value=s.votes.gather(2,s.perm[:,None].expand(-1,9,-1))
@@ -74,3 +74,4 @@ class Discover:
             s.perm=torch.where((score>.99)[:,None],swap,s.perm)
             s.x=s.x[-4:]
         return s.perm.argsort(1)
+
