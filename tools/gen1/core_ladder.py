@@ -8,18 +8,18 @@ def data(net,neutral,seed=9810100):
         w=World(N,seed)
         g=Learner(N,'learned')
         h=torch.zeros(N,128,device=M.DEV);r=h[:,0];last=h[:,:9]
-        X=[];A=[];F=[]
+        X=[];A=[];F=[];alive=[]
         for t in range(160):
             x=M.sense9(w.picture(),r,w.store,last,w.body())
             h=net.cell(x,h)
             a=g.score(x,M.logits9(net,h,x)).argmax(1)
-            X.append(x);A.append(a)
+            X.append(x);A.append(a);alive.append(w.alive.clone())
             r=10*w.step(a)[0];F.append(r)
             last=torch.eye(9,device=M.DEV)[a]
-        assert w.alive.all()
+
         w.pool.shutdown()
         X,A,F=map(torch.stack,(X,A,F))
-    return dict(X=X.cpu(),A=A.cpu(),F=F.cpu(),AL=torch.ones(len(A),N))
+    return dict(X=X.cpu(),A=A.cpu(),F=F.cpu(),AL=torch.ones(len(A),N) if neutral else torch.stack(alive).cpu())
 def train(net,D,n=1,lr=.001,T=128,warm=None):
     out=[]
     for i in range(0,N,n):
@@ -68,3 +68,4 @@ def main():
     for n in (128,64,16,4):check('n'+str(n),train(net,D,n))
     for lr in (.0001,.00001):check(str(lr),train(net,D,lr=lr))
 if __name__=='__main__':main()
+
