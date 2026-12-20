@@ -1,0 +1,2 @@
+Second cohort u612 from 12 updates at 100% reversal, 2048 self trajectories. Six on screens on 9990500, n=256. Reach at widths 2.5 and 3.5 (steps 600/1200/1800) .59846/.63643/.66399 and .59341/.65330/.65999. Below bar.
+Mixed cohort uses original u600 initialization, both collections (different hidden representations, exploratory), same joint objective. Pick highest reach among four with off survival >=40% and on survival > loop and off on 9990600. Break ties by survival. Freeze before paired 9990700..3. No seal.
