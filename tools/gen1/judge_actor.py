@@ -1,0 +1,72 @@
+"""Actor credit inside the existing future-value MLP. Traces never enter inference."""
+from core_select import *
+class Plastic:
+    def __init__(self,net,n,rule,step):
+        self.rule=rule;self.step=step
+        self.base=net.far[0].weight[:,128:].detach()
+        self.w=self.base.repeat(n,1,1)
+        self.slow=self.w*0;self.fast=self.w*0;self.tag=self.w*0
+        self.net=net
+        self.count=torch.zeros(n,device=M.DEV)
+        self.hits=self.count.clone()
+    def scores(self,h):
+        m=self.net
+        common=m.far[0].bias+h@m.far[0].weight[:,:128].T
+        u=(common[:,:,None]+self.w).tanh()
+        self.j=(1-u.square())*m.far[2].weight[:,:,None]
+        return (u*m.far[2].weight[:,:,None]).sum(1)+m.far[2].bias
+    def learn(self,a,r,z,al):
+        if self.rule=='fixed':return
+        one=torch.eye(9,device=a.device)[a]
+        grad=self.j*(one-z.div(.18).softmax(1))[:,None]
+        self.slow.lerp_(grad,.025)
+        past=self.fast-self.slow
+        self.fast.lerp_(grad,.22)
+        if 'now' in self.rule:past=self.fast-self.slow
+        if 'raw' in self.rule:past=self.fast
+        event=((r.abs()>.35)&al)[:,None,None]
+        current=past*r.sign()[:,None,None]
+        gain=self.tag*current
+        self.hits+=((gain.sum((1,2))>0)&event[:,0,0]).float()
+        self.count+=event[:,0,0]
+        d=current
+        if 'agree' in self.rule:d=current*(gain>0)
+        if 'check' in self.rule:d=current+torch.where(gain<0,-self.tag,self.tag)*.5
+        if 'reverse' in self.rule:d=-d
+        delta=self.w-self.base+self.step*d/d.norm(dim=(1,2),keepdim=True).clamp_min(.02)
+        self.w=torch.where(event,self.base+delta/(delta.norm(dim=(1,2),keepdim=True)/.32).clamp_min(1),self.w)
+        self.tag=torch.where(event,current,self.tag)
+
+@torch.no_grad()
+def life(net,seed,n,mode,step,T=384):
+    w=World(n,seed);g=Learner(n,'learned')
+    pl=Plastic(net,n,mode,step)
+    eye=torch.eye(9,device=M.DEV);h=torch.zeros(n,128,device=M.DEV);r=h[:,0];last=h[:,:9]
+    logs=[]
+    for t in range(T):
+        x=M.sense9(w.picture(),r,w.store,last,w.body())
+        h=net.cell(x,h)
+        j=torch.cat([h[:,None].expand(-1,9,-1),eye.expand(n,-1,-1)],2)
+        p=net.pre(j)[:,:,480]
+        native=p+net.far(j).squeeze(2)
+        f=pl.scores(h)
+        z=native+(f-net.far(j).squeeze(2)) if mode!='fixed' else native
+        # Use original implementation for untouched columns and changed components alike.
+        z=torch.where((pl.w==pl.base).all((1,2))[:,None],native,p+f)
+        s=g.score(x,z)
+        a=s.argmax(1)
+        al=w.alive.clone();last=eye[a]*al[:,None]
+        logs.append(torch.stack([al,a,(s-z+native).argmax(1),w.store],1))
+        r=10*w.step(a)[0]
+        pl.learn(a,r,s,al)
+    w.pool.shutdown()
+    end=torch.stack([w.alive,w.meals,w.harms,pl.count,pl.hits],1).cpu().numpy()
+    log=torch.stack(logs,1).cpu().numpy()
+    print(seed,mode,step,end.sum(0),((log[:,:,1]!=log[:,:,2])*log[:,:,0]).sum(),flush=True)
+    np.savez_compressed(dst/f'judge_{seed}_{mode}_{step}.npz',end=end,log=log[:,:,:3].astype(np.int8))
+if __name__=='__main__':
+    verify();net=next(models())[2]
+    for seed in range(int(sys.argv[1]),int(sys.argv[2])):
+        for m in sys.argv[4:]:
+            name,step=m.split(':')
+            life(net,seed,int(sys.argv[3]),name,float(step))
