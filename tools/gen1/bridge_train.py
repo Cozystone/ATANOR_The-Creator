@@ -55,8 +55,9 @@ def trial(net,n,seed,mode,step):
         h=net.cell(x,h)
         j=torch.cat([h[:,None].expand(-1,9,-1),eye.expand(n,-1,-1)],2)
         f=c.score(h)
+        if hasattr(c,"see"):c.see(x)
         if t:c.learn(h,r,a,w.alive)
-        else:c.old=h
+        else:c.old=h;c.prev=x
         original=net.far(j).squeeze(2)
         f=torch.where((c.w==c.base).all((1,2))[:,None],original,c.score(h))
         a=g.score(x,net.pre(j)[:,:,480]+f).argmax(1)
@@ -73,3 +74,4 @@ if __name__=='__main__':
         for spec in sys.argv[3:]:
             mode,step=spec.split(':')
             trial(net,512,seed,mode,float(step))
+
