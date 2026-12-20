@@ -19,7 +19,7 @@ class Plastic:
         self.j=(1-u.square())*m.far[2].weight[:,:,None]
         return (u*m.far[2].weight[:,:,None]).sum(1)+m.far[2].bias
     def learn(self,a,r,z,al):
-        if self.rule=='fixed':return
+        if self.rule in ('fixed','scale','both'):return
         one=torch.eye(9,device=a.device)[a]
         grad=self.j*(one-z.div(.18).softmax(1))[:,None]
         self.slow.lerp_(grad,.025)
@@ -67,6 +67,8 @@ def life(net,seed,n,mode,step,T=384):
 
         # Use original implementation for untouched columns and changed components alike.
         z=torch.where((pl.w==pl.base).all((1,2))[:,None],native,p+f)
+        if mode=='scale':z=p+f*step
+        if mode=='both':z=native*step
         s=g.score(x,z)
         a=s.argmax(1)
         al=w.alive.clone();last=eye[a]*al[:,None]
@@ -84,4 +86,5 @@ if __name__=='__main__':
         for m in sys.argv[4:]:
             name,step=m.split(':')
             life(net,seed,int(sys.argv[3]),name,float(step))
+
 
