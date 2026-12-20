@@ -2,8 +2,8 @@ from home12 import Switch,measure12
 from resume601 import *
 import sys,inspect
 class Triple(Switch):
-    def __init__(s,n,seed):
-        super().__init__(n,seed)
+    def __init__(s,n,seed,peer='none'):
+        super().__init__(n,seed,peer)
         r=np.random.default_rng(seed+817)
         s.more=[]
         role=s.nextrole
@@ -58,3 +58,4 @@ def run(n):
     exec(inspect.getsource(refit.run).replace('home12',tag),env)
     env['run']()
 if __name__=='__main__':run(int(sys.argv[1]))
+
