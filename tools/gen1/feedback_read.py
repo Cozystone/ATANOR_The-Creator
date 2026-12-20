@@ -27,3 +27,13 @@ for t,col in [(32,1),(8,1),(32,2)]:
          f_lag=a-u,m_lag=b-v,delay_interaction=b-v-a+u,
          offset=g-a,motor=h-g,force=j-h,rest=b-j).items():
         print(name,ci(diff),(diff>0).sum(),(diff<0).sum())
+
+same_start=(data['fixed_A'][:,0,0]==data['manual_A'][:,0,0])
+turned=(data['fixed_A'][:,0,0]!=data['fixed_B'][:,0,0])
+sel=same_start&turned
+for name in ('fixed','manual'):
+    def reach(x):return data[name+'_'+x][:,:,1].max(1).astype(float)
+    boost=reach('B')-reach('C')
+    print(name,'shared initial command and actually changed',sel.sum(),ci(boost[sel]))
+    if name=='fixed':initial=boost
+    else:print('interaction matched',ci((boost-initial)[sel]))
