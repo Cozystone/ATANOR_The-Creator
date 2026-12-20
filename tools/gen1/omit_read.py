@@ -52,11 +52,13 @@ def run(branch="fork"):
         if label=='plus':print('MSE differences',*[ci(v) for v in (err-prev).T])
         prev=err
     print("different actions and endings", (l[:,128,1]!=f[:,128,1]).sum(),(d!=0).sum())
-def confirm():
+def confirm(strong=False):
     rows={}
-    for m in ['off_0.0','loop_1.0','loopflat_1.0','loopcontrol_1.0']:
+    start=9960500 if strong else 9960400
+    arms=['off_0.0','loop_4.0','loopflat_4.0'] if strong else ['off_0.0','loop_1.0','loopflat_1.0','loopcontrol_1.0']
+    for m in arms:
         def cat(key):
-            return np.concatenate([np.load(root/f'omit_{j}_{m}.npz')[key] for j in range(9960400,9960404)])
+            return np.concatenate([np.load(root/f'omit_{j}_{m}.npz')[key] for j in range(start,start+4)])
         y=cat('y');l=cat('log')
         al,a,st,r,meals,harms=l.transpose(2,0,1)
         hungry=((np.diff(meals,prepend=0,axis=1)>0)&(st<.3)).sum(1)
@@ -70,10 +72,14 @@ def confirm():
             first=a[np.arange(len(t)),t]
             novel=~((a==first[:,None])&(np.arange(384)<t[:,None])).any(1)
             print('diverge, unseen at divergence',div.any(1).sum(),(novel&div.any(1)).sum())
+            for sel in (novel&div.any(1),~novel&div.any(1)):
+                print("descriptive rescues/losses",sel.sum(),ci((y[:,0]-rows[arms[0]])[sel]))
+    print("flat-off",ci(rows[arms[2]]-rows[arms[0]]))
     for m,v in rows.items():
-        d=rows['loop_1.0']-v
+        d=rows[arms[1]]-v
+        if strong:print("97.5%",d.mean()+np.array([-1,1])*2.2414*d.std(ddof=1)/len(d)**.5)
         print('loop minus',m,ci(d),(d>0).sum(),(d<0).sum())
 if __name__=='__main__':
     import sys
-    if 'confirm' in sys.argv:confirm()
+    if 'confirm' in sys.argv:confirm('strong' in sys.argv)
     else:run('one' if 'one' in sys.argv else 'fork')
