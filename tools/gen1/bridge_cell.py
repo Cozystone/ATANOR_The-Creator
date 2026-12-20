@@ -2,7 +2,7 @@
 from bridge_room import *
 from torch.nn.functional import normalize
 @torch.no_grad()
-def trial(net,n,seed,mode,step):
+def trial(net,n,seed,mode,step,T=384):
     w=World(n,seed);g=Learner(n,'learned')
     h=torch.zeros(n,128,device=M.DEV);r=h[:,0];last=h[:,:9]
     eye=torch.eye(9,device=h.device);log=[];cell=net.cell
@@ -12,7 +12,8 @@ def trial(net,n,seed,mode,step):
     I=torch.eye(3,device=h.device)
     matrix=I.repeat(n,1,1)
     old=None; avg=None
-    for t in range(384):
+    checkpoints=[]; first=torch.full((n,),T,device=h.device); updates=torch.zeros_like(first)
+    for t in range(T):
         x=M.sense9(w.picture(),r,w.store,last,w.body())
         pic=x[:,:480].reshape(n,3,160)
         # Apply the event update AFTER computing the sensory response. All arms
@@ -25,6 +26,7 @@ def trial(net,n,seed,mode,step):
         last=eye[a]*w.alive[:,None]
         log.append(torch.stack([a,w.alive],1))
         event=(r.abs()>.35)&w.alive
+        first=torch.where(event&(first==T),t,first);updates+=event
         ix=event.nonzero().flatten()
         if len(ix):
             before=old[ix];after=pic[ix]
@@ -65,15 +67,19 @@ def trial(net,n,seed,mode,step):
         else:avg.lerp_(pic,.035)
         old=pic
         r=10*w.step(a)[0]
+        if (t+1)%192==0:
+            checkpoints.append(torch.stack([w.alive,w.meals,w.harms,first,updates],1).cpu().numpy())
+            if (t+1)%384==0:print(seed,mode,t+1,checkpoints[-1][:,:3].sum(0),flush=True)
     w.pool.shutdown()
     y=torch.stack([w.alive,w.meals,w.harms],1).cpu().numpy()
     print(mode,step,seed,y.sum(0),flush=True)
-    np.savez_compressed(dst/f'bridge_{seed}_{mode}_{step}.npz',y=y,log=torch.stack(log,1).cpu().numpy())
+    np.savez_compressed(dst/f'bridge_{seed}_{mode}_{step}.npz',y=y,checkpoints=np.stack(checkpoints),log=torch.stack(log,1).cpu().numpy())
 if __name__=='__main__':
     verify();net=next(models())[2]
     for seed in range(int(sys.argv[1]),int(sys.argv[2])):
         for spec in sys.argv[3:]:
-            mode,step=spec.split(':');trial(net,512,seed,mode,float(step))
+            mode,step=spec.split(':');trial(net,512,seed,mode,float(step),1152 if seed>=9950300 else 384)
+
 
 
 
