@@ -9,7 +9,7 @@ def local(fn,**kw):
     return types.FunctionType(fn.__code__,dict(fn.__globals__,**kw),argdefs=fn.__defaults__)
 def run():
     net,_=get('trainedbare')
-    local_collect=local(collect.collect,cache=folder)
+    local_collect=collect.torch.no_grad()(local(collect.collect.__wrapped__,cache=folder))
     for seed in range(9990000,9990004):
         local_collect(net,seed)
     local(data.data,cache=folder)()
