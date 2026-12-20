@@ -50,3 +50,6 @@ for name,H,E in [('first',np.where(ch[:,None],other,normal),np.where(ch[:,None],
     pred=mu+x[te]@np.linalg.solve(x[tr].T@x[tr]+500*np.eye(x.shape[1]),x[tr].T@(d[tr]-mu))
     for label,p in [('always',np.ones(te.sum(),bool)),('native',ch[te]),('own',selfpick[te]),('external',pred>0)]:
         print(label,p.sum(),(H[te,0]+d[te]*p).mean(),ci(d[te]*p),ci(d[te]*(p.astype(float)-1)),ci(d[te]*(p.astype(float)-ch[te])))
+u=np.maximum.reduce([normal,other,habit])[:,0]
+m=manual[:,0]
+print('posthoc union, manual-only, union-only, delta',u.sum(),(m>u).sum(),(u>m).sum(),ci(u-m))
