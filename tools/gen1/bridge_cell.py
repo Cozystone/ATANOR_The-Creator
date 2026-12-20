@@ -46,9 +46,9 @@ def trial(net,n,seed,mode,step):
             gate=key
             if 'resid' in mode:
                 # Local whitening against the spatially varying empirical reference.
-                bg=normalize(avg.mean(2))
+                bg=normalize(avg[ix].mean(2))
                 gate=normalize(key-bg*(key*bg).sum(1,keepdim=True))
-                key=normalize((before*power[:,None]).sum(2)-avg.mean(2)*power.sum(1,keepdim=True))
+                key=normalize((before*power[:,None]).sum(2)-avg[ix].mean(2)*power.sum(1,keepdim=True))
                 if 'energy' in mode:key=bg
                 if 'shuf' in mode:gate=gate.roll(1,1)
             if 'quiet' in mode:
@@ -74,5 +74,6 @@ if __name__=='__main__':
     for seed in range(int(sys.argv[1]),int(sys.argv[2])):
         for spec in sys.argv[3:]:
             mode,step=spec.split(':');trial(net,512,seed,mode,float(step))
+
 
 
