@@ -7,7 +7,7 @@ def update(b,X,A,R,H,net,mode,step):
     alive=X.new_ones(n)
     frac=[]
     for ix in torch.arange(n,device=X.device).split(32):
-        if len(ix)<2:continue
+        if len(ix)<2 and mode in ("cross","other"):continue
         m=copy.copy(b)
         m.p={k:v[ix].detach().requires_grad_() for k,v in b.p.items() if not k.startswith('prex')}
         params=list(m.p.values())
@@ -31,7 +31,10 @@ def update(b,X,A,R,H,net,mode,step):
         strength=(a*c>0)*torch.minimum(a.abs(),c.abs())
         values,ids=strength.topk(strength.size(1)//20)
         mask=torch.zeros_like(a).scatter_(1,ids,(values>0).float())
-        if mode=='other':mask=mask.roll(1,0)
+        if mode in ('agree','cross','shift'):
+            mask=(strength>0).float()
+        if mode in ('other','cross'):mask=mask.roll(1,0)
+        if mode=='shift':mask=mask.roll(9001,1)
         if mode=='all':mask=torch.ones_like(a)
         d=mask*torch.sign(a+c)
         d*=step*d.size(1)**.5/d.norm(dim=1,keepdim=True).clamp_min(1)
@@ -79,3 +82,4 @@ if __name__=='__main__':
     verify();net=next(models())[2]
     for seed in range(int(sys.argv[1]),int(sys.argv[2])):
         for mode in sys.argv[5:]:evaluate(net,seed,int(sys.argv[3]),mode,float(sys.argv[4]))
+
