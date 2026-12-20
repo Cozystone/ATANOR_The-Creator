@@ -1,0 +1,29 @@
+{
+  "config": {
+    "genes": [
+      2.866478,
+      0.138303,
+      5.158334,
+      0.302258,
+      -0.081937,
+      0.568084,
+      0.999
+    ],
+    "code": {
+      "tools/gen1/rear2.py": "7325036ab105f87e9d0516ed4cbed5e37fe7400b62116fd24a1d14cb79060279",
+      "tools/gen1/resume601.py": "7843f17db7902ca6386ff810b651ec8564fefcf0cfe4240198e320c6241d523d",
+      "tools/gen1/assay.py": "2b5e9de3cc7c206030bcb7f544aceceda29b6e1c65d97166a2d767c18fc86bb3",
+      "tools/avatar/move_in.py": "c1603510c2c2ce7d34dcd3991d9447f2a259ba74c5f142d6c665671fa4caa725",
+      "tools/s5_room_core.py": "24425e81ac11cbbb037d938de361514bc3fafc167bd425a5ef497c7786c27f93",
+      "docs/gen1/resume601_origin.pt": "91185b3c48529787f49360b81797672090e868517361889d95c6ad74cf095567"
+    },
+    "env": {
+      "AVATAR_REST_PITCH": 12,
+      "skin": 0,
+      "miss": 0,
+      "agency": 0
+    },
+    "seed_protocol": "E15 7d487e4"
+  },
+  "sha256": "4df14be9d15156e4b916789d0fe8f7dbc741cf452891f7736fcc7efae252bf87"
+}
