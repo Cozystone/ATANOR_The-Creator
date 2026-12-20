@@ -9,6 +9,9 @@ class Plastic:
         self.net=net
         self.count=torch.zeros(n,device=M.DEV)
         self.hits=self.count.clone()
+        self.v=self.count.clone()
+        self.r=self.count.clone()
+        self.old=self.w*0
     def scores(self,h):
         m=self.net
         common=m.far[0].bias+h@m.far[0].weight[:,:128].T
@@ -26,6 +29,14 @@ class Plastic:
         if 'raw' in self.rule:past=self.fast
         event=((r.abs()>.35)&al)[:,None,None]
         current=past*r.sign()[:,None,None]
+        if self.rule.startswith('td'):
+            # Previous judgment vs observed physical change and the next chosen value.
+            val=z.max(1).values
+            error=self.r+.97*val-self.v
+            self.v=val;self.r=r
+            event=al[:,None,None]
+            current=self.old*error.clamp(-1,1)[:,None,None]
+            self.old=grad if 'one' in self.rule else self.old*.8+grad
         gain=self.tag*current
         self.hits+=((gain.sum((1,2))>0)&event[:,0,0]).float()
         self.count+=event[:,0,0]
@@ -33,7 +44,10 @@ class Plastic:
         if 'agree' in self.rule:d=current*(gain>0)
         if 'check' in self.rule:d=current+torch.where(gain<0,-self.tag,self.tag)*.5
         if 'reverse' in self.rule:d=-d
-        delta=self.w-self.base+self.step*d/d.norm(dim=(1,2),keepdim=True).clamp_min(.02)
+        if self.rule.startswith('td'):
+            delta=.99*(self.w-self.base)+self.step*d
+        else:
+            delta=self.w-self.base+self.step*d/d.norm(dim=(1,2),keepdim=True).clamp_min(.02)
         self.w=torch.where(event,self.base+delta/(delta.norm(dim=(1,2),keepdim=True)/.32).clamp_min(1),self.w)
         self.tag=torch.where(event,current,self.tag)
 
@@ -50,7 +64,7 @@ def life(net,seed,n,mode,step,T=384):
         p=net.pre(j)[:,:,480]
         native=p+net.far(j).squeeze(2)
         f=pl.scores(h)
-        z=native+(f-net.far(j).squeeze(2)) if mode!='fixed' else native
+
         # Use original implementation for untouched columns and changed components alike.
         z=torch.where((pl.w==pl.base).all((1,2))[:,None],native,p+f)
         s=g.score(x,z)
@@ -70,3 +84,4 @@ if __name__=='__main__':
         for m in sys.argv[4:]:
             name,step=m.split(':')
             life(net,seed,int(sys.argv[3]),name,float(step))
+
