@@ -22,12 +22,16 @@ def trial(net,seed,mode,arm,film=None):
         instrument(g,mode)
     for t in range(384):
         x=M.sense9(w.picture(),r,w.store,last,w.body())
+        if arm=='lag':
+            tape.append(x[:,:480].clone())
+            if len(tape)>4:tape.pop(0)
+            x[:,:480]=torch.stack(tape)[(start-t+len(tape)-1).clamp(0,len(tape)-1),idx]
         if arm=='C':x[:,:480]=film[t]
         if arm=='A':tape.append(x[:,:480].clone())
         h=net.cell(x,h)
         a=g.score(x,M.logits9(net,h,x)).argmax(1)
         a=torch.where(t<start,old[:,t,1].long(),a)
-        if arm!='A':a=torch.where(t==start,2+idx%2,a)
+        if arm in ('B','C'):a=torch.where(t==start,2+idx%2,a)
         _,d,peer=w._rays(w.pos,w.yaw[:,None]);dist,k=d[:,:,0].min(1)
         al=w.alive.clone()
         reached=al&(dist<=W.REACH)&(dist<peer[:,0])&(w.role[idx,k]==0)
@@ -50,6 +54,9 @@ if __name__=='__main__':
     verify();net=next(models())[2]
     for s in map(int,sys.argv[2:]):
         for m in sys.argv[1].split(','):
+            if m.endswith('-lag'):
+                trial(net,s,m[:-4],'lag')
+                continue
             f=trial(net,s,m,'A')
             if m in ('manual','fixed'):
                 for a in 'BC':trial(net,s,m,a,f)
