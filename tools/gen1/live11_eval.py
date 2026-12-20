@@ -25,7 +25,7 @@ def test(tag,law,stable=False):
             for mode in (['carry'] if stable else ['carry','memory','all','block']):
                 b=fork(w)
                 if stable:change(b,law,seed)
-                if stable and law=='color':
+                if stable:
                     # match target mapping exactly, regardless of previous rotations
                     for j in range(k):change(b,law,10102300+j)
                 y,_=play(b,twin(c,mode),96)
