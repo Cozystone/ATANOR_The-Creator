@@ -73,7 +73,7 @@ def confirm(strong=False):
             novel=~((a==first[:,None])&(np.arange(384)<t[:,None])).any(1)
             print('diverge, unseen at divergence',div.any(1).sum(),(novel&div.any(1)).sum())
             for sel in (novel&div.any(1),~novel&div.any(1)):
-                print("descriptive rescues/losses",sel.sum(),ci((y[:,0]-rows[arms[0]])[sel]))
+                print("descriptive paired delta",sel.sum(),ci((y[:,0]-rows[arms[0]])[sel]) if sel.sum()>1 else "insufficient")
     print("flat-off",ci(rows[arms[2]]-rows[arms[0]]))
     for m,v in rows.items():
         d=rows[arms[1]]-v
@@ -83,3 +83,4 @@ if __name__=='__main__':
     import sys
     if 'confirm' in sys.argv:confirm('strong' in sys.argv)
     else:run('one' if 'one' in sys.argv else 'fork')
+
