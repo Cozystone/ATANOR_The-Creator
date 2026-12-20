@@ -7,6 +7,10 @@ class Plastic:
         self.w=self.base.repeat(n,1,1)
         self.slow=self.w*0;self.fast=self.w*0;self.tag=self.w*0
         self.net=net
+        self.read=net.far[2].weight.expand(n,-1).clone()
+        self.acc=self.read*0
+        self.prevread=self.read*0
+        self.credit=self.read*0
         self.count=torch.zeros(n,device=M.DEV)
         self.hits=self.count.clone()
         self.v=self.count.clone()
@@ -16,11 +20,34 @@ class Plastic:
         m=self.net
         common=m.far[0].bias+h@m.far[0].weight[:,:128].T
         u=(common[:,:,None]+self.w).tanh()
+        self.u=u 
         self.j=(1-u.square())*m.far[2].weight[:,:,None]
-        return (u*m.far[2].weight[:,:,None]).sum(1)+m.far[2].bias
+        return (u*self.read[:,:,None]).sum(1)+m.far[2].bias
     def learn(self,a,r,z,al):
         if self.rule in ('fixed','scale','both'):return
         one=torch.eye(9,device=a.device)[a]
+        if self.rule.startswith('fit'):
+            val=self.f.gather(1,a[:,None]).squeeze(1)
+            diff=self.r+.97*val-self.v
+            self.v=val;self.r=r
+            q=self.u.gather(2,a[:,None,None].expand(-1,64,1)).squeeze(2)
+            adv=q-self.u.mean(2)
+            if 'full' in self.rule:adv=q
+            recent=self.prevread*diff.clamp(-1,1)[:,None]
+            self.prevread=self.prevread*.8+adv
+            # past update predicted to lower this later squared error when aligned
+            confirm=self.credit*recent
+            self.hits+=((confirm.sum(1)>0)&al).float()
+            self.count+=al
+            if 'test' in self.rule:
+                recent=recent*(confirm>0)
+            if 'rev' in self.rule:recent=-recent
+            if 'other' in self.rule:recent=recent.roll(1,0)
+            self.credit=.92*self.credit+self.prevread*diff[:,None]
+            anchor=self.net.far[2].weight
+            delta=.992*(self.read-anchor)+self.step*recent/recent.norm(dim=1,keepdim=True).clamp_min(.25)
+            self.read=anchor+delta/(delta.norm(dim=1,keepdim=True)/.8).clamp_min(1)
+            return
         grad=self.j*(one-z.div(.18).softmax(1))[:,None]
         self.slow.lerp_(grad,.025)
         past=self.fast-self.slow
@@ -67,6 +94,8 @@ def life(net,seed,n,mode,step,T=384):
 
         # Use original implementation for untouched columns and changed components alike.
         z=torch.where((pl.w==pl.base).all((1,2))[:,None],native,p+f)
+        pl.f=p+f
+        if mode.startswith('fit'):z=pl.f
         if mode=='scale':z=p+f*step
         if mode=='both':z=native*step
         s=g.score(x,z)
@@ -86,5 +115,6 @@ if __name__=='__main__':
         for m in sys.argv[4:]:
             name,step=m.split(':')
             life(net,seed,int(sys.argv[3]),name,float(step))
+
 
 
