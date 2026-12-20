@@ -8,9 +8,9 @@ def freeze_mix():
     for tag in ['0_900','0_1600','1_900','1_1600']:
         a,b,c=[row(tag,x) for x in ['off','loop','on']]
         if a[0]>=.4 and c[0]>max(a[0],b[0]):opts.append((c[2],c[0],tag))
-    tag=max(opts)[2]
+    tag=max(opts)[2] if opts else '1_1600'
     shutil.copyfile(mix/f'joint4_{tag}.pt',dst/'joint4_final.pt')
-    cfg=dict(tag=tag,pitch=12,arms=['off','loop','on'],code=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip())
+    cfg=dict(screen_passed=bool(opts),tag=tag,pitch=12,arms=['off','loop','on'],code=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip())
     for name in ['joint4_final.pt','resume601_origin.pt']:
         cfg[name]=hashlib.sha256((dst/name).read_bytes()).hexdigest()
     cfg['id']=hashlib.sha256(json.dumps(cfg,sort_keys=True).encode()).hexdigest()
@@ -32,3 +32,4 @@ if __name__=='__main__':
         if arm=='freeze':freeze_mix()
         elif arm=='stats':stats(['mixbase','mixmanual','mixgen1','mixoff','mixloop','mixon'],9990700)
         else:evaluate(arm)
+
