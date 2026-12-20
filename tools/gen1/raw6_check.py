@@ -29,7 +29,7 @@ def check(arm):
         if arm=='invert':
             write=m.write;m.write=lambda d,v,t:write(d,-v,t)
     if arm=='base':
-        m=Synapses(net);mode='off'
+        g=m.g;m=Synapses(net);m.g=g;mode='off'
     for seed in range(9992100,9992104):
         l,y=sim(net,m,mode,seed,512,384,None,None,True)
         i,t,v,r=events(l)
@@ -51,3 +51,4 @@ if __name__=='__main__':
             l,y=sim(net,m,'off',9992000,256,384,None,None,False)
             (dst/f'raw6_{tag}_off.json').write_text(json.dumps([float(y.mean()),float(l[:,192:,0].mean())]))
         else:check(arg)
+
