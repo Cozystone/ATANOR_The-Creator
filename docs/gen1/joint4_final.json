@@ -1,0 +1,14 @@
+{
+  "screen_passed": false,
+  "tag": "1_1600",
+  "pitch": 12,
+  "arms": [
+    "off",
+    "loop",
+    "on"
+  ],
+  "code": "c7b940e3f013e5cf57a650024b3d773272bd5551",
+  "joint4_final.pt": "7ec2cfd6642d5a77e7b4172af4fffc57eeb9a978ba8d786f6ed2e8a33a36cc31",
+  "resume601_origin.pt": "91185b3c48529787f49360b81797672090e868517361889d95c6ad74cf095567",
+  "id": "11651b4ee8d92154443f501dfbf155dd4f91cd951a8f4ba97c7c0aab8026c380"
+}
