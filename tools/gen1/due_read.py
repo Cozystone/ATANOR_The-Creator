@@ -14,6 +14,18 @@ for mode in ('flat','due','reverse'):
     else:
         diff=((l[:,:,1]!=orig[:,:,1])&(orig[:,:,0]>0)&(l[:,:,0]>0)).any(1)
         print('changed',diff.sum())
+    for k in (4,16):
+        window=np.lib.stride_tricks.sliding_window_view
+        a=window(l[:,:,1],k,axis=1)
+        valid=window(l[:,:,0],k,axis=1).all(2)
+        persist=(a==a[:,:,:1]).all(2)&valid
+        outcome=window(l[:,:,3]>0,k,axis=1).any(2)
+        # Count unique recovery events preceded by a constant motor sequence.
+        count=(persist&(l[:,k-1:,3]>0)).sum(1)
+        print(mode,k,'persistent windows',persist.sum(),'of',valid.sum(),
+              'overlap recovery',(persist&outcome).sum(),'terminal recovery events',count.sum(),
+              'lives with >=2',(count>=2).sum())
+
     active=l[:,:369,0]>0
     for i,k in enumerate((4,16)):
         observed=np.lib.stride_tricks.sliding_window_view(l[:,:,3]>0,k,axis=1)[:,:369].any(2)
