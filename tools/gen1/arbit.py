@@ -4,6 +4,7 @@ from omit_read import load
 def run(net,s,mode):
     l=load('fixed',s,1)[0]
     n=len(l);w=World(n,s);g=Learner(n,'learned')
+    if mode=='manual':manual=Route(n,'simple')
     h=torch.zeros(n,128,device=M.DEV);r=h[:,0];last=h[:,:9]
     eye=torch.eye(9,device=h.device);idx=torch.arange(n,device=h.device)
     start=torch.full((n,),500,device=h.device,dtype=torch.long)
@@ -27,6 +28,7 @@ def run(net,s,mode):
         features=torch.cat([h,z,delta,g.n,torch.stack([w.store,vis.sum(1),margin,delta.amax(1)],1)],1)
         feat[first]=features[first]
         chose=a==prop
+        if mode=='manual':a=torch.where(t>=start,manual.score(x,z).argmax(1),a)
         if mode=='other':a=torch.where(first,torch.where(chose,habit,prop),a)
         if mode=='habit':a=torch.where((t>=start)&(t<start+32),habit,a)
         last=eye[a]*al[:,None]
@@ -44,5 +46,8 @@ def run(net,s,mode):
     np.savez_compressed(dst/f'arbit_{s}_{mode}.npz',z=z,t=u,x=feat.cpu().numpy())
 if __name__=='__main__':
     verify();net=next(models())[2]
+    if sys.argv[1]=='manual':
+        for s in map(int,sys.argv[2:]):run(net,s,'manual')
+        sys.exit()
     for s in map(int,sys.argv[1:]):
         for m in ('normal','other','habit'):run(net,s,m)
