@@ -5,7 +5,7 @@ import types
 class Native(Core):
     def reset(s):
         super().reset()
-        s.freq=s.last*0
+        s.freq=s.last*0;s.trace=s.elig.clone()
         s.keys=s.h.new_zeros(len(s.h),2,3)
         s.val=s.h.new_zeros(len(s.h),2);s.age=s.val.clone()
         s.p=s.genes.origin.expand(len(s.h),-1,-1).clone()
@@ -49,3 +49,4 @@ if __name__=='__main__':
             row=[float(y.mean()),float(l[:,192:,0].mean()),float(r.any(1).mean()),float(((l[:,:,5]==0)&(l[:,:,2]<.3)).sum()/len(l))]
             print(tag,arm,row,flush=True);rows.append(row)
         (dst/f'joint4_score_{tag}.json').write_text(json.dumps(rows))
+
