@@ -19,3 +19,13 @@ result={age:dict(on=report(on[j]),blocked=report(stop[j]),saved=estimate(gain[j]
         for j,age in enumerate([0,96,384])}
 print(result)
 (dst/'age8_summary.json').write_text(json.dumps(result,indent=2))
+if __name__=='__main__' and (dst/'age8_replay1.npz').exists():
+    z=[np.load(dst/f'age8_replay{k}.npz') for k in range(2)]
+    keep=np.concatenate([f['eligible'] for f in z]).astype(bool)
+    r=np.concatenate([f['rows'] for f in z],axis=1)[:,keep].astype(float)
+    idx=rng.integers(keep.sum(),size=(4000,keep.sum()))
+    a,b,c,d=r[:,:,0]
+    report2=dict(n=int(keep.sum()),written=int(sum(f['written'].sum() for f in z)),means=r.mean(1).tolist(),
+                 young=estimate(a-b),older=estimate(c-d),extra=estimate((c-d)-(a-b)),faster=estimate(b-d))
+    print(report2)
+    (dst/'age8_replay.json').write_text(json.dumps(report2,indent=2))
