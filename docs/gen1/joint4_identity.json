@@ -1,0 +1,13 @@
+{
+  "tag": "1_600",
+  "pitch": 12,
+  "arms": [
+    "off",
+    "loop",
+    "on"
+  ],
+  "code": "0e260153ea06f5a80e76b4e38fb55078c0cf622c",
+  "joint4_birth.pt": "b9af292386ab70af55468fb2a37fe1cdd45c463e18e5e7567f884baa11320593",
+  "resume601_origin.pt": "91185b3c48529787f49360b81797672090e868517361889d95c6ad74cf095567",
+  "id": "3d22ea823f12c489d49b7b5089ee4df1c2ef7c1714c91e99ed3d3a45ba5e66b0"
+}
