@@ -35,16 +35,18 @@ def summaries():
     global idx
     idx=rng.integers(2048,size=(4000,2048))
     out={}
-    for name,tags in [('short',['trainedbare','basebare']),('home',['trained','base'])]:
+    for name,tags in [('short',['trainedbare','basebare']),('home',['trained','base']),('refit',['trainedrefit','base'])]:
+        key=name
+        if name=='refit':name='home'
         if not (dst/f'home12_{tags[0]}_{name}.npz').exists():continue
         a,b=[np.load(dst/f'home12_{t}_{name}.npz')['a'].astype(float) for t in tags]
         d=dict(means=[x.mean(0).tolist() for x in [a,b]],survival=ci(a[:,-1]-b[:,-1]))
         if name=='short':
             for k in (1,2):d[str(k)]=ratio(a[:,[k,0]],b[:,[k,0]])
         else:d['reach']=ratio(a,b)
-        print(name,d);out[name]=d
+        print(name,d);out[key]=d
     idx=rng.integers(256,size=(4000,256))
-    for tag,base in [('trainedbare','basebare'),('trainedbare','base'),('trained','base')]:
+    for tag,base in [('trainedbare','basebare'),('trainedbare','base'),('trained','base'),('trainedrefit','base')]:
         for law in ('color','order'):
             if (dst/f'home12_{tag}_{law}_1.npz').exists() and (dst/f'home12_{tag}_{law}_0.npz').exists():
                 out[f'{tag}_{base}_{law}']=compare(tag,base,law)

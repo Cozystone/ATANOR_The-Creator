@@ -15,6 +15,7 @@ def get(tag):
     net,g=make()
     if tag.startswith('trained'):
         net.load_state_dict(torch.load(dst/'home12.pt',map_location=M.DEV,weights_only=True))
+    if tag=='trainedrefit':g=model(net,dst/'home12_refit.pt')
     return net,g
 @torch.no_grad()
 def test(tag,law,stable=False):
