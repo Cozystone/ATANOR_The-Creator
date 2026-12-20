@@ -39,6 +39,7 @@ class Plastic:
             confirm=self.credit*recent
             self.hits+=((confirm.sum(1)>0)&al).float()
             self.count+=al
+            if 'shuffle' in self.rule:confirm=confirm.roll(19,1)
             if 'test' in self.rule:
                 recent=recent*(confirm>0)
             if 'rev' in self.rule:recent=-recent
@@ -83,7 +84,7 @@ def life(net,seed,n,mode,step,T=384):
     w=World(n,seed);g=Learner(n,'learned')
     pl=Plastic(net,n,mode,step)
     eye=torch.eye(9,device=M.DEV);h=torch.zeros(n,128,device=M.DEV);r=h[:,0];last=h[:,:9]
-    logs=[]
+    logs=[];used=torch.zeros(n,dtype=torch.bool,device=M.DEV)
     for t in range(T):
         x=M.sense9(w.picture(),r,w.store,last,w.body())
         h=net.cell(x,h)
@@ -95,10 +96,20 @@ def life(net,seed,n,mode,step,T=384):
         # Use original implementation for untouched columns and changed components alike.
         z=torch.where((pl.w==pl.base).all((1,2))[:,None],native,p+f)
         pl.f=p+f
-        if mode.startswith('fit'):z=pl.f
+        if mode.startswith('fit'):
+            z=torch.where((pl.read==net.far[2].weight).all(1)[:,None],native,pl.f)
+            if 'first' in mode:z=torch.where(used[:,None],native,z)
         if mode=='scale':z=p+f*step
         if mode=='both':z=native*step
-        s=g.score(x,z)
+        # Evaluate the frozen counterfactual without mutating the real learner.
+        if 'first' in mode:
+            gs=copy.copy(g)
+            for key,v in vars(g).items():
+                if torch.is_tensor(v):setattr(gs,key,v.clone())
+            old=gs.score(x,native)
+            s=g.score(x,z)
+            used|=old.argmax(1)!=s.argmax(1)
+        else:s=g.score(x,z)
         a=s.argmax(1)
         al=w.alive.clone();last=eye[a]*al[:,None]
         logs.append(torch.stack([al,a,(s-z+native).argmax(1),w.store],1))
@@ -115,6 +126,7 @@ if __name__=='__main__':
         for m in sys.argv[4:]:
             name,step=m.split(':')
             life(net,seed,int(sys.argv[3]),name,float(step))
+
 
 
 
