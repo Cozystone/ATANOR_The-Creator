@@ -40,7 +40,7 @@ class Progress(Doubt):
         grad=s.j/s.j.square().sum(1,keepdim=True).clamp_min(.05)
         eligibility=q*(mass[:,None]/2).clamp_max(1)
         dw=s.rate*drive[:,None,None]*eligibility[:,None]*grad
-        s.p.lerp_(s.W+dw,.65)
+        s.p.lerp_(s.W+dw,1. if "now" in s.mode else .65)
 @torch.no_grad()
 def run(net,mode,rate,seed,n=512,T=384):
     w=World(n,seed);g=Learner(n,'learned');c=Progress(net,n,mode,rate)
@@ -51,9 +51,15 @@ def run(net,mode,rate,seed,n=512,T=384):
         h=net.cell(x,h)
         j=torch.cat([h[:,None].expand(-1,9,-1),eye.expand(n,-1,-1)],2)
         z=net.pre(j)[:,:,480]+c.predict(h)
-        a=g.score(x,z).argmax(1)
+        scored=g.score(x,z)
+        a=scored.argmax(1)
         al=w.alive.clone();store=w.store.clone()
         c.adapt(x,g,r,al)
+        if 'now' in mode:
+            shift=c.predict(h)-(z-net.pre(j)[:,:,480])
+            changed=(scored+shift).argmax(1)
+            a=torch.where((g.use[g.i,a]>0)&('free' not in mode),a,changed)
+            c.p.copy_(c.W[None])
         last=eye[a]*al[:,None]
         r=10*w.step(a)[0]
         log.append(torch.stack([al,a,store,r,w.meals,w.harms],1))
