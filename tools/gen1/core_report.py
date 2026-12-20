@@ -14,7 +14,7 @@ def report():
     baseline=np.load(root/'core_live_fixed.npy')
     for m in ['once','twice','small']:
         y=np.load(root/f'core_live_{m}.npy')
-        print(m,ci(y[:,-1,0]-baseline[:,-1,0]))
+        print(m,ci(y[-1,:,0]-baseline[-1,:,0]))
     res={k:read(k) for k in ['fixed','self','all','other']}
     res['dense6']=read('all','6e-05')
     base=res['fixed']
@@ -30,3 +30,4 @@ def report():
     for k in ['all','other','dense6']:
         print('self vs',k,ci(res['self'][:,-1,0]-res[k][:,-1,0]))
 if __name__=='__main__':report()
+
