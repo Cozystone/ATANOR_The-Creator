@@ -70,7 +70,7 @@ def update(net,opt,data):
     return float(loss.detach())
 
 def train():
-    verify()
+    rs.verify()
     net,opt,rng,g=restore()
     ref=net.cell.weight_hh.detach().clone()
     log=[];mon={};selected=0
