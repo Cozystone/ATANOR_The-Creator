@@ -27,8 +27,8 @@ def rates(l):
     for v in [np.concatenate(out),out[0]]:
         for z in [v,v[v[:,0]]]:print(len(z),np.round(z[:,1:].mean(0),4),end=' / ')
     print('hungry meals',((c==0)&(st<.3)).sum())
-def run():
-    l,x,y=load('fixed');f,xx,yy=load('fork')
+def run(branch="fork"):
+    l,x,y=load('fixed');f,xx,yy=load(branch)
     assert np.array_equal(l[:,:128],f[:,:128]) and np.array_equal(x,xx)
     for name in ['base','fixed','manual']:
         a,b,c=load(name)
@@ -40,7 +40,7 @@ def run():
     extra=(f[:,128:224,5]==0).sum(1)-meals
     d=yy[:,0]-y[:,0]
     print('switch delta',ci(d))
-    for sel in (gap<32,(gap>=32)&(gap<96),gap>=96):
+    for sel in (gap<32,(gap>=32)&(gap<128),gap>=128):
         print(sel.sum(),meals[sel].mean(),ci(extra[sel]),ci(d[sel]))
     for label,v in [('current',x),('plus',np.c_[x,hist])]:
         v=v.astype(float);tr=v[:1024];z=(v-tr.mean(0))/tr.std(0).clip(.001)
@@ -51,4 +51,29 @@ def run():
         print(label,err.mean(0),'switch if positive',ci(d[1024:]*(p[:,2]>0)), 'always switch',ci(d[1024:]))
         if label=='plus':print('MSE differences',*[ci(v) for v in (err-prev).T])
         prev=err
-if __name__=='__main__':run()
+    print("different actions and endings", (l[:,128,1]!=f[:,128,1]).sum(),(d!=0).sum())
+def confirm():
+    rows={}
+    for m in ['off_0.0','loop_1.0','loopflat_1.0','loopcontrol_1.0']:
+        def cat(key):
+            return np.concatenate([np.load(root/f'omit_{j}_{m}.npz')[key] for j in range(9960400,9960404)])
+        y=cat('y');l=cat('log')
+        al,a,st,r,meals,harms=l.transpose(2,0,1)
+        hungry=((np.diff(meals,prepend=0,axis=1)>0)&(st<.3)).sum(1)
+        distinct=sum(((a==k)&(al>0)).any(1).astype(int) for k in range(9))
+        rows[m]=y[:,0]
+        print(m,y.sum(0),hungry.sum(),distinct.mean())
+        if m.startswith('off'):base=a;orig=al
+        else:
+            div=(a!=base)&(orig>0)&(al>0)
+            t=div.argmax(1)
+            first=a[np.arange(len(t)),t]
+            novel=~((a==first[:,None])&(np.arange(384)<t[:,None])).any(1)
+            print('diverge, unseen at divergence',div.any(1).sum(),(novel&div.any(1)).sum())
+    for m,v in rows.items():
+        d=rows['loop_1.0']-v
+        print('loop minus',m,ci(d),(d>0).sum(),(d<0).sum())
+if __name__=='__main__':
+    import sys
+    if 'confirm' in sys.argv:confirm()
+    else:run('one' if 'one' in sys.argv else 'fork')
