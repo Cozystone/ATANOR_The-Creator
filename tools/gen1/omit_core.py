@@ -29,6 +29,13 @@ class Doubt:
         if 'flat' in s.mode:need=deficit
         if 'flip' in s.mode:need=-need
         direction=s.trace if 'total' in s.mode else s.trace-s.local
+        if 'loop' in s.mode:
+            if not hasattr(s,'freq'):s.freq=torch.zeros_like(chosen)
+            s.freq.lerp_(chosen,.06)
+            direction=s.j/s.j.square().sum(1,keepdim=True).clamp_min(.05)*s.freq[:,None].pow(4)
+            need=1-torch.exp(-s.age/48)
+            if 'flat' in s.mode:need=torch.ones_like(need)
+            if 'control' in s.mode:direction=direction.roll(1,2)
         s.p.lerp_(s.W-s.rate*need[:,None,None]*direction,.15)
 @torch.no_grad()
 def test(net,seed,mode,rate,n=512):
