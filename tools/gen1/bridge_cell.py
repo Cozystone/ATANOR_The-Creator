@@ -43,7 +43,12 @@ def trial(net,n,seed,mode,step):
             if 'mute' in mode:val=val*0
             if 'plus' in mode:val=val.abs()
             corr=matrix[ix]-I
-            corr+=step*val[:,None,None]*key[:,:,None]*key[:,None,:]
+            gate=key
+            if 'quiet' in mode:
+                bg=normalize(after.mean(2))
+                gate=normalize(key-bg*(key*bg).sum(1,keepdim=True))
+                if 'orth' in mode:key=gate
+            corr+=step*val[:,None,None]*key[:,:,None]*gate[:,None,:]
             matrix[ix]=I+corr/corr.norm(dim=(1,2),keepdim=True).clamp_min(1)
             weight[ix,:,:480]=torch.einsum('ocp,ncd->nodp',origin,matrix[ix]).flatten(2)
         old=pic
@@ -57,3 +62,4 @@ if __name__=='__main__':
     for seed in range(int(sys.argv[1]),int(sys.argv[2])):
         for spec in sys.argv[3:]:
             mode,step=spec.split(':');trial(net,512,seed,mode,float(step))
+
