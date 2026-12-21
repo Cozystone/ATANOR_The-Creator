@@ -1,5 +1,8 @@
 # network/ — ATANOR NETWORK v0 작업 공간 (브랜치 `atanor-network`)
 
+> **2026-12-21 덧붙임.** 이 망의 이름은 **ATANET**이고, 전체 그림은 [vision/ATANET.md](../vision/ATANET.md)에 있다.
+> 아래 v0는 그 첫 돌이다. v0 작업 목록은 ATANET 설계에 맞춰 다시 정한다(키 신원, 매체를 가리지 않는 틀, 인터넷 없이 직결).
+
 이 브랜치는 [ATANOR NETWORK 비전](../vision/ATANOR_NETWORK.md)의 **v0 연결망**을 존재 개발과
 나란히(병렬로) 만들기 위한 곳입니다. 존재·마음 코드는 건드리지 않습니다. 여기서 만드는 것은
 **영혼과 몸을 이어 주는 배관**뿐입니다.
