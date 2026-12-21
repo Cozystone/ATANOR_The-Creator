@@ -1,0 +1,3 @@
+# Keys and approvals are never committed.
+*.key
+*.cert.json
