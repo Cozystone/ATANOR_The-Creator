@@ -30,6 +30,10 @@ class Auto(Four):
         # Every nonzero change of integrity. No motor or event labels.
         use=r!=0
         value=self.slow.slow_rate.sigmoid()*q[:,:,None]*self.slow.wv2(r[:,None]).tanh()[:,None,:]
+        if getattr(self,'literal',False):
+            # Preserve the direction of the old code but length is exactly
+            # the absolute internal change, except for an all-zero visual code.
+            value=F.normalize(value.flatten(1),dim=1).view_as(value)*r.abs()[:,None,None]
         self.values*=self.slow.slow_keep.sigmoid()
         weak=self.values.square().sum((2,3)).masked_fill(~self.valid,-1).argmin(1)
         pick=F.one_hot(weak,4).bool()&use[:,None]
@@ -44,7 +48,8 @@ def actor(tag,b,other=False):
     class Runner(factory(old.agent,thresh=gate,cls=lambda *args:cls(0,'home',b))(s,'D',b)):
         def __init__(self,net,n,g,on):
             super().__init__(net,n,g,on)
-            self.bank=(Auto if mode=='J' else Four)(n,self.slow,cut)
+            self.bank=(Auto if mode in 'JK' else Four)(n,self.slow,cut)
+            self.bank.literal=mode=="K"
             fn=(read if mode=='F' else raw)(s,'old',net)
             self.reader=lambda q,unused:fn(q,self.bank.read(q,other))
         def observe(self,a,al,dr):
@@ -76,4 +81,5 @@ if __name__=='__main__':
     for t in sys.argv[1:]:
         if t.startswith('fit'):fit(int(t[-1]))
         else:live(t[:-2],int(t[-2]),int(t[-1]))
+
 

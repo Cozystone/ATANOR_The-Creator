@@ -1,7 +1,7 @@
 """World-level paired intervals. H7/H8 share identical weights and cutoffs with G."""
 from rung24_tables import row,header,pct,interval
 from rung23_stats import dst,np,json
-tags=[m+str(s) for m in 'FGHJ' for s in (6,7,8)]
+tags=[m+str(s) for m in 'FGHJK' for s in (6,7,8)]
 def load(name):
     a=np.load(dst/f'rung28_{name}.npz')['rows'].astype(float)
     assert len(a)==2048
@@ -54,3 +54,4 @@ def main():
                 row(tag,j,k[0],pct(k[1]),*['%.5f'%v for v in k[2:6]],pct(k[6]),pct(1-k[7]),pct(k[8]),pct(k[9]))
         print()
 if __name__=='__main__':main()
+
