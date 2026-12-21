@@ -18,7 +18,7 @@ def curves():
         q=get(t)['history']
         if len(q)<2:continue
         v=[i['later'] for i in q]
-        row(t,q[-1]['step'],fmt(min(i['survive'] for i in q)),q[-1]['stop'],fmt(v[1:6]),fmt(v[-5:]),round(np.polyfit(np.arange(len(v)),v,1)[0]*1000,2),*[f"{q[0][k]*f:.2f}/{q[-1][k]*f:.2f}" for k,f in [('dim',1),('dead',100),('sat',100)]])
+        row(t,q[-1]['step'],fmt(min(i['survive'] for i in q)),q[-1]['stop'],fmt(v[1:6]),fmt(v[1:][-5:]),round(np.polyfit(np.arange(len(v)),v,1)[0]*1000,2) if len(v)>=6 else '-',*[f"{q[0][k]*f:.2f}/{q[-1][k]*f:.2f}" for k,f in [('dim',1),('dead',100),('sat',100)]])
     print('\n## Trajectories, % of 128 fixed monitoring worlds successful on second or third')
     ts=[t for t in tags[1:] if (root/f'pair34_{t}.json').exists()]
     table('step|'+'|'.join(ts))
@@ -64,7 +64,7 @@ def report():
     table('test|all|alive|later|within3|wait|time|order|order alive|survival|long|later reset effect|reach')
     def compare(k,x):
         lo,hi=np.quantile(x[1:],[.025,.975],axis=0)
-        row(k,*[f'{v*f:+.2f} [{a*f:+.2f},{b*f:+.2f}]' for f,v,a,b in zip([100]*4+[1]+[100]*7,x[0],lo,hi)])
+        row(k,*[f'{v*f:+.2f} [{a*f:+.2f},{b*f:+.2f}]' if np.isfinite(v) else '-' for f,v,a,b in zip([100]*4+[1]+[100]*7,x[0],lo,hi)])
     for t in tags[1:]:compare(t+' - home',values[t]-values['home'])
     for i in '01234':
         for m,n in ('AB','BC'):compare(m+i+' - '+n+i,values[m+i]-values[n+i])
@@ -74,3 +74,4 @@ def report():
 if __name__=='__main__':
     import sys
     for arg in sys.argv[1:]:dict(curves=curves,audit=audit,report=report)[arg]()
+
