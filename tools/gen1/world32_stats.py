@@ -45,3 +45,21 @@ def report(tags):
 if __name__=='__main__':
     import sys
     report(sys.argv[1:] or list(range(5)))
+def extra(tags):
+    print('\n## Diagnostic differences (percentage points, 95% paired intervals)\n')
+    print('|line|endpoint|own|comparison|difference [95%]|')
+    print('|---|---|---|---|---|')
+    def compare(k,a,b):
+        delta=100*(a-b)
+        lo,hi=np.quantile(delta[1:],[.025,.975])
+        print(f'|{t}|{k}|{100*a[0]:.2f}|{100*b[0]:.2f}|{delta[0]:+.2f} [{lo:+.2f}, {hi:+.2f}]|')
+    def extra_metrics(d):
+        v=d['seq']
+        return [(weights@v[:,:,1]/(weights@v[:,:,0])).mean(1),weights@v[:,-1,2],weights@d['fresh'][:,6]]
+    for t in tags:
+        own,off=[extra_metrics(np.load(root/f'world32_{k}{t}.npz')) for k in ('eval','off')]
+        for k,a,b in zip(['again vs off','alive vs off','first3 vs off'],own,off):compare(k,a,b)
+        for j,k in enumerate(['any touch','first try','second or third','hurt first','hurt then ate']):
+            a,b=[np.load(root/f'world32_contact{s}.npz')['rows'][:,j] for s in (t,'home')]
+            compare(k+' vs home',weights@a,weights@b)
+if __name__=='__main__':extra(sys.argv[1:] or list(range(5)))
