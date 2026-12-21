@@ -55,9 +55,10 @@ if __name__=='__main__':
         for tag in sys.argv[1:]:
             r=dict(aba=abc(tag),ordinary=ordinary(tag,'home12'))
             if tag not in ['home12','c']:
-                r.update(off=ordinary(tag,tag+'off'),shuffle=ordinary(tag,tag+'shuffle'))
+                if tag!='b':r.update(off=ordinary(tag,tag+'off'),shuffle=ordinary(tag,tag+'shuffle'))
                 for law in ['color','order']:
-                    for ref in ['home12','c']:
+                    for ref in ['home12','c',dict(a='f',d='e',b='c')[tag]]:
                         r[law+ref]=lawtest(law,tag,ref)
             print(tag,r['aba'],r['ordinary'])
             (dst/f'syn19_stats_{tag}.json').write_text(json.dumps(r,indent=2))
+
