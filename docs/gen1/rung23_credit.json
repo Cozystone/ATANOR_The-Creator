@@ -1,0 +1,40 @@
+[
+  {
+    "rows": 290614,
+    "hand_rows": 17170,
+    "hand_positive": 3950,
+    "hand_negative": 3933,
+    "hand_active": 0,
+    "best": [
+      0,
+      10643,
+      224720,
+      38081,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "tied": 17170
+  },
+  {
+    "rows": 292751,
+    "hand_rows": 17181,
+    "hand_positive": 4012,
+    "hand_negative": 4312,
+    "hand_active": 0,
+    "best": [
+      0,
+      2882,
+      230897,
+      41791,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "tied": 17181
+  }
+]
