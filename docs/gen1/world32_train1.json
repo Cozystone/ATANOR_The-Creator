@@ -124,5 +124,77 @@
     "occupied": null,
     "step": 130,
     "stop": false
+  },
+  {
+    "survive": 0.6796875,
+    "dead": 0.0703125,
+    "sat": 0.0859375,
+    "norm": 0.8905641436576843,
+    "occupied": null,
+    "step": 140,
+    "stop": false
+  },
+  {
+    "survive": 0.609375,
+    "dead": 0.0703125,
+    "sat": 0.0703125,
+    "norm": 0.909196138381958,
+    "occupied": null,
+    "step": 150,
+    "stop": false
+  },
+  {
+    "survive": 0.7421875,
+    "dead": 0.0703125,
+    "sat": 0.0859375,
+    "norm": 0.9362102746963501,
+    "occupied": null,
+    "step": 160,
+    "stop": false
+  },
+  {
+    "survive": 0.6171875,
+    "dead": 0.0703125,
+    "sat": 0.0859375,
+    "norm": 0.9457285404205322,
+    "occupied": null,
+    "step": 170,
+    "stop": false
+  },
+  {
+    "survive": 0.7265625,
+    "dead": 0.0703125,
+    "sat": 0.0859375,
+    "norm": 0.9719818830490112,
+    "occupied": null,
+    "step": 180,
+    "stop": false
+  },
+  {
+    "survive": 0.7265625,
+    "dead": 0.0703125,
+    "sat": 0.0859375,
+    "norm": 0.9874048829078674,
+    "occupied": null,
+    "step": 190,
+    "stop": false
+  },
+  {
+    "survive": 0.7890625,
+    "dead": 0.0703125,
+    "sat": 0.0859375,
+    "norm": 1.0052076578140259,
+    "occupied": null,
+    "step": 200,
+    "stop": false
+  },
+  {
+    "survive": 0.5234375,
+    "dead": 0.0625,
+    "sat": 0.078125,
+    "norm": 1.0500214099884033,
+    "occupied": null,
+    "step": 210,
+    "stop": true
   }
 ]

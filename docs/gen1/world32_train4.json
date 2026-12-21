@@ -7,5 +7,23 @@
     "occupied": null,
     "step": 0,
     "stop": false
+  },
+  {
+    "survive": 0.703125,
+    "dead": 0.0625,
+    "sat": 0.09375,
+    "norm": 0.5369430780410767,
+    "occupied": null,
+    "step": 10,
+    "stop": false
+  },
+  {
+    "survive": 0.7734375,
+    "dead": 0.0703125,
+    "sat": 0.0859375,
+    "norm": 0.6056378483772278,
+    "occupied": null,
+    "step": 20,
+    "stop": false
   }
 ]
