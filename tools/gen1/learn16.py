@@ -1,5 +1,6 @@
 from freq15_eval import *
 import copy
+from assay import verify
 def agent(weights=None):
     net,g=get('home12')
     if weights is not None:net.cell.load_state_dict(weights)
@@ -64,3 +65,4 @@ def train():
         torch.save(center,dst/'learn16.pt')
     print('final',best,hashlib.sha256((dst/'learn16.pt').read_bytes()).hexdigest())
 if __name__=='__main__':train()
+
