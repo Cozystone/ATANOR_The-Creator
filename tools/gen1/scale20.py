@@ -55,5 +55,6 @@ if __name__=='__main__':
     assert arm in ['c','a','s']
     genes=parent('home12')[1]
     src=inspect.getsource(old.run).replace('syn19_','scale20_').replace('init()','initial(arm)').replace('live(','lives(').replace('chosen=k-50','savepoint(k);chosen=k-50')
-    exec(src)
+    exec(src.replace('scale20_audit','syn19_audit'))
     run(arm)
+
