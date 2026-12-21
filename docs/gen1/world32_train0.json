@@ -1,0 +1,29 @@
+[
+  {
+    "survive": 0.671875,
+    "dead": 0.078125,
+    "sat": 0.0859375,
+    "norm": 0.0,
+    "occupied": null,
+    "step": 0,
+    "stop": false
+  },
+  {
+    "survive": 0.6484375,
+    "dead": 0.078125,
+    "sat": 0.0859375,
+    "norm": 0.6014886498451233,
+    "occupied": null,
+    "step": 10,
+    "stop": false
+  },
+  {
+    "survive": 0.71875,
+    "dead": 0.0703125,
+    "sat": 0.0859375,
+    "norm": 0.6733382940292358,
+    "occupied": null,
+    "step": 20,
+    "stop": false
+  }
+]
