@@ -1,0 +1,39 @@
+from pair34_stats import *
+def read(t,k):return np.load(root/f'far35_{t}_{k}.npy').astype(float)
+def audit35():
+    table('prior trial / 128|0|50|100|150|200|250|300|below')
+    for t in ['home12','freq15_0','freq15_1','freq15_3']:
+        v=[read(t,k).mean() for k in range(0,301,50)]
+        row(t,*map(fmt,v),sum(x<v[0]-.08 for x in v))
+    table('line|step|previous 128|stop 128|drop vs start pp|previous 512|stop 512|delta vs start pp [95%]|below')
+    base=read('H',0)
+    for t in ['A1','A3','A4']+tags[6:]:
+        a,b=get(t)['history'][-2:]
+        k=b['step'];z=read(t,k)
+        lo,hi=np.percentile(np.random.default_rng(3535).choice(z-base,(4096,512)).mean(1),[2.5,97.5])*100
+        row(t,k,fmt(a['survive']),fmt(b['survive']),fmt(b['survive']-.671875),fmt(read(t,k-10)),fmt(z),f'{fmt(z-base)} [{lo:.2f},{hi:.2f}]',z.mean()<base.mean()-.08)
+
+def results():
+    lines=[p.stem[-2:] for p in sorted(root.glob('far35_run??.json'))]
+    h={t:json.loads((root/f'far35_run{t}.json').read_text()) for t in lines}
+    table('schedule/seed|updates|minimum %|stop|first %|second or third %|within 3 %|distance/live beat|dim|dead %|saturated %')
+    for t in lines:
+        a=h[t][-1]
+        row(t,a['step'],fmt(min(v['survive'] for v in h[t])),a['stop'],*[fmt(a[k]) for k in ('first','later','three')],round(a['travel'],5),round(a['dim'],2),fmt(a['dead']),fmt(a['sat']))
+    for j in ['later','travel','survive']:
+        print('\n##',j)
+        table('updates|'+'|'.join(lines))
+        for i in range(max(map(len,h.values()))):
+            row(10*i,*[round(h[t][i][j]*(1 if j=='travel' else 100),5 if j=='travel' else 2) if i<len(h[t]) else '-' for t in lines])
+    table('line|seven|alive|within 3|wait|same|time|order|order alive|reach|survival|long|donor seven|donor alive|donor within 3|donor wait|donor time')
+    for t in ['home']+lines:
+        if t=='home':d=dict(e25(t),**probe(t))
+        elif (root/f'far35_eval{t}.npz').exists():d=np.load(root/f'far35_eval{t}.npz')
+        else:continue
+        def seven(z):return [fmt(z[:,:,1]),fmt(z[:,-1,2])]
+        def fresh(z):return [fmt(z[:,2]),round(z[:,3].mean(),2)]
+        v=d['general'].mean(0)
+        row(t,*seven(d['seq']),*fresh(d['own']),fmt(d['same']),fmt(d['time']),*seven(d['order']),fmt(v[1]/v[2]),fmt(v[0]),fmt(d['long']),*([*seven(d['donor']),*fresh(d['swap']),fmt(d['timeswap'])] if t!='home' else ['-']*5))
+if __name__=='__main__':
+    audit35()
+    results()
