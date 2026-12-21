@@ -34,7 +34,7 @@ def factory(f,**kw):return types.FunctionType(f.__code__,dict(f.__globals__,**kw
 import long17_eval as orig
 def setup(tag):
     cls=Real if tag=='home12' else Bare
-    env=dict(vars(orig),get=get,Real=cls,twin=clone,native=native if cls==Real else factory(native,Core=Bare))
+    env=dict(vars(orig),get=get,Real=cls,twin=clone,native=native if cls==Real else torch.no_grad()(factory(native.__wrapped__,Core=Bare)))
     for fn in [orig.ordinary,orig.run]:
         src=inspect.getsource(fn).replace('1170','1190').replace('long17_','syn19_').replace("if tag!='home12':","if tag in ('a','b','d'):")
         exec(src,env)
@@ -66,4 +66,5 @@ if __name__=='__main__':
         if tag in ['a','b','c','d','home12']:
             aba(tag)
             for law in ['color','order']:env['run'](tag,law)
+
 
