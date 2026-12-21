@@ -1,3 +1,5 @@
-# Keys and approvals are never committed.
+# Keys, approvals and pairing bundles are never committed.
 *.key
 *.cert.json
+*.bundle.json
+meet.json

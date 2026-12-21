@@ -23,14 +23,17 @@ import time
 from typing import Any
 
 from cryptography.exceptions import InvalidSignature
-from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import (
     Ed25519PrivateKey,
     Ed25519PublicKey,
 )
+from cryptography.hazmat.primitives.asymmetric.x25519 import X25519PrivateKey
+from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 
 ID_LEN = 16  # bytes of an identity on the wire
 _ID_DOMAIN = b"atanet/0 id\x00"
+BINDING_DOMAIN = b"atanet/1 link key\x00"
 
 
 def id_bytes(pub: bytes) -> bytes:
@@ -53,6 +56,11 @@ def verify(pub: bytes, sig: bytes, data: bytes) -> bool:
         return False
 
 
+def check_binding(pub: bytes, noise_pub: bytes, binding: bytes) -> bool:
+    """True if the identity key `pub` vouches for the link key `noise_pub`."""
+    return verify(pub, binding, BINDING_DOMAIN + noise_pub)
+
+
 def canon(obj: Any) -> bytes:
     """Canonical JSON: sorted keys, no spaces, ASCII only."""
     return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode("ascii")
@@ -68,6 +76,16 @@ class Identity:
         )
         self.idb: bytes = id_bytes(self.pub)
         self.id: str = self.idb.hex()
+        # The link key (X25519) is derived from the identity seed, so one key file holds both.
+        # The identity key signs the link key: that signature binds them for everyone else.
+        seed = sk.private_bytes(serialization.Encoding.Raw, serialization.PrivateFormat.Raw,
+                                serialization.NoEncryption())
+        nk = HKDF(algorithm=hashes.SHA256(), length=32, salt=b"atanet/1 link key",
+                  info=b"x25519 static").derive(seed)
+        self.noise_priv = X25519PrivateKey.from_private_bytes(nk)
+        self.noise_pub: bytes = self.noise_priv.public_key().public_bytes(
+            serialization.Encoding.Raw, serialization.PublicFormat.Raw)
+        self.binding: bytes = sk.sign(BINDING_DOMAIN + self.noise_pub)
 
     @classmethod
     def generate(cls) -> "Identity":
@@ -151,6 +169,36 @@ def check_approval(cert: Any, soul_id: str | None = None, body_pub: bytes | None
     return None
 
 
+# ---------------------------------------------------------------- revocation
+
+REVOKE_KIND = "body-revocation"
+
+
+def revoke_body(soul: Identity, body_id: str, issued: int | None = None) -> dict:
+    """The soul's signed statement: this body is no longer mine."""
+    body = {"v": 0, "kind": REVOKE_KIND, "soul": soul.id, "soul_pub": soul.pub.hex(), "body": body_id,
+            "issued": int(time.time() if issued is None else issued)}
+    return {**body, "sig": soul.sign(canon(body)).hex()}
+
+
+def check_revocation(rev: Any) -> str | None:
+    """Return None if the revocation is validly signed by its soul, else the reason."""
+    if not isinstance(rev, dict):
+        return "no revocation"
+    try:
+        if rev.get("v") != 0 or rev.get("kind") != REVOKE_KIND:
+            return "unknown revocation kind"
+        soul_pub = bytes.fromhex(rev["soul_pub"])
+        if id_of(soul_pub) != rev["soul"]:
+            return "revocation soul id does not match its key"
+        unsigned = {k: v for k, v in rev.items() if k != "sig"}
+        if not verify(soul_pub, bytes.fromhex(rev["sig"]), canon(unsigned)):
+            return "revocation signature is invalid"
+    except (KeyError, ValueError, TypeError):
+        return "malformed revocation"
+    return None
+
+
 # ---------------------------------------------------------------- CLI
 
 
@@ -182,7 +230,7 @@ def _main(argv: list[str] | None = None) -> int:
         print(f"soul {cert['soul']} approved body {cert['body']}")
     elif a.cmd == "show":
         ident = Identity.load(a.key)
-        print(f"id  {ident.id}\npub {ident.pub.hex()}")
+        print(f"id    {ident.id}\npub   {ident.pub.hex()}\nlink  {ident.noise_pub.hex()}")
     return 0
 
 
