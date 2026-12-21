@@ -64,6 +64,7 @@ def live(tag,b,switch):
                 y,_=sw.play(w,c,288)
                 data.append(y[:,:,4].amax(1).cpu().numpy()[:,None])
             finally:w.pool.shutdown()
+            del w,c
         else:
             log,y=factory(prev.native.__wrapped__,Core=A)(net,g,'on',seed,512,384,None,None,True)
             i,_,_,h=prev.events(log)
@@ -75,3 +76,4 @@ if __name__=='__main__':
     for t in sys.argv[1:]:
         if t.startswith('fit'):fit(int(t[-1]))
         else:live(t[:-2],int(t[-2]),int(t[-1]))
+
