@@ -38,9 +38,27 @@ def report(group,data):
                 ci=f'[{100*lo:.2f}, {100*hi:.2f}]'
             allpairs=signed[mask[:,None]&(np.arange(9)!=a[:,None])]
             nz=abs(allpairs)>1e-6
-            print('|','turn' if turn else 'contact',H,mask.sum(),len(np.unique(world[mask])),pct(~untied[mask]),pct(right[untied])+' '+ci,pct(yes),pct(no),balanced,pct(allpairs[nz]>0),pct(~nz), '',sep='|')
+            print('','turn' if turn else 'contact',H,mask.sum(),len(np.unique(world[mask])),pct(~untied[mask]),pct(right[untied])+' '+ci,pct(yes),pct(no),balanced,pct(allpairs[nz]>0),pct(~nz), '',sep='|')
     print()
 if __name__=='__main__':
     runs=[load(i) for i in range(3)]
     report('pooled',list(map(np.concatenate,zip(*runs))))
     for i,d in enumerate(runs):report(str(i+6),d)
+
+    print('## Delay checks')
+    r,a,b,d=map(np.concatenate,zip(*runs))
+    i=np.arange(len(a))
+    actual=d[i,a].astype(float);alt=d[i,b].astype(float)
+    sign=2*r[:,4]-1
+    for name,mask in [('contact',r[:,1]==r[:,2]),('turn',r[:,1]!=r[:,2])]:
+        gap=((actual-alt)*sign[:,None]).cumsum(1)
+        z=gap[:,47]
+        area=gap[:,:48].mean(1)
+        ok=mask&(abs(area)>1e-6)
+        print(f'- {name} 48 mean trajectory agreement {100*(area[ok]>0).mean():.2f}%, N={ok.sum()}, final non-ties {(mask&(abs(z)>1e-6)).sum()}, mean signed final gap {z[mask].mean():.6f}, mean signed area {area[mask].mean():.6f}')
+        if name=='contact':
+            for val in [-1,1]:
+                m=mask&(sign==val)
+                for h in [1,4,16]:
+                    repeat=(alt[:,1:h+1]*val>.015).any(1)
+                    print(f'- contact sign {val}, same-sign event on runner-up branch within next {h}: {100*repeat[m].mean():.2f}% of {m.sum()}')
