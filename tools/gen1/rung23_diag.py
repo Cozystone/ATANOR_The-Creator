@@ -37,9 +37,6 @@ def scene_log(cls,data,drain,law):
         def act(s,x):
             a=super().act(x)
             if s.tick==34:logs.append((s.q,s.S,a))
-            if known:
-                touch,_=now(w)
-                j=torch.where(touch&(a==4))[0];s.seen[j,k[j]]=True
             return a
     fn=inspect.getsource(key22b.test.__wrapped__).split('    for name in ')[0].replace('def test(', 'def runscene(')
     body=inspect.getsource(key22b.test.__wrapped__).split('        results=[]')[1].split('        scores.append')[0]
@@ -131,4 +128,5 @@ def direct(known=False):
     print((z[:,:,1].sum(1)/z[:,:,0].sum(1)).mean(),z[-1,:,2].mean())
 if __name__=='__main__':
     for t in sys.argv[1:]:globals()[t]()
+
 
