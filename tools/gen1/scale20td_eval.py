@@ -11,6 +11,7 @@ def get(tag):
     if d['p'] and not tag.endswith('off'):
         p=Bound().to(M.DEV);p.load_state_dict(d['p']);p.limit=tag[0]=='t' and 'raw' not in tag
         if 'wrong' in tag:p.mode='wrong'
+        if 'shuffle' in tag:p.mode='shuffle'
     return net,(g,p)
 def twin(c,mode):
     b=Agent(c.net,len(c.h),(c.genes,c.pl),'on')
@@ -57,4 +58,5 @@ if __name__=='__main__':
         if tag in ['t']:
             env['aba'](tag)
             for law in ['color','order']:env['run'](tag,law)
+
 
