@@ -31,7 +31,7 @@ def probes(tag,make,mode):
             al=w.alive.clone()
             _,db,dp=w._rays(w.pos,w.yaw[:,None])
             dist=db[:,:,0].amin(1)
-            can=al&(dist<=W.REACH)&(dist<dp[:,0])
+            can=(t>=w.dark)&al&(dist<=W.REACH)&(dist<dp[:,0])
             pos=w.pos;yaw=w.yaw
             dr,k,died=w.step(a)
             c.observe(a,al,dr)
@@ -109,3 +109,4 @@ if __name__=='__main__':
                 if not f.exists() or time.time()-f.stat().st_mtime<3:continue
             run(t,phase);todo.remove(t)
         if todo:time.sleep(20)
+
