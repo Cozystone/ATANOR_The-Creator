@@ -36,7 +36,7 @@ def setup(tag):
     cls=Real if tag=='home12' else Bare
     env=dict(vars(orig),get=get,Real=cls,twin=clone,native=native if cls==Real else factory(native,Core=Bare))
     for fn in [orig.ordinary,orig.run]:
-        src=inspect.getsource(fn).replace('1170','1190').replace('long17_','syn19_').replace("if tag!='home12':","if tag in ('a','b'):")
+        src=inspect.getsource(fn).replace('1170','1190').replace('long17_','syn19_').replace("if tag!='home12':","if tag in ('a','b','d'):")
         exec(src,env)
     return env
 @torch.no_grad()
@@ -63,6 +63,7 @@ if __name__=='__main__':
     for tag in sys.argv[1:]:
         env=setup(tag)
         env['ordinary'](tag)
-        if tag in ['a','b','c','home12']:
+        if tag in ['a','b','c','d','home12']:
             aba(tag)
             for law in ['color','order']:env['run'](tag,law)
+
