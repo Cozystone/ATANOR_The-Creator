@@ -196,5 +196,14 @@
     "occupied": null,
     "step": 210,
     "stop": false
+  },
+  {
+    "survive": 0.578125,
+    "dead": 0.0703125,
+    "sat": 0.0703125,
+    "norm": 1.0532293319702148,
+    "occupied": null,
+    "step": 220,
+    "stop": true
   }
 ]
