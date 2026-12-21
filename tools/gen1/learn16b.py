@@ -12,7 +12,7 @@ def extend():
     direction={key:sum(float(a)*d[key] for a,d in zip(coeff,dirs)) for key in base}
     center=base
     best=0.
-    log=[]
+    log=json.loads((dst/'learn16b_train.json').read_text())['log'] if (dst/'learn16b_train.json').exists() else []
     for k in range(20):
         if k<4:
             origin=base
@@ -25,6 +25,9 @@ def extend():
             delta[key][inds]=torch.randn((4,128),device=M.DEV,generator=rng)*.00025
         else:delta={key:-x for key,x in delta.items()}
         trial={key:x+delta[key] for key,x in origin.items()}
+        if k<len(log):
+            if log[k]['accepted']:center,best=trial,log[k]['merit']
+            continue
         v=np.mean([probe('train',trial,160000+j,256,law)[:,:,4].mean(1) for j,law in enumerate(['place','time'])],0)
         e,l,s=(v-root).tolist()
         merit=l-max(0,s,e)
@@ -36,3 +39,4 @@ def extend():
         torch.save(center,dst/'learn16b.pt')
     print('final',best)
 if __name__=='__main__':extend()
+
