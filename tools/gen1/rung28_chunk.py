@@ -1,6 +1,7 @@
 """Bound peak device allocations for the same grids on a frequently open gate."""
 from rung28 import *
 def split_source(text):
+    text=text.replace("[:,:,480]", "[:,:,480].contiguous()")
     i=text.index('            al=u')
     j=text.index('    cuts=',i)
     import textwrap
@@ -12,3 +13,4 @@ src=inspect.getsource(fit).replace("f=factory(old27.fitwrite.__wrapped__,base=re
         torch.cuda.empty_cache()""").replace('exec(src,ns)','exec(split_source(src),ns)')
 exec(src,ns)
 if __name__=='__main__':ns['fit'](8)
+
