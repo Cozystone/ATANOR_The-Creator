@@ -1,17 +1,17 @@
 """World-level paired intervals."""
 from rung24_tables import row,header,pct,interval
 from rung23_stats import dst,np,json
-tags=[m+str(s) for m in 'KL' for s in (6,7,8)]
+tags=[m+str(s) for m in 'KLP' for s in (6,7,8)]
 def load(name):
     a=np.load(dst/f'rung29_{name}.npz')['rows'].astype(float)
     assert len(a)==2048
     return a
 def live(tag,b,t):
     return load(f'live{tag}_{b}{t}')
-def stats(data):
-    diff=data.mean(0)
+def stats():
+
     rng=np.random.default_rng(23882)
-    import collections
+
     cuts=[]
     for _ in range(32):
         i=rng.integers(2048,size=(64,2048))
@@ -20,7 +20,7 @@ def stats(data):
     return W
 def paired(v,r):return dict(delta=v,interval=np.quantile(r,[.025,.975],axis=0))
 def main():
-    W=stats(np.zeros((1,1)))
+    W=stats()
     print('## 2048 worlds per test · percentage and paired differences (pp, 95%)')
     for b in [0,1]:
         print('## Color write blocked',b)
@@ -45,7 +45,8 @@ def main():
         print()
         header('arm','repeat','N','read open','trace','connection','score','margin','swap %','home agree %','own benefit pp','occupied %')
         for tag in tags:
-            rows=json.loads((dst/f'rung29_quiet{b}{tag[1]}.json').read_text())[tag]
+            prefix='pquiet' if tag[0]=='P' else 'quiet'
+            rows=json.loads((dst/f'rung29_{prefix}{b}{tag[1]}.json').read_text())[tag]
             for j,k in enumerate(rows):
                 row(tag,j,k[0],pct(k[1]),*['%.5f'%v for v in k[2:6]],pct(k[6]),pct(1-k[7]),pct(k[8]),pct(k[9]))
         print()
@@ -62,5 +63,6 @@ def ladder():
                 def mean(x):return pct(x.mean()) if x.size else '-'
                 row(tag,b,law,mean(~a),mean(~o[a]),mean(h[a]),(h&o).sum(),mean(y[h&o]),mean(y[a&o]),mean(y[~o]))
 if __name__=='__main__':main();ladder()
+
 
 
