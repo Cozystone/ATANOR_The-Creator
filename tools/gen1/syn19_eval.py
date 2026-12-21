@@ -63,8 +63,9 @@ if __name__=='__main__':
     for tag in sys.argv[1:]:
         env=setup(tag)
         env['ordinary'](tag)
-        if tag in ['a','b','c','d','home12']:
+        if tag in ['a','b','c','d','e','f','home12']:
             aba(tag)
             for law in ['color','order']:env['run'](tag,law)
+
 
 
