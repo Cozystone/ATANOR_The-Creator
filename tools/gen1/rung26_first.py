@@ -7,8 +7,8 @@ def check():
     c=Slots(net,512,g)
     src=inspect.getsource(Slots.act)
     gate=src[src.index('k=s.RC'):src.index('s.token,s.valid')]
-    import textwrap
-    exec("def recall(s):\n    "+gate.strip(),globals())
+
+    exec("def recall(s):\n        "+gate.strip(),globals())
     out=[];res=[]
     for x in v:
         x=x.to(M.DEV)
@@ -37,3 +37,4 @@ def check():
     print(len(a),d)
     (dst/'rung26_first.json').write_text(json.dumps(d))
 if __name__=='__main__':check()
+
