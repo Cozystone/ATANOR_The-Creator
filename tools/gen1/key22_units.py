@@ -1,7 +1,7 @@
 from key22 import *
 import csv
 @torch.no_grad()
-def audit():
+def audit(mean=None):
     net,g=parent('home12')
     assert net.skp==0
     n=256
@@ -17,6 +17,7 @@ def audit():
         for u,v,z in zip(h.split(64),p.split(64),a.split(64)):
             b=len(u)
             masked=u[:,None]*keep[None]
+            if mean is not None:masked+=mean[None,None,:]*(1-keep[None])
             hh=torch.cat([masked[:,:,None].expand(-1,-1,9,-1),c.eye.expand(b,129,9,-1)],3)
             near=(net.pre[0](hh).tanh()*net.pre[2].weight[480]).sum(-1)+net.pre[2].bias[480]
             unit=((net.far[0].bias+masked@net.far[0].weight[:,:128].T)[:,:,:,None]+v[:,None]).tanh()
@@ -45,7 +46,9 @@ def audit():
     eig=torch.linalg.eigvalsh(torch.cov(h.T))
     print(len(h),len(f),torch.cat(idx).sum().item(),int(dead.sum()),int(f.any(0).sum()),float(eig.sum()**2/eig.square().sum()))
     for z in [sd,y,f.float().mean(0)]:print(float(z.min()),float(z.median()),float(z.max()))
-    with (dst/'key22_units.csv').open('w',newline='') as fp:
+    with (dst/('key22_units.csv' if mean is None else 'key22_mean.csv')).open('w',newline='') as fp:
         wr=csv.writer(fp);wr.writerow(['unit','variance','centered_score_MAE','flip_count','probes','inactive'])
         for i in range(128):wr.writerow([i,float(sd[i]**2),float(y[i]),int(f[:,i].sum()),len(f),int(dead[i])])
-if __name__=='__main__':audit()
+    return h.mean(0).float().to(M.DEV)
+if __name__=='__main__':audit(audit())
+
