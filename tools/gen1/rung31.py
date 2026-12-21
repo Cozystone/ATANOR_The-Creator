@@ -1,6 +1,11 @@
 """Offline only. Replay audited training contacts, fork all nine first actions."""
 from rung30_fit import *
-import copy
+import mujoco as mj
+spec=mj.mjtState.mjSTATE_INTEGRATION
+def capture(w,j):
+    v=np.empty(mj.mj_stateSize(w.m,spec))
+    mj.mj_getState(w.m,w.d[j],v,spec)
+    return v
 N=512
 def room31(seed,b):
     return Triple(N,23100000+10000+seed*100+b)
@@ -56,7 +61,7 @@ def snapshot(seed,b,u,rows,net,g):
                 z=(net.far[0].bias+c.h[i]@net.far[0].weight[:,:128].T)[:,:,None]+c.p[i]
                 p=score(n,z,net.far[2].weight[:,:,None])
                 states.append([p,w.col[i],w.store[i]]+[getattr(c,key)[i] for key in fields])
-                phy.extend(copy.copy(w.d[j]) for j in i)
+                phy.extend(capture(w,j) for j in i)
                 arrays.append((w.q[i],w.boxn[i],w.touch[i]))
             alive=w.alive.clone();dr,_,_=w.step(a);c.observe(a,alive,dr)
     finally:w.pool.shutdown()
@@ -71,6 +76,15 @@ def run(seed,b):
     u=u.to(M.DEV)
     rows,roles=select(seed,b,u)
     phy,arrays,states=snapshot(seed,b,u,rows,net,g)
+    results=[]
+    for start in range(0,len(rows),384):
+        sl=slice(start,start+384)
+        results.append(branch(rows[sl],phy[sl],[x[sl] for x in arrays],[x[sl] for x in states],net,g,roles,u,seed,b,start))
+    actual,runner,dr=map(np.concatenate,zip(*results))
+    np.savez_compressed(dst/f'rung31_{seed}_{b}.npz',rows=rows,actual=actual,runner=runner,dr=dr)
+    print(seed,b,'done',flush=True)
+
+def branch(rows,phy,arrays,states,net,g,roles,u,seed,b,start):
     n=len(rows);i,t=rows[:,:2].T
     actual=u[i,t,0].long();p=states[0]
     runner=p.masked_fill(F.one_hot(actual,9).bool(),-torch.inf).argmax(1)
@@ -86,8 +100,8 @@ def run(seed,b):
     results=[]
     try:
         for arm in range(9):
-            streams=[np.random.default_rng([31001,seed,b,j]) for j in range(n)]
-            w.d=[copy.copy(d) for d in phy]
+            streams=[np.random.default_rng([31001,seed,b,start+j]) for j in range(n)]
+            for d,v in zip(w.d,phy):mj.mj_setState(w.m,d,v,spec)
             w.q,w.boxn,w.touch=[a.copy() for a in arrays];w._sync()
             w.store=states[2].clone();w.alive.fill_(True)
             w.meals.zero_();w.harms.zero_();w.t=w.dark
@@ -105,7 +119,7 @@ def run(seed,b):
                 c.observe(a,alive,dr);total.append(dr)
             results.append(torch.stack(total,1).cpu().numpy())
     finally:w.pool.shutdown()
-    np.savez_compressed(dst/f'rung31_{seed}_{b}.npz',rows=rows,actual=actual.cpu().numpy(),runner=runner.cpu().numpy(),dr=np.stack(results,1))
-    print(seed,b,'done',flush=True)
+    return actual.cpu().numpy(),runner.cpu().numpy(),np.stack(results,1)
 if __name__=='__main__':
     for x in sys.argv[1:]:run(*map(int,x))
+
