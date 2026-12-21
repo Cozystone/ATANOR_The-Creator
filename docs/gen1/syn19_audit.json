@@ -1,0 +1,1 @@
+{"original": [0.0, 0.0], "alpha": 0.005228969734162092, "grad": ["cell.weight_ih", "cell.weight_hh", "cell.bias_ih", "cell.bias_hh", "pre.0.weight", "pre.0.bias", "pre.2.weight", "pre.2.bias", "far.0.weight", "far.0.bias", "far.2.weight", "far.2.bias"], "zero_equal": true}
