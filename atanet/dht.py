@@ -30,7 +30,7 @@ from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
 
 K = 8          # bucket size / closest set
-ALPHA = 3      # parallel queries
+ALPHA = 6      # parallel queries
 MAX_V = 1000   # BEP 44 value limit (bencoded)
 
 
@@ -244,9 +244,17 @@ class Dht:
                 resolved.append(infos[0][4][:2])
             except OSError:
                 continue
-        res = await asyncio.gather(*(self.query(a, "find_node", {"target": self.id}) for a in resolved))
-        for r in res:
-            self._learn(r)
+        for _ in range(3):  # the first packets from a fresh socket are sometimes lost: try again
+            res = await asyncio.gather(*(self.query(a, "find_node", {"target": self.id}) for a in resolved))
+            for r in res:
+                self._learn(r)
+            if self.known:
+                break
+        if self.known and len(self.known) < 2 * K:
+            # widen a little: ask the nodes we just learned about for our neighbourhood
+            near = list(self.known.values())[:ALPHA * 2]
+            for r in await asyncio.gather(*(self.query(a, "find_node", {"target": self.id}) for a in near)):
+                self._learn(r)
         return len(self.known)
 
     def _learn(self, r: dict | None) -> None:
@@ -263,7 +271,7 @@ class Dht:
         queried: set[bytes] = set()
         tokens: dict[bytes, bytes] = {}
         best = None
-        for _ in range(12):
+        for _ in range(40):  # on the public DHT a lookup takes several hops to converge
             near = sorted(self.known.items(), key=lambda kv: _dist(kv[0], target))[:K]
             todo = [(nid, a) for nid, a in near if nid not in queried][:ALPHA]
             if not todo:
