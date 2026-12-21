@@ -48,7 +48,7 @@ def parts(net,opt,old):
         ps=[(k,p) for k,p in net.named_parameters() if k.split('.')[0]==name]
         if not ps:continue
         def rms(v):return float(torch.cat([t.flatten() for t in v]).square().mean().sqrt())
-        out[name]=[rms([p.detach()-old[k] for k,p in ps]),rms([opt.state[p]['exp_avg_sq'].sqrt() for k,p in ps])]
+        out[name]=[rms([p.detach()-old[k] for k,p in ps]),rms([opt.state[p]['exp_avg_sq'].sqrt() for k,p in ps]) if all('exp_avg_sq' in opt.state.get(p,{}) for k,p in ps) else None]
         if name=='far':out[name].append(rms([net.opt_far.state[p]['exp_avg_sq'].sqrt() for k,p in ps]))
     return out
 
@@ -97,3 +97,4 @@ def train(tag):
                 return
 if __name__=='__main__':
     for tag in sys.argv[1:]:train(tag)
+
