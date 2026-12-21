@@ -2,7 +2,7 @@ from learn16 import *
 from freq15_stats import ci,read
 import freq15_eval as prev,inspect
 def test(tag):
-    weights=None if tag=='parent' else torch.load(dst/'learn16.pt',weights_only=True,map_location=M.DEV)
+    weights=None if tag=='parent' else torch.load(dst/'learn16_rejected.pt',weights_only=True,map_location=M.DEV)
     src=inspect.getsource(prev.ordinary).replace('freq15_','learn16_').replace('11500000','11600000')
     env=dict(vars(prev),get=lambda _:agent(weights))
     exec(src,env)
@@ -53,3 +53,4 @@ if __name__=='__main__':
     if sys.argv[1]=='history':history()
     elif sys.argv[1]=='report':report()
     else:test(sys.argv[1])
+
