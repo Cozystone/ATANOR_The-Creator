@@ -39,18 +39,23 @@ def abc(t):
     return [int(m.sum()),ci((b-a)[m,0]),ci((a-b)[m,1])]
 
 res={}
-for t in ['s','a','c','home12']:
+for t in ['s','a','c','home12','t']:
     r=res[t]=dict(aba=abc(t),ordinary=ordinary(t,'home12'))
     print(t,r)
-    if t not in ['s','a']:continue
+    if t not in ['s','a','t']:continue
     for k in ['', 'wrong']+(['rawwrong'] if t=='s' else []):
         x=t+k
         r[x]=ordinary(x,t+'off')
         r[x]['first']=ci(read(x,'first')[:,1]-read(t+'off','first')[:,1])
         print(x,r[x]['diff_survival'],r[x]['first'])
+    if t=='t':
+        for base in ['tshuffle','s']:
+            r[base]=ordinary(t,base)
+            r[base]['first']=ci(read(t,'first')[:,1]-read(base,'first')[:,1])
     for law in ['color','order']:
         q=r[law]=lawtest(law,t,'home12')
         r[law+'_vs_c']=lawtest(law,t,'c')
         z=q['candidate']
         print(law,z['n'],np.array(z['early_late'])[:,0],z['speed'],q['stable_both']['faster'])
 (dst/'scale20_stats.json').write_text(json.dumps(res,indent=2))
+
