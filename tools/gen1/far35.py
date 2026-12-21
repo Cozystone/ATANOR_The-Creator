@@ -53,9 +53,21 @@ def main35(tag):
         net.load_state_dict(d['model']);opt.load_state_dict(d['adam']);net.opt_far.load_state_dict(d['far'])
         gen.set_state(d['generator'])
         if slow is not None:slow.load_state_dict(d['slow'])
+    # Exact replay of A is archived every 10 updates. Restore Adam only at its last step.
+    saved=0
+    if tag[0]=='8':
+        prior=torch.load(folder/f'A{s}.pt',map_location='cpu',weights_only=True)
+        saved=prior['u']
     for k in range(hist[-1]['step']+1 if hist else 0,301):
         if hist and hist[-1]['stop']:break
-        if k:learn(net,opt,gen,code,32100000+1000*s+k,tag,slow)
+        if k and k<=saved:
+            if k%10:continue
+            net.load_state_dict(torch.load(folder/f'A{s}_{k}.pt',map_location=M.DEV,weights_only=True))
+            if k==saved:
+                assert all(torch.equal(v.cpu(),prior['model'][n]) for n,v in net.state_dict().items())
+                opt.load_state_dict(prior['adam']);net.opt_far.load_state_dict(prior['far'])
+                gen.set_state(prior['generator'])
+        elif k:learn(net,opt,gen,code,32100000+1000*s+k,tag,slow)
         if k%10:continue
         q=check35(net,code)
         if not k:assert q['survive']==np.load(dst/'far35_H_0.npy').mean()
