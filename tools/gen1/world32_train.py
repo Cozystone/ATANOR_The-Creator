@@ -6,7 +6,7 @@ folder32=cache/'world32'
 folder32.mkdir(exist_ok=True)
 
 def begin():
-    verify()
+    rs.verify()
     net,opt,gen=rs.load(cache/'home12/300.pt')
     frozen,g=parent('home12')
     assert all(torch.equal(v,frozen.state_dict()[k]) for k,v in net.state_dict().items())
@@ -137,3 +137,4 @@ if __name__=='__main__':
     for arg in sys.argv[1:]:
         if arg=='pre':pre()
         else:fit(int(arg))
+
