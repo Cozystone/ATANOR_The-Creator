@@ -37,6 +37,9 @@ def scene_log(cls,data,drain,law):
         def act(s,x):
             a=super().act(x)
             if s.tick==34:logs.append((s.q,s.S,a))
+            if known:
+                touch,_=now(w)
+                j=torch.where(touch&(a==4))[0];s.seen[j,k[j]]=True
             return a
     fn=inspect.getsource(key22b.test.__wrapped__).split('    for name in ')[0].replace('def test(', 'def runscene(')
     body=inspect.getsource(key22b.test.__wrapped__).split('        results=[]')[1].split('        scores.append')[0]
@@ -93,16 +96,22 @@ def touchfit():
     print(len(y),float(y.float().mean()),float((pred==y).float().mean()),[float((pred[y==k]==k).float().mean()) for k in [0,1]],flush=True)
     np.savez_compressed(dst/'rung23_diag_real.npz',rows=torch.stack([y,pred],1).cpu().numpy())
 @torch.no_grad()
-def direct():
+def direct(known=False):
     model=torch.load(cache/'rung23_ridge.pt',weights_only=True,map_location=M.DEV)
     class Direct(Probe):
         def act(s,x):
             a=super().act(x)
             ok,k=now(w)
+            if known:
+                if not hasattr(s,'seen'):s.seen=torch.zeros_like(w.role,dtype=torch.bool)
+                ok=ok&s.seen.gather(1,k[:,None])[:,0]
             i=torch.where(ok)[0]
             if len(i):
                 v=predict(feat(s.q[i],s.S[i]),model)
                 a[i]=torch.where(v>0,4,torch.where(a[i]==4,0,a[i]))
+            if known:
+                touch,_=now(w)
+                j=torch.where(touch&(a==4))[0];s.seen[j,k[j]]=True
             return a
     # Access exact reach only for this offline measurement, never for training.
     rows=[]
@@ -118,7 +127,8 @@ def direct():
             rows.append(np.stack(logs))
         finally:w.pool.shutdown()
     z=np.concatenate(rows,1)
-    np.savez_compressed(dst/'rung23_0_direct.npz',rows=z)
+    np.savez_compressed(dst/('rung23_0_known.npz' if known else 'rung23_0_direct.npz'),rows=z)
     print((z[:,:,1].sum(1)/z[:,:,0].sum(1)).mean(),z[-1,:,2].mean())
 if __name__=='__main__':
     for t in sys.argv[1:]:globals()[t]()
+
