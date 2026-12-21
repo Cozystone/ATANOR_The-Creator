@@ -44,10 +44,11 @@ def main():
             row(m,b,i,j,*[(pct(k[22+a][1]) if k[22+a][0] else '—') if change else '%.4f'%k[1+a] for a in range(9)])
     print('## 별도 네 법칙 진단 · % / 두 초기값. 일반 B와 다른 표본')
     header('법칙','열쇠','기관 차단','검증 세계','정보','직접 맞춤','재접촉 일치 (건수)','기준','기존','A','B')
-    for law in ('color','place','time','order'):
+    for law in ('color','place','time','timed','order'):
         for h in (0,1):
             for b in (0,1):
                 file=np.load(dst/f'rung24_probe_{law}{h}{b}.npz')
                 z=file['rows'];a=z.mean((0,1));n,c=file['rates'][h]
                 row(law,['중심','순환'][h],b,len(z),pct(a[1]),pct(a[2])+'/'+pct(a[3]),f'{pct(c/n)} ({n})' if n else '—',pct(a[0]),*[pct(a[i])+'/'+pct(a[i+2]) for i in (4,8,12)])
 if __name__=='__main__':main()
+
