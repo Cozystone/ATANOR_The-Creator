@@ -1,7 +1,8 @@
 from key22_eval import *
 @torch.no_grad()
 def run(tag):
-    cls,net,g,mode=load(tag)
+    cls,net,g,mode=load('home' if tag=='homeerase' else tag)
+    if tag=='homeerase':cls,g=Erase,(g,None)
     cases=[]
     for j in range(4):
         seed=22800000+10*j
@@ -20,4 +21,5 @@ def run(tag):
     np.savez_compressed(dst/f'key22_seven_{tag}.npz',rows=z)
     print(tag,z.sum(1),np.mean(z[:,:,1].sum(1)/z[:,:,0].sum(1)),flush=True)
 if __name__=='__main__':
-    for tag in ['home','erase','bare']:run(tag)
+    for tag in (sys.argv[1:] or ['home','erase','bare','homeerase']):run(tag)
+
