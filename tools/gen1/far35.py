@@ -35,6 +35,7 @@ def check35(net,code):
         eig=torch.linalg.eigvalsh(torch.cov(v.T.double()))
         q=dict(survive=w.alive.float().mean().item(),dead=(v.std(0)<.001).float().mean().item(),sat=((v.abs()>=.99).float().mean(0)>=.95).float().mean().item(),dim=float(eig.sum().square()/eig.square().sum()))
     finally:w.pool.shutdown()
+    del w,v,hs,c
     z=probes('new',lambda n,swap:Agent(net,n,code),'curve')
     q.update(first=z[:,0].mean(),later=z[:,1].mean(),three=z[:,2].mean(),travel=z[:,11].sum()/z[:,10].sum())
     return q
@@ -88,7 +89,7 @@ def main35(tag):
         finally:w.pool.shutdown()
         np.savez_compressed(dst/f'far35_eval{tag}.npz',**out)
 # Snapshot of move_in.grow_step except the target. Keep the original module globals.
-from tools.avatar.move_in import *
+from move_in import R, K5, LAST, BODY, A9, nn
 def slow_step(net,opt,lives,slow,farsteps=8):
     X, A, rs, al = lives["X"], lives["A"], lives["F"], lives["AL"].float(); T, n = A.shape
     h = torch.zeros(n, net.hid, device=X.device); hs = []
@@ -127,3 +128,4 @@ def slow_step(net,opt,lives,slow,farsteps=8):
     return out
 if __name__=="__main__":
     for tag in sys.argv[1:]:main35(tag)
+
