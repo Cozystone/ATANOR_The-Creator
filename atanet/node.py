@@ -14,13 +14,15 @@ import json
 import logging
 import ssl as ssl_mod
 import time
+from collections import deque
 from dataclasses import dataclass, field
 from typing import Awaitable, Callable
 
 from . import pulse as pulse_mod
+from .dht import Dht
 from .identity import Identity
 from .link import (
-    ACK, BYE, DATA, INIT, INTRO, INTRO_REQ, LIFE, MAIL, MAILED, PING, PONG, PROLOGUE, PULSE, RELAY, RELAYED,
+    ACK, BYE, DATA, INIT, INTRO, INTRO_REQ, KNOCK, LIFE, MAIL, MAILED, PING, PONG, PROLOGUE, PULSE, RELAY, RELAYED,
     RESP, STREAM, LinkError, Session, Stream, TcpLink, Udp, check_packet, check_proof, data_receiver,
     make_proof, new_index, pack_init, pack_resp, parse_records, rec, send_to, unpack_init, unpack_resp,
 )
@@ -80,14 +82,13 @@ class Peer:
         packet = self.session.seal(records)
         if to is not None:
             self.node.udp.send(packet, to)
-        elif self._direct_ok():
-            self.node.udp.send(packet, self.direct)
         else:
-            self.node._server_send(rec(RELAY, self.idb + packet))
+            self.route_raw(packet)
 
     def route_raw(self, packet: bytes) -> None:
-        """Send a handshake packet along the best known path."""
-        if self._direct_ok():
+        """Send a packet along the best known path: direct, else through a meeting server or bridge,
+        else straight to the last address we knew (no server at all)."""
+        if self._direct_ok() or (self.direct is not None and self.node.server_sess is None):
             self.node.udp.send(packet, self.direct)
         else:
             self.node._server_send(rec(RELAY, self.idb + packet))
@@ -109,9 +110,13 @@ class Peer:
 
 
 class Node:
-    def __init__(self, me: Identity, role: str, soul_id: str, server: ServerInfo, cert: dict | None = None,
+    def __init__(self, me: Identity, role: str, soul_id: str, server: ServerInfo | None, cert: dict | None = None,
                  ka_interval: float = 10.0, dead_after: float = 30.0, handshake_timeout: float = 1.5,
-                 rto: float = 0.25, udp_host: str = "0.0.0.0", name: str | None = None):
+                 rto: float = 0.25, udp_host: str = "0.0.0.0", name: str | None = None,
+                 dht_bootstrap: list[tuple] | None = None):
+        self.dht_bootstrap = [tuple(a) for a in (dht_bootstrap or [])]
+        self.dht: Dht | None = None
+        self.carry: deque = deque(maxlen=256)  # pulses waiting for a path (no server, no session)
         self.me = me
         self.role = role
         self.soul_id = soul_id
@@ -141,6 +146,9 @@ class Node:
     # ------------------------------------------------------------ lifecycle
     async def start(self) -> "Node":
         await self.udp.open(self.udp_host, 0)
+        if self.dht_bootstrap:
+            # The DHT shares our UDP socket, so the outside address it learns is ours.
+            self.dht = Dht(lambda data, addr: self.udp.send(data, addr), timeout=self.handshake_timeout)
         self._tasks.append(asyncio.create_task(self._maintain()))
         self._tasks.append(asyncio.create_task(self._ticker()))
         return self
@@ -166,7 +174,7 @@ class Node:
         self.udp.drop = old.drop
         await self.udp.open(self.udp_host, 0)
         old.close()
-        if self.server_addr and self.server_addr[0] == "udp":
+        if self.server and self.server_addr and self.server_addr[0] == "udp":
             self.server_addr = ("udp", (self.server.host, self.server.udp))
         self._server_send(rec(PING, b"roam"))
         for p in self.peers.values():
@@ -221,7 +229,8 @@ class Node:
         delay = 0.2
         while True:
             try:
-                if self.server_sess is None or time.monotonic() - self.server_sess.last_rx > self.dead_after:
+                if self.server is not None and (
+                        self.server_sess is None or time.monotonic() - self.server_sess.last_rx > self.dead_after):
                     self.server_sess = None
                     await self._connect_server()
                     delay = 0.2
@@ -249,6 +258,12 @@ class Node:
     def _on_packet(self, data: bytes, addr) -> None:
         try:
             t = check_packet(data)
+            if t == ord("d"):  # a bencoded DHT message on our shared socket
+                if self.dht is not None and addr[0] == "udp":
+                    self.dht.on_packet(data, addr[1])
+                return
+            if t == KNOCK:  # someone opening the way through their NAT for us: nothing to do
+                return
             if t == RESP:
                 _, receiver, _ = unpack_resp(data)
                 if self._server_pending and receiver == self._server_pending[0]:
@@ -406,8 +421,22 @@ class Node:
         self._server_send(rec(INTRO_REQ, p.idb))
         self._peer_ready(p)
 
+    def knock(self, addr: tuple, times: int = 3) -> None:
+        """Open our NAT toward someone who is about to reach us."""
+        for _ in range(times):
+            self.udp.send(bytes([KNOCK]), addr)
+
+    def _flush_carry(self, p: Peer) -> None:
+        keep = [(d, b) for d, b in self.carry if d != p.id]
+        for d, b in self.carry:
+            if d == p.id:
+                p.send_records(rec(PULSE, b))
+        self.carry.clear()
+        self.carry.extend(keep)
+
     def _peer_ready(self, p: Peer) -> None:
         p.ready.set()
+        self._flush_carry(p)
         log.info("%s: session with %s", self.name, p)
         if self.on_peer:
             r = self.on_peer(p)
@@ -435,8 +464,10 @@ class Node:
         p = self.peers.get(bytes.fromhex(dest_id))
         if p is not None and p.ready.is_set():
             p.send_records(rec(PULSE, blob))
-        else:
+        elif self.server_sess is not None:
             self._server_send(rec(MAIL, bytes.fromhex(dest_id) + blob))
+        else:
+            self.carry.append((dest_id, blob))  # no path now: carry it until there is one
 
     def _on_blob(self, blob: bytes) -> None:
         sender_id, sender_pub, content = pulse_mod.open_(self.me, blob)

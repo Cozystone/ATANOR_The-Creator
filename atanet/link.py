@@ -28,6 +28,7 @@ PROLOGUE = b"atanet/1"
 VERSION = 1
 
 INIT, RESP, DATA = 0x01, 0x02, 0x03
+KNOCK = 0x04  # an empty packet that only opens the sender's NAT toward someone
 
 # records
 PING, PONG = 0x10, 0x11
@@ -284,7 +285,7 @@ class Udp(asyncio.DatagramProtocol):
 
     async def open(self, host: str = "0.0.0.0", port: int = 0) -> "Udp":
         loop = asyncio.get_running_loop()
-        await loop.create_datagram_endpoint(lambda: self, local_addr=(host, port))
+        await loop.create_datagram_endpoint(lambda: self, local_addr=(host, port), allow_broadcast=True)
         return self
 
     def connection_made(self, transport) -> None:

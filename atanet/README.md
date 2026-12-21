@@ -3,7 +3,8 @@
 이 브랜치는 [ATANET 비전](../vision/ATANET.md)을 존재 개발과 나란히 만드는 곳입니다. 존재·마음 코드는 건드리지 않습니다.
 여기서 만드는 것은 **마음과 몸이 오가는 길**입니다. 설계는 [DESIGN.md](DESIGN.md)(0.6 확정), 길의 규약은 [PROTOCOL.md](PROTOCOL.md).
 
-**기본판은 인터넷 망입니다.** 집, 만남 서버, 소프트웨어 몸(아무 컴퓨터)만으로 돕니다. 작은 USB 몸은 몸의 한 종류일 뿐, 없어도 됩니다.
+**기본판은 인터넷 망입니다.** 집과 소프트웨어 몸(아무 컴퓨터)만으로 돕니다. **우리 서버가 없어도 됩니다**(공용 분산 주소록과 같은 망 알림으로 서로 찾는다).
+만남 서버는 있으면 돕는 선택이고, 작은 USB 몸은 몸의 한 종류일 뿐 없어도 됩니다.
 
 ```
  몸 ──out──▶ 만남 서버 ◀──out── 집 ──▶ 집 서비스(127.0.0.1:48011, 그대로)
@@ -21,6 +22,8 @@
 - **맥과 숨**: 맥(작은 서명된 메시지)은 집이 없으면 서버 우편함에서 기다린다. 숨(실시간 세션)은 늘, 또는 집이 깨울 때만.
 - **짝짓기 한 번, 철회**: 영혼이 몸에게 꾸러미를 한 번 주면 끝. 떼면 서버와 집이 그 몸을 다시 받지 않는다.
 - **집은 리슨하지 않는다**: 알려진 포트를 열지 않고 밖으로만 나간다. 집 서비스 코드는 바뀌지 않는다.
+- **서버 없이**: 공용 DHT(BitTorrent Mainline)에 식구만 읽을 수 있는 기록을 날마다 바뀌는 이름으로 맡겨 서로 찾는다. 같은 망이면 방송으로 찾는다.
+  직결이 안 되면 식구의 다리 집을 거친다. 길이 없을 때의 맥은 들고 있다가 보낸다. 서버 없이도 집이 몸을 깨운다.
 
 ## 파일
 
@@ -34,9 +37,11 @@
 | `meet.py` | 만남 서버: 등록, 소개, 실어 나르기, 우편함, 철회 |
 | `home.py` | 집: 몸을 받아 집 서비스로 잇고, 맥을 받고, 깨우고, 뗀다 |
 | `body.py` | 기준 몸: 서버로 나가 맥을 보내고 숨을 연다 |
-| `pairing.py` | 짝짓기 꾸러미 만들기 |
+| `dht.py` | 공용 분산 주소록(Mainline DHT) 말하기: 서명된 변하는 기록(BEP 44), 시험용 작은 DHT |
+| `rendezvous.py` | 서버 없이 찾기: 식구 비밀, 날마다 바뀌는 이름, 봉한 기록, 같은 망 알림 |
+| `pairing.py` | 짝짓기 꾸러미 만들기(식구 비밀과 공용 DHT 입구 포함) |
 | `tools/cost.py` | 이동통신 몸의 비용 어림(가정) |
-| `test_atanet.py` | 시험 |
+| `test_atanet.py`, `test_serverless.py` | 시험(서버 있을 때, 서버 없을 때) |
 | `DESIGN.md`, `FOREST.md`, `PROTOCOL.md` | 설계, 숲 조사, 규약 |
 
 ## 다 됐다는 기준 (v1)
@@ -51,28 +56,30 @@
 8. 집이 없을 때 보낸 맥은 서버 우편함에서 기다렸다가 전해지고, 집은 잠든 몸을 깨우고 재울 수 있다.
 9. 몸을 뽑았다 꽂으면 같은 영혼에 다시 붙고, 말없이 멈춘 몸은 끊김 시간 안에 정리된다.
 10. 집은 알려진 포트로 리슨하지 않는다.
-11. 시험이 한 줄로 돈다: `python -m pytest atanet`.
+11. **서버 없이**: 공용 DHT만으로(시험에서는 이 컴퓨터 안의 작은 DHT), 또는 같은 망 알림만으로 집과 몸이 만난다.
+    직결이 막히면 다리 집으로, 길이 없을 때의 맥은 들고 있다가, 잠든 몸은 집의 기록으로 깨운다. DHT에 남는 것은 읽을 수 없는 덩어리뿐이다.
+12. 시험이 한 줄로 돈다: `python -m pytest atanet`.
 
 ## 돌려 보기
 
 ```bash
 pip install cryptography
 
-# 만남 서버 (공인 주소가 있는 값싼 서버 아무 곳)
-python -m atanet.meet --key meet.key --announce PUBLIC_HOST --info-out meet.json
-
 # 키 (커밋하지 않는다)
 python -m atanet.identity new --out home.key
 python -m atanet.identity new --out body.key
 
-# 짝짓기 한 번: 영혼이 몸에게 꾸러미를 준다
-python -m atanet.pairing --soul home.key --body body.key --server meet.json --out body.bundle.json
+# 짝짓기 한 번: 영혼이 몸에게 꾸러미를 준다 (꾸러미는 비밀: 식구 비밀이 들어 있다)
+python -m atanet.pairing --soul home.key --body body.key --out body.bundle.json
 
-# 집: 밖으로만 나가고, 몸이 오면 로컬 집 서비스로 잇는다
-python -m atanet.home --key home.key --server meet.json --home-service 127.0.0.1:48011
+# 집: 서버 없이. 공용 DHT와 같은 망 알림으로 찾게 하고, 몸이 오면 로컬 집 서비스로 잇는다
+python -m atanet.home --key home.key --body BODY_ID --lan --home-service 127.0.0.1:48011
+
+# (선택) 만남 서버: 있으면 더 빠르고 단단하다. 꾸러미와 집에 --server meet.json 을 더한다
+python -m atanet.meet --key meet.key --announce PUBLIC_HOST --info-out meet.json
 
 # 몸(아무 컴퓨터): 어디서든 집에 닿는다
-python -m atanet.body --key body.key --bundle body.bundle.json --local 127.0.0.1:PORT
+python -m atanet.body --key body.key --bundle body.bundle.json --lan --local 127.0.0.1:PORT
 ```
 
 ## 규칙
