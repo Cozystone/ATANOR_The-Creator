@@ -25,5 +25,113 @@
     "occupied": null,
     "step": 20,
     "stop": false
+  },
+  {
+    "survive": 0.6484375,
+    "dead": 0.0703125,
+    "sat": 0.0859375,
+    "norm": 0.7134194374084473,
+    "occupied": null,
+    "step": 30,
+    "stop": false
+  },
+  {
+    "survive": 0.6875,
+    "dead": 0.0703125,
+    "sat": 0.0859375,
+    "norm": 0.7379996180534363,
+    "occupied": null,
+    "step": 40,
+    "stop": false
+  },
+  {
+    "survive": 0.6875,
+    "dead": 0.0703125,
+    "sat": 0.0859375,
+    "norm": 0.7547010779380798,
+    "occupied": null,
+    "step": 50,
+    "stop": false
+  },
+  {
+    "survive": 0.7109375,
+    "dead": 0.0703125,
+    "sat": 0.0859375,
+    "norm": 0.7709941864013672,
+    "occupied": null,
+    "step": 60,
+    "stop": false
+  },
+  {
+    "survive": 0.78125,
+    "dead": 0.0703125,
+    "sat": 0.0859375,
+    "norm": 0.8095582127571106,
+    "occupied": null,
+    "step": 70,
+    "stop": false
+  },
+  {
+    "survive": 0.6953125,
+    "dead": 0.0703125,
+    "sat": 0.078125,
+    "norm": 0.8754443526268005,
+    "occupied": null,
+    "step": 80,
+    "stop": false
+  },
+  {
+    "survive": 0.75,
+    "dead": 0.0703125,
+    "sat": 0.0859375,
+    "norm": 0.923412024974823,
+    "occupied": null,
+    "step": 90,
+    "stop": false
+  },
+  {
+    "survive": 0.7421875,
+    "dead": 0.078125,
+    "sat": 0.0859375,
+    "norm": 0.9538935422897339,
+    "occupied": null,
+    "step": 100,
+    "stop": false
+  },
+  {
+    "survive": 0.7109375,
+    "dead": 0.078125,
+    "sat": 0.0859375,
+    "norm": 0.9546802043914795,
+    "occupied": null,
+    "step": 110,
+    "stop": false
+  },
+  {
+    "survive": 0.640625,
+    "dead": 0.078125,
+    "sat": 0.078125,
+    "norm": 0.9643110632896423,
+    "occupied": null,
+    "step": 120,
+    "stop": false
+  },
+  {
+    "survive": 0.7890625,
+    "dead": 0.0703125,
+    "sat": 0.0859375,
+    "norm": 0.9860410690307617,
+    "occupied": null,
+    "step": 130,
+    "stop": false
+  },
+  {
+    "survive": 0.625,
+    "dead": 0.0703125,
+    "sat": 0.078125,
+    "norm": 0.9994704127311707,
+    "occupied": null,
+    "step": 140,
+    "stop": false
   }
 ]
