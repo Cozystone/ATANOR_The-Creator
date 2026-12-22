@@ -50,6 +50,7 @@ if __name__=='__main__':
             for m in range(2):rows.extend(scene40(i,f,m))
         data=pd.DataFrame(rows,columns='line flip mirror world t prior role obj alt deg outcome answer'.split())
         assert data.groupby(['flip','world']).size().eq(2).all()
-        assert data.groupby('world').obj.nunique().max()==1
+        assert data.groupby('world')['obj'].nunique().max()==1
         data.to_csv(dst/f'shift40_scene{i}.csv',index=False)
         print(i,len(data),flush=True)
+
