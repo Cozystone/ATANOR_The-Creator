@@ -19,8 +19,8 @@ def metrics(k,i):
     v[:,7]/=v[:,8]
     v[:,:7]/=512
     return v[:,:8]*[100,100,100,1,100,100,100,100]
-def scenes():
-    d=pd.concat([pd.read_csv(z) for z in sorted(p.glob('shift40_scene*.csv'))])
+def scenes(pattern='shift40_scene*.csv'):
+    d=pd.concat([pd.read_csv(z) for z in sorted(p.glob(pattern))])
     print('|past/current|opportunities|repeat|neutral|other or missed|repeat % among pair|')
     print('|---|---|---|---|---|---|')
     for prior,r,name in [(1,0,'food/food'),(1,2,'food/harm'),(0,2,'new/harm')]:
@@ -52,3 +52,8 @@ if __name__=='__main__':
     if list(p.glob('shift40_scene*.csv')):
         print();scenes()
 
+
+    for k in ('change','joint'):
+        pattern=f'shift40_retest{k}*.csv'
+        if len(list(p.glob(pattern)))==5:
+            print('\n##',k);scenes(pattern)
