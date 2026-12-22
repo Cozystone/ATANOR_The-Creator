@@ -15,7 +15,7 @@ def layout(w,i,k,b):
             return xy,deg,d
     return None,0,0
 
-def arm(tag,mode,cache39):
+def arm(tag,mode,cache39,mute=None):
     w=Rooms(N,32923000)
     learn=tag=='learn'
     c=ref(w,'learn') if learn else model(tag.split('_')[0])
@@ -34,6 +34,15 @@ def arm(tag,mode,cache39):
     w._place_box=place
     first=np.full(N,-1);fail=np.full(N,-1);other=fail.copy();role=fail.copy()
     result=np.full(N,-1);death=np.zeros(N,int);deg=death.copy();radius=np.zeros(N)
+    if mute:
+        write=c.genes.write
+        def gated(d,outcome,age):
+            z=write(d,outcome,age)
+            mask=torch.as_tensor(fail>=0,device=M.DEV)
+            if mute=='positive':mask=mask&(outcome>0)
+            if mute=='negative':mask=mask&(outcome<0)
+            return z.masked_fill(mask[:,None,None],0)
+        c.genes.write=gated
     limit=np.minimum(w.cut+96,w.cuts[:,1])
     tape=[];states=[];features=[]
     for j in range(192):
@@ -46,7 +55,7 @@ def arm(tag,mode,cache39):
                     v=getattr(c,a)[i]
                     z.append(np.atleast_1d(v.cpu().numpy() if torch.is_tensor(v) else v).ravel())
                 z=np.concatenate(z+[np.array([w.store[i].item()])])
-                if mode=='base':cache39[i]=z
+                if mode=='base' and not mute:cache39[i]=z
                 else:assert np.array_equal(z,cache39[i]),(tag,i,j)
                 if mode=='base':continue
                 if mode=='swap':xy=w.boxn[i,[b,k]].copy()
@@ -86,7 +95,8 @@ def arm(tag,mode,cache39):
             other[i]=(k[i]+1+(i%2 if not w.two[i] else 0))%(3-int(w.two[i]))
     w.pool.shutdown()
     del w._place_box
-    if mode=='base':
+    if mute:del c.genes.write
+    if mode=='base' and not mute:
         if not tag.endswith('_bare'):
             p=np.load(dst/f'cross37_hit{tag}.npy')
             assert np.array_equal(p[:,4],fail>=0)
@@ -107,8 +117,22 @@ def run(tag):
             if m=='left':out['deg']=z.deg;out['radius']=z.radius
         print(tag,m,sum(z.fail>=0),flush=True)
     out[out.fail>=0].to_csv(dst/f'swap39_{tag}.csv',index=False)
+@torch.no_grad()
+def paired(tag):
+    book={}
+    arm(tag,'base',book)
+    old=pd.read_csv(dst/f'swap39_{tag}.csv').set_index('world')
+    for mute in ('all','positive','negative'):
+        for m in ('left','right'):
+            z=arm(tag,m,book,mute).loc[old.index]
+            assert np.array_equal(z.fail,old.fail) and np.array_equal(z.deg,old.deg)
+            old[m+mute]=z.chosen
+        print(tag,mute,flush=True)
+    old.to_csv(dst/f'swap39_mute{tag}.csv')
 if __name__=='__main__':
     for tag in sys.argv[1:]:
         import gc
-        run(tag);gc.collect()
+        if tag.startswith('mute'):paired(tag[4:])
+        else:run(tag)
+        gc.collect()
 
