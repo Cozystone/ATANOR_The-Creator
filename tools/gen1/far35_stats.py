@@ -37,3 +37,35 @@ def results():
 if __name__=='__main__':
     audit35()
     results()
+
+def summary35():
+    W=np.random.default_rng(3512).multinomial(512,np.full(512,1/512),size=4096)/512
+    def features(d):
+        a=d['own'];g=d['general'];o=d['order'];v=d['seq']
+        x=np.column_stack([v[:,:,1].mean(1),v[:,-1,2],a[:,2],a[:,3],o[:,:,1].mean(1),o[:,-1,2],g[:,0],d['long'],g[:,1:3]])
+        z=np.vstack([x.mean(0),W@x])
+        return np.column_stack([z[:,:8],z[:,8]/z[:,9]])
+    base=features(dict(e25('home'),**probe('home')))
+    table('line versus home pp [95%]|seven|alive|within 3|wait beats|order|order alive|survival|long|reach')
+    for m in '820T':
+        stats=[]
+        for i in range(5):
+            t=m+str(i)
+            d=np.load(root/f'far35_eval{t}.npz')
+            a=features(d)
+            diff=(a-base)*[100,100,100,1,100,100,100,100,100]
+            lo,hi=np.percentile(diff[1:],[2.5,97.5],axis=0)
+            row(t,*[f'{z:+.2f} [{l:+.2f},{r:+.2f}]' for z,l,r in zip(diff[0],lo,hi)])
+            h=json.loads((root/f'far35_run{t}.json').read_text())
+            b=h[-1]
+            assert b['step']==300 or b['stop']
+            assert abs(b['later']-d['own'][:,1].mean())<1e-8
+            stats.append([b['stop'],b['step'],b['travel'],b['first']*100,b['later']*100,*(a[0]*[100,100,100,1,100,100,100,100,100]),100*d['time'].mean(),100*d['same'].mean(),100*h[1]['later'],int(lo[6]>=-3 and lo[7]>=-3 and lo[8]>=-3 and not b['stop'])])
+        print('<!--',m,np.round(np.mean(stats,0),3).tolist(),'-->')
+    print('\n## First success on contacts 2-3, matched exposure, %')
+    table('step|common seed count|8|2|0|T')
+    for k in range(31):
+        a=[[json.loads((root/f'far35_run{m}{i}.json').read_text()) for m in '820T'] for i in range(5)]
+        v=[[x[k]['later'] for x in z] for z in a if min(map(len,z))>k]
+        if v:row(k*10,len(v),*map(fmt,np.array(v).T))
+if __name__=='__main__' and len(list(root.glob('far35_eval??.npz')))==20:summary35()
