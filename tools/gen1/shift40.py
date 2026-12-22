@@ -7,7 +7,7 @@ def test(t):
     assert not c.net.mem32.weight.any()
     if mode=='raw':
         c.genes.slope[0].div_(1.4);c.genes.slope[1].div_(.2)
-    if mode in ('fixed','change'):
+    if mode in ('fixed','change','joint'):
         c.genes.load_state_dict(torch.load(cache/'shift40'/f'{t}.pt',weights_only=True))
     def make(n,swap=False):
         return Real(c.net,n,c.genes,'trace' if mode=='off' else 'on')
@@ -23,4 +23,5 @@ def test(t):
     print(t,p[:,1].mean(),y[:,:,1].mean(),y[:,-1,2].mean(),z.mean(0),flush=True)
 if __name__=='__main__':
     for t in sys.argv[1:]:test(t)
+
 

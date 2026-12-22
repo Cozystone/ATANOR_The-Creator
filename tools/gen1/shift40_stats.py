@@ -35,7 +35,7 @@ def report():
     print('|line|first|2-3|within3|wait|seven|alive|general alive|reach|')
     print('|---|'+'---|'*8)
     r={}
-    for k in ['home','X','raw','fixed','change']:
+    for k in ['home','X','raw','fixed','change','joint']:
         z=[]
         for i in range(1 if k=='home' else 5):
             try:x=metrics(k,i)
@@ -45,9 +45,10 @@ def report():
         if z:
             r[k]=np.mean(z,axis=0)
             print('|'+k+' mean|'+'|'.join(f'{v:.2f}' for v in r[k][0])+'|')
-    for a,b in [('raw','X'),('change','fixed'),('change','X'),('change','home')]:
+    for a,b in [('raw','X'),('change','fixed'),('change','X'),('change','home'),('joint','change'),('joint','X')]:
         if a in r and b in r:print('|'+a+' minus '+b+'|'+'|'.join(map(fmt,(r[a]-r[b]).T))+'|')
 if __name__=='__main__':
     report()
     if list(p.glob('shift40_scene*.csv')):
         print();scenes()
+
