@@ -19,7 +19,7 @@ def arm(tag,mode,cache39):
     w=Rooms(N,32923000)
     learn=tag=='learn'
     c=ref(w,'learn') if learn else model(tag.split('_')[0])
-    if tag.endswith('_bare'):c.on='off'
+    if tag.endswith('_bare'):c.on='trace' # only color lookup off; retain the inherited repetition trace
     changes=cache39.setdefault('moves',{})
     original=w._place_box
     if mode=='base':
@@ -85,6 +85,7 @@ def arm(tag,mode,cache39):
         for i in np.flatnonzero(bad):
             other[i]=(k[i]+1+(i%2 if not w.two[i] else 0))%(3-int(w.two[i]))
     w.pool.shutdown()
+    del w._place_box
     if mode=='base':
         if not tag.endswith('_bare'):
             p=np.load(dst/f'cross37_hit{tag}.npy')
@@ -107,4 +108,7 @@ def run(tag):
         print(tag,m,sum(z.fail>=0),flush=True)
     out[out.fail>=0].to_csv(dst/f'swap39_{tag}.csv',index=False)
 if __name__=='__main__':
-    for tag in sys.argv[1:]:run(tag)
+    for tag in sys.argv[1:]:
+        import gc
+        run(tag);gc.collect()
+
