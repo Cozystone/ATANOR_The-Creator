@@ -45,3 +45,24 @@ if __name__=='__main__' and 'long' in sys.argv:
         for i,a in enumerate(sum(np.load(root/f'path38_L{k}.npy').sum(1) for k in ls)):
             n,f,d,fd,c,cd,w,b,touch,run,turn,h=a
             row(t,384*(i+1),*np.round([d/n,100*f/n,fd/f,100*c/f,100*w/f,100*b/f,100*touch/f,cd/c,(fd-cd)/(f-c),100*run/f,turn/n,100*h/n],4))
+def contrasts():
+    w=np.random.default_rng(3801).multinomial(512,np.ones(512)/512,4096)
+    def estimate(b,y):
+        d=pd.DataFrame(dict(i=b.world,y=y)).groupby('i').y.agg(['sum','count']).reindex(range(512),fill_value=0)
+        v=w@d.to_numpy()
+        return np.r_[np.mean(y),v[:,0]/v[:,1]]
+    table('contrast|estimate|95% interval (world)')
+    def show(name,z):
+        l,h=np.percentile(z[1:],[2.5,97.5])
+        row(name,round(z[0],4),f'{l:.4f} .. {h:.4f}')
+    for t,v in [('all',x),('color3',x[(x.law==0)&(x.two==0)]),('color',x[x.law==0])]:
+        b=v[v.cat.isin(['repeat','switch'])]
+        def rep(a):return estimate(a,(a.cat=='repeat').astype(float))
+        show(t+' neutral minus harm pp given next',100*(rep(b[b.role==1])-rep(b[b.role==2])))
+        close=b.same0<b.other0;aligned=b.sameAngle<b.otherAngle
+        show(t+' closer and aligned vs neither pp',100*(rep(b[close&aligned])-rep(b[~close&~aligned])))
+        a=b[b.cat=='repeat']
+        show(t+' hand far second minus first',estimate(a,a.second-a['first']))
+        show(t+' hand margin change',estimate(a,a.margin2-a.margin))
+        print('\n',t,'repeat',len(a),'role changed',sum(a.role!=a.role2),'rewarded',a.correct2.sum(),'same site',sum(a['shift']==0),'under .5m relocation',sum(a['shift']<=.5),'no forward',sum(a.fw==0),'no forward and stayed',sum((a.fw==0)&(a.maxaway<=.5)),'lower',sum(a.second<a['first']))
+contrasts()
