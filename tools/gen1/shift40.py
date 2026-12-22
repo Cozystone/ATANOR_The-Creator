@@ -17,9 +17,10 @@ def test(t):
     try:
         a=make(N)
         v,_=sw.play(w,a,384)
-        z=torch.stack([v[:,:,4].amax(1),w.alive],1).cpu().numpy()
+        z=torch.stack([v[:,:,4].amax(1),w.alive.cpu()],1).cpu().numpy()
     finally:w.pool.shutdown()
     np.savez_compressed(dst/f'shift40_{t}.npz',seq=y,own=p,general=z)
     print(t,p[:,1].mean(),y[:,:,1].mean(),y[:,-1,2].mean(),z.mean(0),flush=True)
 if __name__=='__main__':
     for t in sys.argv[1:]:test(t)
+
